@@ -1,4 +1,14 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { formatCount } from '../assets/js/metrics.js';
+
+const { papers, author } = JSON.parse(readFileSync('data/publications.json', 'utf8'));
+const selected = papers.filter(p => p.authors[0].name === author.name || p.authors.at(-1).name === author.name);
+const snapshot = JSON.parse(readFileSync('data/metrics_snapshot.json', 'utf8'));
+
+async function expectImageLoaded(locator) {
+    await expect.poll(() => locator.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+}
 
 function trackErrors(page) {
     const errors = [];
@@ -50,19 +60,20 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     await expect(page.locator('.ac-social-row a[href="https://x.com/yuhangzang"]')).toBeVisible();
     const hfLink = page.locator('.ac-social-row a[href="https://huggingface.co/yuhangzang"]');
     await expect(hfLink.locator('img.ac-pill-logo')).toHaveAttribute('src', '/imgs/huggingface.svg');
-    const hfLogoLoaded = await hfLink.locator('img.ac-pill-logo').evaluate(img => img.complete && img.naturalWidth > 0);
-    expect(hfLogoLoaded).toBe(true);
+    await expectImageLoaded(hfLink.locator('img.ac-pill-logo'));
     const rednoteLink = page.locator('.ac-social-row a[href="https://www.xiaohongshu.com/user/profile/66f924fe000000001d032f33"]');
     await expect(rednoteLink).toBeVisible();
     await expect(rednoteLink).toContainText('RedNote');
     await expect(rednoteLink.locator('img.ac-pill-logo')).toHaveAttribute('src', '/imgs/xiaohongshu.svg');
-    const logoLoaded = await rednoteLink.locator('img.ac-pill-logo').evaluate(img => img.complete && img.naturalWidth > 0);
-    expect(logoLoaded).toBe(true);
+    await expectImageLoaded(rednoteLink.locator('img.ac-pill-logo'));
 
-    // Homepage stays focused: Open-Canvas Hero (no status eyebrow, no metrics band, no spotlight) + News + Services
+    // The homepage features a single project independent of the publication filters.
     await expect(page.locator('.ac-status-eyebrow')).toHaveCount(0);
     await expect(page.locator('.ac-metrics-grid')).toHaveCount(0);
-    await expect(page.locator('#featured')).toHaveCount(0);
+    await expect(page.locator('#featured h2')).toHaveText('Sage-SciPerception');
+    await expect(page.locator('#featured a[href="https://internlm.github.io/Sage-SciPerception/"]').first()).toBeVisible();
+    await expect(page.locator('#featured a[href="https://github.com/InternLM/Sage-SciPerception"]')).toBeVisible();
+    await expect(page.locator('#featured a[href="https://huggingface.co/internlm/Sage-SciPerception"]')).toBeVisible();
     await expect(page.locator('#news')).toBeVisible();
     await expect(page.locator('#services')).toBeVisible();
 
@@ -76,8 +87,7 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     await wechatTrigger.click();
     await expect(wechatPop).toBeVisible();
     await expect(wechatPop.locator('img.ac-qr-img')).toHaveAttribute('src', '/imgs/wechat.svg');
-    const qrLoaded = await wechatPop.locator('img.ac-qr-img').evaluate(img => img.complete && img.naturalWidth > 0);
-    expect(qrLoaded).toBe(true);
+    await expectImageLoaded(wechatPop.locator('img.ac-qr-img'));
     await page.keyboard.press('Escape');
     await expect(wechatPop).toBeHidden();
 
@@ -87,7 +97,10 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     await expect(page.locator('h1.ac-hero-title')).toContainText('臧宇航');
     await expect(page.locator('.ac-status-eyebrow')).toHaveCount(0);
     await expect(page.locator('.ac-metrics-grid')).toHaveCount(0);
-    await expect(page.locator('#featured')).toHaveCount(0);
+    await expect(page.locator('#featured h2')).toHaveText('Sage-SciPerception');
+    await expect(page.locator('#featured a[href="https://internlm.github.io/Sage-SciPerception/"]').first()).toBeVisible();
+    await expect(page.locator('#featured a[href="https://github.com/InternLM/Sage-SciPerception"]')).toBeVisible();
+    await expect(page.locator('#featured a[href="https://huggingface.co/internlm/Sage-SciPerception"]')).toBeVisible();
     await expect(page.locator('header a[href="/zh/open-source/"]')).toBeVisible();
     await expect(page.locator('.ac-focus-text')).toContainText('多模态智能体');
     await expect(page.locator('.ac-social-row a[href="https://www.xiaohongshu.com/user/profile/66f924fe000000001d032f33"]')).toContainText('小红书');
@@ -99,6 +112,10 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
 test('Open Source subpage renders live GitHub stars and Hugging Face downloads/likes in EN and ZH', async ({ page }) => {
     const errors = trackErrors(page);
 
+    const requests = [];
+    page.on('request', req => {
+        if (/api\.github\.com|huggingface\.co\/api/.test(req.url())) requests.push(req.url());
+    });
     await page.goto('/open-source/');
     await expect(page.locator('h1.ac-page-title')).toContainText('Open Source');
     await expect(page.locator('#code .ac-spotlight-card').first().locator('.ac-meta-mono')).toBeVisible();
@@ -107,12 +124,32 @@ test('Open Source subpage renders live GitHub stars and Hugging Face downloads/l
     await expect(page.locator('#datasets')).toContainText('Datasets');
     await expect(page.locator('#benchmarks')).toContainText('Benchmarks');
     await expect(page.locator('.ac-github-btn .ac-star-count').first()).toHaveText('1.2k');
-    await expect(page.locator('[data-oss-summary="code"]')).toContainText('★ 40.7k+ Stars');
-    await expect(page.locator('[data-oss-summary="models"]')).toContainText('↓ 285.7k+ Downloads');
+    expect(requests.length).toBeGreaterThan(0);
+    expect(requests.length).toBeLessThan(33);
+    expect(requests.some(url => url.includes('huggingface.co/api'))).toBe(false);
+    await expect(page.locator('[data-oss-summary="models"]')).toContainText(snapshot.summary.modelsDownloadsFormatted);
+    const total = async section => page.locator('#' + section + ' article:not([hidden]) [data-count]')
+        .evaluateAll(nodes => nodes.reduce((sum, n) => sum + Number(n.dataset.count), 0));
+    await expect.poll(async () => {
+        const sum = await total('code');
+        return (await page.locator('[data-oss-summary="code"]').innerText()).includes(formatCount(sum));
+    }).toBe(true);
     const hfCard = page.locator('#models .ac-hf-btn').first();
     await hfCard.scrollIntoViewIfNeeded();
     await expect(hfCard.locator('.ac-hf-downloads')).toHaveText('11.9k');
     await expect(hfCard.locator('.ac-hf-likes')).toHaveText('11');
+    await expect(page.locator('#code .ac-spotlight-title').first()).toHaveText('Sage-SciPerception');
+    await expect(page.locator('#code-internlm-sage-sciperception .ac-related-paper')).toHaveCount(0);
+    await expect(page.locator('#code-liuziyu77-visual-rft .ac-related-paper')).toHaveCount(2);
+    await expect(page.locator('#code-yuhangzang-contextdet .ac-related-paper')).toContainText('First author');
+    await page.locator('button[data-area="science"]').click();
+    await expect(page.locator('#code article:visible')).toHaveCount(3);
+    await expect(page.locator('#datasets')).toBeHidden();
+    await expect(page.locator('[href="#code"] .ac-metric-value')).toHaveText('3');
+    await expect(page.locator('#code article:visible .ac-star-count')).toHaveText(['1.2k','1.2k','1.2k']);
+    await expect(page.locator('[data-oss-summary="code"]')).toContainText('3.7k');
+    await page.locator('button[data-area=""]').click();
+    await expect(page.locator('#datasets')).toBeVisible();
 
     await page.goto('/zh/open-source/');
     await expect(page.locator('h1.ac-page-title')).toContainText('开源项目');
@@ -125,45 +162,46 @@ test('Publications page defaults to Selected (first/last author) and toggles to 
     const errors = trackErrors(page);
 
     await page.goto('/publications/');
-    // Defaults to Selected (13 first/last author papers) and hydrates Google Scholar summary chip
+    // Default scope and Scholar summary
     await expect(page.locator('#ac-pub-page')).toHaveAttribute('data-pub-scope', 'selected');
     await expect(page.locator('#ac-pub-scholar-chip .ac-gs-total')).toHaveText('13.8k+');
     await expect(page.locator('#ac-pub-scholar-chip .ac-gs-hindex')).toHaveText('h-index 46');
-    await expect(page.locator('#ac-pub-status')).toContainText('Showing 13 of 13');
-    await expect(page.locator('.ac-pub-item:not([hidden])')).toHaveCount(13);
+    await expect(page.locator('#ac-pub-status')).toContainText(`Showing ${selected.length} of ${selected.length}`);
+    await expect(page.locator('.ac-pub-item:not([hidden])')).toHaveCount(selected.length);
 
     // Venue filter in Selected mode: TPAMI and IJCV are both present
     await expect(page.locator('.ac-venue-pill[data-venue="IJCV"]')).toBeVisible();
     await page.locator('.ac-venue-pill[data-venue="IJCV"]').click();
-    await expect(page.locator('#ac-pub-status')).toContainText('Showing 2 of 13');
+    await expect(page.locator('#ac-pub-status')).toContainText(`Showing ${selected.filter(p => p.publication.venueGroup === 'IJCV').length} of ${selected.length}`);
     await page.locator('.ac-venue-pill[data-venue="TPAMI"]').click();
-    await expect(page.locator('#ac-pub-status')).toContainText('Showing 1 of 13');
-    await expect(page.locator('.ac-pub-item:not([hidden])')).toContainText('Visual-RFT++');
+    await expect(page.locator('#ac-pub-status')).toContainText(`Showing ${selected.filter(p => p.publication.venueGroup === 'TPAMI').length} of ${selected.length}`);
+    const vrft = page.locator('.ac-pub-item:not([hidden])').filter({ hasText: 'Visual-RFT++' });
+    await expect(vrft).toBeVisible();
 
     // Open BibTeX modal for Visual-RFT++
-    await page.locator('.ac-pub-item:not([hidden]) .ac-bibtex-trigger').click();
+    await vrft.locator('.ac-bibtex-trigger').click();
     await expect(page.locator('#ac-bibtex-modal')).toBeVisible();
     await expect(page.locator('#ac-bibtex-content')).toContainText('@article{arxiv261130193');
     await page.keyboard.press('Escape');
     await expect(page.locator('#ac-bibtex-modal')).toBeHidden();
 
-    // Reset and switch to Full List (70)
+    // Reset and switch to Full List
     await page.locator('#ac-pub-reset').click();
-    await expect(page.locator('#ac-pub-status')).toContainText('Showing 13 of 13');
+    await expect(page.locator('#ac-pub-status')).toContainText(`Showing ${selected.length} of ${selected.length}`);
     await page.locator('#ac-scope-full').click();
     await expect(page.locator('#ac-pub-page')).toHaveAttribute('data-pub-scope', 'full');
-    await expect(page.locator('#ac-pub-status')).toContainText('Showing 70 of 70');
+    await expect(page.locator('#ac-pub-status')).toContainText(`Showing ${papers.length} of ${papers.length}`);
 
     // Filter by year 2027
     await page.locator('#ac-pub-year').selectOption('2027');
-    await expect(page.locator('#ac-pub-status')).toContainText('Showing 1 of 70');
-    await expect(page.locator('.ac-pub-item:not([hidden])')).toContainText('Pave-GRPO');
+    await expect(page.locator('#ac-pub-status')).toContainText(`Showing ${papers.filter(p => p.publication.year === 2027).length} of ${papers.length}`);
+    await expect(page.locator('.ac-pub-item:not([hidden])').filter({ hasText: 'Pave-GRPO' })).toBeVisible();
 
-    // Search in ZH publications page (defaults to 13 selected)
+    // Search in ZH publications page
     await page.goto('/zh/publications/');
-    await expect(page.locator('#ac-pub-status')).toContainText('13 / 13');
+    await expect(page.locator('#ac-pub-status')).toContainText(`${selected.length} / ${selected.length}`);
     await page.locator('#ac-pub-search').fill('Pave-GRPO');
-    await expect(page.locator('#ac-pub-status')).toContainText('1 / 13');
+    await expect(page.locator('#ac-pub-status')).toContainText(`1 / ${selected.length}`);
 
     expect(errors).toEqual([]);
 });
@@ -177,8 +215,7 @@ test('Blog external card index works in EN and ZH', async ({ page }) => {
     await expect(link).toHaveAttribute('href', 'https://huggingface.co/blog/yuhangzang/code-mode-empirical-study');
     const coverImg = page.locator('.ac-blog-card__image').first();
     await expect(coverImg).toBeVisible();
-    const coverLoaded = await coverImg.evaluate(img => img.complete && img.naturalWidth > 0);
-    expect(coverLoaded).toBe(true);
+    await expectImageLoaded(coverImg);
 
     await page.goto('/zh/blog/');
     await expect(page.locator('.ac-blog-card-title a').first()).toContainText('71.3%');
@@ -369,9 +406,90 @@ test('All pages share identical container, navbar, and footer widths on desktop'
 
 test('Mobile layout has no horizontal overflow', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const route of ['/', '/zh/', '/publications/', '/open-source/', '/blog/', '/papers/arxiv-2611.30193.html']) {
+    for (const route of ['/', '/zh/', '/publications/', '/zh/publications/', '/open-source/', '/zh/open-source/', '/blog/', '/papers/arxiv-2611.30193.html']) {
         await page.goto(route);
+        if (route === '/' || route === '/zh/') {
+            await expect(page.locator('#featured')).toBeInViewport({ ratio: 1 });
+            await expect(page.locator('.ac-cta-row')).toBeInViewport({ ratio: 1 });
+        }
+        if (route.endsWith('/publications/')) {
+            await expect(page.locator('.ac-pub-title').first()).toBeInViewport({ ratio: 1 });
+        }
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(overflow, `Horizontal overflow on ${route}`).toBeLessThanOrEqual(2);
     }
+});
+
+test('Global search can open papers and projects in both languages', async ({ page }) => {
+    test.setTimeout(40000);
+    for (const prefix of ['/', '/zh/']) {
+        await page.goto(prefix);
+        await page.keyboard.press('/');
+        const box = page.getByRole('dialog').getByRole('combobox');
+        await box.fill('Visual-RFT');
+        await page.getByRole('dialog').getByRole('option').filter({ hasText: 'Extending Visual Reinforcement' }).first().click();
+        await expect(page).toHaveURL(/\/papers\/arxiv-2611\.30193\.html$/);
+        await page.goto(prefix);
+        await page.keyboard.press('/');
+        await box.fill('Sage-SciPerception');
+        await page.getByRole('dialog').getByRole('option').filter({ hasText: 'Sage-SciPerception' }).first().click();
+        await expect(page).toHaveURL(new RegExp(prefix + 'open-source/#(code|models)-internlm-sage-sciperception$'));
+        await expect(page.locator('article:target')).toContainText('Sage-SciPerception');
+    }
+});
+
+test('Chinese keywords, mobile filters, exports and shareable publication URLs', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/zh/publications/?src=demo#year-2026');
+    await expect(page.locator('#ac-pub-year')).toBeHidden();
+    await page.locator('.ac-export summary').click();
+    await expect(page.locator('.ac-export a')).toHaveCount(3);
+    await expect(page.locator('.ac-export a[download]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.ac-export a[download]')).toBeHidden();
+    await page.locator('#ac-scope-full').click();
+    await page.locator('#ac-pub-search').fill('多模态');
+    expect(await page.locator('.ac-pub-item:visible').count()).toBeGreaterThan(1);
+    await page.locator('#ac-filter-toggle').click();
+    await page.locator('#ac-pub-year').selectOption('2026');
+    await page.locator('#ac-pub-topic').selectOption('Multimodal Large Language Models');
+    await page.locator('.ac-venue-pill[data-venue="TPAMI"]').click();
+    const url = new URL(page.url());
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+        src: 'demo', scope: 'full', q: '多模态', year: '2026', topic: 'Multimodal Large Language Models', venue: 'TPAMI'
+    });
+    expect(url.hash).toBe('#year-2026');
+    await page.goto('/');
+    await page.goto(url.href);
+    await expect(page.locator('#ac-pub-year')).toHaveValue('2026');
+    await expect(page.locator('.ac-pub-item:visible')).toHaveCount(1);
+    await expect(page.locator('.ac-pub-item:visible .ac-takeaway-line')).toContainText('可验证奖励');
+    await page.locator('#ac-pub-reset').click();
+    await expect(page.locator('.ac-pub-item:visible')).toHaveCount(papers.length);
+    expect(new URL(page.url()).search).toBe('?src=demo&scope=full');
+});
+
+test('A failed live refresh preserves the card and its contribution to totals', async ({ page }) => {
+    const repo = 'InternLM/InternLM';
+    const stars = snapshot.github[repo].stars;
+    await page.route('https://**/*', route => {
+        const url = route.request().url();
+        if (url.endsWith('/' + repo) || url.endsWith('/' + repo + '.json')) return route.abort();
+        if (url.includes('api.github.com/repos/')) {
+            const id = url.split('/repos/')[1];
+            const extra = id === 'InternLM/Sage-SciPerception' ? 1000 : 0;
+            return route.fulfill({ json: { stargazers_count: snapshot.github[id].stars + extra } });
+        }
+        if (url.includes('huggingface.co/api/')) return route.fulfill({ json: { likes: 9 } });
+        return route.fallback();
+    });
+    const failed = page.waitForEvent('requestfailed', req => req.url().endsWith('/' + repo + '.json'));
+    await page.goto('/open-source/');
+    await failed;
+    await expect(page.locator('#code-internlm-internlm .ac-star-count')).toHaveText(formatCount(stars));
+    await expect(page.locator('[data-oss-summary="code"]')).toContainText(formatCount(snapshot.summary.codeStars + 1000));
+    const model = page.locator('#models .ac-hf-btn').first();
+    await model.scrollIntoViewIfNeeded();
+    await expect(model.locator('.ac-hf-likes')).toHaveText('9');
+    await expect(page.locator('[data-oss-summary="models"]')).toContainText(snapshot.summary.modelsDownloadsFormatted);
 });

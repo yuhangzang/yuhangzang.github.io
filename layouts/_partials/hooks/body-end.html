@@ -16,6 +16,6 @@
   </div>
 </div>
 {{- end -}}
-{{- $js := resources.Get "js/academic.js" -}}
+{{- $js := resources.Get "js/academic.js" | js.Build (dict "targetPath" "js/academic.js" "target" "es2020") -}}
 {{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end -}}
 <script src="{{ $js.RelPermalink }}" defer{{- with $js.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>

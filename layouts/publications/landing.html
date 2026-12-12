@@ -14,57 +14,60 @@
   <div class="ac-canvas__glow" aria-hidden="true"></div>
   <div class="ac-shell" id="ac-pub-page" data-pub-scope="selected">
     <div class="ac-eyebrow-rule" aria-hidden="true">
-      <span>{{ if $isZh }}学术论文 · 核心代表作优先{{ else }}PUBLICATIONS · CORE CONTRIBUTIONS{{ end }}</span>
+      <span>{{ if $isZh }}研究成果 · 按年份排列{{ else }}PUBLICATIONS · BY YEAR{{ end }}</span>
       <i></i>
     </div>
     <header class="ac-page-header">
       <div class="ac-page-header-main">
-        <h1 class="ac-page-title">{{ if $isZh }}论文发表{{ else }}Publications{{ end }}</h1>
-      <p class="ac-page-lead" id="ac-pub-lead"
-        data-lead-selected-en="Showing selected first-author and last-author publications by default. Switch to Full List to browse all co-authored papers."
-        data-lead-full-en="Showing the complete publication archive. Select any paper for its abstract, takeaway, verified results, and citation metadata."
-        data-lead-selected-zh="默认仅展示第一作者或尾作的核心代表作，可切换至「完整列表」浏览全部合作论文。"
-        data-lead-full-zh="当前展示完整发表列表，点击任意标题可查看摘要、核心结论、实验数据表与规范引用元数据。">
-        {{ if $isZh }}默认仅展示第一作者或尾作的核心代表作，可切换至「完整列表」浏览全部合作论文。{{ else }}Showing selected first-author and last-author publications by default. Switch to Full List to browse all co-authored papers.{{ end }}
-      </p>
-    </div>
-
-    <div class="ac-page-header-right">
-      <div class="ac-scope-switch" role="tablist" aria-label="{{ if $isZh }}论文列表范围{{ else }}Publication list scope{{ end }}">
-        <button type="button" class="ac-scope-btn is-active" id="ac-scope-selected" role="tab" aria-selected="true" data-scope="selected">
-          <span>{{ if $isZh }}精选列表{{ else }}Selected{{ end }}</span>
-          <span class="ac-scope-count">{{ $selectedCount }}</span>
-        </button>
-        <button type="button" class="ac-scope-btn" id="ac-scope-full" role="tab" aria-selected="false" data-scope="full">
-          <span>{{ if $isZh }}完整列表{{ else }}Full List{{ end }}</span>
-          <span class="ac-scope-count">{{ len $papers }}</span>
-        </button>
+        <div class="ac-pub-heading">
+          <h1 class="ac-page-title">{{ if $isZh }}论文发表{{ else }}Publications{{ end }}</h1>
+          {{- $gsTot := $snap.scholar.totalFormatted -}}
+          {{- $gsH := $snap.scholar.hIndexFormatted -}}
+          <a href="https://scholar.google.com/citations?user={{ $pubData.author.identifiers.googleScholar }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link" id="ac-pub-scholar-chip">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            <span>Scholar</span>
+            <span class="ac-metric-pill ac-gs-total"{{ if not $gsTot }} hidden{{ end }}>{{ $gsTot }}</span>
+            <span class="ac-metric-pill ac-gs-hindex"{{ if not $gsH }} hidden{{ end }}>{{ $gsH }}</span>
+          </a>
+        </div>
+        <p class="ac-page-lead" id="ac-pub-lead"
+          data-lead-selected-en="Selected papers list me as first or last author."
+          data-lead-full-en="All publications, including collaborative work."
+          data-lead-selected-zh="精选列表收录第一作者或末位作者论文。"
+          data-lead-full-zh="完整列表收录所有论文，含合作论文。">
+          {{ if $isZh }}精选列表收录第一作者或末位作者论文。{{ else }}Selected papers list me as first or last author.{{ end }}
+        </p>
       </div>
-
-      <div class="ac-page-header-exports">
-        {{- $gsTot := $snap.scholar.totalFormatted -}}
-        {{- $gsH := $snap.scholar.hIndexFormatted -}}
-        <a href="https://scholar.google.com/citations?user={{ $pubData.author.identifiers.googleScholar }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link" id="ac-pub-scholar-chip">
-          <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-          <span>Scholar</span>
-          <span class="ac-metric-pill ac-gs-total"{{ if not $gsTot }} hidden{{ end }}>{{ $gsTot }}</span>
-          <span class="ac-metric-pill ac-gs-hindex"{{ if not $gsH }} hidden{{ end }}>{{ $gsH }}</span>
-        </a>
-        <a href="/publications.bib" class="ac-chip-link" download>
-          <i class="fa-solid fa-quote-right" aria-hidden="true"></i>
-          <span>BibTeX</span>
-        </a>
-        <a href="/data/publications.json" class="ac-chip-link">
-          <i class="fa-solid fa-code" aria-hidden="true"></i>
-          <span>JSON</span>
-        </a>
-        <a href="/llms.txt" class="ac-chip-link">
-          <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-          <span>llms.txt</span>
-        </a>
+      <div class="ac-page-header-right">
+        <div class="ac-scope-switch" role="tablist" aria-label="{{ if $isZh }}论文列表范围{{ else }}Publication list scope{{ end }}">
+          <button type="button" class="ac-scope-btn is-active" id="ac-scope-selected" role="tab" aria-selected="true" data-scope="selected">
+            <span>{{ if $isZh }}精选列表{{ else }}Selected{{ end }}</span>
+            <span class="ac-scope-count">{{ $selectedCount }}</span>
+          </button>
+          <button type="button" class="ac-scope-btn" id="ac-scope-full" role="tab" aria-selected="false" data-scope="full">
+            <span>{{ if $isZh }}完整列表{{ else }}Full List{{ end }}</span>
+            <span class="ac-scope-count">{{ len $papers }}</span>
+          </button>
+        </div>
+        <details class="ac-export">
+          <summary class="ac-btn ac-btn-ghost">{{ if $isZh }}导出{{ else }}Export{{ end }} <i class="fa-solid fa-angle-down" aria-hidden="true"></i></summary>
+          <div class="ac-page-header-exports">
+            <a href="/publications.bib" class="ac-chip-link" download>
+              <i class="fa-solid fa-quote-right" aria-hidden="true"></i>
+              <span>BibTeX</span>
+            </a>
+            <a href="/data/publications.json" class="ac-chip-link">
+              <i class="fa-solid fa-code" aria-hidden="true"></i>
+              <span>JSON</span>
+            </a>
+            <a href="/llms.txt" class="ac-chip-link">
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+              <span>llms.txt</span>
+            </a>
+          </div>
+        </details>
       </div>
-    </div>
-  </header>
+    </header>
 
   <!-- Interactive Filter Controls -->
   <section class="ac-filter-panel" aria-label="{{ if $isZh }}论文筛选{{ else }}Filter publications{{ end }}">
@@ -74,11 +77,14 @@
         <input
           type="search"
           id="ac-pub-search"
-          placeholder="{{ if $isZh }}搜索标题、作者、会议或关键词…{{ else }}Search title, author, venue, or keyword…{{ end }}"
+          placeholder="{{ if $isZh }}搜索标题、作者或关键词…{{ else }}Search papers…{{ end }}"
           aria-label="{{ if $isZh }}搜索论文{{ else }}Search publications{{ end }}"
           autocomplete="off">
       </label>
 
+      <button type="button" id="ac-filter-toggle" class="ac-btn ac-btn-ghost" aria-expanded="false" aria-controls="ac-pub-year ac-pub-topic ac-venues">
+        <i class="fa-solid fa-filter" aria-hidden="true"></i>{{ if $isZh }}筛选{{ else }}Filters{{ end }}
+      </button>
       <select id="ac-pub-year" class="ac-select" aria-label="{{ if $isZh }}按年份筛选{{ else }}Filter by year{{ end }}">
         <option value="">{{ if $isZh }}全部年份{{ else }}All years{{ end }}</option>
         {{- range $paperMeta.years }}
@@ -89,14 +95,12 @@
       <select id="ac-pub-topic" class="ac-select" aria-label="{{ if $isZh }}按研究主题筛选{{ else }}Filter by topic{{ end }}">
         <option value="">{{ if $isZh }}全部主题{{ else }}All topics{{ end }}</option>
         {{- range $paperMeta.topics }}
-        <option value="{{ . }}">{{ . }}</option>
+        <option value="{{ . }}">{{ if $isZh }}{{ index hugo.Data.publications_zh.topics . | default . }}{{ else }}{{ . }}{{ end }}</option>
         {{- end }}
       </select>
-
-      <button type="button" id="ac-pub-reset" class="ac-btn ac-btn-ghost" hidden>{{ if $isZh }}重置{{ else }}Reset{{ end }}</button>
     </div>
 
-    <div class="ac-venue-pills" role="group" aria-label="{{ if $isZh }}按期刊会议筛选{{ else }}Filter by venue{{ end }}">
+    <div id="ac-venues" class="ac-venue-pills" role="group" aria-label="{{ if $isZh }}按期刊会议筛选{{ else }}Filter by venue{{ end }}">
       <button type="button" class="ac-venue-pill is-active" data-venue="" data-in-selected="true" aria-pressed="true">{{ if $isZh }}全部{{ else }}All{{ end }}</button>
       {{- range $v := $paperMeta.venues }}
       {{- $inSel := in $paperMeta.selectedVenues $v }}
@@ -112,6 +116,7 @@
         data-tpl-full-zh="当前显示 {shown} / {total} 篇论文（完整列表）">
         {{- if $isZh }}当前显示 {{ $selectedCount }} / {{ $selectedCount }} 篇精选论文（一作或尾作）{{ else }}Showing {{ $selectedCount }} of {{ $selectedCount }} selected publications (first / last author){{ end -}}
       </div>
+      <button type="button" id="ac-pub-reset" class="ac-btn ac-btn-ghost" hidden>{{ if $isZh }}重置{{ else }}Reset{{ end }}</button>
       <button type="button" class="ac-inline-scope-link" id="ac-show-full-inline">
         {{ if $isZh }}查看全部 {{ len $papers }} 篇（含合作论文） →{{ else }}Show full list ({{ len $papers }} papers) →{{ end }}
       </button>
@@ -131,14 +136,12 @@
         {{- range $p := $papers }}
           {{- if eq $p.publication.year $year }}
             {{- $pm := index $paperMeta.papers $p.id }}
-            {{- $searchBlob := printf "%s %s %s %s %s" $p.title $p.publication.citationText $p.publication.venueGroup (delimit $p.topics " ") (delimit ($p.keywords | default slice) " ") }}
-            {{- range $p.authors }}{{ $searchBlob = printf "%s %s" $searchBlob .name }}{{ end }}
             <li class="ac-pub-item"
               data-selected="{{ if $pm.selected }}true{{ else }}false{{ end }}"
               data-year="{{ $p.publication.year }}"
               data-venue="{{ $p.publication.venueGroup }}"
               data-topics="{{ delimit $p.topics "|" }}"
-              data-search="{{ lower $searchBlob }}">
+              data-search="{{ lower (delimit $pm.keywords " ") }}">
               <div class="ac-pub-main">
                 <div class="ac-pub-badges">
                   <span class="ac-venue-badge">{{ $p.publication.venueGroup }} {{ $p.publication.year }}</span>
@@ -161,6 +164,9 @@
 
                 <p class="ac-pub-venue">{{ $p.publication.citationText }}</p>
 
+                {{- if and $pm.selected $p.content.takeaway.text }}
+                <p class="ac-takeaway-line">{{ if and $isZh $pm.takeawayZh }}{{ $pm.takeawayZh }}{{ else }}{{ $p.content.takeaway.text }}{{ end }}</p>
+                {{- end }}
                 <div class="ac-pub-actions">
                   <a href="{{ $pm.htmlPath }}" class="ac-chip-link ac-chip-link--accent">{{ if $isZh }}论文详情{{ else }}Paper Page{{ end }}</a>
                   {{- range $p.links }}

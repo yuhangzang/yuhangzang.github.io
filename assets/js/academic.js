@@ -1,3 +1,5 @@
+import { formatCount, githubClient, hfMetrics, SCHOLAR_URL } from './metrics.js';
+
 (() => {
   'use strict';
 
@@ -129,23 +131,41 @@
     const groups = [...pubListRoot.querySelectorAll('.ac-year-group')];
     const isZh = document.documentElement.lang.toLowerCase().startsWith('zh');
 
+    const toggle = document.getElementById('ac-filter-toggle');
+    const panel = toggle.closest('.ac-filter-panel');
+    const exports = pubPage.querySelector('.ac-export');
     let selectedVenue = '';
-    let scope = pubPage?.dataset.pubScope || 'selected';
+    let scope = 'selected';
+
+    function expandFilters(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.dataset.expanded = String(open);
+    }
+    toggle.addEventListener('click', () => expandFilters(panel.dataset.expanded !== 'true'));
+    document.addEventListener('click', event => {
+      if (!exports.contains(event.target)) exports.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && exports.open) {
+        exports.open = false;
+        exports.querySelector('summary').focus();
+      }
+    });
+
+    function selectVenue(venue) {
+      const chosen = venuePills.find(p => p.dataset.venue === venue);
+      selectedVenue = chosen && (scope === 'full' || chosen.dataset.inSelected === 'true') ? venue : '';
+      for (const pill of venuePills) {
+        const active = pill.dataset.venue === selectedVenue;
+        pill.classList.toggle('is-active', active);
+        pill.setAttribute('aria-pressed', String(active));
+      }
+    }
 
     function setScope(nextScope) {
       scope = nextScope === 'full' ? 'full' : 'selected';
-      if (pubPage) pubPage.dataset.pubScope = scope;
-      if (scope === 'selected' && selectedVenue) {
-        const activePill = venuePills.find(p => p.dataset.venue === selectedVenue);
-        if (activePill && activePill.dataset.inSelected === 'false') {
-          selectedVenue = '';
-          venuePills.forEach(p => {
-            const active = (p.dataset.venue || '') === '';
-            p.classList.toggle('is-active', active);
-            p.setAttribute('aria-pressed', String(active));
-          });
-        }
-      }
+      pubPage.dataset.pubScope = scope;
+      selectVenue(selectedVenue);
       scopeBtns.forEach(btn => {
         const active = btn.dataset.scope === scope;
         btn.classList.toggle('is-active', active);
@@ -161,10 +181,19 @@
     }
 
     function applyFilters() {
-      const q = (searchInput?.value || '').trim().toLowerCase();
+      const q = searchInput.value.trim().toLowerCase();
       const year = yearSelect?.value || '';
       const topic = topicSelect?.value || '';
       const hasFilter = Boolean(q || year || topic || selectedVenue);
+
+      panel.dataset.filtered = String(hasFilter);
+      const url = new URL(location.href);
+      const values = { scope: scope === 'full' ? scope : '', q: searchInput.value.trim(), year, topic, venue: selectedVenue };
+      for (const [key, value] of Object.entries(values)) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
 
       let shown = 0;
       let scopeTotal = 0;
@@ -213,36 +242,81 @@
     yearSelect?.addEventListener('change', applyFilters);
     topicSelect?.addEventListener('change', applyFilters);
 
-    venuePills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        selectedVenue = pill.dataset.venue || '';
-        venuePills.forEach(p => {
-          const active = p === pill;
-          p.classList.toggle('is-active', active);
-          p.setAttribute('aria-pressed', String(active));
-        });
-        applyFilters();
-      });
-    });
-
-    resetBtn?.addEventListener('click', () => {
-      if (searchInput) searchInput.value = '';
-      if (yearSelect) yearSelect.value = '';
-      if (topicSelect) topicSelect.value = '';
-      selectedVenue = '';
-      venuePills.forEach(p => {
-        const active = (p.dataset.venue || '') === '';
-        p.classList.toggle('is-active', active);
-        p.setAttribute('aria-pressed', String(active));
-      });
+    venuePills.forEach(pill => pill.addEventListener('click', () => {
+      selectVenue(pill.dataset.venue);
       applyFilters();
+    }));
+
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = yearSelect.value = topicSelect.value = '';
+      selectVenue('');
+      applyFilters();
+      searchInput.focus();
     });
 
-    // Apply initial scope state cleanly
-    applyFilters();
+    function restoreFilters() {
+      const params = new URLSearchParams(location.search);
+      searchInput.value = params.get('q') || '';
+      for (const [key, select] of [['year', yearSelect], ['topic', topicSelect]]) {
+        const value = params.get(key);
+        select.value = [...select.options].some(o => o.value === value) ? value : '';
+      }
+      selectedVenue = params.get('venue') || '';
+      setScope(params.get('scope'));
+      expandFilters(Boolean(yearSelect.value || topicSelect.value || selectedVenue));
+    }
+    window.addEventListener('popstate', restoreFilters);
+    restoreFilters();
   }
 
-  // 6. Live GitHub Stars, Hugging Face Downloads/Likes & Google Scholar Citations
+  // The current total combines refreshed cards with exact build-time counters
+  // for every other visible card. Rounded labels are never used for arithmetic.
+  const areaButtons = [...document.querySelectorAll('.ac-area-filters button')];
+  const sections = [...document.querySelectorAll('[data-oss-summary]')].map(summary => {
+    const id = summary.dataset.ossSummary;
+    const group = document.getElementById(id);
+    return { group, summary, link: summary.closest('a'), cards: [...group.querySelectorAll('article')] };
+  });
+
+  function updateTotal({ group, summary, link, cards }) {
+    const visible = cards.filter(card => !card.hidden);
+    group.hidden = link.hidden = !visible.length;
+    link.querySelector('.ac-metric-value').textContent = String(visible.length);
+    const counts = visible.map(card => card.querySelector('[data-count]').dataset.count);
+    summary.hidden = !counts.length || counts.some(n => !n || !Number.isFinite(Number(n)));
+    if (!summary.hidden) {
+      const sum = counts.reduce((total, count) => total + Number(count), 0);
+      const prefix = group.id === 'code' ? '★' : '↓';
+      summary.textContent = `${prefix} ${formatCount(sum)}+ ${summary.dataset.unit}`;
+    }
+  }
+
+  function chooseArea(area) {
+    for (const button of areaButtons) {
+      const active = button.dataset.area === area;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    }
+    for (const section of sections) {
+      for (const card of section.cards) card.hidden = !!area && card.dataset.area !== area;
+      updateTotal(section);
+    }
+  }
+  areaButtons.forEach(button => button.addEventListener('click', () => {
+    chooseArea(button.dataset.area);
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  }));
+  if (sections.length) {
+    window.addEventListener('hashchange', () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target?.closest('[hidden]')) {
+        chooseArea('');
+        target.scrollIntoView();
+      }
+    });
+  }
+
+  // 6. Lazy GitHub, Hugging Face and Scholar refresh
   (function initMetrics() {
     const citationEls = [...document.querySelectorAll('.ac-citation-count[data-scholar-id]')];
     const gsTotalEls = [...document.querySelectorAll('.ac-gs-total')];
@@ -253,9 +327,8 @@
     if (navigator.connection?.saveData) return;
 
     const HOUR = 60 * 60 * 1000;
-    const SCHOLAR_URL = 'https://raw.githubusercontent.com/yuhangzang/asset/refs/heads/google-scholar/gs_data.json';
     const requests = new Map();
-    let ghApiRateLimited = false;
+    const fetchStars = githubClient(fetchJSON);
 
     const storage = (() => {
       try {
@@ -338,50 +411,13 @@
       return requests.get(key);
     }
 
-    function formatCount(count) {
-      if (count >= 1000000) return `${(count / 1000000).toFixed(1)}M`;
-      if (count >= 1000) return `${(count / 1000).toFixed(1)}k`;
-      return String(count);
+    function getStars(repo) {
+      return cachedRequest(`cache:v2:github-stars:${repo}`, 6 * HOUR, scheduleGH, () => fetchStars(repo));
     }
 
-    async function getStars(repo) {
-      return cachedRequest(`cache:v2:github-stars:${repo}`, 6 * HOUR, scheduleGH, async () => {
-        if (!ghApiRateLimited) {
-          try {
-            const data = await fetchJSON(`https://api.github.com/repos/${repo}`);
-            if (!Number.isFinite(data.stargazers_count)) throw new Error('Invalid star count');
-            return data.stargazers_count;
-          } catch (err) {
-            if (err?.status === 403 || err?.status === 429) ghApiRateLimited = true;
-          }
-        }
-        const data = await fetchJSON(`https://img.shields.io/github/stars/${repo}.json`);
-        const match = String(data.value).trim().match(/^([\d,.]+)\s*([km]?)$/i);
-        if (!match) throw new Error('Invalid badge count');
-        const mult = { k: 1000, m: 1000000 }[match[2].toLowerCase()] || 1;
-        const count = Number(match[1].replaceAll(',', '')) * mult;
-        if (!Number.isFinite(count)) throw new Error('Invalid badge count');
-        return Math.round(count);
-      });
-    }
-
-    async function getHFMetrics(type, id) {
-      return cachedRequest(`cache:v2:hf-metrics:${type}:${id}`, 6 * HOUR, scheduleHF, async () => {
-        if (type === 'collection') {
-          const data = await fetchJSON(`https://huggingface.co/api/collections/${id}`);
-          const items = Array.isArray(data.items) ? data.items : [];
-          const downloads = items.reduce((sum, item) => sum + (Number(item.downloads) || 0), 0);
-          const likes = Number.isFinite(Number(data.upvotes)) ? Number(data.upvotes) : items.reduce((sum, item) => sum + (Number(item.likes) || 0), 0);
-          return { downloads, likes };
-        }
-        const endpoint = type === 'dataset' ? 'datasets' : 'models';
-        const data = await fetchJSON(`https://huggingface.co/api/${endpoint}/${id}?expand[]=downloads&expand[]=downloadsAllTime&expand[]=likes`);
-        const downloads = Number.isFinite(Number(data.downloadsAllTime))
-          ? Number(data.downloadsAllTime)
-          : Number.isFinite(Number(data.downloads)) ? Number(data.downloads) : null;
-        const likes = Number.isFinite(Number(data.likes)) ? Number(data.likes) : null;
-        return { downloads, likes };
-      });
+    function getHFMetrics(type, id) {
+      return cachedRequest(`cache:v2:hf-metrics:${type}:${id}`, 6 * HOUR, scheduleHF,
+        () => hfMetrics(type, id, fetchJSON));
     }
 
     let citationsStarted = false;
@@ -423,91 +459,38 @@
       });
     }
 
-    const loadedStars = new WeakSet();
-    function loadStars(btn) {
-      if (loadedStars.has(btn)) return null;
-      loadedStars.add(btn);
-      const label = btn.querySelector('.ac-star-count');
-      return getStars(btn.dataset.repo)
-        .then(count => {
-          if (label) label.textContent = formatCount(count);
-          return count;
-        })
-        .catch(() => {
-          if (label) label.title = 'Star count unavailable';
-          return 0;
-        });
-    }
-
-    const loadedHF = new WeakSet();
-    function loadHF(btn) {
-      if (loadedHF.has(btn)) return null;
-      loadedHF.add(btn);
-      const dlEl = btn.querySelector('.ac-hf-downloads');
-      const likesEl = btn.querySelector('.ac-hf-likes');
-      return getHFMetrics(btn.dataset.hfType, btn.dataset.hfId)
-        .then(({ downloads, likes }) => {
-          if (dlEl && downloads !== null) dlEl.textContent = formatCount(downloads);
-          if (likesEl && likes !== null) likesEl.textContent = formatCount(likes);
-          return Number(downloads) || 0;
-        })
-        .catch(() => {
-          btn.title = 'Hugging Face metrics unavailable';
-          return 0;
-        });
-    }
-
-    const ossSummaryEls = new Map(
-      [...document.querySelectorAll('[data-oss-summary]')].map(el => [el.dataset.ossSummary, el])
-    );
-
-    if (ossSummaryEls.size) {
-      const codeEl = ossSummaryEls.get('code');
-      if (codeEl && githubBtns.length) {
-        Promise.all(githubBtns.map(btn => loadStars(btn) || 0)).then(counts => {
-          const sum = counts.reduce((acc, n) => acc + (Number(n) || 0), 0);
-          if (sum > 0) {
-            codeEl.textContent = `★ ${formatCount(sum)}+ ${codeEl.dataset.unit || 'Stars'}`;
-            codeEl.hidden = false;
-          }
-        });
-      }
-      for (const secId of ['models', 'datasets', 'benchmarks']) {
-        const sumEl = ossSummaryEls.get(secId);
-        const secBtns = [...document.querySelectorAll(`#${secId} .ac-hf-btn[data-hf-type][data-hf-id]`)];
-        if (sumEl && secBtns.length) {
-          Promise.all(secBtns.map(btn => loadHF(btn) || 0)).then(counts => {
-            const sum = counts.reduce((acc, n) => acc + (Number(n) || 0), 0);
-            if (sum > 0) {
-              sumEl.textContent = `↓ ${formatCount(sum)}+ ${sumEl.dataset.unit || 'Downloads'}`;
-              sumEl.hidden = false;
-            }
-          });
+    async function refreshCard(button) {
+      try {
+        let count;
+        if (button.dataset.repo) {
+          count = await getStars(button.dataset.repo);
+          button.querySelector('.ac-star-count').textContent = formatCount(count);
+        } else {
+          const metrics = await getHFMetrics(button.dataset.hfType, button.dataset.hfId);
+          count = metrics.downloads;
+          if (Number.isFinite(count)) button.querySelector('.ac-hf-downloads').textContent = formatCount(count);
+          if (Number.isFinite(metrics.likes)) button.querySelector('.ac-hf-likes').textContent = formatCount(metrics.likes);
         }
+        if (!Number.isFinite(count) || !button.hasAttribute('data-count')) return;
+        button.dataset.count = String(count);
+        const section = sections.find(entry => entry.group.contains(button));
+        if (section) updateTotal(section);
+      } catch {
+        // The original HTML still holds the last known count and its label.
       }
     }
 
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          observer.unobserve(entry.target);
-          if (entry.target.matches('.ac-github-btn')) loadStars(entry.target);
-          else if (entry.target.matches('.ac-hf-btn')) loadHF(entry.target);
-          else loadCitations();
-        });
-      }, { rootMargin: '600px 0px' });
-      citationEls.forEach(el => observer.observe(el));
-      gsTotalEls.forEach(el => observer.observe(el));
-      gsHindexEls.forEach(el => observer.observe(el));
-      if (!ossSummaryEls.size) {
-        githubBtns.forEach(btn => observer.observe(btn));
-        hfBtns.forEach(btn => observer.observe(btn));
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (target.matches('.ac-github-btn, .ac-hf-btn')) refreshCard(target);
+        else loadCitations();
       }
-    } else {
-      if (citationEls.length || gsTotalEls.length || gsHindexEls.length) loadCitations();
-      githubBtns.forEach(loadStars);
-      hfBtns.forEach(loadHF);
+    }, { rootMargin: '250px 0px' });
+    for (const el of [...citationEls, ...gsTotalEls, ...gsHindexEls, ...githubBtns, ...hfBtns]) {
+      observer.observe(el);
     }
   })();
 })();

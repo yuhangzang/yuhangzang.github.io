@@ -1,3 +1,4 @@
+import { buildCatalog, paperKeywords, searchIndex } from './catalog.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -115,6 +116,9 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
     const pubData = JSON.parse(await readFile(path.join(rootDir, 'data/publications.json'), 'utf8'));
     const blogData = JSON.parse(await readFile(path.join(rootDir, 'data/blogs.json'), 'utf8'));
 
+    const profile = JSON.parse(await readFile(path.join(rootDir, 'data/profile.json'), 'utf8'));
+    const zh = JSON.parse(await readFile(path.join(rootDir, 'data/publications_zh.json'), 'utf8'));
+
     validatePublications(pubData);
     validateBlogs(blogData);
 
@@ -180,6 +184,8 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
             bibtex,
             description,
             selected: isSelected,
+            keywords: paperKeywords(paper, zh),
+            takeawayZh: zh.takeaways[paper.id],
             authorPosition: isFirst && isLast ? 'sole' : isFirst ? 'first' : isLast ? 'last' : 'coauthor',
             scholarMeta: buildScholarMeta(paper, pubData.author),
             schemaJSON: structuredJSON({ '@context': 'https://schema.org', ...paperSchema(paper, true) })
@@ -257,7 +263,15 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
         if (paperMetaMap[paper.id].selected) selectedVenuesSet.add(paper.publication.venueGroup);
     }
 
+    const catalog = buildCatalog(profile.openSource, pubData, paperMetaMap);
+    const search = {};
+    for (const lang of ['en', 'zh']) {
+        search[lang] = searchIndex(lang, {
+            papers: pubData.papers, posts: blogData.posts, catalog, meta: paperMetaMap, profile
+        });
+    }
     const metaBundle = {
+        catalog, search,
         generatedOn: new Date().toISOString().slice(0, 10),
         totalPapers: pubData.papers.length,
         selectedCount,

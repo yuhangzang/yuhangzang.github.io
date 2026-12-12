@@ -37,6 +37,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
+
+      - name: Install test dependencies
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
 
       - name: Install Hugo CLI
         run: |
@@ -60,6 +66,9 @@ jobs:
         env:
           HUGO_ENVIRONMENT: production
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Check the generated site before deployment
+        run: npm run check
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -7,6 +7,7 @@
 {{- $oss := hugo.Data.profile.openSource -}}
 {{- $snap := hugo.Data.metrics_snapshot -}}
 {{- $sum := $snap.summary -}}
+{{- $catalog := hugo.Data.paper_meta.catalog -}}
 {{- $code := $oss.code -}}
 {{- $codeLoc := index $code $lang -}}
 {{- $hfGroups := slice
@@ -26,10 +27,17 @@
       <div class="ac-page-header-main">
         <h1 class="ac-page-title">{{ if $isZh }}开源项目{{ else }}Open Source{{ end }}</h1>
         <p class="ac-page-lead">
-          {{ if $isZh }}汇总主导或核心参与开源的代码库、模型权重、训练数据集与评测基准，实时同步 GitHub Stars 与 Hugging Face 累计下载量。{{ else }}Selected open-source codebases, model weights, training datasets, and evaluation benchmarks, with live GitHub Stars and Hugging Face download metrics.{{ end }}
+          {{ if $isZh }}按研究主题浏览代码、模型、数据集与评测基准。论文旁标注的是我的署名身份。{{ else }}Explore code, models, datasets, and benchmarks by topic. Each linked paper shows my authorship role.{{ end }}
         </p>
       </div>
     </header>
+
+    <div class="ac-area-filters" role="group" aria-label="{{ if $isZh }}按研究主题筛选{{ else }}Filter by research topic{{ end }}">
+      <button type="button" class="ac-venue-pill is-active" data-area="" aria-pressed="true">{{ if $isZh }}全部{{ else }}All{{ end }}</button>
+      {{- range $key, $area := $oss.areas }}
+      <button type="button" class="ac-venue-pill" data-area="{{ $key }}" aria-pressed="false">{{ index $area $lang }}</button>
+      {{- end }}
+    </div>
 
     <nav class="ac-oss-nav-grid" aria-label="{{ if $isZh }}分类跳转{{ else }}Section navigation{{ end }}">
       <a href="#code" class="ac-metric-card ac-metric-card--compact">
@@ -74,29 +82,27 @@
       </div>
 
       <div class="ac-spotlight-grid">
-        {{- range $i, $item := $code.repos }}
+        {{- range $item := $catalog.code }}
         {{- $org := index (split $item.repo "/") 0 -}}
-        {{- $primaryUrl := $item.url -}}
-        {{- $isSci := eq $item.repo "InternLM/Sage-SciPerception" -}}
-        {{- if $isSci }}{{ $primaryUrl = "https://internlm.github.io/Sage-SciPerception/" }}{{ end -}}
-        <article class="ac-spotlight-card ac-oss-spotlight-card">
+        <article class="ac-spotlight-card ac-oss-spotlight-card" id="{{ $item.anchor }}" data-area="{{ $item.area }}">
           <div class="ac-spotlight-body">
             <div class="ac-spotlight-meta">
               <span class="ac-meta-mono">GITHUB · {{ upper $org }}</span>
             </div>
             <h3 class="ac-spotlight-title">
-              <a href="{{ $primaryUrl }}" target="_blank" rel="noopener noreferrer">
+              <a href="{{ $item.projectPage | default $item.url }}" target="_blank" rel="noopener noreferrer">
                 {{ $item.label }}<i class="fa-solid fa-arrow-up-right-from-square ac-ext-icon" aria-hidden="true"></i>
               </a>
             </h3>
             <p class="ac-spotlight-desc">{{ index $item $lang }}</p>
+            {{ partial "project-links.html" (dict "card" $item "lang" $lang) }}
             <div class="ac-spotlight-links">
-              {{- if $isSci }}
-              <a href="https://internlm.github.io/Sage-SciPerception/" target="_blank" rel="noopener noreferrer" class="ac-text-action">{{ if $isZh }}项目主页{{ else }}Project Page{{ end }}</a>
+              {{- with $item.projectPage }}
+              <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="ac-text-action">{{ if $isZh }}项目主页{{ else }}Project Page{{ end }}</a>
               <span class="ac-topic-sep" aria-hidden="true">·</span>
               {{- end }}
               {{- $ghSnap := index $snap.github $item.repo -}}
-              <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer" class="ac-text-action ac-github-btn" data-repo="{{ $item.repo }}" aria-label="GitHub stars for {{ $item.repo }}">
+              <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer" class="ac-text-action ac-github-btn" data-repo="{{ $item.repo }}" data-count="{{ with $ghSnap }}{{ .stars }}{{ end }}" aria-label="GitHub stars for {{ $item.repo }}">
                 <i class="fa-brands fa-github" aria-hidden="true"></i>
                 <span>GitHub</span>
                 <span class="ac-inline-metric"><i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i><span class="ac-star-count">{{ with $ghSnap }}{{ .formatted }}{{ else }}--{{ end }}</span></span>
@@ -128,9 +134,9 @@
         </div>
 
         <div class="ac-spotlight-grid">
-          {{- range $i, $item := $sec.assets }}
+          {{- range $item := index $catalog $grp.id }}
           {{- $org := index (split $item.hfId "/") 0 -}}
-          <article class="ac-spotlight-card ac-oss-spotlight-card">
+          <article class="ac-spotlight-card ac-oss-spotlight-card" id="{{ $item.anchor }}" data-area="{{ $item.area }}">
             <div class="ac-spotlight-body">
               <div class="ac-spotlight-meta">
                 <span class="ac-meta-mono">{{ upper $item.kind }} · {{ upper $org }}</span>
@@ -141,10 +147,14 @@
                 </a>
               </h3>
               <p class="ac-spotlight-desc">{{ index $item $lang }}</p>
+              {{ partial "project-links.html" (dict "card" $item "lang" $lang) }}
               <div class="ac-spotlight-links">
+                {{- with $item.code }}
+                <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-text-action" aria-label="GitHub · {{ .label }}"><i class="fa-brands fa-github" aria-hidden="true"></i> {{ if $isZh }}代码{{ else }}Code{{ end }}</a>
+                {{- end }}
                 {{- $hfKey := printf "%s:%s" $item.hfType $item.hfId -}}
                 {{- $hfSnap := index $snap.hf $hfKey -}}
-                <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer" class="ac-text-action ac-hf-btn" data-hf-type="{{ $item.hfType }}" data-hf-id="{{ $item.hfId }}" title="{{ if $isZh }}累计下载量与点赞数{{ else }}All-time downloads &amp; likes{{ end }}">
+                <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer" class="ac-text-action ac-hf-btn" data-hf-type="{{ $item.hfType }}" data-hf-id="{{ $item.hfId }}" data-count="{{ with $hfSnap }}{{ .downloads }}{{ end }}" title="{{ if $isZh }}累计下载量与点赞数{{ else }}All-time downloads &amp; likes{{ end }}">
                   <span>Hugging Face</span>
                   <span class="ac-inline-metric">
                     <i class="fa-solid fa-download ac-dl-icon" aria-hidden="true"></i>

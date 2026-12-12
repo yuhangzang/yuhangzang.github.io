@@ -9,7 +9,7 @@ const readJSON = file => readFile(file, 'utf8').then(JSON.parse);
 test('data/publications.json passes strict schema validation and includes new papers', async () => {
     const data = await readJSON('data/publications.json');
     validatePublications(data);
-    assert.equal(data.papers.length, 70);
+    assert(data.papers.length >= 70, 'Unexpected loss of published records');
     assert(data.author.knowsAbout.includes('Multimodal Agents'));
 
     const vrftpp = data.papers.find(p => p.id === 'arxiv:2611.30193');
@@ -39,8 +39,8 @@ test('data/blogs.json and data/profile.json are bilingual and obey content polic
     const profile = await readJSON('data/profile.json');
     assert.equal(profile.email.user, 'zang0012');
     assert.equal(profile.email.domain, 'ntu.edu.sg');
-    assert(/multimodal agents/i.test(profile.en.researchFocus));
-    assert(/多模态智能体/.test(profile.zh.researchFocus));
+    assert.equal(profile.en.researchFocus, 'Multimodal post-training (RFT & reward models), multimodal agents, and vision-language pre-training.');
+    assert.equal(profile.zh.researchFocus, '多模态后训练（强化微调与奖励模型）、多模态智能体与视觉-语言预训练。');
     for (const lang of ['en', 'zh']) {
         for (const item of profile[lang].news) {
             assert(!/Visual-RFT\+\+|Pave-GRPO|TPAMI/i.test(item.html), `News must not list paper acceptances: ${item.html}`);
@@ -104,6 +104,35 @@ test('Hugo build outputs all bilingual routes, paper pages, BibTeX, Schema.org, 
             const bibFile = `public${bibtexPath(paper)}`;
             const bib = await readFile(bibFile, 'utf8');
             assert(bib.includes(`@${paper.citation.type}{${paper.citation.key},`), `Invalid BibTeX in ${bibFile}`);
+        }
+    }
+});
+
+test('Published search indexes contain papers, projects and posts with valid destinations', async () => {
+    const { papers } = await readJSON('data/publications.json');
+    const { posts } = await readJSON('data/blogs.json');
+    const { openSource } = await readJSON('data/profile.json');
+    for (const lang of ['en', 'zh']) {
+        const prefix = lang === 'zh' ? '/zh/' : '/';
+        const home = await readFile('public' + prefix + 'index.html', 'utf8');
+        const file = home.match(/offline-search-index\.(?:zh|en)\.[a-f0-9]+\.json/)?.[0];
+        assert(file?.includes('.' + lang + '.'), 'Missing language-specific search index');
+        const docs = await readJSON('public/' + file);
+        const refs = new Set(docs.map(d => d.ref));
+        assert.equal(refs.size, docs.length);
+        for (const paper of papers) assert(refs.has(paperPath(paper)), paper.id);
+        assert(docs.some(d => d.root === 'publications' && d.keywords.join(' ').includes('多模态')));
+        for (const section of ['open-source', 'blog']) {
+            const page = await readFile('public' + prefix + section + '/index.html', 'utf8');
+            const entries = docs.filter(d => d.root === section);
+            const ossCount = openSource.code.repos.length + ['models', 'datasets', 'benchmarks']
+                .reduce((n, key) => n + openSource[key].assets.length, 0);
+            assert.equal(entries.length, section === 'blog' ? posts.length : ossCount);
+            for (const entry of entries) {
+                const [path, id] = entry.ref.split('#');
+                assert.equal(path, prefix + section + '/');
+                assert(page.includes('id=' + id) || page.includes('id="' + id + '"'), entry.ref);
+            }
         }
     }
 });

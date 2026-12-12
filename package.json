@@ -11,6 +11,8 @@
     "build": "node scripts/generate-hugo.mjs && hugo --gc --minify",
     "dev": "node scripts/generate-hugo.mjs && hugo server -D --renderToMemory --disableFastRender",
     "test:unit": "node --test tests/*.test.js",
-    "test": "npm run build && playwright test"
+    "test:site": "playwright test",
+    "check": "npm run test:unit && npm run test:site",
+    "test": "npm run build && npm run check"
   }
 }

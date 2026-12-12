@@ -17,15 +17,12 @@
     <!-- Open-Canvas Editorial Hero -->
     <section class="ac-hero" id="about" aria-label="{{ if $isZh }}个人简介{{ else }}Biography{{ end }}">
       <div class="ac-hero-main">
-        <h1 class="ac-hero-title">
-          <span>{{ $loc.name }}</span>
-          {{- if $isZh }}<span class="ac-hero-subname">Yuhang Zang</span>{{ else }}<span class="ac-hero-subname">臧宇航</span>{{ end -}}
-        </h1>
-
-        <div class="ac-bio">
-          {{- range $loc.bio }}
-          <p>{{ . | safeHTML }}</p>
-          {{- end }}
+        <div class="ac-identity">
+          <h1 class="ac-hero-title">
+            <span>{{ $loc.name }}</span>
+            <span class="ac-hero-subname">{{ if $isZh }}Yuhang Zang{{ else }}臧宇航{{ end }}</span>
+          </h1>
+          <a class="ac-affiliation" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">{{ $loc.subtitle }}</a>
         </div>
 
         <div class="ac-focus-callout">
@@ -35,7 +32,7 @@
 
         <div class="ac-cta-row">
           <a href="{{ $pubUrl }}" class="ac-btn ac-btn-primary">
-            <span>{{ if $isZh }}浏览论文发表{{ else }}Explore Publications{{ end }}</span>
+            <span>{{ if $isZh }}论文{{ else }}Publications{{ end }}</span>
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
           <a href="{{ $ossUrl }}" class="ac-btn ac-btn-ghost">
@@ -44,9 +41,23 @@
           </a>
           <a href="#email" class="ac-btn ac-btn-ghost ac-email-link" data-user="{{ $profile.email.user }}" data-domain="{{ $profile.email.domain }}" aria-label="Email Yuhang Zang">
             <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            <span>{{ if $isZh }}联系邮箱{{ else }}Email{{ end }}</span>
+            <span>{{ if $isZh }}联系我{{ else }}Email{{ end }}</span>
           </a>
         </div>
+
+        {{- $work := index (where hugo.Data.paper_meta.catalog.code "repo" $profile.openSource.featuredRepo) 0 }}
+        <section class="ac-feature" id="featured" aria-labelledby="ac-feature-title">
+          <div class="ac-focus-label">{{ if $isZh }}代表作{{ else }}Selected work{{ end }}</div>
+          <h2 id="ac-feature-title"><a href="{{ $work.projectPage }}" target="_blank" rel="noopener noreferrer">{{ $work.label }} <i class="fa-solid fa-arrow-up-right-from-square ac-ext-icon" aria-hidden="true"></i></a></h2>
+          <p>{{ index $work $lang }}</p>
+          <div class="ac-feature-links">
+            <a href="{{ $work.projectPage }}" target="_blank" rel="noopener noreferrer">{{ if $isZh }}项目主页{{ else }}Project page{{ end }}</a>
+            <a href="{{ $work.url }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+            {{- range where $work.resources "section" "models" }}
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer"><img src="/imgs/huggingface.svg" alt="" width="15" height="15"> {{ if $isZh }}模型权重{{ else }}Model weights{{ end }}</a>
+            {{- end }}
+          </div>
+        </section>
 
         <div class="ac-social-row" aria-label="{{ if $isZh }}社交媒体与主页{{ else }}Social links{{ end }}">
           <a href="https://github.com/{{ $pubData.author.identifiers.github }}" target="_blank" rel="me noopener noreferrer" class="ac-social-link">
@@ -95,6 +106,12 @@
           <span aria-hidden="true">·</span>
           <a href="https://www.semanticscholar.org/author/{{ $pubData.author.identifiers.semanticScholar }}" target="_blank" rel="me noopener noreferrer">Semantic Scholar</a>
         </p>
+
+        <div class="ac-bio">
+          {{- range $loc.bio }}
+          <p>{{ . | safeHTML }}</p>
+          {{- end }}
+        </div>
       </div>
 
       <div class="ac-hero-aside">
@@ -102,7 +119,7 @@
           <picture>
             <source
               srcset="/imgs/yuhang_zang-200w.webp 200w, /imgs/yuhang_zang-400w.webp 400w, /imgs/yuhang_zang-600w.webp 600w, /imgs/yuhang_zang-800w.webp 800w"
-              sizes="(max-width: 768px) 280px, 360px"
+              sizes="(max-width: 860px) 82px, 256px"
               type="image/webp">
             <img
               src="/imgs/yuhang_zang.jpg"

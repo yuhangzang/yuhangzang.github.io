@@ -1,0 +1,16 @@
+{{- $lang := .lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- range .card.papers }}
+<div class="ac-related-paper">
+  <a href="{{ .url }}"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> {{ .label }}</a>
+  <span>{{ index .role $lang }}</span>
+</div>
+{{- end }}
+{{- with .card.resources }}
+<details class="ac-resources">
+  <summary>{{ if $zh }}模型与数据{{ else }}Models &amp; data{{ end }} ({{ len . }})</summary>
+  {{- range . }}
+  <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }} <i class="fa-solid fa-arrow-up-right-from-square ac-ext-icon" aria-hidden="true"></i></a>
+  {{- end }}
+</details>
+{{- end }}
