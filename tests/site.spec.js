@@ -54,13 +54,10 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     const logoLoaded = await rednoteLink.locator('img.ac-pill-logo').evaluate(img => img.complete && img.naturalWidth > 0);
     expect(logoLoaded).toBe(true);
 
-    // Homepage includes open-canvas hero, 4-column impact metrics, 3-card flagship spotlight, News, and Services
-    await expect(page.locator('.ac-metrics-grid .ac-metric-card')).toHaveCount(4);
-    await expect(page.locator('.ac-gs-total')).toHaveText('13.8k+');
-    await expect(page.locator('#featured .ac-spotlight-card')).toHaveCount(3);
-    await expect(page.locator('#featured')).toContainText('Visual-RFT++');
-    await expect(page.locator('#featured')).toContainText('UnifiedReward');
-    await expect(page.locator('#featured')).toContainText('Sage-SciPerception');
+    // Homepage stays focused: Open-Canvas Hero (no status eyebrow, no metrics band, no spotlight) + News + Services
+    await expect(page.locator('.ac-status-eyebrow')).toHaveCount(0);
+    await expect(page.locator('.ac-metrics-grid')).toHaveCount(0);
+    await expect(page.locator('#featured')).toHaveCount(0);
     await expect(page.locator('#news')).toBeVisible();
     await expect(page.locator('#services')).toBeVisible();
 
@@ -80,8 +77,9 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     await page.goto('/zh/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
     await expect(page.locator('h1.ac-hero-title')).toContainText('臧宇航');
-    await expect(page.locator('.ac-metrics-grid .ac-metric-card')).toHaveCount(4);
-    await expect(page.locator('#featured .ac-spotlight-card')).toHaveCount(3);
+    await expect(page.locator('.ac-status-eyebrow')).toHaveCount(0);
+    await expect(page.locator('.ac-metrics-grid')).toHaveCount(0);
+    await expect(page.locator('#featured')).toHaveCount(0);
     await expect(page.locator('header a[href="/zh/open-source/"]')).toBeVisible();
     await expect(page.locator('.ac-focus-text')).toContainText('多模态智能体');
     await expect(page.locator('.ac-social-row a[href="https://www.xiaohongshu.com/user/profile/66f924fe000000001d032f33"]')).toContainText('小红书');
@@ -95,6 +93,8 @@ test('Open Source subpage renders live GitHub stars and Hugging Face downloads/l
 
     await page.goto('/open-source/');
     await expect(page.locator('h1.ac-page-title')).toContainText('Open Source');
+    await expect(page.locator('#code .ac-spotlight-card').first().locator('.ac-meta-mono')).toBeVisible();
+    await expect(page.locator('#code .ac-spotlight-visual')).toHaveCount(0);
     await expect(page.locator('#models')).toContainText('Model Weights');
     await expect(page.locator('#datasets')).toContainText('Datasets');
     await expect(page.locator('#benchmarks')).toContainText('Benchmarks');

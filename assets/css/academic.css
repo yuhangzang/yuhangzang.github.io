@@ -645,6 +645,15 @@ html {
   color: var(--bs-body-color);
 }
 
+.ac-oss-spotlight-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 165px;
+}
+
+.ac-oss-spotlight-card .ac-spotlight-body {
+  padding: 1.15rem 1.25rem 1.2rem;
+}
+
 .ac-spotlight-svg {
   display: block;
   width: 100%;

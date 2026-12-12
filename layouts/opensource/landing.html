@@ -48,91 +48,107 @@
       </a>
     </nav>
 
-    <!-- Codebases & Toolkits -->
+    <!-- 01 · Codebases & Toolkits -->
     <section class="ac-section" id="code" aria-labelledby="ac-oss-code-heading">
       <div class="ac-eyebrow-rule" aria-hidden="true">
         <span>01 · {{ if $isZh }}代码库{{ else }}CODEBASES{{ end }}</span>
         <i></i>
       </div>
       <div class="ac-section-head ac-section-head--clean">
-      <div>
-        <h2 id="ac-oss-code-heading" class="ac-section-title">
-          <i class="fa-brands fa-github" aria-hidden="true"></i>
-          <span>{{ $codeLoc.title }}</span>
-        </h2>
-        <p class="ac-section-desc">{{ $codeLoc.desc }}</p>
-      </div>
-    </div>
-
-    <div class="ac-oss-item-grid">
-      {{- range $code.repos }}
-      <article class="ac-card ac-oss-item-card">
-        <div class="ac-oss-item-top">
-          <h3 class="ac-card-title">
-            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-              {{ .label }}
-              <i class="fa-solid fa-arrow-up-right-from-square ac-ext-icon" aria-hidden="true"></i>
-            </a>
-          </h3>
-          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link ac-github-btn" data-repo="{{ .repo }}" aria-label="GitHub stars for {{ .repo }}">
-            <i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i>
-            <span class="ac-star-count">--</span>
-          </a>
-        </div>
-        <p class="ac-oss-repo-id">{{ .repo }}</p>
-        <p class="ac-card-excerpt">{{ index . $lang }}</p>
-      </article>
-      {{- end }}
-    </div>
-  </section>
-
-  <!-- Hugging Face: Model Weights, Datasets, Benchmarks -->
-  {{- range $idx, $grp := $hfGroups }}
-    {{- $sec := $grp.data -}}
-    {{- $secLoc := index $sec $lang -}}
-    <section class="ac-section" id="{{ $grp.id }}" aria-labelledby="ac-oss-{{ $grp.id }}-heading">
-      <div class="ac-eyebrow-rule" aria-hidden="true">
-        <span>0{{ add $idx 2 }} · {{ upper $grp.id }}</span>
-        <i></i>
-      </div>
-      <div class="ac-section-head ac-section-head--clean">
         <div>
-          <h2 id="ac-oss-{{ $grp.id }}-heading" class="ac-section-title">
-            <span aria-hidden="true">🤗</span>
-            <span>{{ $secLoc.title }}</span>
+          <h2 id="ac-oss-code-heading" class="ac-section-title">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span>{{ $codeLoc.title }}</span>
           </h2>
-          <p class="ac-section-desc">{{ $secLoc.desc }}</p>
+          <p class="ac-section-desc">{{ $codeLoc.desc }}</p>
         </div>
       </div>
 
-      <div class="ac-oss-item-grid">
-        {{- range $sec.assets }}
-        <article class="ac-card ac-oss-item-card">
-          <div class="ac-oss-item-top">
-            <div class="ac-oss-title-wrap">
-              <span class="ac-kind-pill">{{ .kind }}</span>
-              <h3 class="ac-card-title">
-                <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-                  {{ .label }}
-                  <i class="fa-solid fa-arrow-up-right-from-square ac-ext-icon" aria-hidden="true"></i>
-                </a>
-              </h3>
+      <div class="ac-spotlight-grid">
+        {{- range $i, $item := $code.repos }}
+        {{- $org := index (split $item.repo "/") 0 -}}
+        {{- $primaryUrl := $item.url -}}
+        {{- $isSci := eq $item.repo "InternLM/Sage-SciPerception" -}}
+        {{- if $isSci }}{{ $primaryUrl = "https://internlm.github.io/Sage-SciPerception/" }}{{ end -}}
+        <article class="ac-spotlight-card ac-oss-spotlight-card">
+          <div class="ac-spotlight-body">
+            <div class="ac-spotlight-meta">
+              <span class="ac-meta-mono">GITHUB · {{ upper $org }}</span>
             </div>
-            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link ac-hf-btn" data-hf-type="{{ .hfType }}" data-hf-id="{{ .hfId }}" title="{{ if $isZh }}累计下载量与点赞数{{ else }}All-time downloads &amp; likes{{ end }}">
-              <i class="fa-solid fa-download ac-dl-icon" aria-hidden="true"></i>
-              <span class="ac-hf-downloads">--</span>
-              <span class="ac-metric-dot" aria-hidden="true">·</span>
-              <i class="fa-solid fa-heart ac-like-icon" aria-hidden="true"></i>
-              <span class="ac-hf-likes">--</span>
-            </a>
+            <h3 class="ac-spotlight-title">
+              <a href="{{ $primaryUrl }}" target="_blank" rel="noopener noreferrer">
+                {{ $item.label }}<i class="fa-solid fa-arrow-up-right-from-square ac-ext-icon" aria-hidden="true"></i>
+              </a>
+            </h3>
+            <p class="ac-spotlight-desc">{{ index $item $lang }}</p>
+            <div class="ac-spotlight-links">
+              {{- if $isSci }}
+              <a href="https://internlm.github.io/Sage-SciPerception/" target="_blank" rel="noopener noreferrer" class="ac-text-action">{{ if $isZh }}项目主页{{ else }}Project Page{{ end }}</a>
+              <span class="ac-topic-sep" aria-hidden="true">·</span>
+              {{- end }}
+              <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer" class="ac-text-action ac-github-btn" data-repo="{{ $item.repo }}" aria-label="GitHub stars for {{ $item.repo }}">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>GitHub</span>
+                <span class="ac-inline-metric"><i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i><span class="ac-star-count">--</span></span>
+              </a>
+            </div>
           </div>
-          <p class="ac-oss-repo-id">{{ .hfId }}</p>
-          <p class="ac-card-excerpt">{{ index . $lang }}</p>
         </article>
         {{- end }}
       </div>
     </section>
-  {{- end }}
+
+    <!-- 02–04 · Hugging Face: Model Weights, Datasets, Benchmarks -->
+    {{- range $idx, $grp := $hfGroups }}
+      {{- $sec := $grp.data -}}
+      {{- $secLoc := index $sec $lang -}}
+      <section class="ac-section" id="{{ $grp.id }}" aria-labelledby="ac-oss-{{ $grp.id }}-heading">
+        <div class="ac-eyebrow-rule" aria-hidden="true">
+          <span>0{{ add $idx 2 }} · {{ upper $grp.id }}</span>
+          <i></i>
+        </div>
+        <div class="ac-section-head ac-section-head--clean">
+          <div>
+            <h2 id="ac-oss-{{ $grp.id }}-heading" class="ac-section-title">
+              <span aria-hidden="true">🤗</span>
+              <span>{{ $secLoc.title }}</span>
+            </h2>
+            <p class="ac-section-desc">{{ $secLoc.desc }}</p>
+          </div>
+        </div>
+
+        <div class="ac-spotlight-grid">
+          {{- range $i, $item := $sec.assets }}
+          {{- $org := index (split $item.hfId "/") 0 -}}
+          <article class="ac-spotlight-card ac-oss-spotlight-card">
+            <div class="ac-spotlight-body">
+              <div class="ac-spotlight-meta">
+                <span class="ac-meta-mono">{{ upper $item.kind }} · {{ upper $org }}</span>
+              </div>
+              <h3 class="ac-spotlight-title">
+                <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer">
+                  {{ $item.label }}<i class="fa-solid fa-arrow-up-right-from-square ac-ext-icon" aria-hidden="true"></i>
+                </a>
+              </h3>
+              <p class="ac-spotlight-desc">{{ index $item $lang }}</p>
+              <div class="ac-spotlight-links">
+                <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer" class="ac-text-action ac-hf-btn" data-hf-type="{{ $item.hfType }}" data-hf-id="{{ $item.hfId }}" title="{{ if $isZh }}累计下载量与点赞数{{ else }}All-time downloads &amp; likes{{ end }}">
+                  <span>Hugging Face</span>
+                  <span class="ac-inline-metric">
+                    <i class="fa-solid fa-download ac-dl-icon" aria-hidden="true"></i>
+                    <span class="ac-hf-downloads">--</span>
+                    <span class="ac-metric-dot" aria-hidden="true">·</span>
+                    <i class="fa-solid fa-heart ac-like-icon" aria-hidden="true"></i>
+                    <span class="ac-hf-likes">--</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+          {{- end }}
+        </div>
+      </section>
+    {{- end }}
   </div>
 </div>
 {{ end -}}
