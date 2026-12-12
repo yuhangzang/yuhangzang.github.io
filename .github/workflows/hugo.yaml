@@ -3,6 +3,9 @@ name: Deploy Hugo site to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    # Twice-weekly rebuild refreshes build-time GitHub, Hugging Face, and Scholar metrics snapshot
+    - cron: "23 3 * * 1,4"
   workflow_dispatch:
 
 permissions:
@@ -44,6 +47,11 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
+
+      - name: Refresh live metrics snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/fetch-metrics.mjs --best-effort
 
       - name: Generate paper pages and machine-readable artifacts
         run: node scripts/generate-hugo.mjs

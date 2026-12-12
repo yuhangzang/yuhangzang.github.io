@@ -87,6 +87,13 @@ test('Hugo build outputs all bilingual routes, paper pages, BibTeX, Schema.org, 
     const researchRedirect = await readFile('public/research.html', 'utf8');
     assert(researchRedirect.includes('/publications/'));
 
+    const ossHtml = await readFile('public/open-source/index.html', 'utf8');
+    assert(!ossHtml.includes('ac-star-count>--<') && !ossHtml.includes('ac-star-count">--<'), 'Open Source HTML should pre-render GitHub stars without -- placeholders');
+    assert(!ossHtml.includes('ac-hf-downloads>--<') && !ossHtml.includes('ac-hf-downloads">--<'), 'Open Source HTML should pre-render HF downloads without -- placeholders');
+
+    const pubsHtml = await readFile('public/publications/index.html', 'utf8');
+    assert(pubsHtml.includes('h-index '), 'Publications HTML should pre-render Scholar h-index');
+
     for (const paper of data.papers) {
         const htmlFile = `public${paperPath(paper)}`;
         const html = await readFile(htmlFile, 'utf8');

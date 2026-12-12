@@ -255,59 +255,83 @@
     const HOUR = 60 * 60 * 1000;
     const SCHOLAR_URL = 'https://raw.githubusercontent.com/yuhangzang/asset/refs/heads/google-scholar/gs_data.json';
     const requests = new Map();
-    const queue = [];
-    let active = 0;
+    let ghApiRateLimited = false;
+
+    const storage = (() => {
+      try {
+        const k = '__ac_cache_probe__';
+        localStorage.setItem(k, '1');
+        localStorage.removeItem(k);
+        return localStorage;
+      } catch {
+        try { return sessionStorage; } catch { return null; }
+      }
+    })();
 
     const cache = {
       get(key, maxAge) {
+        if (!storage) return null;
         try {
-          const entry = JSON.parse(sessionStorage.getItem(key));
+          const entry = JSON.parse(storage.getItem(key));
           if (entry && typeof entry.timestamp === 'number' && Date.now() - entry.timestamp < maxAge) {
             return entry.value;
           }
-          sessionStorage.removeItem(key);
+          storage.removeItem(key);
         } catch {}
         return null;
       },
       set(key, value) {
-        try { sessionStorage.setItem(key, JSON.stringify({ value, timestamp: Date.now() })); } catch {}
+        if (!storage) return;
+        try { storage.setItem(key, JSON.stringify({ value, timestamp: Date.now() })); } catch {}
       }
     };
 
-    function schedule(task) {
-      return new Promise((resolve, reject) => {
-        queue.push({ task, resolve, reject });
+    function createQueue(limit) {
+      const q = [];
+      let active = 0;
+      const drain = () => {
+        while (active < limit && q.length) {
+          const { task, resolve, reject } = q.shift();
+          active += 1;
+          Promise.resolve().then(task).then(resolve, reject).finally(() => { active -= 1; drain(); });
+        }
+      };
+      return task => new Promise((resolve, reject) => {
+        q.push({ task, resolve, reject });
         drain();
       });
     }
 
-    function drain() {
-      while (active < 4 && queue.length) {
-        const { task, resolve, reject } = queue.shift();
-        active += 1;
-        Promise.resolve().then(task).then(resolve, reject).finally(() => { active -= 1; drain(); });
-      }
-    }
+    // Separate concurrency pools so Hugging Face & Scholar never wait behind GitHub requests
+    const scheduleGH = createQueue(4);
+    const scheduleHF = createQueue(6);
 
     async function fetchJSON(url) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 8000);
       try {
         const response = await fetch(url, { signal: controller.signal });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        if (!response.ok) {
+          const err = new Error(`HTTP ${response.status}`);
+          err.status = response.status;
+          throw err;
+        }
         return await response.json();
       } finally {
         clearTimeout(timer);
       }
     }
 
-    function cachedRequest(key, age, task) {
+    function cachedRequest(key, age, scheduler, task) {
       const hit = cache.get(key, age);
       if (hit !== null) return Promise.resolve(hit);
       if (!requests.has(key)) {
-        const req = schedule(task).then(val => {
+        const req = scheduler(task).then(val => {
           cache.set(key, val);
           return val;
+        }).catch(err => {
+          requests.delete(key);
+          throw err;
         });
         requests.set(key, req);
       }
@@ -321,25 +345,28 @@
     }
 
     async function getStars(repo) {
-      return cachedRequest(`cache:github-stars:${repo}`, 3 * HOUR, async () => {
-        try {
-          const data = await fetchJSON(`https://api.github.com/repos/${repo}`);
-          if (!Number.isFinite(data.stargazers_count)) throw new Error('Invalid star count');
-          return data.stargazers_count;
-        } catch {
-          const data = await fetchJSON(`https://img.shields.io/github/stars/${repo}.json`);
-          const match = String(data.value).trim().match(/^([\d,.]+)\s*([km]?)$/i);
-          if (!match) throw new Error('Invalid badge count');
-          const mult = { k: 1000, m: 1000000 }[match[2].toLowerCase()] || 1;
-          const count = Number(match[1].replaceAll(',', '')) * mult;
-          if (!Number.isFinite(count)) throw new Error('Invalid badge count');
-          return Math.round(count);
+      return cachedRequest(`cache:v2:github-stars:${repo}`, 6 * HOUR, scheduleGH, async () => {
+        if (!ghApiRateLimited) {
+          try {
+            const data = await fetchJSON(`https://api.github.com/repos/${repo}`);
+            if (!Number.isFinite(data.stargazers_count)) throw new Error('Invalid star count');
+            return data.stargazers_count;
+          } catch (err) {
+            if (err?.status === 403 || err?.status === 429) ghApiRateLimited = true;
+          }
         }
+        const data = await fetchJSON(`https://img.shields.io/github/stars/${repo}.json`);
+        const match = String(data.value).trim().match(/^([\d,.]+)\s*([km]?)$/i);
+        if (!match) throw new Error('Invalid badge count');
+        const mult = { k: 1000, m: 1000000 }[match[2].toLowerCase()] || 1;
+        const count = Number(match[1].replaceAll(',', '')) * mult;
+        if (!Number.isFinite(count)) throw new Error('Invalid badge count');
+        return Math.round(count);
       });
     }
 
     async function getHFMetrics(type, id) {
-      return cachedRequest(`cache:hf-metrics:${type}:${id}`, 3 * HOUR, async () => {
+      return cachedRequest(`cache:v2:hf-metrics:${type}:${id}`, 6 * HOUR, scheduleHF, async () => {
         if (type === 'collection') {
           const data = await fetchJSON(`https://huggingface.co/api/collections/${id}`);
           const items = Array.isArray(data.items) ? data.items : [];
@@ -361,7 +388,7 @@
     function loadCitations() {
       if (citationsStarted) return;
       citationsStarted = true;
-      cachedRequest('cache:gs-data:v1', 6 * HOUR, async () => {
+      cachedRequest('cache:v2:gs-data', 6 * HOUR, scheduleHF, async () => {
         const data = await fetchJSON(SCHOLAR_URL);
         if (!Array.isArray(data.publications)) throw new Error('Invalid citation data');
         return data;
@@ -370,7 +397,11 @@
         citationEls.forEach(el => {
           const id = el.dataset.scholarId;
           const count = counts.get(id);
-          el.textContent = Number.isFinite(Number(count)) ? formatCount(Number(count)) : '0';
+          if (Number.isFinite(Number(count))) {
+            el.textContent = formatCount(Number(count));
+          } else if (el.textContent.trim() === '--') {
+            el.textContent = '0';
+          }
         });
         const total = Number.isFinite(Number(data.total_citations))
           ? Number(data.total_citations)

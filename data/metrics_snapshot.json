@@ -1,0 +1,1030 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-12T17:32:04.416Z",
+  "summary": {
+    "codeStars": 24238,
+    "codeStarsFormatted": "24.2k",
+    "modelsDownloads": 7540994,
+    "modelsDownloadsFormatted": "7.5M",
+    "datasetsDownloads": 267458,
+    "datasetsDownloadsFormatted": "267.5k",
+    "benchmarksDownloads": 762032,
+    "benchmarksDownloadsFormatted": "762.0k"
+  },
+  "scholar": {
+    "totalCitations": 15026,
+    "totalFormatted": "15.0k+",
+    "hIndex": 48,
+    "hIndexFormatted": "h-index 48",
+    "papers": {
+      "hW23VKIAAAAJ:UebtZRa9Y70C": {
+        "citations": 1605,
+        "formatted": "1.6k"
+      },
+      "hW23VKIAAAAJ:Se3iqnhoufwC": {
+        "citations": 851,
+        "formatted": "851"
+      },
+      "hW23VKIAAAAJ:u-x6o8ySG0sC": {
+        "citations": 806,
+        "formatted": "806"
+      },
+      "hW23VKIAAAAJ:4TOpqqG69KYC": {
+        "citations": 767,
+        "formatted": "767"
+      },
+      "hW23VKIAAAAJ:O3NaXMp0MMsC": {
+        "citations": 710,
+        "formatted": "710"
+      },
+      "hW23VKIAAAAJ:roLk4NBRz8UC": {
+        "citations": 636,
+        "formatted": "636"
+      },
+      "hW23VKIAAAAJ:3fE2CSJIrl8C": {
+        "citations": 584,
+        "formatted": "584"
+      },
+      "hW23VKIAAAAJ:zA6iFVUQeVQC": {
+        "citations": 581,
+        "formatted": "581"
+      },
+      "hW23VKIAAAAJ:4OULZ7Gr8RgC": {
+        "citations": 496,
+        "formatted": "496"
+      },
+      "hW23VKIAAAAJ:_FxGoFyzp5QC": {
+        "citations": 485,
+        "formatted": "485"
+      },
+      "hW23VKIAAAAJ:2osOgNQ5qMEC": {
+        "citations": 468,
+        "formatted": "468"
+      },
+      "hW23VKIAAAAJ:IjCSPb-OGe4C": {
+        "citations": 445,
+        "formatted": "445"
+      },
+      "hW23VKIAAAAJ:ULOm3_A8WrAC": {
+        "citations": 388,
+        "formatted": "388"
+      },
+      "hW23VKIAAAAJ:_kc_bZDykSQC": {
+        "citations": 343,
+        "formatted": "343"
+      },
+      "hW23VKIAAAAJ:NhqRSupF_l8C": {
+        "citations": 325,
+        "formatted": "325"
+      },
+      "hW23VKIAAAAJ:Tyk-4Ss8FVUC": {
+        "citations": 311,
+        "formatted": "311"
+      },
+      "hW23VKIAAAAJ:WF5omc3nYNoC": {
+        "citations": 304,
+        "formatted": "304"
+      },
+      "hW23VKIAAAAJ:xtRiw3GOFMkC": {
+        "citations": 287,
+        "formatted": "287"
+      },
+      "hW23VKIAAAAJ:u5HHmVD_uO8C": {
+        "citations": 279,
+        "formatted": "279"
+      },
+      "hW23VKIAAAAJ:ns9cj8rnVeAC": {
+        "citations": 273,
+        "formatted": "273"
+      },
+      "hW23VKIAAAAJ:iH-uZ7U-co4C": {
+        "citations": 272,
+        "formatted": "272"
+      },
+      "hW23VKIAAAAJ:hqOjcs7Dif8C": {
+        "citations": 250,
+        "formatted": "250"
+      },
+      "hW23VKIAAAAJ:r0BpntZqJG4C": {
+        "citations": 247,
+        "formatted": "247"
+      },
+      "hW23VKIAAAAJ:aqlVkmm33-oC": {
+        "citations": 205,
+        "formatted": "205"
+      },
+      "hW23VKIAAAAJ:qjMakFHDy7sC": {
+        "citations": 202,
+        "formatted": "202"
+      },
+      "hW23VKIAAAAJ:mVmsd5A6BfQC": {
+        "citations": 162,
+        "formatted": "162"
+      },
+      "hW23VKIAAAAJ:kNdYIx-mwKoC": {
+        "citations": 151,
+        "formatted": "151"
+      },
+      "hW23VKIAAAAJ:vRqMK49ujn8C": {
+        "citations": 150,
+        "formatted": "150"
+      },
+      "hW23VKIAAAAJ:OU6Ihb5iCvQC": {
+        "citations": 128,
+        "formatted": "128"
+      },
+      "hW23VKIAAAAJ:Zph67rFs4hoC": {
+        "citations": 128,
+        "formatted": "128"
+      },
+      "hW23VKIAAAAJ:WbkHhVStYXYC": {
+        "citations": 124,
+        "formatted": "124"
+      },
+      "hW23VKIAAAAJ:70eg2SAEIzsC": {
+        "citations": 114,
+        "formatted": "114"
+      },
+      "hW23VKIAAAAJ:35N4QoGY0k4C": {
+        "citations": 113,
+        "formatted": "113"
+      },
+      "hW23VKIAAAAJ:tOudhMTPpwUC": {
+        "citations": 97,
+        "formatted": "97"
+      },
+      "hW23VKIAAAAJ:SP6oXDckpogC": {
+        "citations": 94,
+        "formatted": "94"
+      },
+      "hW23VKIAAAAJ:TFP_iSt0sucC": {
+        "citations": 90,
+        "formatted": "90"
+      },
+      "hW23VKIAAAAJ:isC4tDSrTZIC": {
+        "citations": 89,
+        "formatted": "89"
+      },
+      "hW23VKIAAAAJ:SdhP9T11ey4C": {
+        "citations": 87,
+        "formatted": "87"
+      },
+      "hW23VKIAAAAJ:tzM49s52ZIMC": {
+        "citations": 74,
+        "formatted": "74"
+      },
+      "hW23VKIAAAAJ:2P1L_qKh6hAC": {
+        "citations": 72,
+        "formatted": "72"
+      },
+      "hW23VKIAAAAJ:p2g8aNsByqUC": {
+        "citations": 71,
+        "formatted": "71"
+      },
+      "hW23VKIAAAAJ:RYcK_YlVTxYC": {
+        "citations": 65,
+        "formatted": "65"
+      },
+      "hW23VKIAAAAJ:L8Ckcad2t8MC": {
+        "citations": 64,
+        "formatted": "64"
+      },
+      "hW23VKIAAAAJ:sSrBHYA8nusC": {
+        "citations": 62,
+        "formatted": "62"
+      },
+      "hW23VKIAAAAJ:blknAaTinKkC": {
+        "citations": 62,
+        "formatted": "62"
+      },
+      "hW23VKIAAAAJ:mvPsJ3kp5DgC": {
+        "citations": 53,
+        "formatted": "53"
+      },
+      "hW23VKIAAAAJ:9ZlFYXVOiuMC": {
+        "citations": 51,
+        "formatted": "51"
+      },
+      "hW23VKIAAAAJ:maZDTaKrznsC": {
+        "citations": 49,
+        "formatted": "49"
+      },
+      "hW23VKIAAAAJ:cFHS6HbyZ2cC": {
+        "citations": 40,
+        "formatted": "40"
+      },
+      "hW23VKIAAAAJ:LkGwnXOMwfcC": {
+        "citations": 38,
+        "formatted": "38"
+      },
+      "hW23VKIAAAAJ:dshw04ExmUIC": {
+        "citations": 32,
+        "formatted": "32"
+      },
+      "hW23VKIAAAAJ:ufrVoPGSRksC": {
+        "citations": 32,
+        "formatted": "32"
+      },
+      "hW23VKIAAAAJ:J_g5lzvAfSwC": {
+        "citations": 26,
+        "formatted": "26"
+      },
+      "hW23VKIAAAAJ:kzcrU_BdoSEC": {
+        "citations": 26,
+        "formatted": "26"
+      },
+      "hW23VKIAAAAJ:j3f4tGmQtD8C": {
+        "citations": 24,
+        "formatted": "24"
+      },
+      "hW23VKIAAAAJ:eflP2zaiRacC": {
+        "citations": 24,
+        "formatted": "24"
+      },
+      "hW23VKIAAAAJ:9yKSN-GCB0IC": {
+        "citations": 24,
+        "formatted": "24"
+      },
+      "hW23VKIAAAAJ:4DMP91E08xMC": {
+        "citations": 23,
+        "formatted": "23"
+      },
+      "hW23VKIAAAAJ:q3oQSFYPqjQC": {
+        "citations": 20,
+        "formatted": "20"
+      },
+      "hW23VKIAAAAJ:W7OEmFMy1HYC": {
+        "citations": 20,
+        "formatted": "20"
+      },
+      "hW23VKIAAAAJ:dfsIfKJdRG4C": {
+        "citations": 19,
+        "formatted": "19"
+      },
+      "hW23VKIAAAAJ:WqliGbK-hY8C": {
+        "citations": 18,
+        "formatted": "18"
+      },
+      "hW23VKIAAAAJ:7PzlFSSx8tAC": {
+        "citations": 18,
+        "formatted": "18"
+      },
+      "hW23VKIAAAAJ:abG-DnoFyZgC": {
+        "citations": 17,
+        "formatted": "17"
+      },
+      "hW23VKIAAAAJ:a0OBvERweLwC": {
+        "citations": 17,
+        "formatted": "17"
+      },
+      "hW23VKIAAAAJ:ye4kPcJQO24C": {
+        "citations": 16,
+        "formatted": "16"
+      },
+      "hW23VKIAAAAJ:1qzjygNMrQYC": {
+        "citations": 16,
+        "formatted": "16"
+      },
+      "hW23VKIAAAAJ:MXK_kJrjxJIC": {
+        "citations": 16,
+        "formatted": "16"
+      },
+      "hW23VKIAAAAJ:g3aElNc5_aQC": {
+        "citations": 16,
+        "formatted": "16"
+      },
+      "hW23VKIAAAAJ:WA5NYHcadZ8C": {
+        "citations": 15,
+        "formatted": "15"
+      },
+      "hW23VKIAAAAJ:b1wdh0AR-JQC": {
+        "citations": 15,
+        "formatted": "15"
+      },
+      "hW23VKIAAAAJ:PELIpwtuRlgC": {
+        "citations": 15,
+        "formatted": "15"
+      },
+      "hW23VKIAAAAJ:XD-gHx7UXLsC": {
+        "citations": 14,
+        "formatted": "14"
+      },
+      "hW23VKIAAAAJ:ZuybSZzF8UAC": {
+        "citations": 13,
+        "formatted": "13"
+      },
+      "hW23VKIAAAAJ:nrtMV_XWKgEC": {
+        "citations": 12,
+        "formatted": "12"
+      },
+      "hW23VKIAAAAJ:PR6Y55bgFSsC": {
+        "citations": 12,
+        "formatted": "12"
+      },
+      "hW23VKIAAAAJ:_Ybze24A_UAC": {
+        "citations": 12,
+        "formatted": "12"
+      },
+      "hW23VKIAAAAJ:ML0RJ9NH7IQC": {
+        "citations": 11,
+        "formatted": "11"
+      },
+      "hW23VKIAAAAJ:08ZZubdj9fEC": {
+        "citations": 11,
+        "formatted": "11"
+      },
+      "hW23VKIAAAAJ:zYLM7Y9cAGgC": {
+        "citations": 11,
+        "formatted": "11"
+      },
+      "hW23VKIAAAAJ:tKAzc9rXhukC": {
+        "citations": 10,
+        "formatted": "10"
+      },
+      "hW23VKIAAAAJ:5Ul4iDaHHb8C": {
+        "citations": 10,
+        "formatted": "10"
+      },
+      "hW23VKIAAAAJ:fPk4N6BV_jEC": {
+        "citations": 10,
+        "formatted": "10"
+      },
+      "hW23VKIAAAAJ:d1gkVwhDpl0C": {
+        "citations": 10,
+        "formatted": "10"
+      },
+      "hW23VKIAAAAJ:uLbwQdceFCQC": {
+        "citations": 8,
+        "formatted": "8"
+      },
+      "hW23VKIAAAAJ:-_dYPAW6P2MC": {
+        "citations": 8,
+        "formatted": "8"
+      },
+      "hW23VKIAAAAJ:0EnyYjriUFMC": {
+        "citations": 8,
+        "formatted": "8"
+      },
+      "hW23VKIAAAAJ:vDijr-p_gm4C": {
+        "citations": 8,
+        "formatted": "8"
+      },
+      "hW23VKIAAAAJ:t6usbXjVLHcC": {
+        "citations": 7,
+        "formatted": "7"
+      },
+      "hW23VKIAAAAJ:XiVPGOgt02cC": {
+        "citations": 6,
+        "formatted": "6"
+      },
+      "hW23VKIAAAAJ:uJ-U7cs_P_0C": {
+        "citations": 5,
+        "formatted": "5"
+      },
+      "hW23VKIAAAAJ:W5xh706n7nkC": {
+        "citations": 5,
+        "formatted": "5"
+      },
+      "hW23VKIAAAAJ:KlAtU1dfN6UC": {
+        "citations": 4,
+        "formatted": "4"
+      },
+      "hW23VKIAAAAJ:9Nmd_mFXekcC": {
+        "citations": 3,
+        "formatted": "3"
+      },
+      "hW23VKIAAAAJ:Fu2w8maKXqMC": {
+        "citations": 3,
+        "formatted": "3"
+      },
+      "hW23VKIAAAAJ:4MWp96NkSFoC": {
+        "citations": 3,
+        "formatted": "3"
+      },
+      "hW23VKIAAAAJ:u9iWguZQMMsC": {
+        "citations": 3,
+        "formatted": "3"
+      },
+      "hW23VKIAAAAJ:olpn-zPbct0C": {
+        "citations": 3,
+        "formatted": "3"
+      },
+      "hW23VKIAAAAJ:tYavs44e6CUC": {
+        "citations": 3,
+        "formatted": "3"
+      },
+      "hW23VKIAAAAJ:KUbvn5osdkgC": {
+        "citations": 3,
+        "formatted": "3"
+      },
+      "hW23VKIAAAAJ:yB1At4FlUx8C": {
+        "citations": 2,
+        "formatted": "2"
+      },
+      "hW23VKIAAAAJ:j8SEvjWlNXcC": {
+        "citations": 2,
+        "formatted": "2"
+      },
+      "hW23VKIAAAAJ:t7zJ5fGR-2UC": {
+        "citations": 2,
+        "formatted": "2"
+      },
+      "hW23VKIAAAAJ:evX43VCCuoAC": {
+        "citations": 2,
+        "formatted": "2"
+      },
+      "hW23VKIAAAAJ:vbGhcppDl1QC": {
+        "citations": 1,
+        "formatted": "1"
+      },
+      "hW23VKIAAAAJ:TIZ-Mc8IlK0C": {
+        "citations": 1,
+        "formatted": "1"
+      },
+      "hW23VKIAAAAJ:p__nRnzSRKYC": {
+        "citations": 1,
+        "formatted": "1"
+      },
+      "hW23VKIAAAAJ:738O_yMBCRsC": {
+        "citations": 1,
+        "formatted": "1"
+      },
+      "hW23VKIAAAAJ:eQOLeE2rZwMC": {
+        "citations": 1,
+        "formatted": "1"
+      },
+      "hW23VKIAAAAJ:ILKRHgRFtOwC": {
+        "citations": 0,
+        "formatted": "0"
+      },
+      "hW23VKIAAAAJ:MLfJN-KU85MC": {
+        "citations": 0,
+        "formatted": "0"
+      },
+      "hW23VKIAAAAJ:kuK5TVdYjLIC": {
+        "citations": 0,
+        "formatted": "0"
+      },
+      "hW23VKIAAAAJ:hMsQuOkrut0C": {
+        "citations": 0,
+        "formatted": "0"
+      },
+      "hW23VKIAAAAJ:lmc2jWPfTJgC": {
+        "citations": 0,
+        "formatted": "0"
+      },
+      "hW23VKIAAAAJ:gsN89kCJA0AC": {
+        "citations": 0,
+        "formatted": "0"
+      },
+      "hW23VKIAAAAJ:LI9QrySNdTsC": {
+        "citations": 0,
+        "formatted": "0"
+      },
+      "hW23VKIAAAAJ:BwyfMAYsbu0C": {
+        "citations": 0,
+        "formatted": "0"
+      },
+      "hW23VKIAAAAJ:B3FOqHPlNUQC": {
+        "citations": 0,
+        "formatted": "0"
+      },
+      "hW23VKIAAAAJ:D_sINldO8mEC": {
+        "citations": 0,
+        "formatted": "0"
+      }
+    }
+  },
+  "github": {
+    "InternLM/InternLM": {
+      "stars": 7276,
+      "formatted": "7.3k"
+    },
+    "open-compass/VLMEvalKit": {
+      "stars": 4517,
+      "formatted": "4.5k"
+    },
+    "InternLM/InternLM-XComposer": {
+      "stars": 2922,
+      "formatted": "2.9k"
+    },
+    "Liuziyu77/Visual-RFT": {
+      "stars": 2279,
+      "formatted": "2.3k"
+    },
+    "ShareGPT4Omni/ShareGPT4Video": {
+      "stars": 1099,
+      "formatted": "1.1k"
+    },
+    "Valen-Team/Valen": {
+      "stars": 973,
+      "formatted": "973"
+    },
+    "InternLM/Intern-S1": {
+      "stars": 881,
+      "formatted": "881"
+    },
+    "CodeGoat24/UnifiedReward": {
+      "stars": 834,
+      "formatted": "834"
+    },
+    "InternLM/WildClawBench": {
+      "stars": 538,
+      "formatted": "538"
+    },
+    "Valen-Team/Roller": {
+      "stars": 285,
+      "formatted": "285"
+    },
+    "yuhangzang/ContextDET": {
+      "stars": 261,
+      "formatted": "261"
+    },
+    "InternLM/CapRL": {
+      "stars": 241,
+      "formatted": "241"
+    },
+    "yuhangzang/OV-DETR": {
+      "stars": 241,
+      "formatted": "241"
+    },
+    "MMStar-Benchmark/MMStar": {
+      "stars": 219,
+      "formatted": "219"
+    },
+    "InternLM/SIM-CoT": {
+      "stars": 219,
+      "formatted": "219"
+    },
+    "InternLM/ARM-Thinker": {
+      "stars": 199,
+      "formatted": "199"
+    },
+    "JoeLeelyf/OVO-Bench": {
+      "stars": 178,
+      "formatted": "178"
+    },
+    "mayubo2333/MMLongBench-Doc": {
+      "stars": 159,
+      "formatted": "159"
+    },
+    "InternLM/Spatial-SSRL": {
+      "stars": 144,
+      "formatted": "144"
+    },
+    "SYuan03/MM-IFEngine": {
+      "stars": 128,
+      "formatted": "128"
+    },
+    "Liuziyu77/MMDU": {
+      "stars": 111,
+      "formatted": "111"
+    },
+    "InternLM/OVO-S-Bench": {
+      "stars": 69,
+      "formatted": "69"
+    },
+    "InternLM/Visual-ERM": {
+      "stars": 67,
+      "formatted": "67"
+    },
+    "yuhangzang/UPT": {
+      "stars": 61,
+      "formatted": "61"
+    },
+    "InternLM/EndoCoT": {
+      "stars": 49,
+      "formatted": "49"
+    },
+    "InternLM/StarBench": {
+      "stars": 49,
+      "formatted": "49"
+    },
+    "InternLM/ARC-VL": {
+      "stars": 48,
+      "formatted": "48"
+    },
+    "InternLM/Sage-S2.1-Flash": {
+      "stars": 43,
+      "formatted": "43"
+    },
+    "InternLM/RNGBench": {
+      "stars": 42,
+      "formatted": "42"
+    },
+    "yuhangzang/FASA": {
+      "stars": 31,
+      "formatted": "31"
+    },
+    "InternLM/Sage-Evolve": {
+      "stars": 31,
+      "formatted": "31"
+    },
+    "InternLM/Sage-SciPerception": {
+      "stars": 31,
+      "formatted": "31"
+    },
+    "InternLM/EMemBench": {
+      "stars": 13,
+      "formatted": "13"
+    },
+    "rookiexiong7/SetCon": {
+      "stars": 21,
+      "formatted": "21"
+    },
+    "dongyh20/Demo-ICL": {
+      "stars": 47,
+      "formatted": "47"
+    },
+    "InternLM/Skill-as-Pseudocode": {
+      "stars": 4,
+      "formatted": "4"
+    },
+    "maifoundations/Visionary-R1": {
+      "stars": 44,
+      "formatted": "44"
+    },
+    "opendatalab/MinerU": {
+      "stars": 85000,
+      "formatted": "85.0k"
+    },
+    "SunzeY/SEAgent": {
+      "stars": 265,
+      "formatted": "265"
+    },
+    "bcmi/Granular-GRPO": {
+      "stars": 66,
+      "formatted": "66"
+    },
+    "opendatalab/TRivia": {
+      "stars": 38,
+      "formatted": "38"
+    },
+    "Li-Jinsong/DAEDAL": {
+      "stars": 174,
+      "formatted": "174"
+    },
+    "Bujiazi/DiCache": {
+      "stars": 67,
+      "formatted": "67"
+    },
+    "OpenIXCLab/SeC": {
+      "stars": 303,
+      "formatted": "303"
+    },
+    "Cooperx521/ScaleCap": {
+      "stars": 61,
+      "formatted": "61"
+    },
+    "Liuziyu77/RAR": {
+      "stars": 93,
+      "formatted": "93"
+    },
+    "Bujiazi/HiFlow": {
+      "stars": 91,
+      "formatted": "91"
+    },
+    "SunzeY/X-Prompt": {
+      "stars": 158,
+      "formatted": "158"
+    },
+    "SunzeY/Bootstrap3D": {
+      "stars": 94,
+      "formatted": "94"
+    },
+    "maifoundations/GCoT": {
+      "stars": 15,
+      "formatted": "15"
+    },
+    "bcmi/Light-A-Video": {
+      "stars": 537,
+      "formatted": "537"
+    },
+    "shikiw/Modality-Integration-Rate": {
+      "stars": 114,
+      "formatted": "114"
+    },
+    "Mark12Ding/SAM2Long": {
+      "stars": 576,
+      "formatted": "576"
+    },
+    "Wiselnn570/VideoRoPE": {
+      "stars": 225,
+      "formatted": "225"
+    },
+    "LiuZH-19/SongGen": {
+      "stars": 321,
+      "formatted": "321"
+    },
+    "Bujiazi/ByTheWay": {
+      "stars": 48,
+      "formatted": "48"
+    },
+    "Mark12Ding/Dispider": {
+      "stars": 186,
+      "formatted": "186"
+    },
+    "Cooperx521/PyramidDrop": {
+      "stars": 152,
+      "formatted": "152"
+    },
+    "wildavatar/WildAvatar_Toolbox": {
+      "stars": 131,
+      "formatted": "131"
+    },
+    "Liuziyu77/MIA-DPO": {
+      "stars": 70,
+      "formatted": "70"
+    },
+    "Bujiazi/MotionClone": {
+      "stars": 737,
+      "formatted": "737"
+    },
+    "TQTQliu/MVSGaussian": {
+      "stars": 569,
+      "formatted": "569"
+    },
+    "beichenzbc/Long-CLIP": {
+      "stars": 902,
+      "formatted": "902"
+    },
+    "SunzeY/AlphaCLIP": {
+      "stars": 874,
+      "formatted": "874"
+    },
+    "open-mmlab/mmdetection": {
+      "stars": 33000,
+      "formatted": "33.0k"
+    },
+    "open-mmlab/mmocr": {
+      "stars": 4700,
+      "formatted": "4.7k"
+    }
+  },
+  "hf": {
+    "model:internlm/internlm-xcomposer2d5-7b": {
+      "downloads": 2264045,
+      "downloadsFormatted": "2.3M",
+      "likes": 210,
+      "likesFormatted": "210"
+    },
+    "model:internlm/Intern-S1-Pro": {
+      "downloads": 1468778,
+      "downloadsFormatted": "1.5M",
+      "likes": 276,
+      "likesFormatted": "276"
+    },
+    "model:internlm/internlm2-chat-7b": {
+      "downloads": 1457209,
+      "downloadsFormatted": "1.5M",
+      "likes": 83,
+      "likesFormatted": "83"
+    },
+    "model:internlm/internlm2_5-7b-chat": {
+      "downloads": 1308810,
+      "downloadsFormatted": "1.3M",
+      "likes": 202,
+      "likesFormatted": "202"
+    },
+    "model:internlm/Intern-S1": {
+      "downloads": 650265,
+      "downloadsFormatted": "650.3k",
+      "likes": 256,
+      "likesFormatted": "256"
+    },
+    "model:internlm/Intern-S1-mini": {
+      "downloads": 129894,
+      "downloadsFormatted": "129.9k",
+      "likes": 114,
+      "likesFormatted": "114"
+    },
+    "model:CodeGoat24/UnifiedReward-7b-v1.5": {
+      "downloads": 61108,
+      "downloadsFormatted": "61.1k",
+      "likes": 7,
+      "likesFormatted": "7"
+    },
+    "model:CodeGoat24/UnifiedReward-qwen-7b": {
+      "downloads": 52161,
+      "downloadsFormatted": "52.2k",
+      "likes": 7,
+      "likesFormatted": "7"
+    },
+    "model:internlm/Intern-S2-Preview": {
+      "downloads": 34251,
+      "downloadsFormatted": "34.3k",
+      "likes": 122,
+      "likesFormatted": "122"
+    },
+    "model:internlm/CapRL-Qwen3VL-4B": {
+      "downloads": 20736,
+      "downloadsFormatted": "20.7k",
+      "likes": 15,
+      "likesFormatted": "15"
+    },
+    "model:CodeGoat24/UnifiedReward-2.0-qwen-7b": {
+      "downloads": 18657,
+      "downloadsFormatted": "18.7k",
+      "likes": 2,
+      "likesFormatted": "2"
+    },
+    "model:CodeGoat24/UnifiedReward-2.0-qwen3vl-8b": {
+      "downloads": 12055,
+      "downloadsFormatted": "12.1k",
+      "likes": 3,
+      "likesFormatted": "3"
+    },
+    "model:internlm/internlm-xcomposer2d5-7b-reward": {
+      "downloads": 11905,
+      "downloadsFormatted": "11.9k",
+      "likes": 11,
+      "likesFormatted": "11"
+    },
+    "model:internlm/CapRL-3B": {
+      "downloads": 11747,
+      "downloadsFormatted": "11.7k",
+      "likes": 48,
+      "likesFormatted": "48"
+    },
+    "model:CodeGoat24/UnifiedReward-Think-qwen-7b": {
+      "downloads": 8848,
+      "downloadsFormatted": "8.8k",
+      "likes": 3,
+      "likesFormatted": "3"
+    },
+    "model:internlm/Spatial-SSRL-7B": {
+      "downloads": 5581,
+      "downloadsFormatted": "5.6k",
+      "likes": 13,
+      "likesFormatted": "13"
+    },
+    "model:CodeGoat24/UnifiedReward-Edit-qwen35-27b": {
+      "downloads": 4473,
+      "downloadsFormatted": "4.5k",
+      "likes": 0,
+      "likesFormatted": "0"
+    },
+    "model:internlm/Sage-S2.1-Flash": {
+      "downloads": 4052,
+      "downloadsFormatted": "4.1k",
+      "likes": 147,
+      "likesFormatted": "147"
+    },
+    "model:internlm/Sage-SciPerception": {
+      "downloads": 3866,
+      "downloadsFormatted": "3.9k",
+      "likes": 13,
+      "likesFormatted": "13"
+    },
+    "model:Valen-Team/Valen-Decision-1.5-9B-GGUF": {
+      "downloads": 3601,
+      "downloadsFormatted": "3.6k",
+      "likes": 2,
+      "likesFormatted": "2"
+    },
+    "model:CodeGoat24/UnifiedReward-Flex-qwen3vl-8b": {
+      "downloads": 3545,
+      "downloadsFormatted": "3.5k",
+      "likes": 0,
+      "likesFormatted": "0"
+    },
+    "model:internlm/Visual-ERM": {
+      "downloads": 3242,
+      "downloadsFormatted": "3.2k",
+      "likes": 11,
+      "likesFormatted": "11"
+    },
+    "model:Valen-Team/Valen-Decision-1.5-4B": {
+      "downloads": 1897,
+      "downloadsFormatted": "1.9k",
+      "likes": 3,
+      "likesFormatted": "3"
+    },
+    "model:rookiexiong/SetCon-8B": {
+      "downloads": 268,
+      "downloadsFormatted": "268",
+      "likes": 4,
+      "likesFormatted": "4"
+    },
+    "dataset:ShareGPT4Video/ShareGPT4Video": {
+      "downloads": 195079,
+      "downloadsFormatted": "195.1k",
+      "likes": 171,
+      "likesFormatted": "171"
+    },
+    "dataset:internlm/WildClawBench-Trajectories": {
+      "downloads": 25141,
+      "downloadsFormatted": "25.1k",
+      "likes": 9,
+      "likesFormatted": "9"
+    },
+    "dataset:internlm/Spatial-SSRL-81k": {
+      "downloads": 8330,
+      "downloadsFormatted": "8.3k",
+      "likes": 13,
+      "likesFormatted": "13"
+    },
+    "dataset:internlm/CapRL-QA-75K": {
+      "downloads": 7317,
+      "downloadsFormatted": "7.3k",
+      "likes": 6,
+      "likesFormatted": "6"
+    },
+    "dataset:CodeGoat24/UnifiedReward-2.0-T2X-score-data": {
+      "downloads": 6465,
+      "downloadsFormatted": "6.5k",
+      "likes": 0,
+      "likesFormatted": "0"
+    },
+    "dataset:internlm/CapRL-2M": {
+      "downloads": 6332,
+      "downloadsFormatted": "6.3k",
+      "likes": 17,
+      "likesFormatted": "17"
+    },
+    "dataset:internlm/EndoCoT-Data": {
+      "downloads": 5402,
+      "downloadsFormatted": "5.4k",
+      "likes": 8,
+      "likesFormatted": "8"
+    },
+    "dataset:ChrisDing1105/MMIF-23k": {
+      "downloads": 3477,
+      "downloadsFormatted": "3.5k",
+      "likes": 14,
+      "likesFormatted": "14"
+    },
+    "dataset:CodeGoat24/UnifiedReward-Flex-SFT-90K": {
+      "downloads": 3234,
+      "downloadsFormatted": "3.2k",
+      "likes": 3,
+      "likesFormatted": "3"
+    },
+    "dataset:Valen-Team/Roller-WildClawBench-Trajectories": {
+      "downloads": 2589,
+      "downloadsFormatted": "2.6k",
+      "likes": 2,
+      "likesFormatted": "2"
+    },
+    "dataset:CodeGoat24/ImageGen-CoT-Reward-5K": {
+      "downloads": 2388,
+      "downloadsFormatted": "2.4k",
+      "likes": 1,
+      "likesFormatted": "1"
+    },
+    "dataset:rookiexiong/setcon_training_datasets": {
+      "downloads": 1704,
+      "downloadsFormatted": "1.7k",
+      "likes": 3,
+      "likesFormatted": "3"
+    },
+    "dataset:Lin-Chen/MMStar": {
+      "downloads": 399184,
+      "downloadsFormatted": "399.2k",
+      "likes": 56,
+      "likesFormatted": "56"
+    },
+    "dataset:internlm/WildClawBench": {
+      "downloads": 123323,
+      "downloadsFormatted": "123.3k",
+      "likes": 73,
+      "likesFormatted": "73"
+    },
+    "dataset:JoeLeelyf/OVO-Bench": {
+      "downloads": 116001,
+      "downloadsFormatted": "116.0k",
+      "likes": 13,
+      "likesFormatted": "13"
+    },
+    "dataset:yubo2333/MMLongBench-Doc": {
+      "downloads": 98856,
+      "downloadsFormatted": "98.9k",
+      "likes": 30,
+      "likesFormatted": "30"
+    },
+    "dataset:laolao77/MMDU": {
+      "downloads": 11670,
+      "downloadsFormatted": "11.7k",
+      "likes": 44,
+      "likesFormatted": "44"
+    },
+    "dataset:internlm/VC-RewardBench": {
+      "downloads": 7040,
+      "downloadsFormatted": "7.0k",
+      "likes": 7,
+      "likesFormatted": "7"
+    },
+    "dataset:internlm/STAR-Bench": {
+      "downloads": 5115,
+      "downloadsFormatted": "5.1k",
+      "likes": 7,
+      "likesFormatted": "7"
+    },
+    "dataset:internlm/RNGBench-Game-Trajectories": {
+      "downloads": 843,
+      "downloadsFormatted": "843",
+      "likes": 5,
+      "likesFormatted": "5"
+    }
+  }
+}

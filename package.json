@@ -6,6 +6,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "metrics": "node scripts/fetch-metrics.mjs",
     "generate": "node scripts/generate-hugo.mjs",
     "build": "node scripts/generate-hugo.mjs && hugo --gc --minify",
     "dev": "node scripts/generate-hugo.mjs && hugo server -D --renderToMemory --disableFastRender",

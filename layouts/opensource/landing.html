@@ -5,6 +5,8 @@
 {{- $lang := .Site.Language.Lang -}}
 {{- $isZh := eq $lang "zh" -}}
 {{- $oss := hugo.Data.profile.openSource -}}
+{{- $snap := hugo.Data.metrics_snapshot -}}
+{{- $sum := $snap.summary -}}
 {{- $code := $oss.code -}}
 {{- $codeLoc := index $code $lang -}}
 {{- $hfGroups := slice
@@ -33,22 +35,25 @@
       <a href="#code" class="ac-metric-card ac-metric-card--compact">
         <strong class="ac-metric-value">{{ len $code.repos }}</strong>
         <span class="ac-metric-label">{{ if $isZh }}开源代码库{{ else }}Codebases{{ end }}</span>
-        <span class="ac-metric-sub" data-oss-summary="code" data-unit="{{ if $isZh }}Stars{{ else }}Stars{{ end }}" hidden></span>
+        <span class="ac-metric-sub" data-oss-summary="code" data-unit="Stars"{{ if not $sum.codeStarsFormatted }} hidden{{ end }}>{{- with $sum.codeStarsFormatted }}★ {{ . }}+ Stars{{ end -}}</span>
       </a>
       <a href="#models" class="ac-metric-card ac-metric-card--compact">
         <strong class="ac-metric-value">{{ len $oss.models.assets }}</strong>
         <span class="ac-metric-label">{{ if $isZh }}模型权重{{ else }}Model Weights{{ end }}</span>
-        <span class="ac-metric-sub" data-oss-summary="models" data-unit="{{ if $isZh }}下载{{ else }}Downloads{{ end }}" hidden></span>
+        {{- $u := cond $isZh "下载" "Downloads" -}}
+        <span class="ac-metric-sub" data-oss-summary="models" data-unit="{{ $u }}"{{ if not $sum.modelsDownloadsFormatted }} hidden{{ end }}>{{- with $sum.modelsDownloadsFormatted }}↓ {{ . }}+ {{ $u }}{{ end -}}</span>
       </a>
       <a href="#datasets" class="ac-metric-card ac-metric-card--compact">
         <strong class="ac-metric-value">{{ len $oss.datasets.assets }}</strong>
         <span class="ac-metric-label">{{ if $isZh }}训练数据集{{ else }}Datasets{{ end }}</span>
-        <span class="ac-metric-sub" data-oss-summary="datasets" data-unit="{{ if $isZh }}下载{{ else }}Downloads{{ end }}" hidden></span>
+        {{- $u := cond $isZh "下载" "Downloads" -}}
+        <span class="ac-metric-sub" data-oss-summary="datasets" data-unit="{{ $u }}"{{ if not $sum.datasetsDownloadsFormatted }} hidden{{ end }}>{{- with $sum.datasetsDownloadsFormatted }}↓ {{ . }}+ {{ $u }}{{ end -}}</span>
       </a>
       <a href="#benchmarks" class="ac-metric-card ac-metric-card--compact">
         <strong class="ac-metric-value">{{ len $oss.benchmarks.assets }}</strong>
         <span class="ac-metric-label">{{ if $isZh }}评测基准{{ else }}Benchmarks{{ end }}</span>
-        <span class="ac-metric-sub" data-oss-summary="benchmarks" data-unit="{{ if $isZh }}下载{{ else }}Downloads{{ end }}" hidden></span>
+        {{- $u := cond $isZh "下载" "Downloads" -}}
+        <span class="ac-metric-sub" data-oss-summary="benchmarks" data-unit="{{ $u }}"{{ if not $sum.benchmarksDownloadsFormatted }} hidden{{ end }}>{{- with $sum.benchmarksDownloadsFormatted }}↓ {{ . }}+ {{ $u }}{{ end -}}</span>
       </a>
     </nav>
 
@@ -90,10 +95,11 @@
               <a href="https://internlm.github.io/Sage-SciPerception/" target="_blank" rel="noopener noreferrer" class="ac-text-action">{{ if $isZh }}项目主页{{ else }}Project Page{{ end }}</a>
               <span class="ac-topic-sep" aria-hidden="true">·</span>
               {{- end }}
+              {{- $ghSnap := index $snap.github $item.repo -}}
               <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer" class="ac-text-action ac-github-btn" data-repo="{{ $item.repo }}" aria-label="GitHub stars for {{ $item.repo }}">
                 <i class="fa-brands fa-github" aria-hidden="true"></i>
                 <span>GitHub</span>
-                <span class="ac-inline-metric"><i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i><span class="ac-star-count">--</span></span>
+                <span class="ac-inline-metric"><i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i><span class="ac-star-count">{{ with $ghSnap }}{{ .formatted }}{{ else }}--{{ end }}</span></span>
               </a>
             </div>
           </div>
@@ -136,14 +142,16 @@
               </h3>
               <p class="ac-spotlight-desc">{{ index $item $lang }}</p>
               <div class="ac-spotlight-links">
+                {{- $hfKey := printf "%s:%s" $item.hfType $item.hfId -}}
+                {{- $hfSnap := index $snap.hf $hfKey -}}
                 <a href="{{ $item.url }}" target="_blank" rel="noopener noreferrer" class="ac-text-action ac-hf-btn" data-hf-type="{{ $item.hfType }}" data-hf-id="{{ $item.hfId }}" title="{{ if $isZh }}累计下载量与点赞数{{ else }}All-time downloads &amp; likes{{ end }}">
                   <span>Hugging Face</span>
                   <span class="ac-inline-metric">
                     <i class="fa-solid fa-download ac-dl-icon" aria-hidden="true"></i>
-                    <span class="ac-hf-downloads">--</span>
+                    <span class="ac-hf-downloads">{{ with $hfSnap }}{{ .downloadsFormatted }}{{ else }}--{{ end }}</span>
                     <span class="ac-metric-dot" aria-hidden="true">·</span>
                     <i class="fa-solid fa-heart ac-like-icon" aria-hidden="true"></i>
-                    <span class="ac-hf-likes">--</span>
+                    <span class="ac-hf-likes">{{ with $hfSnap }}{{ .likesFormatted }}{{ else }}--{{ end }}</span>
                   </span>
                 </a>
               </div>

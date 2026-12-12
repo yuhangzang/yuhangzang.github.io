@@ -8,6 +8,7 @@
   {{- if eq .id $paperID }}{{ $paper = . }}{{ end -}}
 {{- end -}}
 {{- $pm := index hugo.Data.paper_meta.papers $paperID -}}
+{{- $snap := hugo.Data.metrics_snapshot -}}
 
 <div class="ac-canvas">
   <div class="ac-canvas__glow" aria-hidden="true"></div>
@@ -59,16 +60,18 @@
       <div class="ac-paper-actionbar">
         {{- range .links }}
           {{- if eq .type "code" }}
+          {{- $ghSnap := index $snap.github .repository -}}
           <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link ac-github-btn" data-repo="{{ .repository }}">
             <i class="fa-brands fa-github" aria-hidden="true"></i>
             <span>Code ({{ .repository }})</span>
-            <span class="ac-metric-pill"><i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i><span class="ac-star-count">--</span></span>
+            <span class="ac-metric-pill"><i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i><span class="ac-star-count">{{ with $ghSnap }}{{ .formatted }}{{ else }}--{{ end }}</span></span>
           </a>
           {{- else if eq .type "scholar" }}
+          {{- $citSnap := index $snap.scholar.papers $paper.identifiers.googleScholar -}}
           <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link ac-citations-btn">
             <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
             <span>Google Scholar</span>
-            <span class="ac-metric-pill ac-citation-count" data-scholar-id="{{ $paper.identifiers.googleScholar }}">--</span>
+            <span class="ac-metric-pill ac-citation-count" data-scholar-id="{{ $paper.identifiers.googleScholar }}">{{ with $citSnap }}{{ .formatted }}{{ else }}--{{ end }}</span>
           </a>
           {{- else }}
             {{- $lbl := "" -}}

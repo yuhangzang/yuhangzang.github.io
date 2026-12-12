@@ -6,6 +6,7 @@
 {{- $isZh := eq $lang "zh" -}}
 {{- $pubData := hugo.Data.publications -}}
 {{- $paperMeta := hugo.Data.paper_meta -}}
+{{- $snap := hugo.Data.metrics_snapshot -}}
 {{- $papers := $pubData.papers -}}
 {{- $selectedCount := $paperMeta.selectedCount -}}
 
@@ -41,11 +42,13 @@
       </div>
 
       <div class="ac-page-header-exports">
+        {{- $gsTot := $snap.scholar.totalFormatted -}}
+        {{- $gsH := $snap.scholar.hIndexFormatted -}}
         <a href="https://scholar.google.com/citations?user={{ $pubData.author.identifiers.googleScholar }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link" id="ac-pub-scholar-chip">
           <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
           <span>Scholar</span>
-          <span class="ac-metric-pill ac-gs-total" hidden></span>
-          <span class="ac-metric-pill ac-gs-hindex" hidden></span>
+          <span class="ac-metric-pill ac-gs-total"{{ if not $gsTot }} hidden{{ end }}>{{ $gsTot }}</span>
+          <span class="ac-metric-pill ac-gs-hindex"{{ if not $gsH }} hidden{{ end }}>{{ $gsH }}</span>
         </a>
         <a href="/publications.bib" class="ac-chip-link" download>
           <i class="fa-solid fa-quote-right" aria-hidden="true"></i>
@@ -162,16 +165,18 @@
                   <a href="{{ $pm.htmlPath }}" class="ac-chip-link ac-chip-link--accent">{{ if $isZh }}论文详情{{ else }}Paper Page{{ end }}</a>
                   {{- range $p.links }}
                     {{- if eq .type "code" }}
+                    {{- $ghSnap := index $snap.github .repository -}}
                     <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link ac-github-btn" data-repo="{{ .repository }}">
                       <i class="fa-brands fa-github" aria-hidden="true"></i>
                       <span>Code</span>
-                      <span class="ac-metric-pill"><i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i><span class="ac-star-count">--</span></span>
+                      <span class="ac-metric-pill"><i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i><span class="ac-star-count">{{ with $ghSnap }}{{ .formatted }}{{ else }}--{{ end }}</span></span>
                     </a>
                     {{- else if eq .type "scholar" }}
+                    {{- $citSnap := index $snap.scholar.papers $p.identifiers.googleScholar -}}
                     <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link ac-citations-btn">
                       <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
                       <span>{{ if $isZh }}引用{{ else }}Citations{{ end }}</span>
-                      <span class="ac-metric-pill ac-citation-count" data-scholar-id="{{ $p.identifiers.googleScholar }}">--</span>
+                      <span class="ac-metric-pill ac-citation-count" data-scholar-id="{{ $p.identifiers.googleScholar }}">{{ with $citSnap }}{{ .formatted }}{{ else }}--{{ end }}</span>
                     </a>
                     {{- else }}
                       {{- $lbl := "" -}}
