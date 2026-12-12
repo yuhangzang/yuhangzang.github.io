@@ -273,8 +273,8 @@ html {
 /* Open-Canvas Flagship Hero (no nested box-in-box) */
 .ac-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) 264px;
-  gap: clamp(2rem, 4.5vw, 3.5rem);
+  grid-template-columns: minmax(0, 1.4fr) 256px;
+  gap: clamp(2rem, 4vw, 3.25rem);
   align-items: start;
   padding: 0.65rem 0 1.25rem;
 }
@@ -518,13 +518,13 @@ html {
   position: relative;
   margin: 0;
   width: 100%;
-  max-width: 264px;
-  border-radius: 18px;
+  max-width: 256px;
+  border-radius: 16px;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--td-brand-copper, #b4762e) 24%, var(--bs-border-color));
-  background: var(--td-brand-elev, var(--bs-secondary-bg));
+  border: 1px solid color-mix(in srgb, var(--td-brand-copper, #b4762e) 22%, var(--bs-border-color));
+  background: var(--td-brand-elev, var(--bs-body-bg));
   box-shadow:
-    0 18px 42px rgba(20, 24, 31, 0.08),
+    0 16px 36px rgba(20, 24, 31, 0.08),
     0 2px 8px rgba(20, 24, 31, 0.04);
 }
 
@@ -535,9 +535,21 @@ html {
 .ac-portrait-img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center top;
+}
+
+.ac-portrait-caption {
+  padding: 0.48rem 0.65rem;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--bs-secondary-color);
+  border-top: 1px solid var(--bs-border-color);
+  background: var(--td-brand-elev, var(--bs-body-bg));
 }
 
 /* 4-Column OINK Impact Metrics Band */
@@ -2041,7 +2053,7 @@ html {
   }
 
   .ac-portrait-frame {
-    max-width: 175px;
+    max-width: 260px;
   }
 
   .ac-metrics-grid,
