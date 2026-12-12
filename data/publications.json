@@ -5296,12 +5296,17 @@
         "Image Understanding"
       ],
       "identifiers": {
-        "arxiv": "2602.16455"
+        "arxiv": "2602.16455",
+        "googleScholar": "hW23VKIAAAAJ:ZuybSZzF8UAC"
       },
       "links": [
         {
           "type": "arxiv",
           "url": "https://arxiv.org/abs/2602.16455"
+        },
+        {
+          "type": "scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&citation_for_view=hW23VKIAAAAJ:ZuybSZzF8UAC"
         }
       ],
       "display": {
