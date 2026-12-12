@@ -16,7 +16,7 @@ export function authorProfiles(author) {
         ['Semantic Scholar', ids.semanticScholar, `https://www.semanticscholar.org/author/${ids.semanticScholar}`],
         ['GitHub', ids.github, `https://github.com/${ids.github}`],
         ['Hugging Face', ids.huggingface, `https://huggingface.co/${ids.huggingface}`],
-        ['X (Twitter)', ids.twitter, `https://twitter.com/${ids.twitter}`],
+        ['X (Twitter)', ids.twitter, `https://x.com/${ids.twitter}`],
         ['LinkedIn', ids.linkedin, `https://www.linkedin.com/in/${ids.linkedin}/`]
     ].filter(([, value]) => value).map(([label, value, url]) => ({ label, value, url }));
 }

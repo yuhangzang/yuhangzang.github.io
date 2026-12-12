@@ -376,10 +376,16 @@
           ? Number(data.total_citations)
           : data.publications.reduce((sum, pub) => sum + (Number(pub.citations) || 0), 0);
         if (total > 0) {
-          gsTotalEls.forEach(el => { el.textContent = `${formatCount(total)}+`; });
+          gsTotalEls.forEach(el => {
+            el.textContent = `${formatCount(total)}+`;
+            el.hidden = false;
+          });
         }
         if (Number.isFinite(Number(data.h_index))) {
-          gsHindexEls.forEach(el => { el.textContent = `Google Scholar · h-index ${data.h_index}`; });
+          gsHindexEls.forEach(el => {
+            el.textContent = `h-index ${data.h_index}`;
+            el.hidden = false;
+          });
         }
       }).catch(() => {
         citationEls.forEach(el => { el.title = 'Citation count unavailable'; });
@@ -388,27 +394,66 @@
 
     const loadedStars = new WeakSet();
     function loadStars(btn) {
-      if (loadedStars.has(btn)) return;
+      if (loadedStars.has(btn)) return null;
       loadedStars.add(btn);
       const label = btn.querySelector('.ac-star-count');
-      if (!label) return;
-      getStars(btn.dataset.repo)
-        .then(count => { label.textContent = formatCount(count); })
-        .catch(() => { label.title = 'Star count unavailable'; });
+      return getStars(btn.dataset.repo)
+        .then(count => {
+          if (label) label.textContent = formatCount(count);
+          return count;
+        })
+        .catch(() => {
+          if (label) label.title = 'Star count unavailable';
+          return 0;
+        });
     }
 
     const loadedHF = new WeakSet();
     function loadHF(btn) {
-      if (loadedHF.has(btn)) return;
+      if (loadedHF.has(btn)) return null;
       loadedHF.add(btn);
       const dlEl = btn.querySelector('.ac-hf-downloads');
       const likesEl = btn.querySelector('.ac-hf-likes');
-      getHFMetrics(btn.dataset.hfType, btn.dataset.hfId)
+      return getHFMetrics(btn.dataset.hfType, btn.dataset.hfId)
         .then(({ downloads, likes }) => {
           if (dlEl && downloads !== null) dlEl.textContent = formatCount(downloads);
           if (likesEl && likes !== null) likesEl.textContent = formatCount(likes);
+          return Number(downloads) || 0;
         })
-        .catch(() => { btn.title = 'Hugging Face metrics unavailable'; });
+        .catch(() => {
+          btn.title = 'Hugging Face metrics unavailable';
+          return 0;
+        });
+    }
+
+    const ossSummaryEls = new Map(
+      [...document.querySelectorAll('[data-oss-summary]')].map(el => [el.dataset.ossSummary, el])
+    );
+
+    if (ossSummaryEls.size) {
+      const codeEl = ossSummaryEls.get('code');
+      if (codeEl && githubBtns.length) {
+        Promise.all(githubBtns.map(btn => loadStars(btn) || 0)).then(counts => {
+          const sum = counts.reduce((acc, n) => acc + (Number(n) || 0), 0);
+          if (sum > 0) {
+            codeEl.textContent = `★ ${formatCount(sum)}+ ${codeEl.dataset.unit || 'Stars'}`;
+            codeEl.hidden = false;
+          }
+        });
+      }
+      for (const secId of ['models', 'datasets', 'benchmarks']) {
+        const sumEl = ossSummaryEls.get(secId);
+        const secBtns = [...document.querySelectorAll(`#${secId} .ac-hf-btn[data-hf-type][data-hf-id]`)];
+        if (sumEl && secBtns.length) {
+          Promise.all(secBtns.map(btn => loadHF(btn) || 0)).then(counts => {
+            const sum = counts.reduce((acc, n) => acc + (Number(n) || 0), 0);
+            if (sum > 0) {
+              sumEl.textContent = `↓ ${formatCount(sum)}+ ${sumEl.dataset.unit || 'Downloads'}`;
+              sumEl.hidden = false;
+            }
+          });
+        }
+      }
     }
 
     if ('IntersectionObserver' in window) {
@@ -423,10 +468,13 @@
       }, { rootMargin: '600px 0px' });
       citationEls.forEach(el => observer.observe(el));
       gsTotalEls.forEach(el => observer.observe(el));
-      githubBtns.forEach(btn => observer.observe(btn));
-      hfBtns.forEach(btn => observer.observe(btn));
+      gsHindexEls.forEach(el => observer.observe(el));
+      if (!ossSummaryEls.size) {
+        githubBtns.forEach(btn => observer.observe(btn));
+        hfBtns.forEach(btn => observer.observe(btn));
+      }
     } else {
-      if (citationEls.length || gsTotalEls.length) loadCitations();
+      if (citationEls.length || gsTotalEls.length || gsHindexEls.length) loadCitations();
       githubBtns.forEach(loadStars);
       hfBtns.forEach(loadHF);
     }

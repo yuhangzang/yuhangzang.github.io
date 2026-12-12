@@ -445,6 +445,14 @@ html {
   flex-shrink: 0;
 }
 
+.ac-section-logo {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  vertical-align: -0.14em;
+  margin-right: 0.12rem;
+}
+
 .ac-wechat-wrap {
   position: relative;
 }
@@ -988,6 +996,11 @@ html {
   border-color: color-mix(in srgb, var(--bs-link-color) 28%, transparent);
 }
 
+.ac-metric-pill[hidden],
+.ac-metric-sub[hidden] {
+  display: none !important;
+}
+
 .ac-metric-pill {
   display: inline-flex;
   align-items: center;
@@ -1004,7 +1017,12 @@ html {
   border: 1px solid var(--bs-border-color);
 }
 
-[data-bs-theme='dark'] .ac-metric-pill {
+[data-bs-theme='dark'] .ac-metric-pill[hidden],
+.ac-metric-sub[hidden] {
+  display: none !important;
+}
+
+.ac-metric-pill {
   background: var(--bs-body-bg);
 }
 

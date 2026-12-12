@@ -45,8 +45,13 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     await expect(page.locator('h1.ac-hero-title')).toContainText('Yuhang Zang');
     await expect(page.locator('.ac-focus-text')).toContainText('multimodal agents');
 
-    // Email deobfuscation preserves zang0012@ntu.edu.sg and RedNote link with logo is present
+    // Email deobfuscation preserves zang0012@ntu.edu.sg; HF, X, and RedNote links with vector logos are present
     await expect(page.locator('.ac-email-link')).toHaveAttribute('href', 'mailto:zang0012@ntu.edu.sg');
+    await expect(page.locator('.ac-social-row a[href="https://x.com/yuhangzang"]')).toBeVisible();
+    const hfLink = page.locator('.ac-social-row a[href="https://huggingface.co/yuhangzang"]');
+    await expect(hfLink.locator('img.ac-pill-logo')).toHaveAttribute('src', '/imgs/huggingface.svg');
+    const hfLogoLoaded = await hfLink.locator('img.ac-pill-logo').evaluate(img => img.complete && img.naturalWidth > 0);
+    expect(hfLogoLoaded).toBe(true);
     const rednoteLink = page.locator('.ac-social-row a[href="https://www.xiaohongshu.com/user/profile/66f924fe000000001d032f33"]');
     await expect(rednoteLink).toBeVisible();
     await expect(rednoteLink).toContainText('RedNote');
@@ -64,12 +69,15 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     // Top navbar includes Open Source link
     await expect(page.locator('header a[href="/open-source/"]')).toBeVisible();
 
-    // WeChat popover opens and closes on Escape
+    // WeChat popover opens with pure-vector SVG QR and closes on Escape
     const wechatTrigger = page.locator('.ac-wechat-trigger');
     const wechatPop = page.locator('#ac-wechat-qr');
     await expect(wechatPop).toBeHidden();
     await wechatTrigger.click();
     await expect(wechatPop).toBeVisible();
+    await expect(wechatPop.locator('img.ac-qr-img')).toHaveAttribute('src', '/imgs/wechat.svg');
+    const qrLoaded = await wechatPop.locator('img.ac-qr-img').evaluate(img => img.complete && img.naturalWidth > 0);
+    expect(qrLoaded).toBe(true);
     await page.keyboard.press('Escape');
     await expect(wechatPop).toBeHidden();
 
@@ -99,6 +107,8 @@ test('Open Source subpage renders live GitHub stars and Hugging Face downloads/l
     await expect(page.locator('#datasets')).toContainText('Datasets');
     await expect(page.locator('#benchmarks')).toContainText('Benchmarks');
     await expect(page.locator('.ac-github-btn .ac-star-count').first()).toHaveText('1.2k');
+    await expect(page.locator('[data-oss-summary="code"]')).toContainText('★ 40.7k+ Stars');
+    await expect(page.locator('[data-oss-summary="models"]')).toContainText('↓ 285.7k+ Downloads');
     const hfCard = page.locator('#models .ac-hf-btn').first();
     await hfCard.scrollIntoViewIfNeeded();
     await expect(hfCard.locator('.ac-hf-downloads')).toHaveText('11.9k');
@@ -106,6 +116,7 @@ test('Open Source subpage renders live GitHub stars and Hugging Face downloads/l
 
     await page.goto('/zh/open-source/');
     await expect(page.locator('h1.ac-page-title')).toContainText('开源项目');
+    await expect(page.locator('[data-oss-summary="models"]')).toContainText('下载');
 
     expect(errors).toEqual([]);
 });
@@ -114,8 +125,10 @@ test('Publications page defaults to Selected (first/last author) and toggles to 
     const errors = trackErrors(page);
 
     await page.goto('/publications/');
-    // Defaults to Selected (13 first/last author papers)
+    // Defaults to Selected (13 first/last author papers) and hydrates Google Scholar summary chip
     await expect(page.locator('#ac-pub-page')).toHaveAttribute('data-pub-scope', 'selected');
+    await expect(page.locator('#ac-pub-scholar-chip .ac-gs-total')).toHaveText('13.8k+');
+    await expect(page.locator('#ac-pub-scholar-chip .ac-gs-hindex')).toHaveText('h-index 46');
     await expect(page.locator('#ac-pub-status')).toContainText('Showing 13 of 13');
     await expect(page.locator('.ac-pub-item:not([hidden])')).toHaveCount(13);
 
