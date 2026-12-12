@@ -336,8 +336,8 @@ html {
 
 /* OINK copper-accent editorial callout (replaces heavy nested gray box) */
 .ac-focus-callout {
-  margin-top: 1.35rem;
-  padding: 0.9rem 1.2rem;
+  margin-top: 1.15rem;
+  padding: 0.65rem 1.05rem;
   border-inline-start: 2.5px solid var(--td-brand-copper, #b4762e);
   border-radius: 0 10px 10px 0;
   background: linear-gradient(90deg, color-mix(in srgb, var(--td-brand-copper, #b4762e) 8%, transparent), transparent 88%);
@@ -350,13 +350,13 @@ html {
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--td-brand-copper, #b4762e);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.25rem;
 }
 
 .ac-focus-text {
-  margin: 0 0 0.55rem;
-  font-size: 0.97rem;
-  line-height: 1.65;
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
   color: var(--bs-emphasis-color);
 }
 

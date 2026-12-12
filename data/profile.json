@@ -689,7 +689,7 @@
       "I regularly serve as an Area Chair for NeurIPS, ICLR, CVPR, AAAI, and COLM, and as an Action Editor for Transactions on Machine Learning Research (TMLR)."
     ],
     "researchFocusLabel": "Research Focus",
-    "researchFocus": "Post-training for multimodal LLMs (reinforcement fine-tuning, reward models), multimodal agents, and vision-language pre-training.",
+    "researchFocus": "Multimodal post-training (RFT & reward models), multimodal agents, and vision-language pre-training.",
     "researchTags": [
       "Multimodal Post-Training",
       "Multimodal Agents",
@@ -737,7 +737,7 @@
       "长期担任 NeurIPS、ICLR、CVPR、AAAI、COLM 等国际顶级会议领域主席（Area Chair），并担任 Transactions on Machine Learning Research（TMLR）执行编辑（Action Editor）。"
     ],
     "researchFocusLabel": "研究方向",
-    "researchFocus": "多模态大语言模型后训练（强化微调、奖励模型）、多模态智能体（Multimodal Agents）以及视觉-语言预训练。",
+    "researchFocus": "多模态后训练（强化微调与奖励模型）、多模态智能体与视觉-语言预训练。",
     "researchTags": [
       "多模态后训练",
       "多模态智能体",

@@ -31,12 +31,6 @@
         <div class="ac-focus-callout">
           <div class="ac-focus-label">{{ $loc.researchFocusLabel }}</div>
           <p class="ac-focus-text">{{ $loc.researchFocus }}</p>
-          <div class="ac-topic-line" aria-label="{{ if $isZh }}研究关键词{{ else }}Research topics{{ end }}">
-            {{- range $i, $t := $loc.researchTags -}}
-              {{- if gt $i 0 }}<span class="ac-topic-sep" aria-hidden="true">·</span>{{ end -}}
-              <span class="ac-topic-item">{{ $t }}</span>
-            {{- end -}}
-          </div>
         </div>
 
         <div class="ac-cta-row">
