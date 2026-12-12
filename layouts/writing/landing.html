@@ -8,11 +8,16 @@
 {{- $pubData := hugo.Data.publications -}}
 {{- $profile := hugo.Data.profile -}}
 
-<div class="ac-shell">
-  <header class="ac-page-header">
-    <div class="ac-page-header-main">
-      <p class="ac-kicker">{{ if $isZh }}技术写作{{ else }}Technical Writing{{ end }}</p>
-      <h1 class="ac-page-title">{{ if $isZh }}博客{{ else }}Blog{{ end }}</h1>
+<div class="ac-canvas">
+  <div class="ac-canvas__glow" aria-hidden="true"></div>
+  <div class="ac-shell">
+    <div class="ac-eyebrow-rule" aria-hidden="true">
+      <span>{{ if $isZh }}技术写作{{ else }}TECHNICAL WRITING{{ end }}</span>
+      <i></i>
+    </div>
+    <header class="ac-page-header">
+      <div class="ac-page-header-main">
+        <h1 class="ac-page-title">{{ if $isZh }}博客{{ else }}Blog{{ end }}</h1>
       <p class="ac-page-lead">
         {{ if $isZh }}收录发表在 Hugging Face Blog 等平台的实证研究与技术文章，点击卡片直达原文。{{ else }}Empirical studies and engineering notes on multimodal agents and harnesses. Click any card to read the full post.{{ end }}
       </p>
@@ -80,6 +85,7 @@
         </div>
       </article>
     {{- end }}
+  </div>
   </div>
 </div>
 {{ end -}}

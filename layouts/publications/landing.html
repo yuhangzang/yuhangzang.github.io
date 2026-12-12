@@ -9,11 +9,16 @@
 {{- $papers := $pubData.papers -}}
 {{- $selectedCount := $paperMeta.selectedCount -}}
 
-<div class="ac-shell" id="ac-pub-page" data-pub-scope="selected">
-  <header class="ac-page-header">
-    <div class="ac-page-header-main">
-      <p class="ac-kicker">{{ if $isZh }}学术论文 · 核心代表作优先{{ else }}Publications · Core Contributions{{ end }}</p>
-      <h1 class="ac-page-title">{{ if $isZh }}论文发表{{ else }}Publications{{ end }}</h1>
+<div class="ac-canvas">
+  <div class="ac-canvas__glow" aria-hidden="true"></div>
+  <div class="ac-shell" id="ac-pub-page" data-pub-scope="selected">
+    <div class="ac-eyebrow-rule" aria-hidden="true">
+      <span>{{ if $isZh }}学术论文 · 核心代表作优先{{ else }}PUBLICATIONS · CORE CONTRIBUTIONS{{ end }}</span>
+      <i></i>
+    </div>
+    <header class="ac-page-header">
+      <div class="ac-page-header-main">
+        <h1 class="ac-page-title">{{ if $isZh }}论文发表{{ else }}Publications{{ end }}</h1>
       <p class="ac-page-lead" id="ac-pub-lead"
         data-lead-selected-en="Showing selected first-author and last-author publications by default. Switch to Full List to browse all co-authored papers."
         data-lead-full-en="Showing the complete publication archive. Select any paper for its abstract, takeaway, verified results, and citation metadata."
@@ -201,5 +206,6 @@
   <p class="ac-legend-note">
     {{ if $isZh }}注：* 表示共同第一作者，† 表示通讯作者。{{ else }}Note: * denotes equal contribution; † denotes corresponding author.{{ end }}
   </p>
+  </div>
 </div>
 {{ end -}}

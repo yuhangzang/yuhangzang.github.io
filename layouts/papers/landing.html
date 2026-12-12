@@ -9,7 +9,9 @@
 {{- end -}}
 {{- $pm := index hugo.Data.paper_meta.papers $paperID -}}
 
-<div class="ac-shell">
+<div class="ac-canvas">
+  <div class="ac-canvas__glow" aria-hidden="true"></div>
+  <div class="ac-shell">
   <nav class="ac-breadcrumb" aria-label="Breadcrumb">
     <a href="/">Home</a>
     <span aria-hidden="true">/</span>
@@ -210,5 +212,6 @@
     </footer>
   </article>
   {{- end }}
+  </div>
 </div>
 {{ end -}}

@@ -23,6 +23,8 @@ test.beforeEach(async ({ page }) => {
         if (url.includes('gs_data.json')) {
             return route.fulfill({
                 json: {
+                    total_citations: 13756,
+                    h_index: 46,
                     publications: [
                         { key: 'hW23VKIAAAAJ:W5xh706n7nkC', citations: 256 },
                         { key: 'hW23VKIAAAAJ:9ZlFYXVOiuMC', citations: 1024 }
@@ -52,9 +54,13 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     const logoLoaded = await rednoteLink.locator('img.ac-pill-logo').evaluate(img => img.complete && img.naturalWidth > 0);
     expect(logoLoaded).toBe(true);
 
-    // Homepage contains ONLY profile + News + Services (no Selected Work, no Open Source)
-    await expect(page.locator('#ac-highlights-heading')).toHaveCount(0);
-    await expect(page.locator('#open-source')).toHaveCount(0);
+    // Homepage includes open-canvas hero, 4-column impact metrics, 3-card flagship spotlight, News, and Services
+    await expect(page.locator('.ac-metrics-grid .ac-metric-card')).toHaveCount(4);
+    await expect(page.locator('.ac-gs-total')).toHaveText('13.8k+');
+    await expect(page.locator('#featured .ac-spotlight-card')).toHaveCount(3);
+    await expect(page.locator('#featured')).toContainText('Visual-RFT++');
+    await expect(page.locator('#featured')).toContainText('UnifiedReward');
+    await expect(page.locator('#featured')).toContainText('Sage-SciPerception');
     await expect(page.locator('#news')).toBeVisible();
     await expect(page.locator('#services')).toBeVisible();
 
@@ -74,8 +80,8 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     await page.goto('/zh/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
     await expect(page.locator('h1.ac-hero-title')).toContainText('臧宇航');
-    await expect(page.locator('#ac-highlights-heading')).toHaveCount(0);
-    await expect(page.locator('#open-source')).toHaveCount(0);
+    await expect(page.locator('.ac-metrics-grid .ac-metric-card')).toHaveCount(4);
+    await expect(page.locator('#featured .ac-spotlight-card')).toHaveCount(3);
     await expect(page.locator('header a[href="/zh/open-source/"]')).toBeVisible();
     await expect(page.locator('.ac-focus-text')).toContainText('多模态智能体');
     await expect(page.locator('.ac-social-row a[href="https://www.xiaohongshu.com/user/profile/66f924fe000000001d032f33"]')).toContainText('小红书');

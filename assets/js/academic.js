@@ -245,9 +245,11 @@
   // 6. Live GitHub Stars, Hugging Face Downloads/Likes & Google Scholar Citations
   (function initMetrics() {
     const citationEls = [...document.querySelectorAll('.ac-citation-count[data-scholar-id]')];
+    const gsTotalEls = [...document.querySelectorAll('.ac-gs-total')];
+    const gsHindexEls = [...document.querySelectorAll('.ac-gs-hindex')];
     const githubBtns = [...document.querySelectorAll('.ac-github-btn[data-repo]')];
     const hfBtns = [...document.querySelectorAll('.ac-hf-btn[data-hf-type][data-hf-id]')];
-    if (!citationEls.length && !githubBtns.length && !hfBtns.length) return;
+    if (!citationEls.length && !gsTotalEls.length && !gsHindexEls.length && !githubBtns.length && !hfBtns.length) return;
     if (navigator.connection?.saveData) return;
 
     const HOUR = 60 * 60 * 1000;
@@ -370,6 +372,15 @@
           const count = counts.get(id);
           el.textContent = Number.isFinite(Number(count)) ? formatCount(Number(count)) : '0';
         });
+        const total = Number.isFinite(Number(data.total_citations))
+          ? Number(data.total_citations)
+          : data.publications.reduce((sum, pub) => sum + (Number(pub.citations) || 0), 0);
+        if (total > 0) {
+          gsTotalEls.forEach(el => { el.textContent = `${formatCount(total)}+`; });
+        }
+        if (Number.isFinite(Number(data.h_index))) {
+          gsHindexEls.forEach(el => { el.textContent = `Google Scholar · h-index ${data.h_index}`; });
+        }
       }).catch(() => {
         citationEls.forEach(el => { el.title = 'Citation count unavailable'; });
       });
@@ -409,12 +420,13 @@
           else if (entry.target.matches('.ac-hf-btn')) loadHF(entry.target);
           else loadCitations();
         });
-      }, { rootMargin: '400px 0px' });
+      }, { rootMargin: '600px 0px' });
       citationEls.forEach(el => observer.observe(el));
+      gsTotalEls.forEach(el => observer.observe(el));
       githubBtns.forEach(btn => observer.observe(btn));
       hfBtns.forEach(btn => observer.observe(btn));
     } else {
-      if (citationEls.length) loadCitations();
+      if (citationEls.length || gsTotalEls.length) loadCitations();
       githubBtns.forEach(loadStars);
       hfBtns.forEach(loadHF);
     }

@@ -7,168 +7,415 @@
 {{- $profile := hugo.Data.profile -}}
 {{- $loc := index $profile $lang -}}
 {{- $pubData := hugo.Data.publications -}}
+{{- $paperMeta := hugo.Data.paper_meta -}}
+{{- $oss := $profile.openSource -}}
+{{- $ossCodeCount := len $oss.code.repos -}}
+{{- $ossHfCount := add (add (len $oss.models.assets) (len $oss.datasets.assets)) (len $oss.benchmarks.assets) -}}
+{{- $ossTotal := add $ossCodeCount $ossHfCount -}}
+{{- $venueCount := add (len $profile.conferences) (len $profile.editors) -}}
+{{- $pubUrl := cond $isZh "/zh/publications/" "/publications/" -}}
+{{- $ossUrl := cond $isZh "/zh/open-source/" "/open-source/" -}}
 
-<div class="ac-shell">
-  <!-- Scholar Profile Hero -->
-  <section class="ac-hero" id="about" aria-label="{{ if $isZh }}个人简介{{ else }}Biography{{ end }}">
-    <div class="ac-hero-main">
-      <p class="ac-kicker">{{ $loc.subtitle }}</p>
-      <h1 class="ac-hero-title">
-        {{ $loc.name }}
-        {{- if $isZh }}<span class="ac-hero-subname">Yuhang Zang</span>{{ else }}<span class="ac-hero-subname">臧宇航</span>{{ end -}}
-      </h1>
+<div class="ac-canvas">
+  <div class="ac-canvas__glow" aria-hidden="true"></div>
 
-      <div class="ac-bio">
-        {{- range $loc.bio }}
-        <p>{{ . | safeHTML }}</p>
-        {{- end }}
-      </div>
+  <div class="ac-shell">
+    <!-- Open-Canvas Editorial Hero -->
+    <section class="ac-hero" id="about" aria-label="{{ if $isZh }}个人简介{{ else }}Biography{{ end }}">
+      <div class="ac-hero-main">
+        <p class="ac-status-eyebrow">
+          <span class="ac-status-dot" aria-hidden="true"></span>
+          <span>{{ $loc.subtitle }}</span>
+        </p>
 
-      <div class="ac-focus-box">
-        <div class="ac-focus-label">{{ $loc.researchFocusLabel }}</div>
-        <p class="ac-focus-text">{{ $loc.researchFocus }}</p>
-        <div class="ac-tag-row">
-          {{- range $loc.researchTags }}
-          <span class="ac-tag">{{ . }}</span>
+        <h1 class="ac-hero-title">
+          <span>{{ $loc.name }}</span>
+          {{- if $isZh }}<span class="ac-hero-subname">Yuhang Zang</span>{{ else }}<span class="ac-hero-subname">臧宇航</span>{{ end -}}
+        </h1>
+
+        <div class="ac-bio">
+          {{- range $loc.bio }}
+          <p>{{ . | safeHTML }}</p>
           {{- end }}
         </div>
-      </div>
 
-      <div class="ac-social-row" aria-label="{{ if $isZh }}联系方式与主页{{ else }}Contact and social links{{ end }}">
-        <a href="#email" class="ac-pill-link ac-email-link" data-user="{{ $profile.email.user }}" data-domain="{{ $profile.email.domain }}" aria-label="Email Yuhang Zang">
-          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-          <span>{{ if $isZh }}邮箱{{ else }}Email{{ end }}</span>
-        </a>
-        <a href="https://github.com/{{ $pubData.author.identifiers.github }}" target="_blank" rel="me noopener noreferrer" class="ac-pill-link">
-          <i class="fa-brands fa-github" aria-hidden="true"></i>
-          <span>GitHub</span>
-        </a>
-        <a href="https://huggingface.co/{{ $pubData.author.identifiers.huggingface }}" target="_blank" rel="me noopener noreferrer" class="ac-pill-link">
-          <span aria-hidden="true">🤗</span>
-          <span>Hugging Face</span>
-        </a>
-        <a href="https://twitter.com/{{ $pubData.author.identifiers.twitter }}" target="_blank" rel="me noopener noreferrer" class="ac-pill-link">
-          <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-          <span>X / Twitter</span>
-        </a>
-        <a href="https://www.linkedin.com/in/{{ $pubData.author.identifiers.linkedin }}/" target="_blank" rel="me noopener noreferrer" class="ac-pill-link">
-          <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-          <span>LinkedIn</span>
-        </a>
-        {{- with $profile.xiaohongshu }}
-        <a href="{{ . }}" target="_blank" rel="me noopener noreferrer" class="ac-pill-link">
-          <img src="/imgs/xiaohongshu.svg" alt="" class="ac-pill-logo" width="15" height="15" aria-hidden="true">
-          <span>{{ if $isZh }}小红书{{ else }}RedNote{{ end }}</span>
-        </a>
-        {{- end }}
-        <div class="ac-wechat-wrap">
-          <button type="button" class="ac-pill-link ac-wechat-trigger" aria-expanded="false" aria-controls="ac-wechat-qr">
-            <i class="fa-brands fa-weixin" aria-hidden="true"></i>
-            <span>{{ if $isZh }}微信{{ else }}WeChat{{ end }}</span>
-          </button>
-          <div class="ac-qr-popover" id="ac-wechat-qr" role="dialog" aria-label="{{ if $isZh }}微信二维码{{ else }}WeChat QR code{{ end }}" hidden>
-            <picture>
-              <source srcset="/imgs/wechat-optimized.webp" type="image/webp">
-              <img src="/imgs/wechat-optimized.jpg" alt="WeChat QR code" class="ac-qr-img" loading="lazy" decoding="async">
-            </picture>
-            <div class="ac-qr-caption">{{ if $isZh }}扫码添加微信{{ else }}Scan to connect{{ end }}</div>
+        <div class="ac-focus-callout">
+          <div class="ac-focus-label">{{ $loc.researchFocusLabel }}</div>
+          <p class="ac-focus-text">{{ $loc.researchFocus }}</p>
+          <div class="ac-topic-line" aria-label="{{ if $isZh }}研究关键词{{ else }}Research topics{{ end }}">
+            {{- range $i, $t := $loc.researchTags -}}
+              {{- if gt $i 0 }}<span class="ac-topic-sep" aria-hidden="true">·</span>{{ end -}}
+              <span class="ac-topic-item">{{ $t }}</span>
+            {{- end -}}
           </div>
         </div>
-      </div>
 
-      <p class="ac-registry-links">
-        <span class="ac-registry-label">{{ if $isZh }}学术档案：{{ else }}Profiles:{{ end }}</span>
-        <a href="https://scholar.google.com/citations?user={{ $pubData.author.identifiers.googleScholar }}" target="_blank" rel="me noopener noreferrer">Google Scholar</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://orcid.org/{{ $pubData.author.identifiers.orcid }}" target="_blank" rel="me noopener noreferrer">ORCID</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://dblp.org/pid/{{ $pubData.author.identifiers.dblp }}" target="_blank" rel="me noopener noreferrer">DBLP</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://openalex.org/{{ $pubData.author.identifiers.openalex }}" target="_blank" rel="me noopener noreferrer">OpenAlex</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://www.semanticscholar.org/author/{{ $pubData.author.identifiers.semanticScholar }}" target="_blank" rel="me noopener noreferrer">Semantic Scholar</a>
-      </p>
-    </div>
+        <div class="ac-cta-row">
+          <a href="{{ $pubUrl }}" class="ac-btn ac-btn-primary">
+            <span>{{ if $isZh }}浏览论文发表{{ else }}Explore Publications{{ end }}</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a href="{{ $ossUrl }}" class="ac-btn ac-btn-ghost">
+            <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+            <span>{{ if $isZh }}开源项目{{ else }}Open Source{{ end }}</span>
+          </a>
+          <a href="#email" class="ac-btn ac-btn-ghost ac-email-link" data-user="{{ $profile.email.user }}" data-domain="{{ $profile.email.domain }}" aria-label="Email Yuhang Zang">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <span>{{ if $isZh }}联系邮箱{{ else }}Email{{ end }}</span>
+          </a>
+        </div>
 
-    <div class="ac-hero-aside">
-      <figure class="ac-portrait-frame">
-        <picture>
-          <source
-            srcset="/imgs/yuhang_zang-200w.webp 200w, /imgs/yuhang_zang-400w.webp 400w, /imgs/yuhang_zang-600w.webp 600w, /imgs/yuhang_zang-800w.webp 800w"
-            sizes="(max-width: 768px) 220px, 280px"
-            type="image/webp">
-          <img
-            src="/imgs/yuhang_zang.jpg"
-            alt="Yuhang Zang"
-            class="ac-portrait-img"
-            width="400"
-            height="515"
-            fetchpriority="high"
-            decoding="async">
-        </picture>
-      </figure>
-    </div>
-  </section>
-
-  <!-- News (Career, Service, Honors only) -->
-  <section class="ac-section" id="news" aria-labelledby="ac-news-heading">
-    <div class="ac-section-head">
-      <h2 id="ac-news-heading" class="ac-section-title">{{ if $isZh }}动态{{ else }}News{{ end }}</h2>
-    </div>
-    <ul class="ac-news-list">
-      {{- range $loc.news }}
-      <li class="ac-news-item{{ if .highlight }} ac-news-item--highlight{{ end }}">
-        <span class="ac-news-year">{{ .year }}</span>
-        <span class="ac-news-text">{{ .html | safeHTML }}</span>
-      </li>
-      {{- end }}
-    </ul>
-  </section>
-
-  <!-- Academic Services -->
-  <section class="ac-section" id="services" aria-labelledby="ac-services-heading">
-    <div class="ac-section-head">
-      <h2 id="ac-services-heading" class="ac-section-title">{{ if $isZh }}学术服务{{ else }}Academic Services{{ end }}</h2>
-    </div>
-
-    <div class="ac-services-grid">
-      <div class="ac-card ac-service-card">
-        <h3 class="ac-service-role">
-          <i class="fa-solid fa-gavel" aria-hidden="true"></i>
-          <span>{{ $loc.services.areaChairTitle }}</span>
-        </h3>
-        <dl class="ac-conf-list">
-          {{- range $profile.conferences }}
-          <div class="ac-conf-row">
-            <dt>{{ .name }}</dt>
-            <dd>
-              {{- range $i, $e := .entries -}}
-                {{- if gt $i 0 }}, {{ end -}}
-                <a href="{{ $e.url }}" target="_blank" rel="noopener noreferrer">{{ $e.label }}</a>
-                {{- with $e.noteUrl }} <small>(incl. <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $e.noteLabel }}</a>)</small>{{ end -}}
-              {{- end -}}
-            </dd>
-          </div>
-          {{- end }}
-        </dl>
-      </div>
-
-      <div class="ac-card ac-service-card ac-service-card--compact">
-        <h3 class="ac-service-role">
-          <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-          <span>{{ $loc.services.actionEditorTitle }}</span>
-        </h3>
-        <div class="ac-editor-list">
-          {{- range $profile.editors }}
-          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-editor-badge">
-            <strong>{{ .name }}</strong>
-            <span>{{ .fullName }}</span>
-            <i class="fa-solid fa-arrow-up-right-from-square ac-ext-icon" aria-hidden="true"></i>
+        <div class="ac-social-row" aria-label="{{ if $isZh }}社交媒体与主页{{ else }}Social links{{ end }}">
+          <a href="https://github.com/{{ $pubData.author.identifiers.github }}" target="_blank" rel="me noopener noreferrer" class="ac-social-link">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span>GitHub</span>
+          </a>
+          <a href="https://huggingface.co/{{ $pubData.author.identifiers.huggingface }}" target="_blank" rel="me noopener noreferrer" class="ac-social-link">
+            <span aria-hidden="true">🤗</span>
+            <span>Hugging Face</span>
+          </a>
+          <a href="https://twitter.com/{{ $pubData.author.identifiers.twitter }}" target="_blank" rel="me noopener noreferrer" class="ac-social-link">
+            <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+            <span>X / Twitter</span>
+          </a>
+          <a href="https://www.linkedin.com/in/{{ $pubData.author.identifiers.linkedin }}/" target="_blank" rel="me noopener noreferrer" class="ac-social-link">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+            <span>LinkedIn</span>
+          </a>
+          {{- with $profile.xiaohongshu }}
+          <a href="{{ . }}" target="_blank" rel="me noopener noreferrer" class="ac-social-link">
+            <img src="/imgs/xiaohongshu.svg" alt="" class="ac-pill-logo" width="15" height="15" aria-hidden="true">
+            <span>{{ if $isZh }}小红书{{ else }}RedNote{{ end }}</span>
           </a>
           {{- end }}
+          <div class="ac-wechat-wrap">
+            <button type="button" class="ac-social-link ac-wechat-trigger" aria-expanded="false" aria-controls="ac-wechat-qr">
+              <i class="fa-brands fa-weixin" aria-hidden="true"></i>
+              <span>{{ if $isZh }}微信{{ else }}WeChat{{ end }}</span>
+            </button>
+            <div class="ac-qr-popover" id="ac-wechat-qr" role="dialog" aria-label="{{ if $isZh }}微信二维码{{ else }}WeChat QR code{{ end }}" hidden>
+              <picture>
+                <source srcset="/imgs/wechat-optimized.webp" type="image/webp">
+                <img src="/imgs/wechat-optimized.jpg" alt="WeChat QR code" class="ac-qr-img" loading="lazy" decoding="async">
+              </picture>
+              <div class="ac-qr-caption">{{ if $isZh }}扫码添加微信{{ else }}Scan to connect{{ end }}</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="ac-registry-links">
+          <span class="ac-registry-label">{{ if $isZh }}学术档案{{ else }}PROFILES{{ end }}</span>
+          <a href="https://scholar.google.com/citations?user={{ $pubData.author.identifiers.googleScholar }}" target="_blank" rel="me noopener noreferrer">Google Scholar</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://orcid.org/{{ $pubData.author.identifiers.orcid }}" target="_blank" rel="me noopener noreferrer">ORCID</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://dblp.org/pid/{{ $pubData.author.identifiers.dblp }}" target="_blank" rel="me noopener noreferrer">DBLP</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://openalex.org/{{ $pubData.author.identifiers.openalex }}" target="_blank" rel="me noopener noreferrer">OpenAlex</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://www.semanticscholar.org/author/{{ $pubData.author.identifiers.semanticScholar }}" target="_blank" rel="me noopener noreferrer">Semantic Scholar</a>
+        </p>
+      </div>
+
+      <div class="ac-hero-aside">
+        <figure class="ac-portrait-frame">
+          <picture>
+            <source
+              srcset="/imgs/yuhang_zang-200w.webp 200w, /imgs/yuhang_zang-400w.webp 400w, /imgs/yuhang_zang-600w.webp 600w, /imgs/yuhang_zang-800w.webp 800w"
+              sizes="(max-width: 768px) 220px, 280px"
+              type="image/webp">
+            <img
+              src="/imgs/yuhang_zang.jpg"
+              alt="Yuhang Zang"
+              class="ac-portrait-img"
+              width="400"
+              height="515"
+              fetchpriority="high"
+              decoding="async">
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4-Column OINK Impact Metrics Band -->
+    <section class="ac-metrics-band" aria-label="{{ if $isZh }}核心学术与开源指标{{ else }}Key research and open-source metrics{{ end }}">
+      <div class="ac-metrics-grid">
+        <a href="https://scholar.google.com/citations?user={{ $pubData.author.identifiers.googleScholar }}" target="_blank" rel="noopener noreferrer" class="ac-metric-card">
+          <i class="fa-solid fa-quote-right ac-metric-icon" aria-hidden="true"></i>
+          <strong class="ac-metric-value ac-gs-total">13.7k+</strong>
+          <span class="ac-metric-label">{{ if $isZh }}学术总引用{{ else }}Citations{{ end }}</span>
+          <small class="ac-metric-sub ac-gs-hindex">Google Scholar · h-index 46</small>
+        </a>
+
+        <a href="{{ $pubUrl }}" class="ac-metric-card">
+          <i class="fa-solid fa-book-open ac-metric-icon" aria-hidden="true"></i>
+          <strong class="ac-metric-value">{{ len $pubData.papers }}</strong>
+          <span class="ac-metric-label">{{ if $isZh }}学术论文{{ else }}Publications{{ end }}</span>
+          <small class="ac-metric-sub">{{ if $isZh }}{{ $paperMeta.selectedCount }} 篇一作或尾作精选{{ else }}{{ $paperMeta.selectedCount }} first / last author{{ end }}</small>
+        </a>
+
+        <a href="{{ $ossUrl }}" class="ac-metric-card">
+          <i class="fa-solid fa-code-branch ac-metric-icon" aria-hidden="true"></i>
+          <strong class="ac-metric-value">{{ $ossTotal }}</strong>
+          <span class="ac-metric-label">{{ if $isZh }}开源项目与资源{{ else }}Open Source{{ end }}</span>
+          <small class="ac-metric-sub">{{ if $isZh }}{{ $ossCodeCount }} 个代码库 · {{ $ossHfCount }} 个 HF 资产{{ else }}{{ $ossCodeCount }} repos · {{ $ossHfCount }} HF assets{{ end }}</small>
+        </a>
+
+        <a href="#services" class="ac-metric-card">
+          <i class="fa-solid fa-gavel ac-metric-icon" aria-hidden="true"></i>
+          <strong class="ac-metric-value">{{ $venueCount }}</strong>
+          <span class="ac-metric-label">{{ if $isZh }}顶级会议与期刊服务{{ else }}Editorial &amp; AC Roles{{ end }}</span>
+          <small class="ac-metric-sub">NeurIPS · ICLR · CVPR · AAAI · TMLR</small>
+        </a>
+      </div>
+    </section>
+
+    <!-- 01 · Flagship Research & Open Source Visual Showcase -->
+    <section class="ac-section" id="featured" aria-labelledby="ac-featured-heading">
+      <div class="ac-eyebrow-rule" aria-hidden="true">
+        <span>01 · {{ if $isZh }}代表工作{{ else }}SELECTED SPOTLIGHT{{ end }}</span>
+        <i></i>
+      </div>
+      <div class="ac-section-head ac-section-head--clean">
+        <div>
+          <h2 id="ac-featured-heading" class="ac-section-title">{{ if $isZh }}代表性研究与开源{{ else }}Featured Research &amp; Open Source{{ end }}</h2>
+          <p class="ac-section-desc">{{ if $isZh }}聚焦多模态强化微调、统一奖励建模与科学模态感知的代表成果。{{ else }}Representative work spanning multimodal reinforcement fine-tuning, unified reward modeling, and scientific perception.{{ end }}</p>
+        </div>
+        <a href="{{ $pubUrl }}" class="ac-more-link">{{ if $isZh }}全部论文 →{{ else }}All publications →{{ end }}</a>
+      </div>
+
+      <div class="ac-spotlight-grid">
+        <!-- Spotlight 1: Visual-RFT++ -->
+        <article class="ac-spotlight-card">
+          <a href="/papers/arxiv-2611.30193.html" class="ac-spotlight-visual" aria-label="Visual-RFT++">
+            <svg viewBox="0 0 360 180" class="ac-spotlight-svg" aria-hidden="true">
+              <defs>
+                <pattern id="g-vrft" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="360" height="180" fill="url(#g-vrft)"/>
+              <circle cx="295" cy="36" r="64" fill="var(--bs-link-color)" fill-opacity="0.09"/>
+              <circle cx="65" cy="150" r="52" fill="var(--td-brand-copper, #b4762e)" fill-opacity="0.09"/>
+              <!-- Perception box -->
+              <rect x="28" y="54" width="84" height="72" rx="10" fill="var(--td-brand-elev, #fff)" stroke="var(--bs-border-color)" stroke-width="1.2"/>
+              <rect x="40" y="68" width="60" height="32" rx="5" fill="var(--bs-link-color)" fill-opacity="0.12" stroke="var(--bs-link-color)" stroke-opacity="0.4" stroke-dasharray="3 2"/>
+              <circle cx="62" cy="84" r="6" fill="var(--td-brand-copper, #b4762e)" fill-opacity="0.75"/>
+              <path d="M52 94 L68 82 L84 94" fill="none" stroke="var(--bs-link-color)" stroke-width="1.8" stroke-linecap="round"/>
+              <text x="70" y="114" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="currentColor" opacity="0.7">VISION</text>
+              <!-- Arrow 1 -->
+              <path d="M116 90 L138 90" stroke="var(--td-brand-copper, #b4762e)" stroke-width="1.8" stroke-linecap="round"/>
+              <polygon points="136,86 143,90 136,94" fill="var(--td-brand-copper, #b4762e)"/>
+              <!-- Tool-Use Loop -->
+              <rect x="145" y="42" width="92" height="96" rx="12" fill="var(--td-brand-elev, #fff)" stroke="var(--bs-link-color)" stroke-opacity="0.5" stroke-width="1.5"/>
+              <text x="191" y="64" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--bs-link-color)">TOOL LOOP</text>
+              <rect x="157" y="74" width="68" height="20" rx="5" fill="var(--bs-secondary-bg)" stroke="var(--bs-border-color)"/>
+              <text x="191" y="87" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="currentColor" opacity="0.8">crop() · code</text>
+              <rect x="157" y="102" width="68" height="20" rx="5" fill="var(--bs-secondary-bg)" stroke="var(--bs-border-color)"/>
+              <text x="191" y="115" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="currentColor" opacity="0.8">search() · web</text>
+              <!-- Arrow 2 -->
+              <path d="M241 90 L262 90" stroke="var(--td-brand-copper, #b4762e)" stroke-width="1.8" stroke-linecap="round"/>
+              <polygon points="260,86 267,90 260,94" fill="var(--td-brand-copper, #b4762e)"/>
+              <!-- Verifiable Reward -->
+              <rect x="269" y="54" width="64" height="72" rx="10" fill="var(--td-brand-elev, #fff)" stroke="var(--td-brand-copper, #b4762e)" stroke-opacity="0.65" stroke-width="1.4"/>
+              <text x="301" y="82" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="var(--td-brand-copper, #b4762e)">R(y)</text>
+              <text x="301" y="101" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="currentColor" opacity="0.72">GRPO</text>
+              <text x="301" y="115" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" fill="var(--bs-link-color)">+18.6 F1</text>
+            </svg>
+          </a>
+          <div class="ac-spotlight-body">
+            <div class="ac-spotlight-meta">
+              <span class="ac-meta-mono">IEEE TPAMI 2026</span>
+              <span class="ac-new-badge">{{ if $isZh }}新{{ else }}New{{ end }}</span>
+            </div>
+            <h3 class="ac-spotlight-title"><a href="/papers/arxiv-2611.30193.html">Visual-RFT++</a></h3>
+            <p class="ac-spotlight-desc">{{ if $isZh }}将可验证奖励的视觉强化微调拓展至多轮多模态工具调用与视觉推理。{{ else }}Unifying verifiable-reward reinforcement fine-tuning across visual perception and multi-turn multimodal tool use.{{ end }}</p>
+            <div class="ac-spotlight-links">
+              <a href="/papers/arxiv-2611.30193.html" class="ac-text-action">{{ if $isZh }}论文详情{{ else }}Paper Page{{ end }}</a>
+              <span class="ac-topic-sep" aria-hidden="true">·</span>
+              <a href="https://github.com/Liuziyu77/Visual-RFT" target="_blank" rel="noopener noreferrer" class="ac-text-action ac-github-btn" data-repo="Liuziyu77/Visual-RFT">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>Code</span>
+                <span class="ac-inline-metric"><i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i><span class="ac-star-count">--</span></span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spotlight 2: UnifiedReward -->
+        <article class="ac-spotlight-card">
+          <a href="/papers/arxiv-2505.03318.html" class="ac-spotlight-visual" aria-label="UnifiedReward">
+            <svg viewBox="0 0 360 180" class="ac-spotlight-svg" aria-hidden="true">
+              <defs>
+                <pattern id="g-ur" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="360" height="180" fill="url(#g-ur)"/>
+              <circle cx="80" cy="40" r="60" fill="var(--td-brand-copper, #b4762e)" fill-opacity="0.09"/>
+              <circle cx="290" cy="145" r="58" fill="var(--bs-link-color)" fill-opacity="0.1"/>
+              <!-- Two input branches -->
+              <rect x="26" y="34" width="90" height="44" rx="9" fill="var(--td-brand-elev, #fff)" stroke="var(--bs-border-color)" stroke-width="1.2"/>
+              <text x="71" y="53" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600" fill="var(--bs-link-color)">UNDERSTAND</text>
+              <text x="71" y="67" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" fill="currentColor" opacity="0.65">Image · Video</text>
+              <rect x="26" y="102" width="90" height="44" rx="9" fill="var(--td-brand-elev, #fff)" stroke="var(--bs-border-color)" stroke-width="1.2"/>
+              <text x="71" y="121" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600" fill="var(--td-brand-copper, #b4762e)">GENERATE</text>
+              <text x="71" y="135" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" fill="currentColor" opacity="0.65">T2I · T2V · Edit</text>
+              <!-- Converging connectors -->
+              <path d="M116 56 C140 56, 138 90, 162 90" fill="none" stroke="var(--bs-link-color)" stroke-opacity="0.65" stroke-width="1.6"/>
+              <path d="M116 124 C140 124, 138 90, 162 90" fill="none" stroke="var(--td-brand-copper, #b4762e)" stroke-opacity="0.7" stroke-width="1.6"/>
+              <!-- Unified CoT Reward Core -->
+              <rect x="164" y="46" width="102" height="88" rx="12" fill="var(--td-brand-elev, #fff)" stroke="var(--bs-link-color)" stroke-opacity="0.55" stroke-width="1.5"/>
+              <text x="215" y="69" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--bs-link-color)">UNIFIED CoT</text>
+              <line x1="178" y1="82" x2="252" y2="82" stroke="var(--bs-border-color)" stroke-width="1"/>
+              <text x="215" y="99" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="currentColor" opacity="0.8">Step 1 → Step k</text>
+              <text x="215" y="116" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="var(--td-brand-copper, #b4762e)" font-weight="600">Reward Score</text>
+              <!-- Output badge -->
+              <path d="M268 90 L286 90" stroke="var(--bs-link-color)" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="310" cy="90" r="22" fill="var(--td-brand-elev, #fff)" stroke="var(--td-brand-copper, #b4762e)" stroke-width="1.6"/>
+              <text x="310" y="94" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--td-brand-copper, #b4762e)">73.8%</text>
+            </svg>
+          </a>
+          <div class="ac-spotlight-body">
+            <div class="ac-spotlight-meta">
+              <span class="ac-meta-mono">NEURIPS 2025</span>
+            </div>
+            <h3 class="ac-spotlight-title"><a href="/papers/arxiv-2505.03318.html">UnifiedReward</a></h3>
+            <p class="ac-spotlight-desc">{{ if $isZh }}面向视觉理解与生成的统一多模态思维链奖励模型家族（1.0 / Think / 2.0 / Flex）。{{ else }}Unified multimodal chain-of-thought reward model family for visual understanding and generation alignment.{{ end }}</p>
+            <div class="ac-spotlight-links">
+              <a href="/papers/arxiv-2505.03318.html" class="ac-text-action">{{ if $isZh }}论文详情{{ else }}Paper Page{{ end }}</a>
+              <span class="ac-topic-sep" aria-hidden="true">·</span>
+              <a href="https://github.com/CodeGoat24/UnifiedReward" target="_blank" rel="noopener noreferrer" class="ac-text-action ac-github-btn" data-repo="CodeGoat24/UnifiedReward">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>Code</span>
+                <span class="ac-inline-metric"><i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i><span class="ac-star-count">--</span></span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Spotlight 3: Sage-SciPerception -->
+        <article class="ac-spotlight-card">
+          <a href="https://internlm.github.io/Sage-SciPerception/" target="_blank" rel="noopener noreferrer" class="ac-spotlight-visual" aria-label="Sage-SciPerception">
+            <svg viewBox="0 0 360 180" class="ac-spotlight-svg" aria-hidden="true">
+              <defs>
+                <pattern id="g-sci" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="360" height="180" fill="url(#g-sci)"/>
+              <circle cx="180" cy="90" r="68" fill="var(--bs-link-color)" fill-opacity="0.08"/>
+              <!-- Crystal hexagon node -->
+              <polygon points="68,50 92,64 92,92 68,106 44,92 44,64" fill="var(--td-brand-elev, #fff)" stroke="var(--bs-link-color)" stroke-width="1.5"/>
+              <circle cx="68" cy="78" r="5" fill="var(--td-brand-copper, #b4762e)"/>
+              <text x="68" y="128" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="currentColor" opacity="0.72">CRYSTAL</text>
+              <!-- Spectrum waveform -->
+              <rect x="132" y="48" width="96" height="62" rx="10" fill="var(--td-brand-elev, #fff)" stroke="var(--td-brand-copper, #b4762e)" stroke-opacity="0.65" stroke-width="1.4"/>
+              <path d="M142 94 L154 94 L161 66 L169 94 L179 94 L186 58 L194 94 L203 94 L209 76 L218 94" fill="none" stroke="var(--bs-link-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="180" y="128" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="currentColor" opacity="0.72">SPECTRA</text>
+              <!-- Science LLM connector -->
+              <rect x="256" y="48" width="76" height="62" rx="10" fill="var(--td-brand-elev, #fff)" stroke="var(--bs-link-color)" stroke-opacity="0.55" stroke-width="1.4"/>
+              <circle cx="294" cy="79" r="14" fill="none" stroke="var(--td-brand-copper, #b4762e)" stroke-width="1.4"/>
+              <ellipse cx="294" cy="79" rx="22" ry="8" transform="rotate(-25 294 79)" fill="none" stroke="var(--bs-link-color)" stroke-width="1.3"/>
+              <circle cx="294" cy="79" r="3.5" fill="var(--bs-link-color)"/>
+              <text x="294" y="128" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="currentColor" opacity="0.72">SCI-LLM</text>
+              <!-- Connecting lines -->
+              <line x1="94" y1="79" x2="130" y2="79" stroke="var(--bs-border-color)" stroke-width="1.4" stroke-dasharray="3 2"/>
+              <line x1="230" y1="79" x2="254" y2="79" stroke="var(--bs-border-color)" stroke-width="1.4" stroke-dasharray="3 2"/>
+            </svg>
+          </a>
+          <div class="ac-spotlight-body">
+            <div class="ac-spotlight-meta">
+              <span class="ac-meta-mono">OPEN SOURCE · INTERNLM</span>
+            </div>
+            <h3 class="ac-spotlight-title">
+              <a href="https://internlm.github.io/Sage-SciPerception/" target="_blank" rel="noopener noreferrer">
+                Sage-SciPerception<i class="fa-solid fa-arrow-up-right-from-square ac-ext-icon" aria-hidden="true"></i>
+              </a>
+            </h3>
+            <p class="ac-spotlight-desc">{{ if $isZh }}面向晶体、光谱等科学模态的语言模型科学感知框架与开源生态。{{ else }}Scientific perception for language models connecting crystals, spectra, and multimodal scientific domains.{{ end }}</p>
+            <div class="ac-spotlight-links">
+              <a href="https://internlm.github.io/Sage-SciPerception/" target="_blank" rel="noopener noreferrer" class="ac-text-action">{{ if $isZh }}项目主页{{ else }}Project Page{{ end }}</a>
+              <span class="ac-topic-sep" aria-hidden="true">·</span>
+              <a href="https://github.com/InternLM/Sage-SciPerception" target="_blank" rel="noopener noreferrer" class="ac-text-action ac-github-btn" data-repo="InternLM/Sage-SciPerception">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span>GitHub</span>
+                <span class="ac-inline-metric"><i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i><span class="ac-star-count">--</span></span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 · News -->
+    <section class="ac-section" id="news" aria-labelledby="ac-news-heading">
+      <div class="ac-eyebrow-rule" aria-hidden="true">
+        <span>02 · {{ if $isZh }}最新动态{{ else }}RECENT UPDATES{{ end }}</span>
+        <i></i>
+      </div>
+      <div class="ac-section-head ac-section-head--clean">
+        <h2 id="ac-news-heading" class="ac-section-title">{{ if $isZh }}动态{{ else }}News{{ end }}</h2>
+      </div>
+      <ul class="ac-news-list">
+        {{- range $loc.news }}
+        <li class="ac-news-item{{ if .highlight }} ac-news-item--highlight{{ end }}">
+          <span class="ac-news-year">{{ .year }}</span>
+          <span class="ac-news-text">{{ .html | safeHTML }}</span>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+
+    <!-- 03 · Academic Services -->
+    <section class="ac-section" id="services" aria-labelledby="ac-services-heading">
+      <div class="ac-eyebrow-rule" aria-hidden="true">
+        <span>03 · {{ if $isZh }}社区服务{{ else }}COMMUNITY SERVICE{{ end }}</span>
+        <i></i>
+      </div>
+      <div class="ac-section-head ac-section-head--clean">
+        <h2 id="ac-services-heading" class="ac-section-title">{{ if $isZh }}学术服务{{ else }}Academic Services{{ end }}</h2>
+      </div>
+
+      <div class="ac-services-grid">
+        <div class="ac-card ac-service-card">
+          <h3 class="ac-service-role">
+            <i class="fa-solid fa-gavel" aria-hidden="true"></i>
+            <span>{{ $loc.services.areaChairTitle }}</span>
+          </h3>
+          <dl class="ac-conf-list">
+            {{- range $profile.conferences }}
+            <div class="ac-conf-row">
+              <dt>{{ .name }}</dt>
+              <dd>
+                {{- range $i, $e := .entries -}}
+                  {{- if gt $i 0 }}, {{ end -}}
+                  <a href="{{ $e.url }}" target="_blank" rel="noopener noreferrer">{{ $e.label }}</a>
+                  {{- with $e.noteUrl }} <small>(incl. <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $e.noteLabel }}</a>)</small>{{ end -}}
+                {{- end -}}
+              </dd>
+            </div>
+            {{- end }}
+          </dl>
+        </div>
+
+        <div class="ac-card ac-service-card ac-service-card--compact">
+          <h3 class="ac-service-role">
+            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            <span>{{ $loc.services.actionEditorTitle }}</span>
+          </h3>
+          <div class="ac-editor-list">
+            {{- range $profile.editors }}
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-editor-badge">
+              <strong>{{ .name }}</strong>
+              <span>{{ .fullName }}</span>
+              <i class="fa-solid fa-arrow-up-right-from-square ac-ext-icon" aria-hidden="true"></i>
+            </a>
+            {{- end }}
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </div>
 {{ end -}}
