@@ -1,0 +1,21 @@
+{{- $isZh := eq .Site.Language.Lang "zh" -}}
+{{- if or (eq .Type "publications") (eq .Type "papers") -}}
+<div class="ac-modal-overlay" id="ac-bibtex-modal" hidden>
+  <div class="ac-modal" role="dialog" aria-labelledby="ac-bibtex-title" aria-modal="true">
+    <div class="ac-modal-header">
+      <h3 class="ac-modal-title" id="ac-bibtex-title">{{ if $isZh }}BibTeX 引用{{ else }}BibTeX Citation{{ end }}</h3>
+      <button class="ac-modal-close" type="button" id="ac-bibtex-close" aria-label="{{ if $isZh }}关闭弹窗{{ else }}Close modal{{ end }}">&times;</button>
+    </div>
+    <div class="ac-modal-body">
+      <pre class="ac-bibtex-code"><code id="ac-bibtex-content"></code></pre>
+    </div>
+    <div class="ac-modal-footer">
+      <a class="ac-btn ac-btn-ghost" id="ac-bibtex-download" download>{{ if $isZh }}下载 .bib{{ else }}Download .bib{{ end }}</a>
+      <button class="ac-btn ac-btn-primary" type="button" id="ac-bibtex-copy" data-copied-label="{{ if $isZh }}已复制{{ else }}Copied!{{ end }}" data-default-label="{{ if $isZh }}复制 BibTeX{{ else }}Copy BibTeX{{ end }}">{{ if $isZh }}复制 BibTeX{{ else }}Copy BibTeX{{ end }}</button>
+    </div>
+  </div>
+</div>
+{{- end -}}
+{{- $js := resources.Get "js/academic.js" -}}
+{{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end -}}
+<script src="{{ $js.RelPermalink }}" defer{{- with $js.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}></script>

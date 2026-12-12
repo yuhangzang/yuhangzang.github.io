@@ -22,7 +22,7 @@ function paperLine(paper) {
     return `- [${oneLine(paper.title)}](${paperURL(paper)}): ${paper.publication.citationText}${paper.display.badges.length ? ` (${paper.display.badges.join(', ')})` : ''}. ${oneLine(takeaway)}${ids ? ` ${ids}.` : ''}${paper.citation ? ` BibTeX: ${bibtexURL(paper)}` : ''}`;
 }
 
-export function renderLLMsIndex(data) {
+export function renderLLMsIndex(data, blogData = null) {
     const author = data.author;
     const years = [...new Set(data.papers.map(paper => paper.publication.year))].sort((a, b) => b - a);
     const topics = [...new Set(data.papers.flatMap(paper => paper.topics))];
@@ -49,10 +49,13 @@ ${profileLines(author)}
 
 ${years.map(year => `## Publications ${year}\n\n${data.papers.filter(paper => paper.publication.year === year).map(paperLine).join('\n')}`).join('\n\n')}
 
-## Pages
+${blogData?.posts?.length ? `## Blog & Technical Writing\n\n${blogData.posts.map(post => `- [${oneLine(post.en.title)}](${post.url}) (${post.platform}, ${post.date}): ${oneLine(post.en.summary)}`).join('\n')}\n\n` : ''}## Pages
 
-- [Home](${siteURL}/): biography, news and services
-- [All publications](${siteURL}/research.html): the complete list with filters by year, topic and venue
+- [Home (English)](${siteURL}/): biography, news and academic services
+- [Home (简体中文)](${siteURL}/zh/): 中文个人主页
+- [All publications](${siteURL}/publications/): selected first/last-author list and complete archive with filters
+- [Open Source](${siteURL}/open-source/): codebases, benchmarks, model weights and datasets
+- [Blog index](${siteURL}/blog/): curated external technical essays and empirical studies
 `;
 }
 

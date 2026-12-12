@@ -1,0 +1,111 @@
+{{ define "td-style-layout" -}}
+{{- .Store.Set "tdStyleLayout/html" "landing" -}}
+{{- end }}
+{{ define "main" -}}
+{{- $lang := .Site.Language.Lang -}}
+{{- $isZh := eq $lang "zh" -}}
+{{- $oss := hugo.Data.profile.openSource -}}
+{{- $code := $oss.code -}}
+{{- $codeLoc := index $code $lang -}}
+{{- $hfGroups := slice
+  (dict "id" "models" "data" $oss.models)
+  (dict "id" "datasets" "data" $oss.datasets)
+  (dict "id" "benchmarks" "data" $oss.benchmarks)
+-}}
+
+<div class="ac-shell">
+  <header class="ac-page-header">
+    <div class="ac-page-header-main">
+      <p class="ac-kicker">{{ if $isZh }}开源工作 · 代码、权重、数据集与基准{{ else }}Open Source · Code, Weights, Datasets &amp; Benchmarks{{ end }}</p>
+      <h1 class="ac-page-title">{{ if $isZh }}开源项目{{ else }}Open Source{{ end }}</h1>
+      <p class="ac-page-lead">
+        {{ if $isZh }}汇总主导或核心参与开源的代码库、模型权重、训练数据集与评测基准，实时同步 GitHub Stars 与 Hugging Face 累计下载量。{{ else }}Selected open-source codebases, model weights, training datasets, and evaluation benchmarks, with live GitHub Stars and Hugging Face download metrics.{{ end }}
+      </p>
+    </div>
+    <nav class="ac-page-header-exports" aria-label="{{ if $isZh }}分类跳转{{ else }}Section navigation{{ end }}">
+      <a href="#code" class="ac-chip-link">{{ if $isZh }}代码{{ else }}Code{{ end }} ({{ len $code.repos }})</a>
+      <a href="#models" class="ac-chip-link">{{ if $isZh }}模型权重{{ else }}Models{{ end }} ({{ len $oss.models.assets }})</a>
+      <a href="#datasets" class="ac-chip-link">{{ if $isZh }}数据集{{ else }}Datasets{{ end }} ({{ len $oss.datasets.assets }})</a>
+      <a href="#benchmarks" class="ac-chip-link">{{ if $isZh }}评测基准{{ else }}Benchmarks{{ end }} ({{ len $oss.benchmarks.assets }})</a>
+    </nav>
+  </header>
+
+  <!-- Codebases & Toolkits -->
+  <section class="ac-section ac-section--first" id="code" aria-labelledby="ac-oss-code-heading">
+    <div class="ac-section-head">
+      <div>
+        <h2 id="ac-oss-code-heading" class="ac-section-title">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <span>{{ $codeLoc.title }}</span>
+        </h2>
+        <p class="ac-section-desc">{{ $codeLoc.desc }}</p>
+      </div>
+    </div>
+
+    <div class="ac-oss-item-grid">
+      {{- range $code.repos }}
+      <article class="ac-card ac-oss-item-card">
+        <div class="ac-oss-item-top">
+          <h3 class="ac-card-title">
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+              {{ .label }}
+              <i class="fa-solid fa-arrow-up-right-from-square ac-ext-icon" aria-hidden="true"></i>
+            </a>
+          </h3>
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link ac-github-btn" data-repo="{{ .repo }}" aria-label="GitHub stars for {{ .repo }}">
+            <i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i>
+            <span class="ac-star-count">--</span>
+          </a>
+        </div>
+        <p class="ac-oss-repo-id">{{ .repo }}</p>
+        <p class="ac-card-excerpt">{{ index . $lang }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  <!-- Hugging Face: Model Weights, Datasets, Benchmarks -->
+  {{- range $grp := $hfGroups }}
+    {{- $sec := $grp.data -}}
+    {{- $secLoc := index $sec $lang -}}
+    <section class="ac-section" id="{{ $grp.id }}" aria-labelledby="ac-oss-{{ $grp.id }}-heading">
+      <div class="ac-section-head">
+        <div>
+          <h2 id="ac-oss-{{ $grp.id }}-heading" class="ac-section-title">
+            <span aria-hidden="true">🤗</span>
+            <span>{{ $secLoc.title }}</span>
+          </h2>
+          <p class="ac-section-desc">{{ $secLoc.desc }}</p>
+        </div>
+      </div>
+
+      <div class="ac-oss-item-grid">
+        {{- range $sec.assets }}
+        <article class="ac-card ac-oss-item-card">
+          <div class="ac-oss-item-top">
+            <div class="ac-oss-title-wrap">
+              <span class="ac-kind-pill">{{ .kind }}</span>
+              <h3 class="ac-card-title">
+                <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+                  {{ .label }}
+                  <i class="fa-solid fa-arrow-up-right-from-square ac-ext-icon" aria-hidden="true"></i>
+                </a>
+              </h3>
+            </div>
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link ac-hf-btn" data-hf-type="{{ .hfType }}" data-hf-id="{{ .hfId }}" title="{{ if $isZh }}累计下载量与点赞数{{ else }}All-time downloads &amp; likes{{ end }}">
+              <i class="fa-solid fa-download ac-dl-icon" aria-hidden="true"></i>
+              <span class="ac-hf-downloads">--</span>
+              <span class="ac-metric-dot" aria-hidden="true">·</span>
+              <i class="fa-solid fa-heart ac-like-icon" aria-hidden="true"></i>
+              <span class="ac-hf-likes">--</span>
+            </a>
+          </div>
+          <p class="ac-oss-repo-id">{{ .hfId }}</p>
+          <p class="ac-card-excerpt">{{ index . $lang }}</p>
+        </article>
+        {{- end }}
+      </div>
+    </section>
+  {{- end }}
+</div>
+{{ end -}}

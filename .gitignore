@@ -1,5 +1,16 @@
 .DS_Store
 .DS_Store?
+.claude/
 node_modules/
 test-results/
 playwright-report/
+public/
+resources/
+.hugo_build.lock
+content/en/papers/
+data/paper_meta.json
+static/papers/
+static/data/
+static/publications.bib
+static/llms.txt
+static/llms-full.txt

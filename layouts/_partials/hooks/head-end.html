@@ -1,0 +1,30 @@
+{{- $css := resources.Get "css/academic.css" -}}
+{{- if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}"{{- with $css.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}>
+<link rel="alternate" type="application/json" href="/data/publications.json" title="All publications (JSON)">
+<link rel="alternate" type="application/x-bibtex" href="/publications.bib" title="All publications (BibTeX)">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for language models">
+<link rel="manifest" href="/site.webmanifest">
+{{- $meta := hugo.Data.paper_meta -}}
+{{- if .IsHome -}}
+  {{- with $meta.personSchemaJSON }}
+<script id="person-schema" type="application/ld+json">{{ . | safeJS }}</script>
+  {{- end -}}
+{{- else if eq .Type "publications" -}}
+  {{- with $meta.collectionSchemaJSON }}
+<script id="publications-schema" type="application/ld+json">{{ . | safeJS }}</script>
+  {{- end -}}
+{{- else if eq .Type "papers" -}}
+  {{- $paperMeta := index $meta.papers .Params.paper_id -}}
+  {{- with $paperMeta -}}
+    {{- range .scholarMeta }}
+<meta name="{{ .name }}" content="{{ .content }}">
+    {{- end -}}
+    {{- with .bibPath }}
+<link rel="alternate" type="application/x-bibtex" href="{{ . }}" title="BibTeX citation">
+    {{- end -}}
+    {{- with .schemaJSON }}
+<script id="paper-schema" type="application/ld+json">{{ . | safeJS }}</script>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

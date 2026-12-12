@@ -1,0 +1,233 @@
+title: Yuhang Zang
+baseURL: https://yuhangzang.github.io/
+theme: oink
+defaultContentLanguage: en
+defaultContentLanguageInSubdir: false
+enableGitInfo: false
+enableRobotsTXT: true
+enableEmoji: true
+timeZone: Asia/Shanghai
+
+languages:
+  en:
+    label: English
+    locale: en-US
+    weight: 1
+    contentDir: content/en
+    title: Yuhang Zang
+    params:
+      description: Researcher at Shanghai AI Laboratory focusing on post-training for multimodal LLMs, multimodal agents, and vision-language pre-training.
+    menus:
+      main:
+        - identifier: home
+          name: Home
+          url: /
+          weight: 10
+          params:
+            icon: fa-solid fa-house
+        - identifier: home-about
+          parent: home
+          name: About Me
+          url: /#about
+          weight: 11
+          params:
+            icon: fa-solid fa-user
+            description: Bio, research focus & links
+        - identifier: home-news
+          parent: home
+          name: News
+          url: /#news
+          weight: 12
+          params:
+            icon: fa-solid fa-bullhorn
+            description: Recent updates & honors
+        - identifier: home-services
+          parent: home
+          name: Academic Services
+          url: /#services
+          weight: 13
+          params:
+            icon: fa-solid fa-gavel
+            description: Area Chair & editorial service
+        - identifier: publications
+          name: Publications
+          url: /publications/
+          weight: 20
+          params:
+            icon: fa-solid fa-book-open
+        - identifier: pub-visual-rft-pp
+          parent: publications
+          name: Visual-RFT++
+          url: /papers/arxiv-2611.30193.html
+          weight: 21
+          params:
+            icon: fa-solid fa-wand-magic-sparkles
+            description: TPAMI 2026 · Multimodal tool-use RFT
+        - identifier: pub-unified-reward
+          parent: publications
+          name: UnifiedReward
+          url: /papers/arxiv-2505.03318.html
+          weight: 22
+          params:
+            icon: fa-solid fa-award
+            description: NeurIPS 2025 · Multimodal CoT reward model
+        - identifier: open-source
+          name: Open Source
+          url: /open-source/
+          weight: 25
+          params:
+            icon: fa-solid fa-code-branch
+        - identifier: oss-sage-sciperception
+          parent: open-source
+          name: Sage-SciPerception
+          url: https://internlm.github.io/Sage-SciPerception/
+          weight: 26
+          params:
+            icon: fa-solid fa-atom
+            description: Scientific perception for LLMs
+        - identifier: blog
+          name: Blog
+          url: /blog/
+          weight: 30
+          params:
+            icon: fa-solid fa-pen-nib
+        - identifier: blog-code-mode
+          parent: blog
+          name: Code Mode Empirical Study
+          url: https://huggingface.co/blog/yuhangzang/code-mode-empirical-study
+          weight: 31
+          params:
+            icon: fa-solid fa-chart-column
+            description: Why 71.3% of Codex exec calls run one tool
+  zh:
+    label: 简体中文
+    locale: zh-CN
+    weight: 2
+    contentDir: content/zh
+    title: 臧宇航 · Yuhang Zang
+    hasCJKLanguage: true
+    params:
+      description: 上海人工智能实验室青年研究员，研究方向为多模态大语言模型后训练、多模态智能体与视觉-语言预训练。
+    menus:
+      main:
+        - identifier: home
+          name: 首页
+          url: /zh/
+          weight: 10
+          params:
+            icon: fa-solid fa-house
+        - identifier: home-about
+          parent: home
+          name: 关于我
+          url: /zh/#about
+          weight: 11
+          params:
+            icon: fa-solid fa-user
+            description: 个人简介、研究方向与联系方式
+        - identifier: home-news
+          parent: home
+          name: 动态
+          url: /zh/#news
+          weight: 12
+          params:
+            icon: fa-solid fa-bullhorn
+            description: 近期动态与荣誉
+        - identifier: home-services
+          parent: home
+          name: 学术服务
+          url: /zh/#services
+          weight: 13
+          params:
+            icon: fa-solid fa-gavel
+            description: 领域主席与期刊编辑
+        - identifier: publications
+          name: 论文
+          url: /zh/publications/
+          weight: 20
+          params:
+            icon: fa-solid fa-book-open
+        - identifier: pub-visual-rft-pp
+          parent: publications
+          name: Visual-RFT++
+          url: /papers/arxiv-2611.30193.html
+          weight: 21
+          params:
+            icon: fa-solid fa-wand-magic-sparkles
+            description: TPAMI 2026 · 多模态工具调用强化微调
+        - identifier: pub-unified-reward
+          parent: publications
+          name: UnifiedReward
+          url: /papers/arxiv-2505.03318.html
+          weight: 22
+          params:
+            icon: fa-solid fa-award
+            description: NeurIPS 2025 · 统一多模态奖励模型
+        - identifier: open-source
+          name: 开源
+          url: /zh/open-source/
+          weight: 25
+          params:
+            icon: fa-solid fa-code-branch
+        - identifier: oss-sage-sciperception
+          parent: open-source
+          name: Sage-SciPerception
+          url: https://internlm.github.io/Sage-SciPerception/
+          weight: 26
+          params:
+            icon: fa-solid fa-atom
+            description: 语言模型科学感知框架
+        - identifier: blog
+          name: 博客
+          url: /zh/blog/
+          weight: 30
+          params:
+            icon: fa-solid fa-pen-nib
+        - identifier: blog-code-mode
+          parent: blog
+          name: Code Mode 实证研究
+          url: https://huggingface.co/blog/yuhangzang/code-mode-empirical-study
+          weight: 31
+          params:
+            icon: fa-solid fa-chart-column
+            description: 为什么 71.3% 的 Codex exec 只调用一个工具
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+    parser:
+      attribute:
+        block: true
+      wrapStandAloneImageWithinParagraph: false
+  highlight:
+    noClasses: false
+
+outputs:
+  home: [HTML, RSS, markdown]
+  page: [HTML, markdown]
+  section: [HTML, RSS, markdown]
+
+params:
+  offline_search: true
+  offline_search_on_serve: true
+  offline_search_index: content
+  offline_search_max_results: 15
+  logo: icons/avatar.png
+  copyright:
+    authors: Yuhang Zang
+    from_year: 2023
+  footer_center_info: ''
+  ui:
+    preset: paper
+    preset_menu: [paper, slate, github, ink, news, terminal]
+    dark_mode: true
+    compare: false
+    footer_style: slim
+    section_index: cards
+    blog_index: cards
+    sidebar_menu_foldable: true
+    backlinks: false
+    navbar_enabled: true
+    navbar_autohide: false
+  links:
+    missing: warn

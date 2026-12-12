@@ -1,343 +1,358 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
-const isMetrics = url => /api.github.com|img.shields.io|gs_data\.json/.test(url);
-
-for (const javaScriptEnabled of [true, false]) {
-    test.describe(`local files with JavaScript ${javaScriptEnabled ? 'enabled' : 'disabled'}`, () => {
-        test.use({ javaScriptEnabled });
-        test('publication links, styles and return navigation stay inside the project', async ({ page }) => {
-            const local = path => new URL(`../${path}`, import.meta.url).href;
-            await page.goto(local('research.html'));
-            await page.locator('[data-paper-id="arxiv:2603.12252"] .paper-title-link').click();
-            await expect(page).toHaveURL(local('papers/arxiv-2603.12252.html'));
-            await expect(page.locator('h1')).toContainText('EndoCoT');
-            await expect.poll(() => page.evaluate(() => [...document.styleSheets].some(sheet => sheet.href?.endsWith('/main.min.css')))).toBe(true);
-            if (javaScriptEnabled) {
-                const toggle = page.getByRole('button', { name: 'Toggle dark mode' });
-                const wasPressed = await toggle.getAttribute('aria-pressed');
-                await toggle.click();
-                await expect(toggle).toHaveAttribute('aria-pressed', wasPressed === 'true' ? 'false' : 'true');
-            }
-            await page.getByRole('link', { name: 'Yuhang Zang', exact: true }).click();
-            await expect(page).toHaveURL(local('index.html'));
-            await page.goto(local('papers/arxiv-2503.01785.html'));
-            const download = page.getByRole('link', { name: 'Download BibTeX' });
-            expect(await download.evaluate(link => link.href)).toBe(local('papers/arxiv-2503.01785.bib'));
-            await expect(page.locator('.paper-bibtex')).toContainText('Liu_2025_ICCV');
-            await page.getByRole('link', { name: '← All publications' }).click();
-            await expect(page).toHaveURL(local('research.html'));
-        });
+function trackErrors(page) {
+    const errors = [];
+    page.on('pageerror', err => errors.push(String(err)));
+    page.on('console', msg => {
+        if (msg.type() === 'error') errors.push(msg.text());
     });
+    return errors;
 }
-
-test.describe('individual publication pages', () => {
-    test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
-    test('paper pages are reachable and readable on mobile without JavaScript', async ({ page }) => {
-        await page.goto('/research.html');
-        await page.locator('[data-paper-id="arxiv:2503.01785"] .paper-title-link').click();
-        await expect(page).toHaveURL(/\/papers\/arxiv-2503\.01785\.html$/);
-        await expect(page.locator('h1')).toContainText('Visual-RFT');
-        await expect(page.locator('.paper-corresponding')).toHaveCount(2);
-        await expect(page.locator('meta[name="citation_author"]')).toHaveCount(8);
-        await expect(page.locator('#abstract-heading')).toBeVisible();
-        await expect(page.locator('.paper-takeaway')).toContainText('GRPO');
-        await expect(page.getByRole('heading', { name: 'Findings to cite' })).toHaveCount(0);
-        await expect(page.locator('.paper-methods tbody tr')).toHaveCount(3);
-        await expect(page.locator('.paper-related-card')).toHaveCount(2);
-        await expect(page.locator('[data-direction="cited"] h3')).toHaveText('Cited by Visual-RFT');
-        await expect(page.locator('[data-direction="citing"] h3')).toHaveText('Citations and discussion');
-        await expect(page.locator('[data-direction="citing"] time')).toHaveText(['2025-03-10', '2025-05-18', '2025-05-20']);
-        await expect(page.locator('[data-direction="citing"] blockquote')).toHaveCount(2);
-        await expect(page.locator('[data-direction="citing"] li').first()).toContainText('Personal commentary');
-        const cards = page.locator('.paper-related-card');
-        await expect.poll(() => cards.evaluateAll(nodes => {
-            const [left, right] = nodes.map(node => node.getBoundingClientRect());
-            return right.top >= left.bottom;
-        })).toBe(true);
-        await page.setViewportSize({ width: 1280, height: 900 });
-        await expect.poll(() => cards.evaluateAll(nodes => {
-            const [left, right] = nodes.map(node => node.getBoundingClientRect());
-            return Math.abs(left.top - right.top) < 1 && right.left > left.left;
-        })).toBe(true);
-        await page.setViewportSize({ width: 390, height: 844 });
-        await expect(page.locator('.paper-results tbody tr')).toHaveCount(3);
-        await expect(page.locator('.paper-results tbody tr').nth(1)).toContainText('40.6');
-        await expect(page.locator('.paper-bibtex')).toContainText('2034--2044');
-        await expect(page.locator('.paper-copy-button')).toBeHidden();
-        const downloadEvent = page.waitForEvent('download');
-        await page.getByRole('link', { name: 'Download BibTeX' }).click();
-        expect((await downloadEvent).suggestedFilename()).toBe('arxiv-2503.01785.bib');
-        await expect(page.getByRole('link', { name: 'arXiv:2503.01785', exact: true })).toHaveAttribute('href', 'https://arxiv.org/abs/2503.01785');
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-        await page.getByRole('link', { name: '← All publications' }).click();
-        await expect(page).toHaveURL(/\/research\.html$/);
-    });
-    test('new benchmark, toolkit and thesis pages have complete content without JavaScript', async ({ page }) => {
-        for (const [id, title] of [
-            ['arxiv-2606.19338', 'Beyond the Current Observation'],
-            ['arxiv-2407.11691', 'VLMEvalKit'],
-            ['scholar-hW23VKIAAAAJ-eQOLeE2rZwMC', 'Real-World Object Detection']
-        ]) {
-            await page.goto(`/papers/${id}.html`);
-            await expect(page.locator('h1')).toContainText(title);
-            for (const name of ['Key takeaway', 'Abstract', 'Research problem and approach', 'Main contributions', 'Method comparison', 'Selected results', 'Cite this paper']) {
-                await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
-            }
-            await expect(page.getByRole('heading', { name: 'Related work and discussion' })).toHaveCount(0);
-            await expect(page.locator('.paper-methods tbody tr')).toHaveCount(2);
-            expect(await page.locator('.paper-methods').evaluate(table => table.scrollWidth <= table.parentElement.clientWidth)).toBe(true);
-            await expect(page.locator('.paper-copy-button')).toBeHidden();
-            const response = await page.request.get(`/papers/${id}.bib`);
-            expect(response.ok()).toBe(true);
-            await expect(page.locator('.paper-bibtex code')).toHaveText(await response.text());
-            expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-        }
-        await expect(page.locator('.paper-bibtex')).toContainText('@phdthesis');
-        await expect(page.locator('.paper-bibtex')).toContainText('Nanyang Technological University');
-    });
-});
-
-test('paper pages reuse the theme control without fetching metrics', async ({ page }) => {
-    const requests = [];
-    page.on('request', request => requests.push(request.url()));
-    await page.goto('/papers/arxiv-2603.12252.html');
-    await page.getByRole('button', { name: 'Toggle dark mode' }).click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    expect(requests.filter(isMetrics)).toEqual([]);
-});
-
-for (const arxiv of ['2503.01785', '2603.12252', '2505.03318']) {
-test(`verified BibTeX ${arxiv} displays and copies identically on the list and paper pages`, async ({ page, context }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'http://127.0.0.1:8765' });
-    const response = await page.request.get(`/papers/arxiv-${arxiv}.bib`);
-    expect(response.ok()).toBe(true);
-    const bibtex = await response.text();
-    await page.goto('/research.html');
-    await page.locator('[data-scope="full"]').click();
-    await page.locator(`[data-paper-id="arxiv:${arxiv}"] .bibtex-btn`).click();
-    await expect(page.locator('#bibtex-content')).toHaveText(bibtex);
-    await page.locator('#bibtex-copy').click();
-    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(bibtex);
-    await page.goto(`/papers/arxiv-${arxiv}.html`);
-    await expect(page.locator('.paper-bibtex code')).toHaveText(bibtex);
-    await page.getByRole('button', { name: 'Copy to clipboard' }).click();
-    await expect(page.getByRole('status')).toHaveText('BibTeX copied to clipboard.');
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(bibtex);
-    await expect(page.getByRole('heading', { name: 'Scope of the evidence' })).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: 'Sources and versions' })).toHaveCount(0);
-});
-}
-
-test('clipboard failure is reported and static citation remains available', async ({ page }) => {
-    await page.addInitScript(() => {
-        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => { throw new Error('Blocked'); } } });
-        document.execCommand = () => false;
-    });
-    await page.goto('/papers/arxiv-2503.01785.html');
-    const button = page.getByRole('button', { name: 'Copy to clipboard' });
-    await button.click();
-    await expect(page.getByRole('status')).toContainText('Copy failed.');
-    await expect(button).toBeEnabled();
-    await expect(page.getByRole('link', { name: 'Download BibTeX' })).toBeVisible();
-    await expect(page.locator('.paper-bibtex')).toContainText('Liu_2025_ICCV');
-});
 
 test.beforeEach(async ({ page }) => {
-    page.on('pageerror', error => { throw error; });
-    // Keep tests deterministic and independent of font/CDN/API availability.
     await page.route('https://**/*', async route => {
         const url = route.request().url();
         if (url.includes('api.github.com')) return route.fulfill({ json: { stargazers_count: 1234 } });
-        if (url.includes('gs_data.json')) return route.fulfill({ json: { publications: [] } });
         if (url.includes('img.shields.io')) return route.fulfill({ json: { value: '1.2k' } });
-        return route.fulfill({ body: '', contentType: 'text/css' });
-    });
-});
-
-test('home no longer renders the selected papers card', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('.papers-section')).toHaveCount(0);
-    await expect(page.locator('.paper-card')).toHaveCount(0);
-    await expect(page.locator('#toggle-papers')).toHaveCount(0);
-    await expect(page.locator('#services')).toBeVisible();
-});
-
-test('selected scope is the default and shows only first- or last-author papers', async ({ page }) => {
-    await page.goto('/research.html');
-    const total = await page.locator('.paper-card').count();
-    const selected = await page.locator('.paper-card[data-selected="true"]').count();
-    expect(selected).toBeGreaterThan(0);
-    expect(selected).toBeLessThan(total);
-    const visible = page.locator('.paper-card:visible');
-    await expect(visible).toHaveCount(selected);
-    await expect(page.locator('.paper-card:visible:not([data-selected="true"])')).toHaveCount(0);
-    // The list is grouped by year as soon as it loads, without clicking a sort button.
-    const years = await visible.evaluateAll(cards => [...new Set(cards.map(card => card.dataset.year))]);
-    expect(years).toEqual([...years].sort((a, b) => b - a));
-    await expect(page.locator('.year-header:visible')).toHaveText(years);
-    await expect(page.locator('[data-scope="selected"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-scope="selected"]')).toHaveText(`Selected (${selected})`);
-    await expect(page.locator('[data-scope="full"]')).toHaveText(`Full (${total})`);
-    const authorship = await visible.evaluateAll(cards => cards.map(card => {
-        const names = card.querySelector('.author-names').textContent.split(',').map(name => name.trim());
-        return names[0].startsWith('Yuhang Zang') || names.at(-1).startsWith('Yuhang Zang');
-    }));
-    expect(authorship.every(Boolean)).toBe(true);
-    await page.locator('[data-sort-type="topic"]').click();
-    await expect(visible).toHaveCount(selected);
-    const topics = await visible.evaluateAll(cards => [...new Set(cards.map(card => card.dataset.topic))]);
-    await expect(page.locator('.topic-header:visible')).toHaveText(topics);
-    await page.locator('[data-scope="full"]').click();
-    await expect(visible).toHaveCount(total);
-    await expect(page.locator('[data-scope="full"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-sort-type="topic"]')).toHaveClass(/active/);
-    await page.locator('[data-scope="selected"]').click();
-    await expect(visible).toHaveCount(selected);
-});
-
-test('BibTeX works after reordering without duplicate buttons and downloads the displayed content', async ({ page }) => {
-    await page.goto('/research.html');
-    await page.locator('[data-sort-type="venue"]').click();
-    const total = await page.locator('.paper-card').count();
-    await expect(page.locator('.bibtex-btn')).toHaveCount(total);
-    const button = page.locator('.paper-card:visible .bibtex-btn').first();
-    const title = await page.locator('.paper-card:visible').first().locator('papertitle').textContent();
-    await button.click();
-    await expect(page.getByRole('dialog')).toBeVisible();
-    await expect(page.locator('#bibtex-content')).toContainText(title.trim());
-    const downloaded = page.waitForEvent('download');
-    await page.locator('#bibtex-download').click();
-    expect((await downloaded).suggestedFilename()).toMatch(/\.bib$/);
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog')).toBeHidden();
-    await expect(button).toBeFocused();
-});
-
-test('theme and mobile menu work when browser storage is blocked', async ({ page }) => {
-    await page.addInitScript(() => {
-        for (const key of ['localStorage', 'sessionStorage']) {
-            Object.defineProperty(window, key, { get() { throw new DOMException('Blocked', 'SecurityError'); } });
+        if (url.includes('huggingface.co/api/collections/')) {
+            return route.fulfill({ json: { upvotes: 42, items: [{ downloads: 8500, likes: 12 }, { downloads: 3400, likes: 8 }] } });
         }
+        if (url.includes('huggingface.co/api/')) {
+            return route.fulfill({ json: { downloads: 1200, downloadsAllTime: 11905, likes: 11 } });
+        }
+        if (url.includes('gs_data.json')) {
+            return route.fulfill({
+                json: {
+                    publications: [
+                        { key: 'hW23VKIAAAAJ:W5xh706n7nkC', citations: 256 },
+                        { key: 'hW23VKIAAAAJ:9ZlFYXVOiuMC', citations: 1024 }
+                    ]
+                }
+            });
+        }
+        return route.continue();
     });
-    await page.setViewportSize({ width: 390, height: 844 });
+});
+
+test('EN and ZH homepages render cleanly with OINK paper preset, highlights, news, services, and interactions', async ({ page }) => {
+    const errors = trackErrors(page);
+
     await page.goto('/');
-    const menu = page.locator('.mobile-menu-toggle');
-    await menu.click();
-    await expect(menu).toHaveAttribute('aria-expanded', 'true');
-    await page.locator('#theme-toggle').click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await page.keyboard.press('Escape');
-    await expect(menu).toHaveAttribute('aria-expanded', 'false');
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await expect(page.locator('#nav-menu')).toHaveAttribute('aria-hidden', 'false');
-    await page.locator('#theme-toggle').click();
-    await expect(page.locator('html')).not.toHaveAttribute('data-theme');
+    await expect(page).toHaveTitle(/Yuhang Zang/);
+    await expect(page.locator('html')).toHaveAttribute('data-td-preset', 'paper');
+    await expect(page.locator('h1.ac-hero-title')).toContainText('Yuhang Zang');
+    await expect(page.locator('.ac-focus-text')).toContainText('multimodal agents');
+
+    // Email deobfuscation preserves zang0012@ntu.edu.sg and RedNote link with logo is present
+    await expect(page.locator('.ac-email-link')).toHaveAttribute('href', 'mailto:zang0012@ntu.edu.sg');
+    const rednoteLink = page.locator('.ac-social-row a[href="https://www.xiaohongshu.com/user/profile/66f924fe000000001d032f33"]');
+    await expect(rednoteLink).toBeVisible();
+    await expect(rednoteLink).toContainText('RedNote');
+    await expect(rednoteLink.locator('img.ac-pill-logo')).toHaveAttribute('src', '/imgs/xiaohongshu.svg');
+    const logoLoaded = await rednoteLink.locator('img.ac-pill-logo').evaluate(img => img.complete && img.naturalWidth > 0);
+    expect(logoLoaded).toBe(true);
+
+    // Homepage contains ONLY profile + News + Services (no Selected Work, no Open Source)
+    await expect(page.locator('#ac-highlights-heading')).toHaveCount(0);
+    await expect(page.locator('#open-source')).toHaveCount(0);
+    await expect(page.locator('#news')).toBeVisible();
     await expect(page.locator('#services')).toBeVisible();
+
+    // Top navbar includes Open Source link
+    await expect(page.locator('header a[href="/open-source/"]')).toBeVisible();
+
+    // WeChat popover opens and closes on Escape
+    const wechatTrigger = page.locator('.ac-wechat-trigger');
+    const wechatPop = page.locator('#ac-wechat-qr');
+    await expect(wechatPop).toBeHidden();
+    await wechatTrigger.click();
+    await expect(wechatPop).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(wechatPop).toBeHidden();
+
+    // ZH homepage
+    await page.goto('/zh/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+    await expect(page.locator('h1.ac-hero-title')).toContainText('臧宇航');
+    await expect(page.locator('#ac-highlights-heading')).toHaveCount(0);
+    await expect(page.locator('#open-source')).toHaveCount(0);
+    await expect(page.locator('header a[href="/zh/open-source/"]')).toBeVisible();
+    await expect(page.locator('.ac-focus-text')).toContainText('多模态智能体');
+    await expect(page.locator('.ac-social-row a[href="https://www.xiaohongshu.com/user/profile/66f924fe000000001d032f33"]')).toContainText('小红书');
+    await expect(page.locator('#services')).toContainText('学术服务');
+
+    expect(errors).toEqual([]);
 });
 
-test('metrics load only near the viewport, then load once and reuse cache', async ({ page }) => {
-    const requests = [];
-    page.on('request', request => { if (isMetrics(request.url())) requests.push(request.url()); });
+test('Open Source subpage renders live GitHub stars and Hugging Face downloads/likes in EN and ZH', async ({ page }) => {
+    const errors = trackErrors(page);
+
+    await page.goto('/open-source/');
+    await expect(page.locator('h1.ac-page-title')).toContainText('Open Source');
+    await expect(page.locator('#models')).toContainText('Model Weights');
+    await expect(page.locator('#datasets')).toContainText('Datasets');
+    await expect(page.locator('#benchmarks')).toContainText('Benchmarks');
+    await expect(page.locator('.ac-github-btn .ac-star-count').first()).toHaveText('1.2k');
+    const hfCard = page.locator('#models .ac-hf-btn').first();
+    await hfCard.scrollIntoViewIfNeeded();
+    await expect(hfCard.locator('.ac-hf-downloads')).toHaveText('11.9k');
+    await expect(hfCard.locator('.ac-hf-likes')).toHaveText('11');
+
+    await page.goto('/zh/open-source/');
+    await expect(page.locator('h1.ac-page-title')).toContainText('开源项目');
+
+    expect(errors).toEqual([]);
+});
+
+test('Publications page defaults to Selected (first/last author) and toggles to Full List with filtering & BibTeX', async ({ page }) => {
+    const errors = trackErrors(page);
+
+    await page.goto('/publications/');
+    // Defaults to Selected (13 first/last author papers)
+    await expect(page.locator('#ac-pub-page')).toHaveAttribute('data-pub-scope', 'selected');
+    await expect(page.locator('#ac-pub-status')).toContainText('Showing 13 of 13');
+    await expect(page.locator('.ac-pub-item:not([hidden])')).toHaveCount(13);
+
+    // Venue filter in Selected mode: TPAMI and IJCV are both present
+    await expect(page.locator('.ac-venue-pill[data-venue="IJCV"]')).toBeVisible();
+    await page.locator('.ac-venue-pill[data-venue="IJCV"]').click();
+    await expect(page.locator('#ac-pub-status')).toContainText('Showing 2 of 13');
+    await page.locator('.ac-venue-pill[data-venue="TPAMI"]').click();
+    await expect(page.locator('#ac-pub-status')).toContainText('Showing 1 of 13');
+    await expect(page.locator('.ac-pub-item:not([hidden])')).toContainText('Visual-RFT++');
+
+    // Open BibTeX modal for Visual-RFT++
+    await page.locator('.ac-pub-item:not([hidden]) .ac-bibtex-trigger').click();
+    await expect(page.locator('#ac-bibtex-modal')).toBeVisible();
+    await expect(page.locator('#ac-bibtex-content')).toContainText('@article{arxiv261130193');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#ac-bibtex-modal')).toBeHidden();
+
+    // Reset and switch to Full List (70)
+    await page.locator('#ac-pub-reset').click();
+    await expect(page.locator('#ac-pub-status')).toContainText('Showing 13 of 13');
+    await page.locator('#ac-scope-full').click();
+    await expect(page.locator('#ac-pub-page')).toHaveAttribute('data-pub-scope', 'full');
+    await expect(page.locator('#ac-pub-status')).toContainText('Showing 70 of 70');
+
+    // Filter by year 2027
+    await page.locator('#ac-pub-year').selectOption('2027');
+    await expect(page.locator('#ac-pub-status')).toContainText('Showing 1 of 70');
+    await expect(page.locator('.ac-pub-item:not([hidden])')).toContainText('Pave-GRPO');
+
+    // Search in ZH publications page (defaults to 13 selected)
+    await page.goto('/zh/publications/');
+    await expect(page.locator('#ac-pub-status')).toContainText('13 / 13');
+    await page.locator('#ac-pub-search').fill('Pave-GRPO');
+    await expect(page.locator('#ac-pub-status')).toContainText('1 / 13');
+
+    expect(errors).toEqual([]);
+});
+
+test('Blog external card index works in EN and ZH', async ({ page }) => {
+    const errors = trackErrors(page);
+
+    await page.goto('/blog/');
+    const link = page.locator('.ac-blog-card-title a').first();
+    await expect(link).toContainText('71.3%');
+    await expect(link).toHaveAttribute('href', 'https://huggingface.co/blog/yuhangzang/code-mode-empirical-study');
+    const coverImg = page.locator('.ac-blog-card__image').first();
+    await expect(coverImg).toBeVisible();
+    const coverLoaded = await coverImg.evaluate(img => img.complete && img.naturalWidth > 0);
+    expect(coverLoaded).toBe(true);
+
+    await page.goto('/zh/blog/');
+    await expect(page.locator('.ac-blog-card-title a').first()).toContainText('71.3%');
+    await expect(page.locator('.ac-blog-card__image').first()).toBeVisible();
+
+    expect(errors).toEqual([]);
+});
+
+test('New paper detail pages and /research.html redirect work cleanly', async ({ page }) => {
+    const errors = trackErrors(page);
+
+    await page.goto('/papers/arxiv-2611.30193.html');
+    await expect(page.locator('h1.ac-paper-title')).toContainText('Visual-RFT++');
+    await expect(page.locator('.ac-takeaway-box')).toContainText('MAT-Coding');
+    await expect(page.locator('.ac-table')).toContainText('50.68');
+    await expect(page.locator('.ac-paper-article pre.ac-bibtex-code')).toContainText('@article{arxiv261130193');
+
+    await page.goto('/papers/arxiv-2606.01636.html');
+    await expect(page.locator('h1.ac-paper-title')).toContainText('Pave-GRPO');
+    await expect(page.locator('.ac-table')).toContainText('63.96');
+
     await page.goto('/research.html');
-    // The old idle fallback fired after at most two seconds for every card, even those far below the fold.
-    await page.waitForTimeout(2400);
-    const total = await page.locator('.github-btn[data-repo]').count();
-    const starRequests = () => requests.filter(url => url.includes('api.github.com')).length;
-    expect(starRequests()).toBeGreaterThan(0);
-    expect(starRequests()).toBeLessThan(total);
-    const star = page.locator('.paper-card:visible .github-btn').last();
-    await star.scrollIntoViewIfNeeded();
-    await expect(star.locator('.star-count')).toHaveText('1.2k');
-    expect(requests.filter(url => url.includes('gs_data.json'))).toHaveLength(1);
-    const repo = await star.getAttribute('data-repo');
-    const before = requests.filter(url => url.endsWith(repo)).length;
-    await page.reload();
-    await page.locator(`.paper-card:visible .github-btn[data-repo="${repo}"]`).first().scrollIntoViewIfNeeded();
-    await expect(page.locator(`.paper-card:visible .github-btn[data-repo="${repo}"] .star-count`).first()).toHaveText('1.2k');
-    expect(requests.filter(url => url.endsWith(repo))).toHaveLength(before);
+    await page.waitForURL('**/publications/**');
+    await expect(page.locator('h1.ac-page-title')).toContainText('Publications');
+
+    expect(errors).toEqual([]);
 });
 
-test('data saver skips optional metrics while retaining interactions', async ({ page }) => {
-    const requests = [];
-    page.on('request', request => { if (isMetrics(request.url())) requests.push(request.url()); });
-    await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true } }));
-    await page.goto('/research.html');
-    await page.locator('[data-sort-type="venue"]').click();
-    const star = page.locator('.paper-card:visible .github-btn').first();
-    await star.scrollIntoViewIfNeeded();
-    await expect(star.locator('.star-count')).toHaveText('--');
-    expect(requests).toHaveLength(0);
+test('Navbar hover dropdown menus display rich icon + description cards in EN and ZH', async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    const verifyMenus = async (route, expectations) => {
+        await page.goto(route);
+        for (const { parentText, items } of expectations) {
+            const menu = page.locator('.td-site-header [data-td-navbar-menu]', { hasText: parentText }).first();
+            const parentLink = menu.locator('.td-nav-menu__parent-link');
+            const panel = menu.locator('[data-td-navbar-panel]');
+            await parentLink.hover();
+            await expect(panel).toBeVisible();
+
+            const box = await panel.boundingBox();
+            expect(box.x).toBeGreaterThanOrEqual(0);
+            expect(box.x + box.width).toBeLessThanOrEqual(1280);
+
+            for (const item of items) {
+                const link = panel.locator('a.ac-nav-item', { hasText: item.title });
+                await expect(link).toBeVisible();
+                await expect(link).toHaveAttribute('href', item.href);
+                await expect(link.locator('.ac-nav-item__icon')).toBeVisible();
+                await expect(link.locator('.ac-nav-item__desc')).not.toBeEmpty();
+                if (item.external) {
+                    await expect(link).toHaveAttribute('target', '_blank');
+                }
+            }
+        }
+    };
+
+    await verifyMenus('/', [
+        {
+            parentText: 'Home',
+            items: [
+                { title: 'About Me', href: '/#about' },
+                { title: 'News', href: '/#news' },
+                { title: 'Academic Services', href: '/#services' }
+            ]
+        },
+        {
+            parentText: 'Publications',
+            items: [
+                { title: 'Visual-RFT++', href: '/papers/arxiv-2611.30193.html' },
+                { title: 'UnifiedReward', href: '/papers/arxiv-2505.03318.html' }
+            ]
+        },
+        {
+            parentText: 'Open Source',
+            items: [
+                { title: 'Sage-SciPerception', href: 'https://internlm.github.io/Sage-SciPerception/', external: true }
+            ]
+        },
+        {
+            parentText: 'Blog',
+            items: [
+                { title: 'Code Mode Empirical Study', href: 'https://huggingface.co/blog/yuhangzang/code-mode-empirical-study', external: true }
+            ]
+        }
+    ]);
+
+    await verifyMenus('/zh/', [
+        {
+            parentText: '首页',
+            items: [
+                { title: '关于我', href: '/zh/#about' },
+                { title: '动态', href: '/zh/#news' },
+                { title: '学术服务', href: '/zh/#services' }
+            ]
+        },
+        {
+            parentText: '论文',
+            items: [
+                { title: 'Visual-RFT++', href: '/papers/arxiv-2611.30193.html' },
+                { title: 'UnifiedReward', href: '/papers/arxiv-2505.03318.html' }
+            ]
+        },
+        {
+            parentText: '开源',
+            items: [
+                { title: 'Sage-SciPerception', href: 'https://internlm.github.io/Sage-SciPerception/', external: true }
+            ]
+        },
+        {
+            parentText: '博客',
+            items: [
+                { title: 'Code Mode 实证研究', href: 'https://huggingface.co/blog/yuhangzang/code-mode-empirical-study', external: true }
+            ]
+        }
+    ]);
+
+    expect(errors).toEqual([]);
 });
 
-test('API failures show unavailable counts and do not break BibTeX', async ({ page }) => {
-    await page.route(/api.github.com|img.shields.io|gs_data\.json/, route => route.fulfill({ status: 503, body: 'Unavailable' }));
-    await page.goto('/research.html');
-    const star = page.locator('.paper-card:visible .github-btn').first();
-    await star.scrollIntoViewIfNeeded();
-    await expect(star.locator('.star-count')).toHaveAttribute('title', 'Star count unavailable');
-    await page.locator('.paper-card:visible .bibtex-btn').first().click();
-    await expect(page.getByRole('dialog')).toBeVisible();
+test('All pages share identical container, navbar, and footer widths on desktop', async ({ page }) => {
+    const routes = [
+        '/',
+        '/zh/',
+        '/publications/',
+        '/zh/publications/',
+        '/open-source/',
+        '/zh/open-source/',
+        '/blog/',
+        '/zh/blog/',
+        '/papers/arxiv-2611.30193.html'
+    ];
+
+    for (const viewport of [
+        { width: 1440, height: 900 },
+        { width: 1280, height: 800 }
+    ]) {
+        await page.setViewportSize(viewport);
+        let expectedShell = null;
+        let expectedFooter = null;
+
+        for (const route of routes) {
+            await page.goto(route);
+            const metrics = await page.evaluate(() => {
+                const shell = document.querySelector('.ac-shell');
+                const nav = document.querySelector('.td-site-header > .td-site-container');
+                const footer = document.querySelector('.td-shell-footline');
+                const shellStyle = shell ? getComputedStyle(shell) : null;
+                const navStyle = nav ? getComputedStyle(nav) : null;
+                const sRect = shell ? shell.getBoundingClientRect() : null;
+                const nRect = nav ? nav.getBoundingClientRect() : null;
+                const fRect = footer ? footer.getBoundingClientRect() : null;
+                return {
+                    shell: sRect ? {
+                        x: Math.round(sRect.x),
+                        width: Math.round(sRect.width),
+                        padL: parseFloat(shellStyle.paddingLeft),
+                        padR: parseFloat(shellStyle.paddingRight)
+                    } : null,
+                    nav: nRect ? {
+                        x: Math.round(nRect.x),
+                        width: Math.round(nRect.width),
+                        padL: parseFloat(navStyle.paddingLeft),
+                        padR: parseFloat(navStyle.paddingRight)
+                    } : null,
+                    footer: fRect ? {
+                        x: Math.round(fRect.x),
+                        width: Math.round(fRect.width)
+                    } : null
+                };
+            });
+
+            expect(metrics.shell, `Missing .ac-shell on ${route}`).not.toBeNull();
+            expect(metrics.nav, `Missing navbar container on ${route}`).not.toBeNull();
+            expect(metrics.shell, `Shell vs navbar mismatch on ${route} @ ${viewport.width}px`).toEqual(metrics.nav);
+
+            if (!expectedShell) {
+                expectedShell = metrics.shell;
+                expectedFooter = metrics.footer;
+            } else {
+                expect(metrics.shell, `Shell geometry mismatch on ${route} @ ${viewport.width}px`).toEqual(expectedShell);
+                expect(metrics.footer, `Footer geometry mismatch on ${route} @ ${viewport.width}px`).toEqual(expectedFooter);
+            }
+        }
+    }
 });
 
-test('without IntersectionObserver only visible metrics are loaded', async ({ page }) => {
-    await page.addInitScript(() => { delete window.IntersectionObserver; });
-    const requests = [];
-    page.on('request', request => { if (isMetrics(request.url())) requests.push(request.url()); });
-    await page.goto('/research.html');
-    await page.waitForTimeout(300);
-    const total = await page.locator('.github-btn[data-repo]').count();
-    const starRequests = () => requests.filter(url => url.includes('api.github.com')).length;
-    expect(starRequests()).toBeGreaterThan(0);
-    expect(starRequests()).toBeLessThan(total);
-    const star = page.locator('.paper-card:visible .github-btn').last();
-    await star.scrollIntoViewIfNeeded();
-    await expect(star.locator('.star-count')).toHaveText('1.2k');
-    expect(starRequests()).toBeLessThan(total);
-});
-
-test('static content and navigation remain readable without JavaScript', async ({ browser }) => {
-    const context = await browser.newContext({ javaScriptEnabled: false });
-    const page = await context.newPage();
-    await page.route('https://**/*', route => route.fulfill({ body: '', contentType: 'text/css' }));
-    await page.goto('http://127.0.0.1:8765/research.html');
-    await expect(page.locator('papertitle').first()).toBeVisible();
-    await expect(page.locator('.nav-link', { hasText: 'Home' })).toBeVisible();
-    await context.close();
-});
-
-test('404 uses only the site UI and retains its navigation', async ({ page }) => {
-    const requests = [];
-    page.on('request', request => requests.push(request.url()));
-    await page.goto('/404.html');
-    await expect(page.locator('#nav-menu')).toHaveAttribute('aria-hidden', 'false');
-    await page.locator('#theme-toggle').click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    expect(requests.some(url => url.includes('publications.min.js'))).toBe(false);
-});
-
-test('rapidly exposing all metrics deduplicates repositories and limits concurrent requests', async ({ page }) => {
-    await page.addInitScript(() => {
-        window.IntersectionObserver = class {
-            constructor(callback) { this.callback = callback; }
-            observe(target) { queueMicrotask(() => this.callback([{ target, isIntersecting: true }])); }
-            unobserve() {}
-        };
-    });
-    let active = 0;
-    let peak = 0;
-    const calls = [];
-    await page.route(/api.github.com|gs_data\.json/, async route => {
-        const url = route.request().url();
-        calls.push(url);
-        active++;
-        peak = Math.max(peak, active);
-        await new Promise(resolve => setTimeout(resolve, 50));
-        await route.fulfill({ json: url.includes('gs_data') ? { publications: [] } : { stargazers_count: 1234 } });
-        active--;
-    });
-    await page.goto('/research.html');
-    await expect.poll(async () => page.locator('.star-count').allTextContents()).not.toContain('--');
-    const uniqueRepos = await page.locator('.github-btn').evaluateAll(buttons => new Set(buttons.map(button => button.dataset.repo)).size);
-    expect(calls.filter(url => url.includes('api.github.com'))).toHaveLength(uniqueRepos);
-    expect(peak).toBeLessThanOrEqual(4);
+test('Mobile layout has no horizontal overflow', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const route of ['/', '/zh/', '/publications/', '/open-source/', '/blog/', '/papers/arxiv-2611.30193.html']) {
+        await page.goto(route);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        expect(overflow, `Horizontal overflow on ${route}`).toBeLessThanOrEqual(2);
+    }
 });

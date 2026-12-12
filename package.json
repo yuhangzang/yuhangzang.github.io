@@ -1,14 +1,15 @@
 {
   "devDependencies": {
-    "@playwright/test": "1.63.0",
-    "esbuild": "0.28.2"
+    "@playwright/test": "1.63.0"
   },
   "name": "yuhangzang-academic-site",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "test": "npm run build && playwright test",
-    "test:unit": "node --test tests/*.test.js"
+    "generate": "node scripts/generate-hugo.mjs",
+    "build": "node scripts/generate-hugo.mjs && hugo --gc --minify",
+    "dev": "node scripts/generate-hugo.mjs && hugo server -D --renderToMemory --disableFastRender",
+    "test:unit": "node --test tests/*.test.js",
+    "test": "npm run build && playwright test"
   }
 }

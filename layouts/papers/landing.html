@@ -1,0 +1,214 @@
+{{ define "td-style-layout" -}}
+{{- .Store.Set "tdStyleLayout/html" "landing" -}}
+{{- end }}
+{{ define "main" -}}
+{{- $paperID := .Params.paper_id -}}
+{{- $paper := false -}}
+{{- range hugo.Data.publications.papers -}}
+  {{- if eq .id $paperID }}{{ $paper = . }}{{ end -}}
+{{- end -}}
+{{- $pm := index hugo.Data.paper_meta.papers $paperID -}}
+
+<div class="ac-shell">
+  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/publications/">Publications</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ $paper.shortName | default $paper.publication.venueGroup }}</span>
+  </nav>
+
+  {{- with $paper }}
+  <article class="ac-paper-article">
+    <header class="ac-paper-header">
+      <div class="ac-pub-badges">
+        <span class="ac-venue-badge">{{ .publication.venueGroup }} · {{ .publication.year }}</span>
+        {{- if .display.new }}<span class="ac-new-badge">New</span>{{ end }}
+        {{- range .display.badges }}<span class="ac-award-badge">{{ . }}</span>{{ end }}
+      </div>
+
+      <h1 class="ac-paper-title">{{ .title }}</h1>
+
+      <p class="ac-paper-authors">
+        {{- range $i, $a := .authors -}}
+          {{- if gt $i 0 }}, {{ end -}}
+          {{- if eq $a.name "Yuhang Zang" }}<strong class="ac-author-self">{{ $a.name }}</strong>{{ else }}{{ $a.name }}{{ end -}}
+          {{- if $a.equalContribution }}<sup title="Equal contribution">*</sup>{{ end -}}
+          {{- if $a.corresponding }}<sup title="Corresponding author">†</sup>{{ end -}}
+        {{- end -}}
+      </p>
+
+      {{- $hasEq := false -}}
+      {{- $hasCorr := false -}}
+      {{- range .authors -}}
+        {{- if .equalContribution }}{{ $hasEq = true }}{{ end -}}
+        {{- if .corresponding }}{{ $hasCorr = true }}{{ end -}}
+      {{- end -}}
+      {{- if or $hasEq $hasCorr }}
+      <p class="ac-paper-legend">
+        {{- if $hasEq }}<span>* Equal contribution</span>{{ end -}}
+        {{- if and $hasEq $hasCorr }} · {{ end -}}
+        {{- if $hasCorr }}<span>† Corresponding author</span>{{ end -}}
+      </p>
+      {{- end }}
+
+      <p class="ac-paper-citation-line">{{ .publication.citationText }}</p>
+
+      <div class="ac-paper-actionbar">
+        {{- range .links }}
+          {{- if eq .type "code" }}
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link ac-github-btn" data-repo="{{ .repository }}">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span>Code ({{ .repository }})</span>
+            <span class="ac-metric-pill"><i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i><span class="ac-star-count">--</span></span>
+          </a>
+          {{- else if eq .type "scholar" }}
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link ac-citations-btn">
+            <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+            <span>Google Scholar</span>
+            <span class="ac-metric-pill ac-citation-count" data-scholar-id="{{ $paper.identifiers.googleScholar }}">--</span>
+          </a>
+          {{- else }}
+            {{- $lbl := "" -}}
+            {{- if eq .type "arxiv" }}{{ $lbl = printf "arXiv:%s" $paper.identifiers.arxiv }}
+            {{- else if eq .type "project" }}{{ $lbl = "Project Page" }}
+            {{- else if eq .type "huggingface" }}{{ $lbl = printf "Hugging Face · %s" (.label | default "Resource") }}
+            {{- else if eq .type "paper" }}{{ $lbl = .label | default "Paper" }}
+            {{- end }}
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link">{{ $lbl }}</a>
+          {{- end }}
+        {{- end }}
+        {{- with $pm.bibPath }}
+        <a href="{{ . }}" download class="ac-chip-link">Download .bib</a>
+        {{- end }}
+        {{- with $pm.bibtex }}
+        <button type="button" class="ac-chip-link ac-chip-link--accent ac-bibtex-trigger" data-bibtex="{{ . }}" data-bibfile="{{ $pm.bibFile }}" data-bibpath="{{ $pm.bibPath }}" data-title="{{ $paper.title }}">Copy BibTeX</button>
+        {{- end }}
+      </div>
+    </header>
+
+    {{- with .content }}
+      {{- with .takeaway }}
+      <section class="ac-takeaway-box" aria-labelledby="takeaway-heading">
+        <h2 id="takeaway-heading">Key Takeaway</h2>
+        <p>{{ .text }}</p>
+      </section>
+      {{- end }}
+
+      {{- with .abstract }}
+      <section class="ac-paper-section" aria-labelledby="abstract-heading">
+        <h2 id="abstract-heading">Abstract</h2>
+        <p>{{ .text }}</p>
+      </section>
+      {{- end }}
+
+      {{- with .summary }}
+      <section class="ac-paper-section" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Research Problem and Approach</h2>
+        <p>{{ .text }}</p>
+      </section>
+      {{- end }}
+
+      {{- with .contributions }}
+      <section class="ac-paper-section" aria-labelledby="contributions-heading">
+        <h2 id="contributions-heading">Main Contributions</h2>
+        <ul class="ac-bullet-list">
+          {{- range . }}
+          <li>{{ .text }}</li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+
+      {{- with .methodComparison }}
+      <section class="ac-paper-section" aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading">Method Comparison</h2>
+        <div class="ac-table-wrap">
+          <table class="ac-table">
+            <thead>
+              <tr>
+                {{- range .columns }}<th scope="col">{{ .label }}</th>{{ end }}
+              </tr>
+            </thead>
+            <tbody>
+              {{- $cols := .columns -}}
+              {{- range $row := .rows }}
+              <tr>
+                {{- range $idx, $col := $cols -}}
+                  {{- if eq $idx 0 }}<th scope="row">{{ index $row $col.key }}</th>{{ else }}<td>{{ index $row $col.key }}</td>{{ end -}}
+                {{- end -}}
+              </tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {{- end }}
+
+      {{- if .results }}
+      <section class="ac-paper-section" aria-labelledby="results-heading">
+        <h2 id="results-heading">Selected Results</h2>
+        {{- with .resultsCaption }}<p class="ac-table-caption">{{ . }}</p>{{ end }}
+        <div class="ac-table-wrap">
+          <table class="ac-table">
+            <thead>
+              <tr>
+                <th scope="col">Setting / Metric</th>
+                {{- range .resultColumns }}<th scope="col">{{ .label }}</th>{{ end }}
+                <th scope="col">Delta</th>
+                <th scope="col">Locator</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{- $cols := .resultColumns -}}
+              {{- range $row := .results }}
+              {{- $delta := sub $row.result $row.baseline }}
+              <tr>
+                <th scope="row">
+                  {{ $row.setting }}
+                  <span class="ac-table-sub">{{ $row.metric }}</span>
+                </th>
+                {{- range $col := $cols }}
+                <td>{{ printf "%.2f" (float (index $row $col.key)) }}</td>
+                {{- end }}
+                <td class="ac-delta">{{ if ge $delta 0.0 }}+{{ end }}{{ printf "%.2f" (float $delta) }}</td>
+                <td>{{ $row.locator }}</td>
+              </tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+        {{- with .resultsNote }}<p class="ac-muted-note">{{ . }}</p>{{ end }}
+      </section>
+      {{- end }}
+    {{- end }}
+
+    <section class="ac-paper-section" aria-labelledby="topics-heading">
+      <h2 id="topics-heading">Topics &amp; Keywords</h2>
+      <div class="ac-tag-row">
+        {{- range (.keywords | default .topics) }}
+        <span class="ac-tag">{{ . }}</span>
+        {{- end }}
+      </div>
+    </section>
+
+    {{- with $pm.bibtex }}
+    <section class="ac-paper-section" aria-labelledby="bibtex-heading">
+      <div class="ac-bibtex-head">
+        <h2 id="bibtex-heading">BibTeX</h2>
+        <div class="ac-bibtex-actions">
+          <a href="{{ $pm.bibPath }}" download class="ac-chip-link">Download .bib</a>
+          <button type="button" class="ac-chip-link ac-inline-copy" data-copy-text="{{ . }}" data-copied-label="Copied!" data-default-label="Copy">Copy</button>
+        </div>
+      </div>
+      <pre class="ac-bibtex-code"><code>{{ . }}</code></pre>
+    </section>
+    {{- end }}
+
+    <footer class="ac-paper-footer">
+      <a href="/publications/" class="ac-more-link">← Back to all publications</a>
+    </footer>
+  </article>
+  {{- end }}
+</div>
+{{ end -}}

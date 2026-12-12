@@ -1,0 +1,174 @@
+{{ define "td-style-layout" -}}
+{{- .Store.Set "tdStyleLayout/html" "landing" -}}
+{{- end }}
+{{ define "main" -}}
+{{- $lang := .Site.Language.Lang -}}
+{{- $isZh := eq $lang "zh" -}}
+{{- $profile := hugo.Data.profile -}}
+{{- $loc := index $profile $lang -}}
+{{- $pubData := hugo.Data.publications -}}
+
+<div class="ac-shell">
+  <!-- Scholar Profile Hero -->
+  <section class="ac-hero" id="about" aria-label="{{ if $isZh }}个人简介{{ else }}Biography{{ end }}">
+    <div class="ac-hero-main">
+      <p class="ac-kicker">{{ $loc.subtitle }}</p>
+      <h1 class="ac-hero-title">
+        {{ $loc.name }}
+        {{- if $isZh }}<span class="ac-hero-subname">Yuhang Zang</span>{{ else }}<span class="ac-hero-subname">臧宇航</span>{{ end -}}
+      </h1>
+
+      <div class="ac-bio">
+        {{- range $loc.bio }}
+        <p>{{ . | safeHTML }}</p>
+        {{- end }}
+      </div>
+
+      <div class="ac-focus-box">
+        <div class="ac-focus-label">{{ $loc.researchFocusLabel }}</div>
+        <p class="ac-focus-text">{{ $loc.researchFocus }}</p>
+        <div class="ac-tag-row">
+          {{- range $loc.researchTags }}
+          <span class="ac-tag">{{ . }}</span>
+          {{- end }}
+        </div>
+      </div>
+
+      <div class="ac-social-row" aria-label="{{ if $isZh }}联系方式与主页{{ else }}Contact and social links{{ end }}">
+        <a href="#email" class="ac-pill-link ac-email-link" data-user="{{ $profile.email.user }}" data-domain="{{ $profile.email.domain }}" aria-label="Email Yuhang Zang">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <span>{{ if $isZh }}邮箱{{ else }}Email{{ end }}</span>
+        </a>
+        <a href="https://github.com/{{ $pubData.author.identifiers.github }}" target="_blank" rel="me noopener noreferrer" class="ac-pill-link">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <span>GitHub</span>
+        </a>
+        <a href="https://huggingface.co/{{ $pubData.author.identifiers.huggingface }}" target="_blank" rel="me noopener noreferrer" class="ac-pill-link">
+          <span aria-hidden="true">🤗</span>
+          <span>Hugging Face</span>
+        </a>
+        <a href="https://twitter.com/{{ $pubData.author.identifiers.twitter }}" target="_blank" rel="me noopener noreferrer" class="ac-pill-link">
+          <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+          <span>X / Twitter</span>
+        </a>
+        <a href="https://www.linkedin.com/in/{{ $pubData.author.identifiers.linkedin }}/" target="_blank" rel="me noopener noreferrer" class="ac-pill-link">
+          <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          <span>LinkedIn</span>
+        </a>
+        {{- with $profile.xiaohongshu }}
+        <a href="{{ . }}" target="_blank" rel="me noopener noreferrer" class="ac-pill-link">
+          <img src="/imgs/xiaohongshu.svg" alt="" class="ac-pill-logo" width="15" height="15" aria-hidden="true">
+          <span>{{ if $isZh }}小红书{{ else }}RedNote{{ end }}</span>
+        </a>
+        {{- end }}
+        <div class="ac-wechat-wrap">
+          <button type="button" class="ac-pill-link ac-wechat-trigger" aria-expanded="false" aria-controls="ac-wechat-qr">
+            <i class="fa-brands fa-weixin" aria-hidden="true"></i>
+            <span>{{ if $isZh }}微信{{ else }}WeChat{{ end }}</span>
+          </button>
+          <div class="ac-qr-popover" id="ac-wechat-qr" role="dialog" aria-label="{{ if $isZh }}微信二维码{{ else }}WeChat QR code{{ end }}" hidden>
+            <picture>
+              <source srcset="/imgs/wechat-optimized.webp" type="image/webp">
+              <img src="/imgs/wechat-optimized.jpg" alt="WeChat QR code" class="ac-qr-img" loading="lazy" decoding="async">
+            </picture>
+            <div class="ac-qr-caption">{{ if $isZh }}扫码添加微信{{ else }}Scan to connect{{ end }}</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="ac-registry-links">
+        <span class="ac-registry-label">{{ if $isZh }}学术档案：{{ else }}Profiles:{{ end }}</span>
+        <a href="https://scholar.google.com/citations?user={{ $pubData.author.identifiers.googleScholar }}" target="_blank" rel="me noopener noreferrer">Google Scholar</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://orcid.org/{{ $pubData.author.identifiers.orcid }}" target="_blank" rel="me noopener noreferrer">ORCID</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://dblp.org/pid/{{ $pubData.author.identifiers.dblp }}" target="_blank" rel="me noopener noreferrer">DBLP</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://openalex.org/{{ $pubData.author.identifiers.openalex }}" target="_blank" rel="me noopener noreferrer">OpenAlex</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.semanticscholar.org/author/{{ $pubData.author.identifiers.semanticScholar }}" target="_blank" rel="me noopener noreferrer">Semantic Scholar</a>
+      </p>
+    </div>
+
+    <div class="ac-hero-aside">
+      <figure class="ac-portrait-frame">
+        <picture>
+          <source
+            srcset="/imgs/yuhang_zang-200w.webp 200w, /imgs/yuhang_zang-400w.webp 400w, /imgs/yuhang_zang-600w.webp 600w, /imgs/yuhang_zang-800w.webp 800w"
+            sizes="(max-width: 768px) 220px, 280px"
+            type="image/webp">
+          <img
+            src="/imgs/yuhang_zang.jpg"
+            alt="Yuhang Zang"
+            class="ac-portrait-img"
+            width="400"
+            height="515"
+            fetchpriority="high"
+            decoding="async">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <!-- News (Career, Service, Honors only) -->
+  <section class="ac-section" id="news" aria-labelledby="ac-news-heading">
+    <div class="ac-section-head">
+      <h2 id="ac-news-heading" class="ac-section-title">{{ if $isZh }}动态{{ else }}News{{ end }}</h2>
+    </div>
+    <ul class="ac-news-list">
+      {{- range $loc.news }}
+      <li class="ac-news-item{{ if .highlight }} ac-news-item--highlight{{ end }}">
+        <span class="ac-news-year">{{ .year }}</span>
+        <span class="ac-news-text">{{ .html | safeHTML }}</span>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <!-- Academic Services -->
+  <section class="ac-section" id="services" aria-labelledby="ac-services-heading">
+    <div class="ac-section-head">
+      <h2 id="ac-services-heading" class="ac-section-title">{{ if $isZh }}学术服务{{ else }}Academic Services{{ end }}</h2>
+    </div>
+
+    <div class="ac-services-grid">
+      <div class="ac-card ac-service-card">
+        <h3 class="ac-service-role">
+          <i class="fa-solid fa-gavel" aria-hidden="true"></i>
+          <span>{{ $loc.services.areaChairTitle }}</span>
+        </h3>
+        <dl class="ac-conf-list">
+          {{- range $profile.conferences }}
+          <div class="ac-conf-row">
+            <dt>{{ .name }}</dt>
+            <dd>
+              {{- range $i, $e := .entries -}}
+                {{- if gt $i 0 }}, {{ end -}}
+                <a href="{{ $e.url }}" target="_blank" rel="noopener noreferrer">{{ $e.label }}</a>
+                {{- with $e.noteUrl }} <small>(incl. <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $e.noteLabel }}</a>)</small>{{ end -}}
+              {{- end -}}
+            </dd>
+          </div>
+          {{- end }}
+        </dl>
+      </div>
+
+      <div class="ac-card ac-service-card ac-service-card--compact">
+        <h3 class="ac-service-role">
+          <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+          <span>{{ $loc.services.actionEditorTitle }}</span>
+        </h3>
+        <div class="ac-editor-list">
+          {{- range $profile.editors }}
+          <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-editor-badge">
+            <strong>{{ .name }}</strong>
+            <span>{{ .fullName }}</span>
+            <i class="fa-solid fa-arrow-up-right-from-square ac-ext-icon" aria-hidden="true"></i>
+          </a>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{{ end -}}

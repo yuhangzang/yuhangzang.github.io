@@ -1,0 +1,870 @@
+{
+  "email": {
+    "user": "zang0012",
+    "domain": "ntu.edu.sg"
+  },
+  "xiaohongshu": "https://www.xiaohongshu.com/user/profile/66f924fe000000001d032f33",
+  "openSource": {
+    "code": {
+      "en": {
+        "title": "Codebases & Toolkits",
+        "desc": "Open-source training frameworks, multimodal models, agent toolkits, and research codebases with live GitHub Stars."
+      },
+      "zh": {
+        "title": "开源代码与工具",
+        "desc": "主导或核心参与开源的多模态模型、强化微调框架、智能体工具链与研究代码库（实时同步 GitHub Stars）。"
+      },
+      "repos": [
+        {
+          "label": "InternLM",
+          "repo": "InternLM/InternLM",
+          "url": "https://github.com/InternLM/InternLM",
+          "en": "Official open-source repository for the InternLM foundation model series (InternLM2, InternLM2.5, InternLM3).",
+          "zh": "书生·浦语（InternLM）开源基础大模型系列官方仓库（InternLM2、InternLM2.5、InternLM3）。"
+        },
+        {
+          "label": "VLMEvalKit",
+          "repo": "open-compass/VLMEvalKit",
+          "url": "https://github.com/open-compass/VLMEvalKit",
+          "en": "Open-source evaluation toolkit for large vision-language models supporting broad multimodal benchmarks.",
+          "zh": "开源多模态大语言模型评测工具链，广泛支持各类视觉-语言基准评测。"
+        },
+        {
+          "label": "InternLM-XComposer",
+          "repo": "InternLM/InternLM-XComposer",
+          "url": "https://github.com/InternLM/InternLM-XComposer",
+          "en": "High-resolution multimodal LLMs and multimodal reward modeling (NeurIPS 2024 & ACL 2025).",
+          "zh": "高分辨率多模态大语言模型与多模态奖励模型开源套件（NeurIPS 2024 & ACL 2025）。"
+        },
+        {
+          "label": "Visual-RFT / Visual-RFT++",
+          "repo": "Liuziyu77/Visual-RFT",
+          "url": "https://github.com/Liuziyu77/Visual-RFT",
+          "en": "Verifiable-reward reinforcement fine-tuning for visual perception and multimodal agentic tool use (ICCV 2025 & IEEE TPAMI).",
+          "zh": "面向视觉感知与多模态智能体工具调用的可验证奖励强化微调框架（ICCV 2025 & IEEE TPAMI）。"
+        },
+        {
+          "label": "ShareGPT4Video",
+          "repo": "ShareGPT4Omni/ShareGPT4Video",
+          "url": "https://github.com/ShareGPT4Omni/ShareGPT4Video",
+          "en": "Dense video captioning dataset and framework for video understanding and generation (NeurIPS 2024).",
+          "zh": "面向视频理解与生成的高质量视频稠密描述数据集与框架（NeurIPS 2024）。"
+        },
+        {
+          "label": "Valen",
+          "repo": "Valen-Team/Valen",
+          "url": "https://github.com/Valen-Team/Valen",
+          "en": "Open multimodal decision models (0.8B–27B) for text, image, and video decision-making.",
+          "zh": "开源多模态决策模型系列（0.8B–27B），面向文本、图像与视频的结构化决策任务。"
+        },
+        {
+          "label": "Intern-S1",
+          "repo": "InternLM/Intern-S1",
+          "url": "https://github.com/InternLM/Intern-S1",
+          "en": "Scientific multimodal foundation model unifying general reasoning and scientific domain expertise.",
+          "zh": "科学多模态基础大模型 Intern-S1，融合通用推理与多学科科学能力。"
+        },
+        {
+          "label": "UnifiedReward",
+          "repo": "CodeGoat24/UnifiedReward",
+          "url": "https://github.com/CodeGoat24/UnifiedReward",
+          "en": "Unified multimodal reward model family (UnifiedReward, UnifiedReward-Think [NeurIPS 2025], 2.0, Edit & Flex) for understanding and generation.",
+          "zh": "统一多模态理解与生成奖励模型系列官方仓库（UnifiedReward、UnifiedReward-Think [NeurIPS 2025]、2.0、Edit 与 Flex）。"
+        },
+        {
+          "label": "WildClawBench",
+          "repo": "InternLM/WildClawBench",
+          "url": "https://github.com/InternLM/WildClawBench",
+          "en": "In-the-wild benchmark for evaluating AI agents in real production harnesses.",
+          "zh": "面向真实生产运行环境的 AI 智能体野外评测基准。"
+        },
+        {
+          "label": "Roller",
+          "repo": "Valen-Team/Roller",
+          "url": "https://github.com/Valen-Team/Roller",
+          "en": "Turn real coding agent runs (Claude Code, Codex, etc.) into structured training trajectories.",
+          "zh": "将真实编码智能体运行轨迹转化为高质量训练数据的采集与处理工具。"
+        },
+        {
+          "label": "ContextDET",
+          "repo": "yuhangzang/ContextDET",
+          "url": "https://github.com/yuhangzang/ContextDET",
+          "en": "Contextual object detection with multimodal large language models (IJCV 2025).",
+          "zh": "结合多模态大语言模型的上下文目标检测框架（IJCV 2025）。"
+        },
+        {
+          "label": "CapRL",
+          "repo": "InternLM/CapRL",
+          "url": "https://github.com/InternLM/CapRL",
+          "en": "Stimulating dense image captioning capabilities via reinforcement learning (ICLR 2026).",
+          "zh": "基于强化学习激发稠密图像描述能力（ICLR 2026）。"
+        },
+        {
+          "label": "OV-DETR",
+          "repo": "yuhangzang/OV-DETR",
+          "url": "https://github.com/yuhangzang/OV-DETR",
+          "en": "Open-vocabulary DETR with conditional matching (ECCV 2022).",
+          "zh": "基于条件匹配的开放词汇目标检测器（ECCV 2022）。"
+        },
+        {
+          "label": "MMStar",
+          "repo": "MMStar-Benchmark/MMStar",
+          "url": "https://github.com/MMStar-Benchmark/MMStar",
+          "en": "Vision-indispensable multimodal benchmark addressing visual leakage and data contamination (NeurIPS 2024).",
+          "zh": "聚焦视觉必要性与防数据泄漏的多模态大模型评测基准（NeurIPS 2024）。"
+        },
+        {
+          "label": "SIM-CoT",
+          "repo": "InternLM/SIM-CoT",
+          "url": "https://github.com/InternLM/SIM-CoT",
+          "en": "Supervised implicit chain-of-thought reasoning framework (ICLR 2026).",
+          "zh": "有监督隐式思维链推理框架（ICLR 2026）。"
+        },
+        {
+          "label": "ARM-Thinker",
+          "repo": "InternLM/ARM-Thinker",
+          "url": "https://github.com/InternLM/ARM-Thinker",
+          "en": "Reinforcing multimodal generative reward models with agentic tool use (CVPR 2026).",
+          "zh": "结合智能体工具调用强化多模态生成式奖励模型（CVPR 2026）。"
+        },
+        {
+          "label": "OVO-Bench",
+          "repo": "JoeLeelyf/OVO-Bench",
+          "url": "https://github.com/JoeLeelyf/OVO-Bench",
+          "en": "Online video understanding benchmark evaluating Video-LLMs on real-world streaming video (CVPR 2025).",
+          "zh": "面向真实在线流式视频理解能力的视频大模型评测基准（CVPR 2025）。"
+        },
+        {
+          "label": "MMLongBench-Doc",
+          "repo": "mayubo2333/MMLongBench-Doc",
+          "url": "https://github.com/mayubo2333/MMLongBench-Doc",
+          "en": "Benchmarking long-context document understanding for large vision-language models (NeurIPS 2024).",
+          "zh": "面向长文档理解能力的多模态大模型评测基准（NeurIPS 2024）。"
+        },
+        {
+          "label": "Spatial-SSRL",
+          "repo": "InternLM/Spatial-SSRL",
+          "url": "https://github.com/InternLM/Spatial-SSRL",
+          "en": "Enhancing spatial understanding via self-supervised reinforcement learning (CVPR 2026).",
+          "zh": "面向空间理解的自监督强化学习框架（CVPR 2026）。"
+        },
+        {
+          "label": "MM-IFEngine",
+          "repo": "SYuan03/MM-IFEngine",
+          "url": "https://github.com/SYuan03/MM-IFEngine",
+          "en": "Multimodal instruction following data engine and evaluation pipeline (ICCV 2025).",
+          "zh": "多模态复杂指令遵循数据合成引擎与评测管线（ICCV 2025）。"
+        },
+        {
+          "label": "MMDU",
+          "repo": "Liuziyu77/MMDU",
+          "url": "https://github.com/Liuziyu77/MMDU",
+          "en": "Multi-turn multi-image dialogue understanding benchmark and instruction tuning suite (NeurIPS 2024).",
+          "zh": "多轮多图对话理解基准与指令微调套件（NeurIPS 2024）。"
+        },
+        {
+          "label": "OVO-S-Bench",
+          "repo": "InternLM/OVO-S-Bench",
+          "url": "https://github.com/InternLM/OVO-S-Bench",
+          "en": "Hierarchical benchmark for streaming spatial intelligence (EMNLP 2026 Oral).",
+          "zh": "面向流式空间智能的分层评测基准（EMNLP 2026 Oral）。"
+        },
+        {
+          "label": "Visual-ERM",
+          "repo": "InternLM/Visual-ERM",
+          "url": "https://github.com/InternLM/Visual-ERM",
+          "en": "Fine-grained generative reward modeling for visual equivalence in vision-to-code RL (NeurIPS 2026).",
+          "zh": "面向视觉转代码强化学习的细粒度生成式视觉等价奖励模型（NeurIPS 2026）。"
+        },
+        {
+          "label": "UPT",
+          "repo": "yuhangzang/UPT",
+          "url": "https://github.com/yuhangzang/UPT",
+          "en": "Unified vision and language prompt learning.",
+          "zh": "统一视觉与语言提示学习框架。"
+        },
+        {
+          "label": "EndoCoT",
+          "repo": "InternLM/EndoCoT",
+          "url": "https://github.com/InternLM/EndoCoT",
+          "en": "Scaling endogenous chain-of-thought reasoning in diffusion models (ECCV 2026).",
+          "zh": "扩散模型内生思维链推理扩展框架（ECCV 2026）。"
+        },
+        {
+          "label": "STAR-Bench",
+          "repo": "InternLM/StarBench",
+          "url": "https://github.com/InternLM/StarBench",
+          "en": "Probing deep spatio-temporal reasoning as audio-visual 4D intelligence (ICLR 2026).",
+          "zh": "面向音视频 4D 深度时空推理的评测基准（ICLR 2026）。"
+        },
+        {
+          "label": "ARC-VL",
+          "repo": "InternLM/ARC-VL",
+          "url": "https://github.com/InternLM/ARC-VL",
+          "en": "Vision-language synergy in abstract reasoning (CVPR 2026).",
+          "zh": "视觉-语言协同抽象推理框架（CVPR 2026）。"
+        },
+        {
+          "label": "Sage-S2.1-Flash",
+          "repo": "InternLM/Sage-S2.1-Flash",
+          "url": "https://github.com/InternLM/Sage-S2.1-Flash",
+          "en": "Fast scientific multimodal foundation model.",
+          "zh": "高速科学多模态大模型开源项目。"
+        },
+        {
+          "label": "RNGBench",
+          "repo": "InternLM/RNGBench",
+          "url": "https://github.com/InternLM/RNGBench",
+          "en": "Evaluating multimodal LLMs beyond current observations (EMNLP 2026).",
+          "zh": "评测多模态大模型超越当前观测推理能力的基准套件（EMNLP 2026）。"
+        },
+        {
+          "label": "FASA",
+          "repo": "yuhangzang/FASA",
+          "url": "https://github.com/yuhangzang/FASA",
+          "en": "Feature augmentation and sampling adaptation for long-tailed instance segmentation (ICCV 2021).",
+          "zh": "面向长尾实例分割的特征增强与自适应采样方法（ICCV 2021）。"
+        },
+        {
+          "label": "Sage-Evolve",
+          "repo": "InternLM/Sage-Evolve",
+          "url": "https://github.com/InternLM/Sage-Evolve",
+          "en": "Post-training self-evolving framework with dual-loop optimization.",
+          "zh": "双循环后训练自我演化框架。"
+        },
+        {
+          "label": "Sage-SciPerception",
+          "repo": "InternLM/Sage-SciPerception",
+          "url": "https://github.com/InternLM/Sage-SciPerception",
+          "en": "Scientific perception for language models connecting crystals, spectra, and scientific modalities.",
+          "zh": "面向晶体、光谱等科学模态的语言模型科学感知框架。"
+        },
+        {
+          "label": "EMemBench",
+          "repo": "InternLM/EMemBench",
+          "url": "https://github.com/InternLM/EMemBench",
+          "en": "Interactive benchmark evaluating episodic memory in VLM agents (EMNLP 2026).",
+          "zh": "面向视觉语言智能体情景记忆能力的交互式评测基准（EMNLP 2026）。"
+        }
+      ]
+    },
+    "models": {
+      "en": {
+        "title": "Model Weights",
+        "desc": "Publicly released multimodal model checkpoints and reward models on Hugging Face with live all-time downloads and likes."
+      },
+      "zh": {
+        "title": "模型权重",
+        "desc": "在 Hugging Face 公开发布的多模态基础模型、科学模型、决策模型与奖励模型权重（实时同步累计下载量与点赞数）。"
+      },
+      "assets": [
+        {
+          "label": "InternLM-XComposer2.5-7B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/internlm-xcomposer2d5-7b",
+          "url": "https://huggingface.co/internlm/internlm-xcomposer2d5-7b",
+          "en": "Flagship 7B multimodal LLM supporting ultra-high-resolution images, multi-image, and video understanding.",
+          "zh": "旗舰级 7B 多模态大模型，支持超高分辨率单图、多图与长视频理解。"
+        },
+        {
+          "label": "Intern-S1-Pro",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/Intern-S1-Pro",
+          "url": "https://huggingface.co/internlm/Intern-S1-Pro",
+          "en": "Flagship scientific multimodal foundation model in the Intern-S1 series.",
+          "zh": "Intern-S1 系列旗舰级科学多模态基础模型权重。"
+        },
+        {
+          "label": "InternLM2-Chat-7B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/internlm2-chat-7b",
+          "url": "https://huggingface.co/internlm/internlm2-chat-7b",
+          "en": "Open-weight 7B conversational LLM from the InternLM2 foundation model family.",
+          "zh": "InternLM2 系列 7B 开源对话大语言模型权重。"
+        },
+        {
+          "label": "InternLM2.5-7B-Chat",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/internlm2_5-7b-chat",
+          "url": "https://huggingface.co/internlm/internlm2_5-7b-chat",
+          "en": "Upgraded 7B chat LLM with enhanced reasoning and long-context capabilities in InternLM2.5.",
+          "zh": "InternLM2.5 系列 7B 开源对话模型，强化复杂推理与长上下文能力。"
+        },
+        {
+          "label": "Intern-S1",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/Intern-S1",
+          "url": "https://huggingface.co/internlm/Intern-S1",
+          "en": "Scientific multimodal foundation model bridging general and scientific intelligence.",
+          "zh": "通用与科学能力融合的科学多模态基础大模型 Intern-S1。"
+        },
+        {
+          "label": "Intern-S1-mini",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/Intern-S1-mini",
+          "url": "https://huggingface.co/internlm/Intern-S1-mini",
+          "en": "Compact scientific multimodal model from the Intern-S1 family.",
+          "zh": "Intern-S1 系列轻量级科学多模态基础模型权重。"
+        },
+        {
+          "label": "UnifiedReward-7B-v1.5",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "CodeGoat24/UnifiedReward-7b-v1.5",
+          "url": "https://huggingface.co/CodeGoat24/UnifiedReward-7b-v1.5",
+          "en": "Unified multimodal reward model (v1.5) for pairwise ranking and pointwise scoring across image & video understanding and generation.",
+          "zh": "统一多模态奖励模型（v1.5），支持图像与视频理解及生成任务的成对排序与单点打分。"
+        },
+        {
+          "label": "UnifiedReward-Qwen-7B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "CodeGoat24/UnifiedReward-qwen-7b",
+          "url": "https://huggingface.co/CodeGoat24/UnifiedReward-qwen-7b",
+          "en": "Qwen2.5-VL-based unified multimodal reward model for visual understanding and generation alignment.",
+          "zh": "基于 Qwen2.5-VL 的统一多模态奖励模型，覆盖视觉理解与生成对齐评估。"
+        },
+        {
+          "label": "Intern-S2-Preview",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/Intern-S2-Preview",
+          "url": "https://huggingface.co/internlm/Intern-S2-Preview",
+          "en": "Preview release of the Intern-S2 next-generation scientific multimodal model.",
+          "zh": "新一代科学多模态基础模型 Intern-S2 预览版权重。"
+        },
+        {
+          "label": "CapRL-Qwen3VL-4B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/CapRL-Qwen3VL-4B",
+          "url": "https://huggingface.co/internlm/CapRL-Qwen3VL-4B",
+          "en": "RL-trained 4B dense image captioning model built on Qwen3-VL.",
+          "zh": "基于 Qwen3-VL 与强化学习训练的 4B 稠密图像描述模型。"
+        },
+        {
+          "label": "UnifiedReward-2.0-Qwen-7B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "CodeGoat24/UnifiedReward-2.0-qwen-7b",
+          "url": "https://huggingface.co/CodeGoat24/UnifiedReward-2.0-qwen-7b",
+          "en": "UnifiedReward 2.0 reward model expanding fine-grained image and video generation quality evaluation.",
+          "zh": "UnifiedReward 2.0 奖励模型，扩展图像与视频生成质量的细粒度评估能力。"
+        },
+        {
+          "label": "UnifiedReward-2.0-Qwen3VL-8B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "CodeGoat24/UnifiedReward-2.0-qwen3vl-8b",
+          "url": "https://huggingface.co/CodeGoat24/UnifiedReward-2.0-qwen3vl-8b",
+          "en": "Qwen3-VL 8B checkpoint in the UnifiedReward 2.0 multimodal reward model family.",
+          "zh": "UnifiedReward 2.0 系列基于 Qwen3-VL 的 8B 多模态奖励模型权重。"
+        },
+        {
+          "label": "IXC-2.5-7B-Reward",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/internlm-xcomposer2d5-7b-reward",
+          "url": "https://huggingface.co/internlm/internlm-xcomposer2d5-7b-reward",
+          "en": "Open-weight multimodal reward model for vision-language alignment and Best-of-N selection.",
+          "zh": "开源多模态奖励模型，支持视觉-语言对齐与推理期 Best-of-N 筛选。"
+        },
+        {
+          "label": "CapRL-3B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/CapRL-3B",
+          "url": "https://huggingface.co/internlm/CapRL-3B",
+          "en": "Compact 3B dense captioning model trained with CapRL reinforcement learning.",
+          "zh": "轻量级 3B CapRL 强化学习稠密图像描述模型权重。"
+        },
+        {
+          "label": "UnifiedReward-Think-Qwen-7B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "CodeGoat24/UnifiedReward-Think-qwen-7b",
+          "url": "https://huggingface.co/CodeGoat24/UnifiedReward-Think-qwen-7b",
+          "en": "Unified multimodal chain-of-thought reward model trained with GRPO (NeurIPS 2025).",
+          "zh": "基于 GRPO 训练的统一多模态思维链奖励模型权重（NeurIPS 2025）。"
+        },
+        {
+          "label": "Spatial-SSRL-7B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/Spatial-SSRL-7B",
+          "url": "https://huggingface.co/internlm/Spatial-SSRL-7B",
+          "en": "7B multimodal model enhanced for 3D and spatial reasoning via self-supervised RL.",
+          "zh": "经自监督强化学习增强空间推理能力的 7B 多模态模型。"
+        },
+        {
+          "label": "UnifiedReward-Edit-Qwen3.5-27B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "CodeGoat24/UnifiedReward-Edit-qwen35-27b",
+          "url": "https://huggingface.co/CodeGoat24/UnifiedReward-Edit-qwen35-27b",
+          "en": "Unified image generation and editing reward model built on Qwen3.5-27B.",
+          "zh": "基于 Qwen3.5-27B 的统一图像生成与图像编辑奖励模型权重。"
+        },
+        {
+          "label": "Sage-S2.1-Flash",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/Sage-S2.1-Flash",
+          "url": "https://huggingface.co/internlm/Sage-S2.1-Flash",
+          "en": "Fast scientific multimodal foundation model checkpoint.",
+          "zh": "高速科学多模态基础模型权重。"
+        },
+        {
+          "label": "Sage-SciPerception",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/Sage-SciPerception",
+          "url": "https://huggingface.co/internlm/Sage-SciPerception",
+          "en": "Scientific multimodal perception model spanning crystals, spectra, and scientific figures.",
+          "zh": "面向晶体、光谱与科学图表的科学多模态感知模型。"
+        },
+        {
+          "label": "Valen-Decision-1.5-9B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "Valen-Team/Valen-Decision-1.5-9B-GGUF",
+          "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-9B-GGUF",
+          "en": "9B quantized checkpoint from the Valen-Decision 1.5 multimodal decision model family.",
+          "zh": "Valen-Decision 1.5 多模态决策模型系列 9B 量化权重。"
+        },
+        {
+          "label": "UnifiedReward-Flex-Qwen3VL-8B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "CodeGoat24/UnifiedReward-Flex-qwen3vl-8b",
+          "url": "https://huggingface.co/CodeGoat24/UnifiedReward-Flex-qwen3vl-8b",
+          "en": "Unified personalized reward model coupling reward modeling with context-adaptive reasoning for vision generation.",
+          "zh": "面向视觉生成的统一个性化奖励模型，融合奖励建模与上下文自适应推理。"
+        },
+        {
+          "label": "Visual-ERM",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "internlm/Visual-ERM",
+          "url": "https://huggingface.co/internlm/Visual-ERM",
+          "en": "8B multimodal generative reward model evaluating rendered vision-to-code fidelity.",
+          "zh": "8B 多模态生成式奖励模型，用于在渲染视觉空间评估视觉转代码保真度。"
+        },
+        {
+          "label": "Valen-Decision-1.5-4B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "Valen-Team/Valen-Decision-1.5-4B",
+          "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-4B",
+          "en": "4B multimodal decision model checkpoint from Valen-Decision 1.5.",
+          "zh": "Valen-Decision 1.5 系列 4B 多模态决策模型权重。"
+        },
+        {
+          "label": "SetCon-8B",
+          "kind": "Model",
+          "hfType": "model",
+          "hfId": "rookiexiong/SetCon-8B",
+          "url": "https://huggingface.co/rookiexiong/SetCon-8B",
+          "en": "Open-ended referring segmentation model trained with set-level consistency (NeurIPS 2026).",
+          "zh": "基于集合级一致性的开放式指代分割 8B 模型权重（NeurIPS 2026）。"
+        }
+      ]
+    },
+    "datasets": {
+      "en": {
+        "title": "Datasets",
+        "desc": "Training corpora and agent trajectory datasets released on Hugging Face with live all-time downloads and likes."
+      },
+      "zh": {
+        "title": "数据集",
+        "desc": "在 Hugging Face 公开发布的多模态后训练语料与智能体运行轨迹数据集（实时同步累计下载量与点赞数）。"
+      },
+      "assets": [
+        {
+          "label": "ShareGPT4Video",
+          "kind": "Dataset",
+          "hfType": "dataset",
+          "hfId": "ShareGPT4Video/ShareGPT4Video",
+          "url": "https://huggingface.co/datasets/ShareGPT4Video/ShareGPT4Video",
+          "en": "High-quality dense video captioning dataset for video understanding and generation (NeurIPS 2024).",
+          "zh": "高质量视频稠密描述数据集，用于视频理解与生成模型训练（NeurIPS 2024）。"
+        },
+        {
+          "label": "WildClawBench-Trajectories",
+          "kind": "Dataset",
+          "hfType": "dataset",
+          "hfId": "internlm/WildClawBench-Trajectories",
+          "url": "https://huggingface.co/datasets/internlm/WildClawBench-Trajectories",
+          "en": "Execution trajectories collected on WildClawBench for agent analysis and post-training.",
+          "zh": "WildClawBench 真实智能体执行轨迹数据集，支持行为分析与后训练。"
+        },
+        {
+          "label": "Spatial-SSRL-81k",
+          "kind": "Dataset",
+          "hfType": "dataset",
+          "hfId": "internlm/Spatial-SSRL-81k",
+          "url": "https://huggingface.co/datasets/internlm/Spatial-SSRL-81k",
+          "en": "81K self-supervised spatial reinforcement learning dataset for multimodal models.",
+          "zh": "81K 规模的多模态空间理解自监督强化学习数据集。"
+        },
+        {
+          "label": "CapRL-QA-75K",
+          "kind": "Dataset",
+          "hfType": "dataset",
+          "hfId": "internlm/CapRL-QA-75K",
+          "url": "https://huggingface.co/datasets/internlm/CapRL-QA-75K",
+          "en": "75K QA dataset designed for reinforcement learning of dense visual captioning.",
+          "zh": "面向稠密视觉描述强化学习的 75K 问答训练数据集。"
+        },
+        {
+          "label": "UnifiedReward-2.0-T2X-Score",
+          "kind": "Dataset",
+          "hfType": "dataset",
+          "hfId": "CodeGoat24/UnifiedReward-2.0-T2X-score-data",
+          "url": "https://huggingface.co/datasets/CodeGoat24/UnifiedReward-2.0-T2X-score-data",
+          "en": "Text-to-image and text-to-video scoring dataset for training UnifiedReward 2.0.",
+          "zh": "面向 UnifiedReward 2.0 的文生图与文生视频打分训练数据集。"
+        },
+        {
+          "label": "CapRL-2M",
+          "kind": "Dataset",
+          "hfType": "dataset",
+          "hfId": "internlm/CapRL-2M",
+          "url": "https://huggingface.co/datasets/internlm/CapRL-2M",
+          "en": "2M high-density image caption dataset generated with CapRL models.",
+          "zh": "由 CapRL 模型构建的 200 万规模高密度图像描述数据集。"
+        },
+        {
+          "label": "EndoCoT-Data",
+          "kind": "Dataset",
+          "hfType": "dataset",
+          "hfId": "internlm/EndoCoT-Data",
+          "url": "https://huggingface.co/datasets/internlm/EndoCoT-Data",
+          "en": "Training dataset for scaling endogenous chain-of-thought in diffusion models.",
+          "zh": "面向扩散模型内生思维链推理扩展的训练数据集。"
+        },
+        {
+          "label": "MMIF-23k",
+          "kind": "Dataset",
+          "hfType": "dataset",
+          "hfId": "ChrisDing1105/MMIF-23k",
+          "url": "https://huggingface.co/datasets/ChrisDing1105/MMIF-23k",
+          "en": "23K multimodal instruction-following training dataset constructed via MM-IFEngine (ICCV 2025).",
+          "zh": "通过 MM-IFEngine 构建的 23K 多模态复杂指令遵循训练数据集（ICCV 2025）。"
+        },
+        {
+          "label": "UnifiedReward-Flex-SFT-90K",
+          "kind": "Dataset",
+          "hfType": "dataset",
+          "hfId": "CodeGoat24/UnifiedReward-Flex-SFT-90K",
+          "url": "https://huggingface.co/datasets/CodeGoat24/UnifiedReward-Flex-SFT-90K",
+          "en": "90K SFT dataset for training UnifiedReward-Flex personalized vision generation reward models.",
+          "zh": "面向 UnifiedReward-Flex 个性化视觉生成奖励模型的 90K 监督微调数据集。"
+        },
+        {
+          "label": "Roller-WildClawBench-Trajectories",
+          "kind": "Dataset",
+          "hfType": "dataset",
+          "hfId": "Valen-Team/Roller-WildClawBench-Trajectories",
+          "url": "https://huggingface.co/datasets/Valen-Team/Roller-WildClawBench-Trajectories",
+          "en": "Agent rollout trajectories collected with Roller across WildClawBench tasks.",
+          "zh": "使用 Roller 在 WildClawBench 任务上采集的智能体运行轨迹数据。"
+        },
+        {
+          "label": "ImageGen-CoT-Reward-5K",
+          "kind": "Dataset",
+          "hfType": "dataset",
+          "hfId": "CodeGoat24/ImageGen-CoT-Reward-5K",
+          "url": "https://huggingface.co/datasets/CodeGoat24/ImageGen-CoT-Reward-5K",
+          "en": "Chain-of-thought reward modeling dataset for UnifiedReward-Think (NeurIPS 2025).",
+          "zh": "面向 UnifiedReward-Think 的思维链奖励建模数据集（NeurIPS 2025）。"
+        },
+        {
+          "label": "SetCon-Training",
+          "kind": "Dataset",
+          "hfType": "dataset",
+          "hfId": "rookiexiong/setcon_training_datasets",
+          "url": "https://huggingface.co/datasets/rookiexiong/setcon_training_datasets",
+          "en": "Training dataset suite for open-ended referring segmentation (NeurIPS 2026).",
+          "zh": "面向开放式指代分割模型 SetCon 的训练数据集（NeurIPS 2026）。"
+        }
+      ]
+    },
+    "benchmarks": {
+      "en": {
+        "title": "Benchmarks",
+        "desc": "Evaluation benchmarks hosted on Hugging Face for multimodal understanding, long-context documents, online video, agents, and reward modeling."
+      },
+      "zh": {
+        "title": "评测基准",
+        "desc": "在 Hugging Face 公开发布的多模态通用理解、长文档、在线视频、智能体与奖励评判评测基准（实时同步累计下载量与点赞数）。"
+      },
+      "assets": [
+        {
+          "label": "MMStar",
+          "kind": "Benchmark",
+          "hfType": "dataset",
+          "hfId": "Lin-Chen/MMStar",
+          "url": "https://huggingface.co/datasets/Lin-Chen/MMStar",
+          "en": "1,500 vision-indispensable multimodal evaluation samples guarding against visual leakage (NeurIPS 2024).",
+          "zh": "1,500 条严格筛选的视觉必要性多模态评测基准，有效规避视觉泄漏与数据污染（NeurIPS 2024）。"
+        },
+        {
+          "label": "WildClawBench",
+          "kind": "Benchmark",
+          "hfType": "dataset",
+          "hfId": "internlm/WildClawBench",
+          "url": "https://huggingface.co/datasets/internlm/WildClawBench",
+          "en": "In-the-wild agent benchmark dataset evaluating real-world production harness tasks.",
+          "zh": "真实生产运行环境下的 AI 智能体评测基准数据集。"
+        },
+        {
+          "label": "OVO-Bench",
+          "kind": "Benchmark",
+          "hfType": "dataset",
+          "hfId": "JoeLeelyf/OVO-Bench",
+          "url": "https://huggingface.co/datasets/JoeLeelyf/OVO-Bench",
+          "en": "Online video understanding benchmark evaluating real-time streaming Video-LLMs (CVPR 2025).",
+          "zh": "面向实时在线流式视频理解能力的视频大模型评测基准（CVPR 2025）。"
+        },
+        {
+          "label": "MMLongBench-Doc",
+          "kind": "Benchmark",
+          "hfType": "dataset",
+          "hfId": "yubo2333/MMLongBench-Doc",
+          "url": "https://huggingface.co/datasets/yubo2333/MMLongBench-Doc",
+          "en": "Long-context multimodal document understanding benchmark across multi-page PDFs (NeurIPS 2024).",
+          "zh": "面向多页长文档理解能力的多模态大模型评测基准（NeurIPS 2024）。"
+        },
+        {
+          "label": "MMDU",
+          "kind": "Benchmark",
+          "hfType": "dataset",
+          "hfId": "laolao77/MMDU",
+          "url": "https://huggingface.co/datasets/laolao77/MMDU",
+          "en": "Multi-turn, multi-image dialogue understanding benchmark for multimodal LLMs (NeurIPS 2024).",
+          "zh": "面向多模态大模型的多轮多图对话理解评测基准（NeurIPS 2024）。"
+        },
+        {
+          "label": "VC-RewardBench",
+          "kind": "Benchmark",
+          "hfType": "dataset",
+          "hfId": "internlm/VC-RewardBench",
+          "url": "https://huggingface.co/datasets/internlm/VC-RewardBench",
+          "en": "1,335 expert-consolidated instances for fine-grained structured visual discrepancy judging (NeurIPS 2026).",
+          "zh": "包含 1,335 条专家核验样本的结构化视觉差异细粒度评判基准（NeurIPS 2026）。"
+        },
+        {
+          "label": "STAR-Bench",
+          "kind": "Benchmark",
+          "hfType": "dataset",
+          "hfId": "internlm/STAR-Bench",
+          "url": "https://huggingface.co/datasets/internlm/STAR-Bench",
+          "en": "Benchmark probing deep spatio-temporal reasoning across audio-visual 4D scenes (ICLR 2026).",
+          "zh": "面向音视频 4D 场景深度时空推理能力的评测数据集（ICLR 2026）。"
+        },
+        {
+          "label": "RNGBench-Game-Trajectories",
+          "kind": "Benchmark",
+          "hfType": "dataset",
+          "hfId": "internlm/RNGBench-Game-Trajectories",
+          "url": "https://huggingface.co/datasets/internlm/RNGBench-Game-Trajectories",
+          "en": "Interactive game trajectories evaluating multimodal LLMs beyond current observations (EMNLP 2026).",
+          "zh": "面向多模态大模型超越当前观测推理能力的交互游戏评测轨迹（EMNLP 2026）。"
+        }
+      ]
+    }
+  },
+  "en": {
+    "name": "Yuhang Zang",
+    "subtitle": "Researcher · Shanghai AI Laboratory",
+    "bio": [
+      "Hi, I am Yuhang Zang (臧宇航), a researcher at <a href=\"https://www.shlab.org.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">Shanghai AI Laboratory</a>. I obtained my PhD at <a href=\"https://www.ntu.edu.sg/\" target=\"_blank\" rel=\"noopener noreferrer\">Nanyang Technological University</a> in 2023, supervised by Prof. <a href=\"https://www.mmlab-ntu.com/person/ccloy/index.html\" target=\"_blank\" rel=\"noopener noreferrer\">Chen Change Loy</a>. I received my Bachelor's degree from <a href=\"https://en.uestc.edu.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">UESTC</a> in 2019.",
+      "I regularly serve as an Area Chair for NeurIPS, ICLR, CVPR, AAAI, and COLM, and as an Action Editor for Transactions on Machine Learning Research (TMLR)."
+    ],
+    "researchFocusLabel": "Research Focus",
+    "researchFocus": "Post-training for multimodal LLMs (reinforcement fine-tuning, reward models), multimodal agents, and vision-language pre-training.",
+    "researchTags": [
+      "Multimodal Post-Training",
+      "Multimodal Agents",
+      "Reinforcement Fine-Tuning",
+      "Reward Models",
+      "Vision-Language Pre-Training"
+    ],
+    "news": [
+      {
+        "year": "2026",
+        "highlight": true,
+        "html": "Selected as <a href=\"https://x.com/CVPR/status/2056435433278443796/photo/2\" target=\"_blank\" rel=\"noopener noreferrer\">CVPR 2026 Outstanding Area Chair</a>."
+      },
+      {
+        "year": "2026",
+        "html": "Serving as an Area Chair for CVPR 2027, ICLR 2027, AAAI 2027, and WACV 2027."
+      },
+      {
+        "year": "2026",
+        "html": "Serving as an Area Chair for COLM 2026 and the EMNLP 2026 Industry Track."
+      },
+      {
+        "year": "2025",
+        "html": "Served as an Area Chair for CVPR 2026, ICLR 2026, NeurIPS 2025, and COLM 2025."
+      },
+      {
+        "year": "2024",
+        "html": "Joined <a href=\"https://www.shlab.org.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">Shanghai AI Laboratory</a>."
+      },
+      {
+        "year": "2023",
+        "html": "Joined <img src=\"/imgs/apple.svg\" alt=\"Apple\" class=\"ac-inline-icon\" loading=\"lazy\"> <a href=\"https://www.apple.com\" target=\"_blank\" rel=\"noopener noreferrer\">Apple</a> <a href=\"https://machinelearning.apple.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ac-muted-link\">(AI/ML)</a> as a research intern."
+      }
+    ],
+    "services": {
+      "areaChairTitle": "Area Chair / Senior Program Committee",
+      "actionEditorTitle": "Action Editor"
+    }
+  },
+  "zh": {
+    "name": "臧宇航",
+    "subtitle": "青年研究员 · 上海人工智能实验室",
+    "bio": [
+      "你好，我是臧宇航（Yuhang Zang），现任<a href=\"https://www.shlab.org.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">上海人工智能实验室</a>青年研究员。2023 年于<a href=\"https://www.ntu.edu.sg/\" target=\"_blank\" rel=\"noopener noreferrer\">新加坡南洋理工大学（NTU）</a>获得博士学位，师从 <a href=\"https://www.mmlab-ntu.com/person/ccloy/index.html\" target=\"_blank\" rel=\"noopener noreferrer\">Chen Change Loy</a> 教授；2019 年本科毕业于<a href=\"https://en.uestc.edu.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">电子科技大学（UESTC）</a>。",
+      "长期担任 NeurIPS、ICLR、CVPR、AAAI、COLM 等国际顶级会议领域主席（Area Chair），并担任 Transactions on Machine Learning Research（TMLR）执行编辑（Action Editor）。"
+    ],
+    "researchFocusLabel": "研究方向",
+    "researchFocus": "多模态大语言模型后训练（强化微调、奖励模型）、多模态智能体（Multimodal Agents）以及视觉-语言预训练。",
+    "researchTags": [
+      "多模态后训练",
+      "多模态智能体",
+      "强化微调 (RFT)",
+      "奖励模型",
+      "视觉-语言预训练"
+    ],
+    "news": [
+      {
+        "year": "2026",
+        "highlight": true,
+        "html": "获选 <a href=\"https://x.com/CVPR/status/2056435433278443796/photo/2\" target=\"_blank\" rel=\"noopener noreferrer\">CVPR 2026 杰出领域主席（Outstanding Area Chair）</a>。"
+      },
+      {
+        "year": "2026",
+        "html": "担任 CVPR 2027、ICLR 2027、AAAI 2027 与 WACV 2027 领域主席（Area Chair）。"
+      },
+      {
+        "year": "2026",
+        "html": "担任 COLM 2026 及 EMNLP 2026 Industry Track 领域主席。"
+      },
+      {
+        "year": "2025",
+        "html": "担任 CVPR 2026、ICLR 2026、NeurIPS 2025 与 COLM 2025 领域主席。"
+      },
+      {
+        "year": "2024",
+        "html": "加入<a href=\"https://www.shlab.org.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">上海人工智能实验室</a>。"
+      },
+      {
+        "year": "2023",
+        "html": "加入 <img src=\"/imgs/apple.svg\" alt=\"Apple\" class=\"ac-inline-icon\" loading=\"lazy\"> <a href=\"https://www.apple.com\" target=\"_blank\" rel=\"noopener noreferrer\">Apple</a> <a href=\"https://machinelearning.apple.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"ac-muted-link\">(AI/ML)</a> 担任研究实习生。"
+      }
+    ],
+    "services": {
+      "areaChairTitle": "领域主席 / 高级程序委员（Area Chair / SPC）",
+      "actionEditorTitle": "执行编辑（Action Editor）"
+    }
+  },
+  "conferences": [
+    {
+      "name": "CVPR",
+      "entries": [
+        {
+          "label": "2027",
+          "url": "https://cvpr.thecvf.com/Conferences/2027"
+        },
+        {
+          "label": "2026",
+          "url": "https://cvpr.thecvf.com/Conferences/2026"
+        }
+      ]
+    },
+    {
+      "name": "ICLR",
+      "entries": [
+        {
+          "label": "2027",
+          "url": "https://iclr.cc/Conferences/2027"
+        },
+        {
+          "label": "2026",
+          "url": "https://iclr.cc/Conferences/2026"
+        }
+      ]
+    },
+    {
+      "name": "NeurIPS",
+      "entries": [
+        {
+          "label": "2025",
+          "url": "https://neurips.cc/Conferences/2025"
+        }
+      ]
+    },
+    {
+      "name": "COLM",
+      "entries": [
+        {
+          "label": "2026",
+          "url": "https://colmweb.org/"
+        },
+        {
+          "label": "2025",
+          "url": "https://colmweb.org/2025"
+        }
+      ]
+    },
+    {
+      "name": "AAAI",
+      "entries": [
+        {
+          "label": "2027",
+          "url": "https://aaai.org/conference/aaai/aaai-27/",
+          "noteLabel": "AIA",
+          "noteUrl": "https://aaai.org/conference/aaai/aaai-27/aia-call/"
+        },
+        {
+          "label": "2026 (AIA)",
+          "url": "https://aaai.org/conference/aaai/aaai-26/aia-call/"
+        }
+      ]
+    },
+    {
+      "name": "WACV",
+      "entries": [
+        {
+          "label": "2027",
+          "url": "https://wacv.thecvf.com/Conferences/2027"
+        }
+      ]
+    },
+    {
+      "name": "EMNLP",
+      "entries": [
+        {
+          "label": "2026 (Industry)",
+          "url": "https://2026.emnlp.org/calls/industry_track/"
+        }
+      ]
+    }
+  ],
+  "editors": [
+    {
+      "name": "TMLR",
+      "fullName": "Transactions on Machine Learning Research",
+      "url": "https://jmlr.org/tmlr/"
+    }
+  ]
+}

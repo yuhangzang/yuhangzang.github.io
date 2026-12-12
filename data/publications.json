@@ -10,7 +10,7 @@
     "missingValuesPolicy": "Omit unavailable fields; do not infer abstracts, DOI, publication dates, results or citation statistics.",
     "primaryImportSource": "research.html visible paper cards",
     "reconciliation": "Homepage links and legacy author metadata aligned to the Publications body with user approval.",
-    "contentVerifiedOn": "2026-09-12",
+    "contentVerifiedOn": "2026-12-12",
     "citationPolicy": "Prefer verified proceedings or journal records. Citation titles and author lists follow the published version when they differ from the expanded preprint. Conference display years identify the event; BibTeX years follow the publisher. Retain preprint citations when no formal record was verified.",
     "evidencePolicy": "Selected results are checked against the linked full-text revision, with explicit experimental conditions and table, section or PDF-page locators."
   },
@@ -23,7 +23,7 @@
       "Zang Yuhang"
     ],
     "jobTitle": "Researcher",
-    "description": "Young researcher at Shanghai AI Laboratory focusing on post-training for multimodal LLMs and vision-language pre-training. Area Chair for NeurIPS, ICLR, CVPR, AAAI, and COLM.",
+    "description": "Researcher at Shanghai AI Laboratory focusing on post-training for multimodal LLMs, multimodal agents, and vision-language pre-training. Area Chair for NeurIPS, ICLR, CVPR, AAAI, and COLM.",
     "image": "https://yuhangzang.github.io/imgs/yuhang_zang.jpg",
     "affiliation": {
       "name": "Shanghai AI Laboratory",
@@ -53,6 +53,7 @@
     },
     "knowsAbout": [
       "Multimodal Large Language Models",
+      "Multimodal Agents",
       "Vision-Language Models",
       "Reinforcement Learning from Human Feedback",
       "Machine Learning",
@@ -61,6 +62,402 @@
     ]
   },
   "papers": [
+    {
+      "id": "arxiv:2606.01636",
+      "title": "Pave-GRPO: Beyond Instantaneous Guidance through Principled Average Velocity Decomposition",
+      "authors": [
+        {
+          "name": "Pengyang Ling",
+          "equalContribution": true
+        },
+        {
+          "name": "Jiazi Bu",
+          "equalContribution": true
+        },
+        {
+          "name": "Yujie Zhou",
+          "equalContribution": true
+        },
+        {
+          "name": "Yibin Wang"
+        },
+        {
+          "name": "Zhenyu Hu"
+        },
+        {
+          "name": "Zihan Zhang"
+        },
+        {
+          "name": "Yi Jin"
+        },
+        {
+          "name": "Huaian Chen",
+          "corresponding": true
+        },
+        {
+          "name": "Yuhang Zang",
+          "corresponding": true
+        }
+      ],
+      "publication": {
+        "year": 2027,
+        "venueGroup": "AAAI",
+        "citationText": "AAAI Conference on Artificial Intelligence (AAAI), 2027"
+      },
+      "dates": {
+        "arxivFirstPosted": "2026-06-01",
+        "arxivLastUpdated": "2026-08-10"
+      },
+      "topics": [
+        "Reinforcement Learning from Human Feedback",
+        "AIGC"
+      ],
+      "identifiers": {
+        "arxiv": "2606.01636",
+        "googleScholar": "hW23VKIAAAAJ:t7zJ5fGR-2UC"
+      },
+      "links": [
+        {
+          "type": "arxiv",
+          "url": "https://arxiv.org/abs/2606.01636"
+        },
+        {
+          "type": "scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&citation_for_view=hW23VKIAAAAJ:t7zJ5fGR-2UC"
+        }
+      ],
+      "display": {
+        "new": true,
+        "badges": [],
+        "infoWrapper": true
+      },
+      "source": {
+        "file": "data/publications.json",
+        "order": 0
+      },
+      "shortName": "Pave-GRPO",
+      "keywords": [
+        "Pave-GRPO",
+        "GRPO",
+        "Flow matching",
+        "Preference alignment",
+        "Text-to-image generation",
+        "Average velocity decomposition"
+      ],
+      "citation": {
+        "type": "inproceedings",
+        "key": "arxiv260601636",
+        "year": 2027,
+        "booktitle": "Proceedings of the AAAI Conference on Artificial Intelligence",
+        "source": {
+          "label": "arXiv record",
+          "url": "https://arxiv.org/abs/2606.01636"
+        },
+        "status": "accepted",
+        "verifiedOn": "2026-12-12",
+        "verificationNote": "Accepted to AAAI 2027 as confirmed by the author on 2026-12-12; proceedings record not yet published."
+      },
+      "content": {
+        "verifiedOn": "2026-12-12",
+        "sources": {
+          "abstract": {
+            "label": "arXiv abstract",
+            "url": "https://arxiv.org/abs/2606.01636"
+          },
+          "paper": {
+            "label": "Paper · arXiv",
+            "url": "https://arxiv.org/pdf/2606.01636",
+            "encodingFormat": "application/pdf"
+          },
+          "fullText": {
+            "label": "Full paper · arXiv",
+            "url": "https://arxiv.org/html/2606.01636"
+          }
+        },
+        "abstract": {
+          "text": "Group Relative Policy Optimization (GRPO) has emerged as an effective paradigm for aligning flow-based generative models with human preferences. However, the high cost of group rollouts forces existing methods to use very few denoising steps, resulting in sparse temporal supervision and leaving most intermediate stages without direct reward guidance. To address this, we propose Pave-GRPO, which reformulates the GRPO objective through principled average velocity decomposition. Rather than generating expensive high-step rollouts, we maintain efficient few-step group sampling but decompose each coarse transition into an equivalent ensemble of finer sub-trajectories spanning multiple intermediate timesteps, propagating reward feedback to a denser set of temporal stages for more comprehensive preference alignment. Crucially, this incurs no additional stochastic rollout generation or reward evaluation: the decomposed sub-trajectories are constructed analytically around the observed transitions, requiring only a small number of extra velocity-network evaluations during the policy update. This design offers two benefits: (i) rollout-free horizon expansion: through the direct reuse of few-step group samples and their associated rewards, Pave-GRPO significantly broadens the effective optimization scope under a fixed sampling and reward budget; and (ii) comprehensive temporal supervision: by equivalently decomposing an instantaneous velocity target into a multi-timestep ensemble, it distributes reward signals across more intermediate stages of the denoising process, enabling finer-grained and more thorough preference optimization.",
+          "source": "abstract",
+          "locator": "arXiv abstract"
+        },
+        "takeaway": {
+          "text": "Pave-GRPO analytically decomposes coarse few-step flow transitions into denser multi-timestep sub-trajectories without extra rollouts or reward evaluations, improving FLUX.1-dev on UniGenBench from 59.86 to 63.96 and surpassing Flow-GRPO (62.65).",
+          "source": "fullText",
+          "locator": "Table 2 · arXiv HTML"
+        },
+        "summary": {
+          "text": "Applying GRPO to flow-based generative models is bottlenecked by rollout cost, restricting training to coarse denoising schedules with sparse temporal supervision. Pave-GRPO reuses few-step group rollouts and analytically decomposes each coarse transition into finer sub-trajectories via average velocity decomposition, distributing preference feedback across intermediate denoising stages without extra rollout sampling or reward queries.",
+          "source": "fullText",
+          "locator": "Method · arXiv HTML"
+        },
+        "contributions": [
+          {
+            "text": "Formulates principled average velocity decomposition to analytically expand coarse few-step flow transitions into multi-timestep sub-trajectories without extra rollouts or reward evaluations.",
+            "source": "fullText",
+            "locator": "Method · arXiv HTML"
+          },
+          {
+            "text": "Achieves rollout-free horizon expansion and denser temporal reward supervision under a fixed sampling and reward budget.",
+            "source": "fullText",
+            "locator": "Introduction · arXiv HTML"
+          },
+          {
+            "text": "Improves preference alignment across FLUX.1-dev and SD3.5-Medium under multiple reward settings and on UniGenBench.",
+            "source": "fullText",
+            "locator": "Tables 1-3 · arXiv HTML"
+          }
+        ],
+        "resultsCaption": "Selected quantitative results from arXiv HTML, Tables 1, 2 and 3 (comparing base model against Pave-GRPO with marginal SDE formulation).",
+        "resultsNote": "Table 1 evaluates FLUX.1-dev trained with HPS-v2 reward; Table 2 evaluates FLUX.1-dev on UniGenBench trained with HPS-v3 + CLIP; Table 3 evaluates SD3.5-Medium trained with 16 steps using HPS-v3 + CLIP and evaluated at 40 steps.",
+        "resultColumns": [
+          {
+            "key": "baseline",
+            "label": "Base model"
+          },
+          {
+            "key": "result",
+            "label": "Pave-GRPO"
+          }
+        ],
+        "results": [
+          {
+            "setting": "FLUX.1-dev · HPS-v2 reward",
+            "metric": "HPS-v2",
+            "baseline": 30.65,
+            "result": 36.4,
+            "source": "fullText",
+            "locator": "Table 1"
+          },
+          {
+            "setting": "FLUX.1-dev · HPS-v3 + CLIP reward",
+            "metric": "UniGenBench Overall",
+            "baseline": 59.86,
+            "result": 63.96,
+            "source": "fullText",
+            "locator": "Table 2"
+          },
+          {
+            "setting": "SD3.5-Medium · HPS-v3 + CLIP reward",
+            "metric": "HPS-v3",
+            "baseline": 10.92,
+            "result": 13.48,
+            "source": "fullText",
+            "locator": "Table 3"
+          },
+          {
+            "setting": "SD3.5-Medium · HPS-v3 + CLIP reward",
+            "metric": "ImageReward",
+            "baseline": 1.0049,
+            "result": 1.347,
+            "source": "fullText",
+            "locator": "Table 3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arxiv:2611.30193",
+      "title": "Visual-RFT++: Extending Visual Reinforcement Fine-Tuning to Multimodal Tool Use",
+      "authors": [
+        {
+          "name": "Ziyu Liu"
+        },
+        {
+          "name": "Zeyi Sun"
+        },
+        {
+          "name": "Xiaoyi Dong"
+        },
+        {
+          "name": "Yuhang Cao"
+        },
+        {
+          "name": "Haodong Duan"
+        },
+        {
+          "name": "Dahua Lin"
+        },
+        {
+          "name": "Jiaqi Wang"
+        },
+        {
+          "name": "Yuhang Zang",
+          "corresponding": true
+        }
+      ],
+      "publication": {
+        "year": 2026,
+        "venueGroup": "TPAMI",
+        "citationText": "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2026"
+      },
+      "dates": {
+        "arxivFirstPosted": "2026-11-23",
+        "arxivLastUpdated": "2026-11-23"
+      },
+      "topics": [
+        "Reinforcement Learning from Human Feedback",
+        "Multimodal Large Language Models"
+      ],
+      "identifiers": {
+        "arxiv": "2611.30193",
+        "googleScholar": "hW23VKIAAAAJ:LI9QrySNdTsC"
+      },
+      "links": [
+        {
+          "type": "paper",
+          "label": "IEEE TPAMI",
+          "url": "https://www.computer.org/csdl/journal/tp/5555/01/11814286/2lHV0oOLOBq"
+        },
+        {
+          "type": "arxiv",
+          "url": "https://arxiv.org/abs/2611.30193"
+        },
+        {
+          "type": "scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&citation_for_view=hW23VKIAAAAJ:LI9QrySNdTsC"
+        },
+        {
+          "type": "code",
+          "url": "https://github.com/Liuziyu77/Visual-RFT",
+          "repository": "Liuziyu77/Visual-RFT"
+        }
+      ],
+      "display": {
+        "new": true,
+        "badges": [],
+        "infoWrapper": true
+      },
+      "source": {
+        "file": "data/publications.json",
+        "order": 1
+      },
+      "shortName": "Visual-RFT++",
+      "keywords": [
+        "Visual-RFT++",
+        "Reinforcement Fine-Tuning",
+        "Multimodal agents",
+        "Multimodal tool use",
+        "MAT-Bench",
+        "Visual perception",
+        "Verifiable reward"
+      ],
+      "citation": {
+        "type": "article",
+        "key": "arxiv261130193",
+        "year": 2026,
+        "journal": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+        "publisher": "IEEE",
+        "source": {
+          "label": "IEEE Computer Society Digital Library",
+          "url": "https://www.computer.org/csdl/journal/tp/5555/01/11814286/2lHV0oOLOBq"
+        },
+        "status": "published",
+        "verifiedOn": "2026-12-12"
+      },
+      "content": {
+        "verifiedOn": "2026-12-12",
+        "sources": {
+          "abstract": {
+            "label": "arXiv abstract",
+            "url": "https://arxiv.org/abs/2611.30193"
+          },
+          "paper": {
+            "label": "Paper · IEEE TPAMI",
+            "url": "https://www.computer.org/csdl/journal/tp/5555/01/11814286/2lHV0oOLOBq"
+          },
+          "fullText": {
+            "label": "Full paper · arXiv",
+            "url": "https://arxiv.org/html/2611.30193"
+          }
+        },
+        "abstract": {
+          "text": "Reinforcement Fine-Tuning (RFT) has recently become a central paradigm for advancing Large Reasoning Models (LRMs), as demonstrated by systems such as OpenAI’s o3 and the R1 series. Despite significant progress in LLMs, how to leverage RFT to unify visual perception, step-by-step reasoning, and agentic tool use into one coherent training paradigm remains an open challenge. In this work, we present Visual Reinforcement Fine-Tuning++ (Visual-RFT++), a unified framework that extends RFT to both visual perception tasks and multimodal agentic workflows, enabling LVLMs to reason with images, act upon images, and evaluate their own outputs using verifiable reward. With Visual-RFT++, open-source LVLMs not only show significant gains on diverse visual perception tasks, but also acquire agentic abilities such as web searching for real-time information and code-based image manipulation (e.g., cropping, rotation, and analysis). Across visual perception tasks, including fine-grained classification, few-shot detection, reasoning grounding, and open-vocabulary detection, Visual-RFT++ delivers strong gains over SFT, including a +24.3 percentage points improvement in one-shot fine-grained classification and +21.0 percentage points on COCO’s 4-shot setting and +15.4 percentage points on LVIS with around several hundred samples. To evaluate agentic behaviors, we introduce the Multimodal Agentic Tool Bench (MAT) with MAT-Search and MAT-Coding. Visual-RFT++ surpasses its baseline by +18.6 F1 / +13.0 EM percentage points on MAT-Coding and +10.3 F1 / +8.7 EM percentage points on MAT-Search. It also shows gains of 29.3 F1 and 25.9 EM percentage points on multi-hop QA benchmarks such as 2Wiki and HotpotQA, demonstrating strong cross-modal generalization. Visual-RFT++ introduces a data-efficient and reward-driven framework that strengthens both visual reasoning and agentic adaptability.",
+          "source": "abstract",
+          "locator": "arXiv abstract"
+        },
+        "takeaway": {
+          "text": "Visual-RFT++ unifies verifiable-reward reinforcement fine-tuning across visual perception and multi-turn multimodal tool use (search and image-manipulation coding), boosting Qwen2.5-VL-7B by +18.56 F1 on MAT-Coding and +10.28 F1 on MAT-Search.",
+          "source": "fullText",
+          "fragment": "S5.T7",
+          "locator": "Table VII · arXiv HTML"
+        },
+        "summary": {
+          "text": "Visual-RFT++ extends Reinforcement Fine-Tuning beyond single-turn visual perception into multi-turn multimodal agentic workflows where LVLMs invoke web search and Python image-manipulation tools. Using trajectory-prefix decomposition and verifiable task rewards, it delivers strong data-efficient gains on few-shot perception, reasoning grounding, multimodal tool use (MAT-Coding and MAT-Search), and cross-modal multi-hop QA.",
+          "source": "fullText",
+          "fragment": "S3",
+          "locator": "Section III · arXiv HTML"
+        },
+        "contributions": [
+          {
+            "text": "Unifies verifiable-reward RFT for both visual perception (classification, few-shot/open-vocabulary detection, reasoning grounding) and multi-turn multimodal tool use.",
+            "source": "fullText",
+            "fragment": "S3",
+            "locator": "Section III · arXiv HTML"
+          },
+          {
+            "text": "Introduces trajectory-prefix multi-turn reward assignment enabling LVLMs to invoke web search and code-based image operations (cropping, rotation, analysis).",
+            "source": "fullText",
+            "fragment": "S3.SS4",
+            "locator": "Section III-D · arXiv HTML"
+          },
+          {
+            "text": "Proposes the Multimodal Agentic Tool Bench (MAT) covering MAT-Coding and MAT-Search, showing strong gains across Qwen2.5-VL and Qwen3.5 backbones.",
+            "source": "fullText",
+            "fragment": "S4",
+            "locator": "Section IV & Table VII · arXiv HTML"
+          }
+        ],
+        "resultsCaption": "Selected agentic tool-use results on MAT-Coding and MAT-Search from arXiv HTML, Table VII (Qwen2.5-VL-7B baseline vs. + Visual-RFT++).",
+        "resultsNote": "Average F1 and Exact Match (EM) scores across Simple and Hard splits of MAT-Coding and MAT-Search on Qwen2.5-VL-7B.",
+        "resultColumns": [
+          {
+            "key": "baseline",
+            "label": "Qwen2.5-VL-7B"
+          },
+          {
+            "key": "result",
+            "label": "+ Visual-RFT++"
+          }
+        ],
+        "results": [
+          {
+            "setting": "MAT-Coding · Average",
+            "metric": "F1",
+            "baseline": 32.12,
+            "result": 50.68,
+            "source": "fullText",
+            "fragment": "S5.T7",
+            "locator": "Table VII"
+          },
+          {
+            "setting": "MAT-Coding · Average",
+            "metric": "EM",
+            "baseline": 21.5,
+            "result": 34.5,
+            "source": "fullText",
+            "fragment": "S5.T7",
+            "locator": "Table VII"
+          },
+          {
+            "setting": "MAT-Search · Average",
+            "metric": "F1",
+            "baseline": 53.49,
+            "result": 63.77,
+            "source": "fullText",
+            "fragment": "S5.T7",
+            "locator": "Table VII"
+          },
+          {
+            "setting": "MAT-Search · Average",
+            "metric": "EM",
+            "baseline": 46.67,
+            "result": 55.33,
+            "source": "fullText",
+            "fragment": "S5.T7",
+            "locator": "Table VII"
+          }
+        ]
+      }
+    },
     {
       "id": "arxiv:2603.13224",
       "title": "Visual-ERM: Reward Modeling for Visual Equivalence",
@@ -144,7 +541,7 @@
       },
       "source": {
         "file": "data/publications.json",
-        "order": 0
+        "order": 2
       },
       "shortName": "Visual-ERM",
       "keywords": [
@@ -285,7 +682,7 @@
             "setting": "Chart-to-code · Qwen3-VL-8B-Instruct + RL",
             "metric": "ChartMimic average",
             "baseline": 69.6,
-            "result": 78.0,
+            "result": 78,
             "source": "fullText",
             "fragment": "S4.T1",
             "locator": "Table 1"
@@ -413,7 +810,7 @@
       },
       "source": {
         "file": "data/publications.json",
-        "order": 0
+        "order": 3
       },
       "shortName": "SetCon",
       "keywords": [
@@ -661,7 +1058,7 @@
       "source": {
         "file": "research.html",
         "line": 244,
-        "order": 1
+        "order": 4
       },
       "shortName": "RNG-Bench",
       "keywords": [
@@ -839,7 +1236,7 @@
       "source": {
         "file": "research.html",
         "line": 266,
-        "order": 2
+        "order": 5
       },
       "shortName": "OVO-S-Bench",
       "keywords": [
@@ -1022,7 +1419,7 @@
       "source": {
         "file": "research.html",
         "line": 288,
-        "order": 3
+        "order": 6
       },
       "shortName": "Demo-ICL",
       "keywords": [
@@ -1188,7 +1585,7 @@
       "source": {
         "file": "research.html",
         "line": 310,
-        "order": 4
+        "order": 7
       },
       "shortName": "Skill-as-Pseudocode",
       "keywords": [
@@ -1364,7 +1761,7 @@
       "source": {
         "file": "research.html",
         "line": 332,
-        "order": 5
+        "order": 8
       },
       "shortName": "EMemBench",
       "keywords": [
@@ -1533,7 +1930,7 @@
       "source": {
         "file": "research.html",
         "line": 354,
-        "order": 6
+        "order": 9
       },
       "shortName": "Visionary-R1",
       "keywords": [
@@ -1721,7 +2118,7 @@
       "source": {
         "file": "research.html",
         "line": 375,
-        "order": 7
+        "order": 10
       },
       "shortName": "EndoCoT",
       "keywords": [
@@ -1966,7 +2363,7 @@
       "source": {
         "file": "research.html",
         "line": 397,
-        "order": 8
+        "order": 11
       },
       "shortName": "MV-GRPO",
       "keywords": [
@@ -2304,7 +2701,7 @@
       "source": {
         "file": "research.html",
         "line": 414,
-        "order": 9
+        "order": 12
       },
       "shortName": "MinerU2.5",
       "keywords": [
@@ -2668,7 +3065,7 @@
       "source": {
         "file": "research.html",
         "line": 435,
-        "order": 10
+        "order": 13
       },
       "shortName": "SEAgent",
       "keywords": [
@@ -2864,7 +3261,7 @@
       "source": {
         "file": "research.html",
         "line": 456,
-        "order": 11
+        "order": 14
       },
       "shortName": "ARM-Thinker",
       "keywords": [
@@ -3045,7 +3442,7 @@
       "source": {
         "file": "research.html",
         "line": 477,
-        "order": 12
+        "order": 15
       },
       "shortName": "ARC-VL",
       "keywords": [
@@ -3232,7 +3629,7 @@
       "source": {
         "file": "research.html",
         "line": 498,
-        "order": 13
+        "order": 16
       },
       "shortName": "G²RPO",
       "keywords": [
@@ -3419,7 +3816,7 @@
       "source": {
         "file": "research.html",
         "line": 519,
-        "order": 14
+        "order": 17
       },
       "shortName": "Spatial-SSRL",
       "keywords": [
@@ -3625,7 +4022,7 @@
       "source": {
         "file": "research.html",
         "line": 540,
-        "order": 15
+        "order": 18
       },
       "shortName": "TRivia",
       "keywords": [
@@ -3801,7 +4198,7 @@
       "source": {
         "file": "research.html",
         "line": 561,
-        "order": 16
+        "order": 19
       },
       "shortName": "DAEDAL",
       "keywords": [
@@ -3980,7 +4377,7 @@
       "source": {
         "file": "research.html",
         "line": 582,
-        "order": 17
+        "order": 20
       },
       "shortName": "DiCache",
       "keywords": [
@@ -4168,7 +4565,7 @@
       "source": {
         "file": "research.html",
         "line": 603,
-        "order": 18
+        "order": 21
       },
       "shortName": "SeC",
       "keywords": [
@@ -4352,7 +4749,7 @@
       "source": {
         "file": "research.html",
         "line": 624,
-        "order": 19
+        "order": 22
       },
       "shortName": "SIM-CoT",
       "keywords": [
@@ -4549,7 +4946,7 @@
       "source": {
         "file": "research.html",
         "line": 645,
-        "order": 20
+        "order": 23
       },
       "shortName": "ScaleCap",
       "keywords": [
@@ -4749,7 +5146,7 @@
       "source": {
         "file": "research.html",
         "line": 666,
-        "order": 21
+        "order": 24
       },
       "shortName": "STAR-Bench",
       "keywords": [
@@ -4915,7 +5312,7 @@
       "source": {
         "file": "research.html",
         "line": 687,
-        "order": 22
+        "order": 25
       },
       "shortName": "ChartVSR",
       "keywords": [
@@ -5104,7 +5501,7 @@
       "source": {
         "file": "research.html",
         "line": 700,
-        "order": 23
+        "order": 26
       },
       "shortName": "CapRL",
       "keywords": [
@@ -5292,7 +5689,7 @@
       "source": {
         "file": "research.html",
         "line": 721,
-        "order": 24
+        "order": 27
       },
       "shortName": "RAR",
       "keywords": [
@@ -5486,7 +5883,7 @@
       "source": {
         "file": "research.html",
         "line": 742,
-        "order": 25
+        "order": 28
       },
       "shortName": "UnifiedReward-Think",
       "keywords": [
@@ -5680,7 +6077,7 @@
       "source": {
         "file": "research.html",
         "line": 766,
-        "order": 26
+        "order": 29
       },
       "shortName": "HiFlow",
       "keywords": [
@@ -5871,7 +6268,7 @@
       "source": {
         "file": "research.html",
         "line": 787,
-        "order": 27
+        "order": 30
       },
       "citation": {
         "type": "inproceedings",
@@ -6203,7 +6600,7 @@
       "source": {
         "file": "research.html",
         "line": 808,
-        "order": 28
+        "order": 31
       },
       "shortName": "MM-IFEngine",
       "keywords": [
@@ -6388,7 +6785,7 @@
       "source": {
         "file": "research.html",
         "line": 829,
-        "order": 29
+        "order": 32
       },
       "shortName": "X-Prompt",
       "keywords": [
@@ -6600,7 +6997,7 @@
       "source": {
         "file": "research.html",
         "line": 849,
-        "order": 30
+        "order": 33
       },
       "shortName": "Bootstrap3D",
       "keywords": [
@@ -6775,7 +7172,7 @@
       "source": {
         "file": "research.html",
         "line": 868,
-        "order": 31
+        "order": 34
       },
       "shortName": "GCoT",
       "keywords": [
@@ -6972,7 +7369,7 @@
       "source": {
         "file": "research.html",
         "line": 887,
-        "order": 32
+        "order": 35
       },
       "shortName": "Light-A-Video",
       "keywords": [
@@ -7157,7 +7554,7 @@
       "source": {
         "file": "research.html",
         "line": 906,
-        "order": 33
+        "order": 36
       },
       "shortName": "MIR",
       "keywords": [
@@ -7369,7 +7766,7 @@
       "source": {
         "file": "research.html",
         "line": 925,
-        "order": 34
+        "order": 37
       },
       "shortName": "SAM2Long",
       "keywords": [
@@ -7579,7 +7976,7 @@
       "source": {
         "file": "research.html",
         "line": 944,
-        "order": 35
+        "order": 38
       },
       "shortName": "IXC-2.5-Reward",
       "keywords": [
@@ -7772,7 +8169,7 @@
       "source": {
         "file": "research.html",
         "line": 967,
-        "order": 36
+        "order": 39
       },
       "shortName": "Light-ColPali",
       "keywords": [
@@ -7972,7 +8369,7 @@
       "source": {
         "file": "research.html",
         "line": 982,
-        "order": 37
+        "order": 40
       },
       "shortName": "VideoRoPE",
       "keywords": [
@@ -8158,7 +8555,7 @@
       "source": {
         "file": "research.html",
         "line": 1001,
-        "order": 38
+        "order": 41
       },
       "shortName": "SongGen",
       "keywords": [
@@ -8344,7 +8741,7 @@
       "source": {
         "file": "research.html",
         "line": 1020,
-        "order": 39
+        "order": 42
       },
       "shortName": "ByTheWay",
       "keywords": [
@@ -8547,7 +8944,7 @@
       "source": {
         "file": "research.html",
         "line": 1039,
-        "order": 40
+        "order": 43
       },
       "shortName": "OVO-Bench",
       "keywords": [
@@ -8776,7 +9173,7 @@
       "source": {
         "file": "research.html",
         "line": 1058,
-        "order": 41
+        "order": 44
       },
       "shortName": "Dispider",
       "keywords": [
@@ -8967,7 +9364,7 @@
       "source": {
         "file": "research.html",
         "line": 1077,
-        "order": 42
+        "order": 45
       },
       "shortName": "PyramidDrop",
       "keywords": [
@@ -9150,7 +9547,7 @@
       "source": {
         "file": "research.html",
         "line": 1096,
-        "order": 43
+        "order": 46
       },
       "shortName": "WildAvatar",
       "keywords": [
@@ -9344,7 +9741,7 @@
       "source": {
         "file": "research.html",
         "line": 1115,
-        "order": 44
+        "order": 47
       },
       "shortName": "MIA-DPO",
       "keywords": [
@@ -9533,7 +9930,7 @@
       "source": {
         "file": "research.html",
         "line": 1135,
-        "order": 45
+        "order": 48
       },
       "shortName": "MotionClone",
       "keywords": [
@@ -9824,7 +10221,7 @@
       "source": {
         "file": "research.html",
         "line": 1155,
-        "order": 46
+        "order": 49
       },
       "shortName": "VLMEvalKit",
       "keywords": [
@@ -10085,7 +10482,7 @@
       "source": {
         "file": "research.html",
         "line": 1175,
-        "order": 47
+        "order": 50
       },
       "shortName": "MMLongBench-Doc",
       "keywords": [
@@ -10291,7 +10688,7 @@
       "source": {
         "file": "research.html",
         "line": 1196,
-        "order": 48
+        "order": 51
       },
       "shortName": "MMDU",
       "keywords": [
@@ -10506,7 +10903,7 @@
       "source": {
         "file": "research.html",
         "line": 1217,
-        "order": 49
+        "order": 52
       },
       "shortName": "ShareGPT4Video",
       "keywords": [
@@ -10682,7 +11079,7 @@
       "source": {
         "file": "research.html",
         "line": 1238,
-        "order": 50
+        "order": 53
       },
       "shortName": "VideoStreaming",
       "keywords": [
@@ -10879,7 +11276,7 @@
       "source": {
         "file": "research.html",
         "line": 1253,
-        "order": 51
+        "order": 54
       },
       "shortName": "MMStar",
       "keywords": [
@@ -11111,7 +11508,7 @@
       "source": {
         "file": "research.html",
         "line": 1273,
-        "order": 52
+        "order": 55
       },
       "shortName": "InternLM-XComposer2-4KHD",
       "keywords": [
@@ -11302,7 +11699,7 @@
       "source": {
         "file": "research.html",
         "line": 1292,
-        "order": 53
+        "order": 56
       },
       "shortName": "MVSGaussian",
       "keywords": [
@@ -11476,7 +11873,7 @@
       "source": {
         "file": "research.html",
         "line": 1312,
-        "order": 54
+        "order": 57
       },
       "shortName": "Long-CLIP",
       "keywords": [
@@ -11671,7 +12068,7 @@
       "source": {
         "file": "research.html",
         "line": 1331,
-        "order": 55
+        "order": 58
       },
       "shortName": "Alpha-CLIP",
       "keywords": [
@@ -11836,7 +12233,7 @@
       "source": {
         "file": "research.html",
         "line": 1352,
-        "order": 56
+        "order": 59
       },
       "shortName": "OGEN",
       "keywords": [
@@ -12034,7 +12431,7 @@
       "source": {
         "file": "research.html",
         "line": 1367,
-        "order": 57
+        "order": 60
       },
       "shortName": "ContextDET",
       "keywords": [
@@ -12190,7 +12587,7 @@
       "source": {
         "file": "research.html",
         "line": 1388,
-        "order": 58
+        "order": 61
       },
       "shortName": "Real-World Object Detection",
       "keywords": [
@@ -12361,7 +12758,7 @@
       "source": {
         "file": "research.html",
         "line": 1403,
-        "order": 59
+        "order": 62
       },
       "shortName": "UPT",
       "keywords": [
@@ -12527,7 +12924,7 @@
       "source": {
         "file": "research.html",
         "line": 1422,
-        "order": 60
+        "order": 63
       },
       "shortName": "CascadeMatch",
       "keywords": [
@@ -12710,7 +13107,7 @@
       "source": {
         "file": "research.html",
         "line": 1437,
-        "order": 61
+        "order": 64
       },
       "shortName": "OV-DETR",
       "keywords": [
@@ -12881,7 +13278,7 @@
       "source": {
         "file": "research.html",
         "line": 1457,
-        "order": 62
+        "order": 65
       },
       "shortName": "FASA",
       "keywords": [
@@ -13069,7 +13466,7 @@
       "source": {
         "file": "research.html",
         "line": 1477,
-        "order": 63
+        "order": 66
       },
       "shortName": "Seesaw Loss",
       "keywords": [
@@ -13241,7 +13638,7 @@
       "source": {
         "file": "research.html",
         "line": 1496,
-        "order": 64
+        "order": 67
       },
       "shortName": "KPNet",
       "keywords": [
@@ -13426,7 +13823,7 @@
       "source": {
         "file": "research.html",
         "line": 1511,
-        "order": 65
+        "order": 68
       },
       "shortName": "PAN",
       "keywords": [
@@ -13599,7 +13996,7 @@
       "source": {
         "file": "research.html",
         "line": 1530,
-        "order": 66
+        "order": 69
       },
       "shortName": "SPCNET",
       "keywords": [

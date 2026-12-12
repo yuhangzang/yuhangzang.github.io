@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "posts": [
+    {
+      "id": "code-mode-empirical-study",
+      "date": "2026-12-02",
+      "platform": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/yuhangzang/code-mode-empirical-study",
+      "cover": "/imgs/blog/code-mode-empirical-study.webp",
+      "wordCount": 1391,
+      "readingMinutes": 6,
+      "featured": true,
+      "tags": [
+        "AI Agents",
+        "Code Mode",
+        "Tool Use",
+        "Empirical Study"
+      ],
+      "en": {
+        "title": "Why Do 71.3% of Tool-Invoking Codex exec Calls Run Just One Tool?",
+        "author": "Yuhang Zang",
+        "summary": "An empirical study of programmatic tool calling (Code Mode) across 107,318 observations from local coding agent harnesses (Codex, Claude Code, and Antigravity), examining why most exec calls still run a single tool and when Code Mode genuinely helps.",
+        "tags": [
+          "AI Agents",
+          "Code Mode",
+          "Tool Use",
+          "Empirical Study"
+        ]
+      },
+      "zh": {
+        "title": "为什么 71.3% 调用工具的 Codex exec 只执行了单个工具？",
+        "author": "臧宇航",
+        "summary": "基于 Codex、Claude Code 与 Antigravity 三个本地 Agent 运行时的 107,318 条真实观测，实证拆解启用 Code Mode 后为何仍以单步为主、同 Harness 下不同模型的并发策略差异，以及 Code Mode 真正必要的适用边界。",
+        "tags": [
+          "AI Agents",
+          "Code Mode",
+          "Tool Use",
+          "实证研究"
+        ]
+      }
+    }
+  ]
+}
