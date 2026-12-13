@@ -793,7 +793,7 @@
       "I earned my PhD at <a href=\"https://www.ntu.edu.sg/\" target=\"_blank\" rel=\"noopener noreferrer\">Nanyang Technological University</a> in 2023, supervised by Prof. <a href=\"https://www.mmlab-ntu.com/person/ccloy/index.html\" target=\"_blank\" rel=\"noopener noreferrer\">Chen Change Loy</a>. I received my bachelor’s degree from <a href=\"https://en.uestc.edu.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">UESTC</a> in 2019."
     ],
     "researchFocusLabel": "Research Focus",
-    "researchFocus": "Multimodal post-training (RFT & reward models), multimodal agents, and vision-language pre-training.",
+    "researchFocus": "Multimodal post-training, multimodal agents, and vision-language pre-training.",
     "researchTags": [
       "Multimodal Post-Training",
       "Multimodal Agents",
@@ -806,6 +806,18 @@
         "year": "2026",
         "highlight": true,
         "html": "Selected as <a href=\"https://x.com/CVPR/status/2056435433278443796/photo/2\" target=\"_blank\" rel=\"noopener noreferrer\">CVPR 2026 Outstanding Area Chair</a>."
+      },
+      {
+        "year": "2026",
+        "html": "Serving as an Area Chair for CVPR 2027, ICLR 2027, AAAI 2027, and WACV 2027."
+      },
+      {
+        "year": "2026",
+        "html": "Serving as an Area Chair for COLM 2026 and the EMNLP 2026 Industry Track."
+      },
+      {
+        "year": "2025",
+        "html": "Served as an Area Chair for CVPR 2026, ICLR 2026, NeurIPS 2025, and COLM 2025."
       },
       {
         "year": "2024",
@@ -828,7 +840,7 @@
       "2023 年于<a href=\"https://www.ntu.edu.sg/\" target=\"_blank\" rel=\"noopener noreferrer\">新加坡南洋理工大学（NTU）</a>获得博士学位，师从 <a href=\"https://www.mmlab-ntu.com/person/ccloy/index.html\" target=\"_blank\" rel=\"noopener noreferrer\">Chen Change Loy</a> 教授。2019 年本科毕业于<a href=\"https://en.uestc.edu.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">电子科技大学（UESTC）</a>。"
     ],
     "researchFocusLabel": "研究方向",
-    "researchFocus": "多模态后训练（强化微调与奖励模型）、多模态智能体与视觉-语言预训练。",
+    "researchFocus": "多模态后训练、多模态智能体与视觉-语言预训练。",
     "researchTags": [
       "多模态后训练",
       "多模态智能体",
@@ -841,6 +853,18 @@
         "year": "2026",
         "highlight": true,
         "html": "获选 <a href=\"https://x.com/CVPR/status/2056435433278443796/photo/2\" target=\"_blank\" rel=\"noopener noreferrer\">CVPR 2026 杰出领域主席（Outstanding Area Chair）</a>。"
+      },
+      {
+        "year": "2026",
+        "html": "担任 CVPR 2027、ICLR 2027、AAAI 2027 与 WACV 2027 领域主席（Area Chair）。"
+      },
+      {
+        "year": "2026",
+        "html": "担任 COLM 2026 及 EMNLP 2026 Industry Track 领域主席。"
+      },
+      {
+        "year": "2025",
+        "html": "担任 CVPR 2026、ICLR 2026、NeurIPS 2025 与 COLM 2025 领域主席。"
       },
       {
         "year": "2024",

@@ -39,9 +39,12 @@ test('data/blogs.json and data/profile.json are bilingual and obey content polic
     const profile = await readJSON('data/profile.json');
     assert.equal(profile.email.user, 'zang0012');
     assert.equal(profile.email.domain, 'ntu.edu.sg');
-    assert.equal(profile.en.researchFocus, 'Multimodal post-training (RFT & reward models), multimodal agents, and vision-language pre-training.');
-    assert.equal(profile.zh.researchFocus, '多模态后训练（强化微调与奖励模型）、多模态智能体与视觉-语言预训练。');
+    assert.equal(profile.en.researchFocus, 'Multimodal post-training, multimodal agents, and vision-language pre-training.');
+    assert.equal(profile.zh.researchFocus, '多模态后训练、多模态智能体与视觉-语言预训练。');
     for (const lang of ['en', 'zh']) {
+        for (const event of ['WACV 2027', 'EMNLP 2026 Industry Track', 'COLM 2025']) {
+            assert(profile[lang].news.some(item => item.html.includes(event)), `Missing ${lang} Area Chair news for ${event}`);
+        }
         for (const item of profile[lang].news) {
             assert(!/Visual-RFT\+\+|Pave-GRPO|TPAMI/i.test(item.html), `News must not list paper acceptances: ${item.html}`);
         }
