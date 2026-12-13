@@ -61,6 +61,8 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     const hfLink = page.locator('.ac-social-row a[href="https://huggingface.co/yuhangzang"]');
     await expect(hfLink.locator('img.ac-pill-logo')).toHaveAttribute('src', '/imgs/huggingface.svg');
     await expectImageLoaded(hfLink.locator('img.ac-pill-logo'));
+    await expect(hfLink.locator('img.ac-pill-logo')).toHaveCSS('width', '18px');
+    await expect(hfLink.locator('img.ac-pill-logo')).toHaveCSS('height', '18px');
     const rednoteLink = page.locator('.ac-social-row a[href="https://www.xiaohongshu.com/user/profile/66f924fe000000001d032f33"]');
     await expect(rednoteLink).toBeVisible();
     await expect(rednoteLink).toContainText('RedNote');

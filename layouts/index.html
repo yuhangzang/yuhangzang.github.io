@@ -54,7 +54,7 @@
             <a href="{{ $work.projectPage }}" target="_blank" rel="noopener noreferrer">{{ if $isZh }}项目主页{{ else }}Project page{{ end }}</a>
             <a href="{{ $work.url }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
             {{- range where $work.resources "section" "models" }}
-            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer"><img src="/imgs/huggingface.svg" alt="" width="15" height="15"> {{ if $isZh }}模型权重{{ else }}Model weights{{ end }}</a>
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer"><img src="/imgs/huggingface.svg" alt="" class="ac-pill-logo" width="18" height="18"> {{ if $isZh }}模型权重{{ else }}Model weights{{ end }}</a>
             {{- end }}
           </div>
         </section>
@@ -65,7 +65,7 @@
             <span>GitHub</span>
           </a>
           <a href="https://huggingface.co/{{ $pubData.author.identifiers.huggingface }}" target="_blank" rel="me noopener noreferrer" class="ac-social-link">
-            <img src="/imgs/huggingface.svg" alt="" class="ac-pill-logo" width="15" height="15" aria-hidden="true">
+            <img src="/imgs/huggingface.svg" alt="" class="ac-pill-logo" width="18" height="18" aria-hidden="true">
             <span>Hugging Face</span>
           </a>
           <a href="https://x.com/{{ $pubData.author.identifiers.twitter }}" target="_blank" rel="me noopener noreferrer" class="ac-social-link">

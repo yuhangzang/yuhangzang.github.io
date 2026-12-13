@@ -484,16 +484,11 @@ html {
 
 .ac-pill-logo {
   display: inline-block;
-  width: 15px;
-  height: 15px;
   border-radius: 3px;
   flex-shrink: 0;
 }
 
 .ac-section-logo {
-  width: 20px;
-  height: 20px;
-  border-radius: 4px;
   vertical-align: -0.14em;
   margin-right: 0.12rem;
 }
