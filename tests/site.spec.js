@@ -212,16 +212,25 @@ test('Blog external card index works in EN and ZH', async ({ page }) => {
     const errors = trackErrors(page);
 
     await page.goto('/blog/');
-    const link = page.locator('.ac-blog-card-title a').first();
-    await expect(link).toContainText('71.3%');
-    await expect(link).toHaveAttribute('href', 'https://huggingface.co/blog/yuhangzang/code-mode-empirical-study');
-    const coverImg = page.locator('.ac-blog-card__image').first();
-    await expect(coverImg).toBeVisible();
-    await expectImageLoaded(coverImg);
+    const cards = page.locator('.ac-blog-card');
+    await expect(cards).toHaveCount(2);
+    const firstLink = cards.nth(0).locator('.ac-blog-card-title a');
+    await expect(firstLink).toContainText('Stretch-to-Grid vs. Pad-to-Grid');
+    await expect(firstLink).toHaveAttribute('href', 'https://huggingface.co/blog/yuhangzang/qwen4-vs-inkling2-image-processors');
+    const secondLink = cards.nth(1).locator('.ac-blog-card-title a');
+    await expect(secondLink).toContainText('71.3%');
+    await expect(secondLink).toHaveAttribute('href', 'https://huggingface.co/blog/yuhangzang/code-mode-empirical-study');
+    for (let i = 0; i < 2; i++) {
+        const coverImg = cards.nth(i).locator('.ac-blog-card__image');
+        await expect(coverImg).toBeVisible();
+        await expectImageLoaded(coverImg);
+    }
 
     await page.goto('/zh/blog/');
-    await expect(page.locator('.ac-blog-card-title a').first()).toContainText('71.3%');
-    await expect(page.locator('.ac-blog-card__image').first()).toBeVisible();
+    await expect(page.locator('.ac-blog-card-title a').nth(0)).toContainText('Qwen4 与 Inkling 2');
+    await expect(page.locator('.ac-blog-card-title a').nth(1)).toContainText('71.3%');
+    await expect(page.locator('.ac-blog-card__image').nth(0)).toBeVisible();
+    await expect(page.locator('.ac-blog-card__image').nth(1)).toBeVisible();
 
     expect(errors).toEqual([]);
 });
@@ -301,6 +310,7 @@ test('Navbar hover dropdown menus display rich icon + description cards in EN an
         {
             parentText: 'Blog',
             items: [
+                { title: 'Qwen4 vs. Inkling 2 Image Processors', href: 'https://huggingface.co/blog/yuhangzang/qwen4-vs-inkling2-image-processors', external: true },
                 { title: 'Code Mode Empirical Study', href: 'https://huggingface.co/blog/yuhangzang/code-mode-empirical-study', external: true }
             ]
         }
@@ -331,6 +341,7 @@ test('Navbar hover dropdown menus display rich icon + description cards in EN an
         {
             parentText: '博客',
             items: [
+                { title: 'Qwen4 与 Inkling 2 图像处理器对比', href: 'https://huggingface.co/blog/yuhangzang/qwen4-vs-inkling2-image-processors', external: true },
                 { title: 'Code Mode 实证研究', href: 'https://huggingface.co/blog/yuhangzang/code-mode-empirical-study', external: true }
             ]
         }

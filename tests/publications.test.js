@@ -31,6 +31,11 @@ test('data/publications.json passes strict schema validation and includes new pa
 test('data/blogs.json and data/profile.json are bilingual and obey content policies', async () => {
     const blogs = await readJSON('data/blogs.json');
     assert.equal(blogs.schemaVersion, 1);
+    const qwenInkling = blogs.posts.find(p => p.id === 'qwen4-vs-inkling2-image-processors');
+    assert(qwenInkling, 'Missing Qwen4 vs. Inkling 2 image processors blog');
+    assert.equal(qwenInkling.url, 'https://huggingface.co/blog/yuhangzang/qwen4-vs-inkling2-image-processors');
+    assert(qwenInkling.en.title && qwenInkling.zh.title);
+
     const codeMode = blogs.posts.find(p => p.id === 'code-mode-empirical-study');
     assert(codeMode, 'Missing Code Mode empirical study blog');
     assert.equal(codeMode.url, 'https://huggingface.co/blog/yuhangzang/code-mode-empirical-study');
@@ -85,6 +90,7 @@ test('Hugo build outputs all bilingual routes, paper pages, BibTeX, Schema.org, 
     const llmsTxt = await readFile('public/llms.txt', 'utf8');
     assert(llmsTxt.includes('Visual-RFT++'));
     assert(llmsTxt.includes('Pave-GRPO'));
+    assert(llmsTxt.includes('https://huggingface.co/blog/yuhangzang/qwen4-vs-inkling2-image-processors'));
     assert(llmsTxt.includes('https://huggingface.co/blog/yuhangzang/code-mode-empirical-study'));
 
     const researchRedirect = await readFile('public/research.html', 'utf8');

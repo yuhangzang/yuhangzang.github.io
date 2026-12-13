@@ -2,6 +2,44 @@
   "schemaVersion": 1,
   "posts": [
     {
+      "id": "qwen4-vs-inkling2-image-processors",
+      "date": "2026-12-13",
+      "platform": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/yuhangzang/qwen4-vs-inkling2-image-processors",
+      "cover": "/imgs/blog/qwen4-vs-inkling2-image-processors.webp",
+      "wordCount": 1568,
+      "readingMinutes": 7,
+      "featured": true,
+      "tags": [
+        "Multimodal LLMs",
+        "Image Processors",
+        "GUI Grounding",
+        "Vision Encoders"
+      ],
+      "en": {
+        "title": "Stretch-to-Grid vs. Pad-to-Grid: How Qwen4 and Inkling 2 Process Images (and Why It Breaks Grounding)",
+        "author": "Yuhang Zang",
+        "summary": "A source-level audit and live 1920×1080 grounding probe comparing Qwen2–4's smart_resize stretch-to-grid processor against Inkling 2's -1/255 sub-black pad-to-grid design—explaining why Qwen4 misses by 752 px while Inkling 2 hits within 0–2 px using 35% fewer visual tokens.",
+        "tags": [
+          "Multimodal LLMs",
+          "Image Processors",
+          "GUI Grounding",
+          "Vision Encoders"
+        ]
+      },
+      "zh": {
+        "title": "拉伸对齐 vs. 填充对齐：Qwen4 与 Inkling 2 如何处理图像（以及为何会破坏定位）",
+        "author": "臧宇航",
+        "summary": "基于源码对比与 1920×1080 实测定位探针，剖析 Qwen2–4 的 smart_resize 拉伸对齐与 Inkling 2 的 -1/255 亚黑填充对齐差异——揭示 Qwen4 偏移 752 px 而 Inkling 2 以少 35% 视觉 Token 命中 0–2 px 的底层原因。",
+        "tags": [
+          "多模态大模型",
+          "图像预处理器",
+          "GUI 定位",
+          "视觉编码器"
+        ]
+      }
+    },
+    {
       "id": "code-mode-empirical-study",
       "date": "2026-12-02",
       "platform": "Hugging Face Blog",
