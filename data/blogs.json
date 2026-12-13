@@ -30,6 +30,8 @@
       "zh": {
         "title": "拉伸对齐 vs. 填充对齐：Qwen4 与 Inkling 2 如何处理图像（以及为何会破坏定位）",
         "author": "臧宇航",
+        "platform": "小红书",
+        "url": "https://www.xiaohongshu.com/explore/6b1eb9fa000000002a007d38?xsec_token=ABFv5WEDeL5DT3k3ELY8oxUE9-enx1xDwLe5c491pq-7Q=&xsec_source=pc_user",
         "summary": "基于源码对比与 1920×1080 实测定位探针，剖析 Qwen2–4 的 smart_resize 拉伸对齐与 Inkling 2 的 -1/255 亚黑填充对齐差异——揭示 Qwen4 偏移 752 px 而 Inkling 2 以少 35% 视觉 Token 命中 0–2 px 的底层原因。",
         "tags": [
           "多模态大模型",
@@ -68,6 +70,8 @@
       "zh": {
         "title": "为什么 71.3% 调用工具的 Codex exec 只执行了单个工具？",
         "author": "臧宇航",
+        "platform": "小红书",
+        "url": "https://www.xiaohongshu.com/explore/6b0fea500000000034038f30?xsec_token=ABGhN_-vnP45qwltb2hJwNzzviJILpKR4kCZ2eSGBzfps=&xsec_source=pc_user",
         "summary": "基于 Codex、Claude Code 与 Antigravity 三个本地 Agent 运行时的 107,318 条真实观测，实证拆解启用 Code Mode 后为何仍以单步为主、同 Harness 下不同模型的并发策略差异，以及 Code Mode 真正必要的适用边界。",
         "tags": [
           "AI Agents",

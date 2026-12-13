@@ -76,6 +76,9 @@ function validateBlogs(blogs) {
         assert(['http:', 'https:'].includes(new URL(post.url).protocol), `Invalid blog URL: ${post.id}`);
         for (const lang of ['en', 'zh']) {
             assert(post[lang]?.title && post[lang]?.summary, `Missing ${lang} title/summary: ${post.id}`);
+            if (post[lang]?.url) {
+                assert(['http:', 'https:'].includes(new URL(post[lang].url).protocol), `Invalid ${lang} blog URL: ${post.id}`);
+            }
         }
     }
 }

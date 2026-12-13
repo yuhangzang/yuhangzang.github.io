@@ -227,8 +227,14 @@ test('Blog external card index works in EN and ZH', async ({ page }) => {
     }
 
     await page.goto('/zh/blog/');
-    await expect(page.locator('.ac-blog-card-title a').nth(0)).toContainText('Qwen4 与 Inkling 2');
-    await expect(page.locator('.ac-blog-card-title a').nth(1)).toContainText('71.3%');
+    const zhFirstLink = page.locator('.ac-blog-card-title a').nth(0);
+    await expect(zhFirstLink).toContainText('Qwen4 与 Inkling 2');
+    await expect(zhFirstLink).toHaveAttribute('href', 'https://www.xiaohongshu.com/explore/6b1eb9fa000000002a007d38?xsec_token=ABFv5WEDeL5DT3k3ELY8oxUE9-enx1xDwLe5c491pq-7Q=&xsec_source=pc_user');
+    await expect(page.locator('.ac-blog-card__meta').nth(0)).toContainText('小红书');
+    const zhSecondLink = page.locator('.ac-blog-card-title a').nth(1);
+    await expect(zhSecondLink).toContainText('71.3%');
+    await expect(zhSecondLink).toHaveAttribute('href', 'https://www.xiaohongshu.com/explore/6b0fea500000000034038f30?xsec_token=ABGhN_-vnP45qwltb2hJwNzzviJILpKR4kCZ2eSGBzfps=&xsec_source=pc_user');
+    await expect(page.locator('.ac-blog-card__meta').nth(1)).toContainText('小红书');
     await expect(page.locator('.ac-blog-card__image').nth(0)).toBeVisible();
     await expect(page.locator('.ac-blog-card__image').nth(1)).toBeVisible();
 
@@ -341,8 +347,8 @@ test('Navbar hover dropdown menus display rich icon + description cards in EN an
         {
             parentText: '博客',
             items: [
-                { title: 'Qwen4 与 Inkling 2 图像处理器对比', href: 'https://huggingface.co/blog/yuhangzang/qwen4-vs-inkling2-image-processors', external: true },
-                { title: 'Code Mode 实证研究', href: 'https://huggingface.co/blog/yuhangzang/code-mode-empirical-study', external: true }
+                { title: 'Qwen4 与 Inkling 2 图像处理器对比', href: 'https://www.xiaohongshu.com/explore/6b1eb9fa000000002a007d38?xsec_token=ABFv5WEDeL5DT3k3ELY8oxUE9-enx1xDwLe5c491pq-7Q=&xsec_source=pc_user', external: true },
+                { title: 'Code Mode 实证研究', href: 'https://www.xiaohongshu.com/explore/6b0fea500000000034038f30?xsec_token=ABGhN_-vnP45qwltb2hJwNzzviJILpKR4kCZ2eSGBzfps=&xsec_source=pc_user', external: true }
             ]
         }
     ]);

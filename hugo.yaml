@@ -193,7 +193,7 @@ languages:
         - identifier: blog-qwen4-vs-inkling2
           parent: blog
           name: Qwen4 与 Inkling 2 图像处理器对比
-          url: https://huggingface.co/blog/yuhangzang/qwen4-vs-inkling2-image-processors
+          url: https://www.xiaohongshu.com/explore/6b1eb9fa000000002a007d38?xsec_token=ABFv5WEDeL5DT3k3ELY8oxUE9-enx1xDwLe5c491pq-7Q=&xsec_source=pc_user
           weight: 31
           params:
             icon: fa-solid fa-crop-simple
@@ -201,7 +201,7 @@ languages:
         - identifier: blog-code-mode
           parent: blog
           name: Code Mode 实证研究
-          url: https://huggingface.co/blog/yuhangzang/code-mode-empirical-study
+          url: https://www.xiaohongshu.com/explore/6b0fea500000000034038f30?xsec_token=ABGhN_-vnP45qwltb2hJwNzzviJILpKR4kCZ2eSGBzfps=&xsec_source=pc_user
           weight: 32
           params:
             icon: fa-solid fa-chart-column

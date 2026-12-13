@@ -34,11 +34,15 @@ test('data/blogs.json and data/profile.json are bilingual and obey content polic
     const qwenInkling = blogs.posts.find(p => p.id === 'qwen4-vs-inkling2-image-processors');
     assert(qwenInkling, 'Missing Qwen4 vs. Inkling 2 image processors blog');
     assert.equal(qwenInkling.url, 'https://huggingface.co/blog/yuhangzang/qwen4-vs-inkling2-image-processors');
+    assert.equal(qwenInkling.zh.platform, '小红书');
+    assert(qwenInkling.zh.url?.startsWith('https://www.xiaohongshu.com/explore/6b1eb9fa000000002a007d38'));
     assert(qwenInkling.en.title && qwenInkling.zh.title);
 
     const codeMode = blogs.posts.find(p => p.id === 'code-mode-empirical-study');
     assert(codeMode, 'Missing Code Mode empirical study blog');
     assert.equal(codeMode.url, 'https://huggingface.co/blog/yuhangzang/code-mode-empirical-study');
+    assert.equal(codeMode.zh.platform, '小红书');
+    assert(codeMode.zh.url?.startsWith('https://www.xiaohongshu.com/explore/6b0fea500000000034038f30'));
     assert(codeMode.en.title && codeMode.zh.title);
 
     const profile = await readJSON('data/profile.json');
