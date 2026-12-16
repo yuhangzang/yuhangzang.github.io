@@ -19,7 +19,7 @@
       <div class="ac-page-header-main">
         <h1 class="ac-page-title">{{ if $isZh }}博客{{ else }}Blog{{ end }}</h1>
       <p class="ac-page-lead">
-        {{ if $isZh }}收录发表在小红书与 Hugging Face Blog 等平台的实证研究与技术文章，点击卡片直达原文。{{ else }}Empirical studies and engineering notes on multimodal agents and harnesses. Click any card to read the full post.{{ end }}
+        {{ if $isZh }}收录发表在小红书与 Hugging Face Blog 等平台的实证研究与技术文章，点击卡片打开小红书笔记，亦可通过底部链接直达永久英文原文或小红书主页。{{ else }}Empirical studies and engineering notes on multimodal agents and harnesses. Click any card to read the full post.{{ end }}
       </p>
     </div>
     <div class="ac-page-header-actions">
@@ -83,6 +83,22 @@
 
           {{- with $loc.summary }}
           <p class="ac-blog-card-summary">{{ . }}</p>
+          {{- end }}
+
+          {{- if and $loc.url (ne $loc.url .url) }}
+          <div class="ac-blog-card__actions">
+            <a class="ac-blog-card__alt-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+              <img src="/imgs/huggingface.svg" alt="" class="ac-pill-logo" width="15" height="15" aria-hidden="true">
+              <span>{{ if $isZh }}HF Blog 英文原文{{ else }}HF Blog{{ end }}</span>
+            </a>
+            {{- with $profile.xiaohongshu }}
+            <span class="ac-blog-card__sep" aria-hidden="true">·</span>
+            <a class="ac-blog-card__alt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+              <img src="/imgs/xiaohongshu.svg" alt="" class="ac-pill-logo" width="14" height="14" aria-hidden="true">
+              <span>{{ if $isZh }}小红书主页{{ else }}RedNote Profile{{ end }}</span>
+            </a>
+            {{- end }}
+          </div>
           {{- end }}
         </div>
       </article>

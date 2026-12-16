@@ -107,6 +107,8 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     await expect(page.locator('.ac-focus-text')).toContainText('多模态智能体');
     await expect(page.locator('.ac-social-row a[href="https://www.xiaohongshu.com/user/profile/66f924fe000000001d032f33"]')).toContainText('小红书');
     await expect(page.locator('#services')).toContainText('学术服务');
+    await expect(page.locator('#services')).toContainText('（含 AIA）');
+    await expect(page.locator('#services')).not.toContainText('incl. AIA');
 
     expect(errors).toEqual([]);
 });
@@ -146,12 +148,13 @@ test('Open Source subpage renders live GitHub stars and Hugging Face downloads/l
     await expect(page.locator('#code-yuhangzang-contextdet .ac-related-paper')).toContainText('First author');
     await page.locator('button[data-area="science"]').click();
     await expect(page.locator('#code article:visible')).toHaveCount(3);
-    await expect(page.locator('#datasets')).toBeHidden();
+    await expect(page.locator('#datasets article:visible')).toHaveCount(1);
+    await expect(page.locator('#benchmarks')).toBeHidden();
     await expect(page.locator('[href="#code"] .ac-metric-value')).toHaveText('3');
     await expect(page.locator('#code article:visible .ac-star-count')).toHaveText(['1.2k','1.2k','1.2k']);
     await expect(page.locator('[data-oss-summary="code"]')).toContainText('3.7k');
     await page.locator('button[data-area=""]').click();
-    await expect(page.locator('#datasets')).toBeVisible();
+    await expect(page.locator('#benchmarks')).toBeVisible();
 
     await page.goto('/zh/open-source/');
     await expect(page.locator('h1.ac-page-title')).toContainText('开源项目');
@@ -237,6 +240,9 @@ test('Blog external card index works in EN and ZH', async ({ page }) => {
     await expect(page.locator('.ac-blog-card__meta').nth(1)).toContainText('小红书');
     await expect(page.locator('.ac-blog-card__image').nth(0)).toBeVisible();
     await expect(page.locator('.ac-blog-card__image').nth(1)).toBeVisible();
+    await expect(page.locator('.ac-blog-card__actions a[href="https://huggingface.co/blog/yuhangzang/qwen4-vs-inkling2-image-processors"]')).toBeVisible();
+    await expect(page.locator('.ac-blog-card__actions a[href="https://huggingface.co/blog/yuhangzang/code-mode-empirical-study"]')).toBeVisible();
+    await expect(page.locator('.ac-blog-card__actions a[href="https://www.xiaohongshu.com/user/profile/66f924fe000000001d032f33"]')).toHaveCount(2);
 
     expect(errors).toEqual([]);
 });
@@ -347,8 +353,8 @@ test('Navbar hover dropdown menus display rich icon + description cards in EN an
         {
             parentText: '博客',
             items: [
-                { title: 'Qwen4 与 Inkling 2 图像处理器对比', href: 'https://www.xiaohongshu.com/explore/6b1eb9fa000000002a007d38?xsec_token=ABFv5WEDeL5DT3k3ELY8oxUE9-enx1xDwLe5c491pq-7Q=&xsec_source=pc_user', external: true },
-                { title: 'Code Mode 实证研究', href: 'https://www.xiaohongshu.com/explore/6b0fea500000000034038f30?xsec_token=ABGhN_-vnP45qwltb2hJwNzzviJILpKR4kCZ2eSGBzfps=&xsec_source=pc_user', external: true }
+                { title: 'Qwen4 与 Inkling 2 图像处理器对比', href: '/zh/blog/#qwen4-vs-inkling2-image-processors' },
+                { title: 'Code Mode 实证研究', href: '/zh/blog/#code-mode-empirical-study' }
             ]
         }
     ]);
@@ -452,7 +458,7 @@ test('Global search can open papers and projects in both languages', async ({ pa
         await page.keyboard.press('/');
         await box.fill('Sage-SciPerception');
         await page.getByRole('dialog').getByRole('option').filter({ hasText: 'Sage-SciPerception' }).first().click();
-        await expect(page).toHaveURL(new RegExp(prefix + 'open-source/#(code|models)-internlm-sage-sciperception$'));
+        await expect(page).toHaveURL(new RegExp(prefix + 'open-source/#(code|models|datasets)-internlm-sage-sciperception(-training)?$'));
         await expect(page.locator('article:target')).toContainText('Sage-SciPerception');
     }
 });

@@ -663,6 +663,16 @@
           "en": "Training dataset suite for open-ended referring segmentation (NeurIPS 2026).",
           "zh": "面向开放式指代分割模型 SetCon 的训练数据集（NeurIPS 2026）。",
           "area": "perception"
+        },
+        {
+          "label": "Sage-SciPerception-Training",
+          "kind": "Dataset",
+          "hfType": "dataset",
+          "hfId": "internlm/Sage-SciPerception-Training",
+          "url": "https://huggingface.co/datasets/internlm/Sage-SciPerception-Training",
+          "en": "Runnable training data samples across seven scientific modalities (crystals, spectra, XRD, proteins, EEG/ECG) for Sage-SciPerception.",
+          "zh": "覆盖晶体、光谱、XRD、蛋白质与脑电/心电等七类科学模态的 Sage-SciPerception 可运行训练数据样本。",
+          "relatedRepo": "InternLM/Sage-SciPerception"
         }
       ]
     },
@@ -694,6 +704,16 @@
           "url": "https://huggingface.co/datasets/internlm/WildClawBench",
           "en": "In-the-wild agent benchmark dataset evaluating real-world production harness tasks.",
           "zh": "真实生产运行环境下的 AI 智能体评测基准数据集。",
+          "relatedRepo": "InternLM/WildClawBench"
+        },
+        {
+          "label": "WildClawBench-Harbor",
+          "kind": "Benchmark",
+          "hfType": "dataset",
+          "hfId": "internlm/WildClawBench-Harbor",
+          "url": "https://huggingface.co/datasets/internlm/WildClawBench-Harbor",
+          "en": "All 60 WildClawBench real-world agent evaluation tasks packaged in Harbor format.",
+          "zh": "Harbor 评测格式的 60 个 WildClawBench 真实环境智能体评测任务。",
           "relatedRepo": "InternLM/WildClawBench"
         },
         {

@@ -2052,6 +2052,34 @@ html {
   overflow-wrap: anywhere;
 }
 
+.ac-blog-card__actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin-top: auto;
+  padding-top: 0.72rem;
+  font-size: 0.78rem;
+}
+
+.ac-blog-card__alt-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  color: var(--bs-secondary-color);
+  text-decoration: none;
+  font-weight: 550;
+  transition: color 0.15s ease;
+}
+
+.ac-blog-card__alt-link:hover,
+.ac-blog-card__alt-link:focus-visible {
+  color: var(--bs-link-color);
+  text-decoration: underline;
+}
+
 @media (max-width: 1020px) {
   .ac-blog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

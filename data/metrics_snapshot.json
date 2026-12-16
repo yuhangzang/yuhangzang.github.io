@@ -1,169 +1,169 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12T17:32:04.416Z",
+  "updatedAt": "2026-12-16T00:22:38.188Z",
   "summary": {
-    "codeStars": 24238,
-    "codeStarsFormatted": "24.2k",
-    "modelsDownloads": 7540994,
-    "modelsDownloadsFormatted": "7.5M",
-    "datasetsDownloads": 267458,
-    "datasetsDownloadsFormatted": "267.5k",
-    "benchmarksDownloads": 762032,
-    "benchmarksDownloadsFormatted": "762.0k"
+    "codeStars": 24274,
+    "codeStarsFormatted": "24.3k",
+    "modelsDownloads": 7559225,
+    "modelsDownloadsFormatted": "7.6M",
+    "datasetsDownloads": 269252,
+    "datasetsDownloadsFormatted": "269.3k",
+    "benchmarksDownloads": 800839,
+    "benchmarksDownloadsFormatted": "800.8k"
   },
   "scholar": {
-    "totalCitations": 15026,
-    "totalFormatted": "15.0k+",
+    "totalCitations": 15102,
+    "totalFormatted": "15.1k+",
     "hIndex": 48,
     "hIndexFormatted": "h-index 48",
     "papers": {
       "hW23VKIAAAAJ:UebtZRa9Y70C": {
-        "citations": 1605,
+        "citations": 1615,
         "formatted": "1.6k"
       },
       "hW23VKIAAAAJ:Se3iqnhoufwC": {
-        "citations": 851,
-        "formatted": "851"
+        "citations": 852,
+        "formatted": "852"
       },
       "hW23VKIAAAAJ:u-x6o8ySG0sC": {
         "citations": 806,
         "formatted": "806"
       },
       "hW23VKIAAAAJ:4TOpqqG69KYC": {
-        "citations": 767,
-        "formatted": "767"
+        "citations": 775,
+        "formatted": "775"
       },
       "hW23VKIAAAAJ:O3NaXMp0MMsC": {
-        "citations": 710,
-        "formatted": "710"
+        "citations": 711,
+        "formatted": "711"
       },
       "hW23VKIAAAAJ:roLk4NBRz8UC": {
-        "citations": 636,
-        "formatted": "636"
+        "citations": 637,
+        "formatted": "637"
       },
       "hW23VKIAAAAJ:3fE2CSJIrl8C": {
-        "citations": 584,
-        "formatted": "584"
+        "citations": 585,
+        "formatted": "585"
       },
       "hW23VKIAAAAJ:zA6iFVUQeVQC": {
-        "citations": 581,
-        "formatted": "581"
+        "citations": 582,
+        "formatted": "582"
       },
       "hW23VKIAAAAJ:4OULZ7Gr8RgC": {
-        "citations": 496,
-        "formatted": "496"
+        "citations": 499,
+        "formatted": "499"
       },
       "hW23VKIAAAAJ:_FxGoFyzp5QC": {
         "citations": 485,
         "formatted": "485"
       },
       "hW23VKIAAAAJ:2osOgNQ5qMEC": {
-        "citations": 468,
-        "formatted": "468"
+        "citations": 469,
+        "formatted": "469"
       },
       "hW23VKIAAAAJ:IjCSPb-OGe4C": {
         "citations": 445,
         "formatted": "445"
       },
       "hW23VKIAAAAJ:ULOm3_A8WrAC": {
-        "citations": 388,
-        "formatted": "388"
+        "citations": 394,
+        "formatted": "394"
       },
       "hW23VKIAAAAJ:_kc_bZDykSQC": {
-        "citations": 343,
-        "formatted": "343"
+        "citations": 344,
+        "formatted": "344"
       },
       "hW23VKIAAAAJ:NhqRSupF_l8C": {
-        "citations": 325,
-        "formatted": "325"
+        "citations": 329,
+        "formatted": "329"
       },
       "hW23VKIAAAAJ:Tyk-4Ss8FVUC": {
-        "citations": 311,
-        "formatted": "311"
+        "citations": 310,
+        "formatted": "310"
       },
       "hW23VKIAAAAJ:WF5omc3nYNoC": {
-        "citations": 304,
-        "formatted": "304"
+        "citations": 308,
+        "formatted": "308"
       },
       "hW23VKIAAAAJ:xtRiw3GOFMkC": {
         "citations": 287,
         "formatted": "287"
+      },
+      "hW23VKIAAAAJ:iH-uZ7U-co4C": {
+        "citations": 281,
+        "formatted": "281"
       },
       "hW23VKIAAAAJ:u5HHmVD_uO8C": {
         "citations": 279,
         "formatted": "279"
       },
       "hW23VKIAAAAJ:ns9cj8rnVeAC": {
-        "citations": 273,
-        "formatted": "273"
+        "citations": 276,
+        "formatted": "276"
       },
-      "hW23VKIAAAAJ:iH-uZ7U-co4C": {
-        "citations": 272,
-        "formatted": "272"
+      "hW23VKIAAAAJ:r0BpntZqJG4C": {
+        "citations": 254,
+        "formatted": "254"
       },
       "hW23VKIAAAAJ:hqOjcs7Dif8C": {
         "citations": 250,
         "formatted": "250"
-      },
-      "hW23VKIAAAAJ:r0BpntZqJG4C": {
-        "citations": 247,
-        "formatted": "247"
       },
       "hW23VKIAAAAJ:aqlVkmm33-oC": {
         "citations": 205,
         "formatted": "205"
       },
       "hW23VKIAAAAJ:qjMakFHDy7sC": {
-        "citations": 202,
-        "formatted": "202"
+        "citations": 203,
+        "formatted": "203"
       },
       "hW23VKIAAAAJ:mVmsd5A6BfQC": {
-        "citations": 162,
-        "formatted": "162"
+        "citations": 163,
+        "formatted": "163"
       },
       "hW23VKIAAAAJ:kNdYIx-mwKoC": {
-        "citations": 151,
-        "formatted": "151"
+        "citations": 153,
+        "formatted": "153"
       },
       "hW23VKIAAAAJ:vRqMK49ujn8C": {
         "citations": 150,
         "formatted": "150"
       },
+      "hW23VKIAAAAJ:Zph67rFs4hoC": {
+        "citations": 130,
+        "formatted": "130"
+      },
       "hW23VKIAAAAJ:OU6Ihb5iCvQC": {
         "citations": 128,
         "formatted": "128"
       },
-      "hW23VKIAAAAJ:Zph67rFs4hoC": {
-        "citations": 128,
-        "formatted": "128"
-      },
       "hW23VKIAAAAJ:WbkHhVStYXYC": {
-        "citations": 124,
-        "formatted": "124"
+        "citations": 125,
+        "formatted": "125"
       },
       "hW23VKIAAAAJ:70eg2SAEIzsC": {
+        "citations": 115,
+        "formatted": "115"
+      },
+      "hW23VKIAAAAJ:35N4QoGY0k4C": {
         "citations": 114,
         "formatted": "114"
       },
-      "hW23VKIAAAAJ:35N4QoGY0k4C": {
-        "citations": 113,
-        "formatted": "113"
-      },
       "hW23VKIAAAAJ:tOudhMTPpwUC": {
-        "citations": 97,
-        "formatted": "97"
+        "citations": 99,
+        "formatted": "99"
       },
       "hW23VKIAAAAJ:SP6oXDckpogC": {
-        "citations": 94,
-        "formatted": "94"
+        "citations": 95,
+        "formatted": "95"
       },
       "hW23VKIAAAAJ:TFP_iSt0sucC": {
         "citations": 90,
         "formatted": "90"
       },
       "hW23VKIAAAAJ:isC4tDSrTZIC": {
-        "citations": 89,
-        "formatted": "89"
+        "citations": 90,
+        "formatted": "90"
       },
       "hW23VKIAAAAJ:SdhP9T11ey4C": {
         "citations": 87,
@@ -173,25 +173,25 @@
         "citations": 74,
         "formatted": "74"
       },
+      "hW23VKIAAAAJ:p2g8aNsByqUC": {
+        "citations": 72,
+        "formatted": "72"
+      },
       "hW23VKIAAAAJ:2P1L_qKh6hAC": {
         "citations": 72,
         "formatted": "72"
       },
-      "hW23VKIAAAAJ:p2g8aNsByqUC": {
-        "citations": 71,
-        "formatted": "71"
-      },
       "hW23VKIAAAAJ:RYcK_YlVTxYC": {
-        "citations": 65,
-        "formatted": "65"
+        "citations": 66,
+        "formatted": "66"
+      },
+      "hW23VKIAAAAJ:sSrBHYA8nusC": {
+        "citations": 64,
+        "formatted": "64"
       },
       "hW23VKIAAAAJ:L8Ckcad2t8MC": {
         "citations": 64,
         "formatted": "64"
-      },
-      "hW23VKIAAAAJ:sSrBHYA8nusC": {
-        "citations": 62,
-        "formatted": "62"
       },
       "hW23VKIAAAAJ:blknAaTinKkC": {
         "citations": 62,
@@ -226,8 +226,8 @@
         "formatted": "32"
       },
       "hW23VKIAAAAJ:J_g5lzvAfSwC": {
-        "citations": 26,
-        "formatted": "26"
+        "citations": 27,
+        "formatted": "27"
       },
       "hW23VKIAAAAJ:kzcrU_BdoSEC": {
         "citations": 26,
@@ -250,8 +250,8 @@
         "formatted": "23"
       },
       "hW23VKIAAAAJ:q3oQSFYPqjQC": {
-        "citations": 20,
-        "formatted": "20"
+        "citations": 21,
+        "formatted": "21"
       },
       "hW23VKIAAAAJ:W7OEmFMy1HYC": {
         "citations": 20,
@@ -277,6 +277,10 @@
         "citations": 17,
         "formatted": "17"
       },
+      "hW23VKIAAAAJ:b1wdh0AR-JQC": {
+        "citations": 16,
+        "formatted": "16"
+      },
       "hW23VKIAAAAJ:ye4kPcJQO24C": {
         "citations": 16,
         "formatted": "16"
@@ -294,10 +298,6 @@
         "formatted": "16"
       },
       "hW23VKIAAAAJ:WA5NYHcadZ8C": {
-        "citations": 15,
-        "formatted": "15"
-      },
-      "hW23VKIAAAAJ:b1wdh0AR-JQC": {
         "citations": 15,
         "formatted": "15"
       },
@@ -325,6 +325,10 @@
         "citations": 12,
         "formatted": "12"
       },
+      "hW23VKIAAAAJ:tKAzc9rXhukC": {
+        "citations": 11,
+        "formatted": "11"
+      },
       "hW23VKIAAAAJ:ML0RJ9NH7IQC": {
         "citations": 11,
         "formatted": "11"
@@ -336,10 +340,6 @@
       "hW23VKIAAAAJ:zYLM7Y9cAGgC": {
         "citations": 11,
         "formatted": "11"
-      },
-      "hW23VKIAAAAJ:tKAzc9rXhukC": {
-        "citations": 10,
-        "formatted": "10"
       },
       "hW23VKIAAAAJ:5Ul4iDaHHb8C": {
         "citations": 10,
@@ -354,18 +354,14 @@
         "formatted": "10"
       },
       "hW23VKIAAAAJ:uLbwQdceFCQC": {
-        "citations": 8,
-        "formatted": "8"
+        "citations": 9,
+        "formatted": "9"
       },
       "hW23VKIAAAAJ:-_dYPAW6P2MC": {
         "citations": 8,
         "formatted": "8"
       },
       "hW23VKIAAAAJ:0EnyYjriUFMC": {
-        "citations": 8,
-        "formatted": "8"
-      },
-      "hW23VKIAAAAJ:vDijr-p_gm4C": {
         "citations": 8,
         "formatted": "8"
       },
@@ -413,6 +409,10 @@
         "citations": 3,
         "formatted": "3"
       },
+      "hW23VKIAAAAJ:vDijr-p_gm4C": {
+        "citations": 3,
+        "formatted": "3"
+      },
       "hW23VKIAAAAJ:KUbvn5osdkgC": {
         "citations": 3,
         "formatted": "3"
@@ -432,10 +432,6 @@
       "hW23VKIAAAAJ:evX43VCCuoAC": {
         "citations": 2,
         "formatted": "2"
-      },
-      "hW23VKIAAAAJ:vbGhcppDl1QC": {
-        "citations": 1,
-        "formatted": "1"
       },
       "hW23VKIAAAAJ:TIZ-Mc8IlK0C": {
         "citations": 1,
@@ -458,6 +454,10 @@
         "formatted": "0"
       },
       "hW23VKIAAAAJ:MLfJN-KU85MC": {
+        "citations": 0,
+        "formatted": "0"
+      },
+      "hW23VKIAAAAJ:vbGhcppDl1QC": {
         "citations": 0,
         "formatted": "0"
       },
@@ -497,19 +497,19 @@
   },
   "github": {
     "InternLM/InternLM": {
-      "stars": 7276,
+      "stars": 7277,
       "formatted": "7.3k"
     },
     "open-compass/VLMEvalKit": {
-      "stars": 4517,
+      "stars": 4520,
       "formatted": "4.5k"
     },
     "InternLM/InternLM-XComposer": {
-      "stars": 2922,
+      "stars": 2921,
       "formatted": "2.9k"
     },
     "Liuziyu77/Visual-RFT": {
-      "stars": 2279,
+      "stars": 2280,
       "formatted": "2.3k"
     },
     "ShareGPT4Omni/ShareGPT4Video": {
@@ -517,8 +517,8 @@
       "formatted": "1.1k"
     },
     "Valen-Team/Valen": {
-      "stars": 973,
-      "formatted": "973"
+      "stars": 979,
+      "formatted": "979"
     },
     "InternLM/Intern-S1": {
       "stars": 881,
@@ -529,20 +529,20 @@
       "formatted": "834"
     },
     "InternLM/WildClawBench": {
-      "stars": 538,
-      "formatted": "538"
+      "stars": 539,
+      "formatted": "539"
     },
     "Valen-Team/Roller": {
-      "stars": 285,
-      "formatted": "285"
+      "stars": 303,
+      "formatted": "303"
     },
     "yuhangzang/ContextDET": {
       "stars": 261,
       "formatted": "261"
     },
     "InternLM/CapRL": {
-      "stars": 241,
-      "formatted": "241"
+      "stars": 242,
+      "formatted": "242"
     },
     "yuhangzang/OV-DETR": {
       "stars": 241,
@@ -561,8 +561,8 @@
       "formatted": "199"
     },
     "JoeLeelyf/OVO-Bench": {
-      "stars": 178,
-      "formatted": "178"
+      "stars": 179,
+      "formatted": "179"
     },
     "mayubo2333/MMLongBench-Doc": {
       "stars": 159,
@@ -581,8 +581,8 @@
       "formatted": "111"
     },
     "InternLM/OVO-S-Bench": {
-      "stars": 69,
-      "formatted": "69"
+      "stars": 70,
+      "formatted": "70"
     },
     "InternLM/Visual-ERM": {
       "stars": 67,
@@ -605,8 +605,8 @@
       "formatted": "48"
     },
     "InternLM/Sage-S2.1-Flash": {
-      "stars": 43,
-      "formatted": "43"
+      "stars": 44,
+      "formatted": "44"
     },
     "InternLM/RNGBench": {
       "stars": 42,
@@ -617,12 +617,12 @@
       "formatted": "31"
     },
     "InternLM/Sage-Evolve": {
-      "stars": 31,
-      "formatted": "31"
+      "stars": 33,
+      "formatted": "33"
     },
     "InternLM/Sage-SciPerception": {
-      "stars": 31,
-      "formatted": "31"
+      "stars": 32,
+      "formatted": "32"
     },
     "InternLM/EMemBench": {
       "stars": 13,
@@ -640,13 +640,17 @@
       "stars": 4,
       "formatted": "4"
     },
+    "CodeGoat24/UniGenBench": {
+      "stars": 138,
+      "formatted": "138"
+    },
     "maifoundations/Visionary-R1": {
       "stars": 44,
       "formatted": "44"
     },
     "opendatalab/MinerU": {
-      "stars": 85000,
-      "formatted": "85.0k"
+      "stars": 85242,
+      "formatted": "85.2k"
     },
     "SunzeY/SEAgent": {
       "stars": 265,
@@ -697,8 +701,8 @@
       "formatted": "15"
     },
     "bcmi/Light-A-Video": {
-      "stars": 537,
-      "formatted": "537"
+      "stars": 536,
+      "formatted": "536"
     },
     "shikiw/Modality-Integration-Rate": {
       "stars": 114,
@@ -737,8 +741,8 @@
       "formatted": "70"
     },
     "Bujiazi/MotionClone": {
-      "stars": 737,
-      "formatted": "737"
+      "stars": 752,
+      "formatted": "752"
     },
     "TQTQliu/MVSGaussian": {
       "stars": 569,
@@ -749,8 +753,8 @@
       "formatted": "902"
     },
     "SunzeY/AlphaCLIP": {
-      "stars": 874,
-      "formatted": "874"
+      "stars": 873,
+      "formatted": "873"
     },
     "open-mmlab/mmdetection": {
       "stars": 33000,
@@ -763,266 +767,278 @@
   },
   "hf": {
     "model:internlm/internlm-xcomposer2d5-7b": {
-      "downloads": 2264045,
+      "downloads": 2264075,
       "downloadsFormatted": "2.3M",
       "likes": 210,
       "likesFormatted": "210"
     },
     "model:internlm/Intern-S1-Pro": {
-      "downloads": 1468778,
+      "downloads": 1469622,
       "downloadsFormatted": "1.5M",
       "likes": 276,
       "likesFormatted": "276"
     },
     "model:internlm/internlm2-chat-7b": {
-      "downloads": 1457209,
+      "downloads": 1466735,
       "downloadsFormatted": "1.5M",
       "likes": 83,
       "likesFormatted": "83"
     },
     "model:internlm/internlm2_5-7b-chat": {
-      "downloads": 1308810,
+      "downloads": 1310691,
       "downloadsFormatted": "1.3M",
       "likes": 202,
       "likesFormatted": "202"
     },
     "model:internlm/Intern-S1": {
-      "downloads": 650265,
-      "downloadsFormatted": "650.3k",
-      "likes": 256,
-      "likesFormatted": "256"
+      "downloads": 652742,
+      "downloadsFormatted": "652.7k",
+      "likes": 255,
+      "likesFormatted": "255"
     },
     "model:internlm/Intern-S1-mini": {
-      "downloads": 129894,
-      "downloadsFormatted": "129.9k",
+      "downloads": 131468,
+      "downloadsFormatted": "131.5k",
       "likes": 114,
       "likesFormatted": "114"
     },
     "model:CodeGoat24/UnifiedReward-7b-v1.5": {
-      "downloads": 61108,
+      "downloads": 61124,
       "downloadsFormatted": "61.1k",
       "likes": 7,
       "likesFormatted": "7"
     },
     "model:CodeGoat24/UnifiedReward-qwen-7b": {
-      "downloads": 52161,
+      "downloads": 52200,
       "downloadsFormatted": "52.2k",
       "likes": 7,
       "likesFormatted": "7"
     },
     "model:internlm/Intern-S2-Preview": {
-      "downloads": 34251,
-      "downloadsFormatted": "34.3k",
+      "downloads": 34364,
+      "downloadsFormatted": "34.4k",
       "likes": 122,
       "likesFormatted": "122"
     },
     "model:internlm/CapRL-Qwen3VL-4B": {
-      "downloads": 20736,
-      "downloadsFormatted": "20.7k",
+      "downloads": 20860,
+      "downloadsFormatted": "20.9k",
       "likes": 15,
       "likesFormatted": "15"
     },
     "model:CodeGoat24/UnifiedReward-2.0-qwen-7b": {
-      "downloads": 18657,
+      "downloads": 18668,
       "downloadsFormatted": "18.7k",
       "likes": 2,
       "likesFormatted": "2"
     },
     "model:CodeGoat24/UnifiedReward-2.0-qwen3vl-8b": {
-      "downloads": 12055,
+      "downloads": 12094,
       "downloadsFormatted": "12.1k",
       "likes": 3,
       "likesFormatted": "3"
     },
     "model:internlm/internlm-xcomposer2d5-7b-reward": {
-      "downloads": 11905,
+      "downloads": 11916,
       "downloadsFormatted": "11.9k",
       "likes": 11,
       "likesFormatted": "11"
     },
     "model:internlm/CapRL-3B": {
-      "downloads": 11747,
-      "downloadsFormatted": "11.7k",
+      "downloads": 11888,
+      "downloadsFormatted": "11.9k",
       "likes": 48,
       "likesFormatted": "48"
     },
     "model:CodeGoat24/UnifiedReward-Think-qwen-7b": {
-      "downloads": 8848,
-      "downloadsFormatted": "8.8k",
+      "downloads": 8852,
+      "downloadsFormatted": "8.9k",
       "likes": 3,
       "likesFormatted": "3"
     },
     "model:internlm/Spatial-SSRL-7B": {
-      "downloads": 5581,
-      "downloadsFormatted": "5.6k",
+      "downloads": 5713,
+      "downloadsFormatted": "5.7k",
       "likes": 13,
       "likesFormatted": "13"
     },
     "model:CodeGoat24/UnifiedReward-Edit-qwen35-27b": {
-      "downloads": 4473,
+      "downloads": 4475,
       "downloadsFormatted": "4.5k",
       "likes": 0,
       "likesFormatted": "0"
     },
     "model:internlm/Sage-S2.1-Flash": {
-      "downloads": 4052,
-      "downloadsFormatted": "4.1k",
+      "downloads": 4475,
+      "downloadsFormatted": "4.5k",
       "likes": 147,
       "likesFormatted": "147"
     },
     "model:internlm/Sage-SciPerception": {
-      "downloads": 3866,
-      "downloadsFormatted": "3.9k",
+      "downloads": 4325,
+      "downloadsFormatted": "4.3k",
       "likes": 13,
       "likesFormatted": "13"
     },
     "model:Valen-Team/Valen-Decision-1.5-9B-GGUF": {
-      "downloads": 3601,
-      "downloadsFormatted": "3.6k",
+      "downloads": 3655,
+      "downloadsFormatted": "3.7k",
       "likes": 2,
       "likesFormatted": "2"
     },
     "model:CodeGoat24/UnifiedReward-Flex-qwen3vl-8b": {
-      "downloads": 3545,
+      "downloads": 3549,
       "downloadsFormatted": "3.5k",
       "likes": 0,
       "likesFormatted": "0"
     },
     "model:internlm/Visual-ERM": {
-      "downloads": 3242,
-      "downloadsFormatted": "3.2k",
+      "downloads": 3330,
+      "downloadsFormatted": "3.3k",
       "likes": 11,
       "likesFormatted": "11"
     },
     "model:Valen-Team/Valen-Decision-1.5-4B": {
-      "downloads": 1897,
-      "downloadsFormatted": "1.9k",
-      "likes": 3,
-      "likesFormatted": "3"
+      "downloads": 2129,
+      "downloadsFormatted": "2.1k",
+      "likes": 4,
+      "likesFormatted": "4"
     },
     "model:rookiexiong/SetCon-8B": {
-      "downloads": 268,
-      "downloadsFormatted": "268",
+      "downloads": 275,
+      "downloadsFormatted": "275",
       "likes": 4,
       "likesFormatted": "4"
     },
     "dataset:ShareGPT4Video/ShareGPT4Video": {
-      "downloads": 195079,
-      "downloadsFormatted": "195.1k",
+      "downloads": 195441,
+      "downloadsFormatted": "195.4k",
       "likes": 171,
       "likesFormatted": "171"
     },
     "dataset:internlm/WildClawBench-Trajectories": {
-      "downloads": 25141,
-      "downloadsFormatted": "25.1k",
+      "downloads": 25917,
+      "downloadsFormatted": "25.9k",
       "likes": 9,
       "likesFormatted": "9"
     },
     "dataset:internlm/Spatial-SSRL-81k": {
-      "downloads": 8330,
-      "downloadsFormatted": "8.3k",
+      "downloads": 8408,
+      "downloadsFormatted": "8.4k",
       "likes": 13,
       "likesFormatted": "13"
     },
     "dataset:internlm/CapRL-QA-75K": {
-      "downloads": 7317,
-      "downloadsFormatted": "7.3k",
+      "downloads": 7404,
+      "downloadsFormatted": "7.4k",
       "likes": 6,
       "likesFormatted": "6"
     },
     "dataset:CodeGoat24/UnifiedReward-2.0-T2X-score-data": {
-      "downloads": 6465,
+      "downloads": 6513,
       "downloadsFormatted": "6.5k",
       "likes": 0,
       "likesFormatted": "0"
     },
     "dataset:internlm/CapRL-2M": {
-      "downloads": 6332,
-      "downloadsFormatted": "6.3k",
+      "downloads": 6376,
+      "downloadsFormatted": "6.4k",
       "likes": 17,
       "likesFormatted": "17"
     },
     "dataset:internlm/EndoCoT-Data": {
-      "downloads": 5402,
+      "downloads": 5426,
       "downloadsFormatted": "5.4k",
       "likes": 8,
       "likesFormatted": "8"
     },
     "dataset:ChrisDing1105/MMIF-23k": {
-      "downloads": 3477,
+      "downloads": 3533,
       "downloadsFormatted": "3.5k",
       "likes": 14,
       "likesFormatted": "14"
     },
     "dataset:CodeGoat24/UnifiedReward-Flex-SFT-90K": {
-      "downloads": 3234,
-      "downloadsFormatted": "3.2k",
+      "downloads": 3254,
+      "downloadsFormatted": "3.3k",
       "likes": 3,
       "likesFormatted": "3"
     },
     "dataset:Valen-Team/Roller-WildClawBench-Trajectories": {
-      "downloads": 2589,
-      "downloadsFormatted": "2.6k",
+      "downloads": 2682,
+      "downloadsFormatted": "2.7k",
       "likes": 2,
       "likesFormatted": "2"
     },
     "dataset:CodeGoat24/ImageGen-CoT-Reward-5K": {
-      "downloads": 2388,
+      "downloads": 2402,
       "downloadsFormatted": "2.4k",
       "likes": 1,
       "likesFormatted": "1"
     },
     "dataset:rookiexiong/setcon_training_datasets": {
-      "downloads": 1704,
+      "downloads": 1713,
       "downloadsFormatted": "1.7k",
       "likes": 3,
       "likesFormatted": "3"
     },
+    "dataset:internlm/Sage-SciPerception-Training": {
+      "downloads": 183,
+      "downloadsFormatted": "183",
+      "likes": 0,
+      "likesFormatted": "0"
+    },
     "dataset:Lin-Chen/MMStar": {
-      "downloads": 399184,
-      "downloadsFormatted": "399.2k",
+      "downloads": 401689,
+      "downloadsFormatted": "401.7k",
       "likes": 56,
       "likesFormatted": "56"
     },
     "dataset:internlm/WildClawBench": {
-      "downloads": 123323,
-      "downloadsFormatted": "123.3k",
+      "downloads": 123782,
+      "downloadsFormatted": "123.8k",
       "likes": 73,
       "likesFormatted": "73"
     },
+    "dataset:internlm/WildClawBench-Harbor": {
+      "downloads": 32488,
+      "downloadsFormatted": "32.5k",
+      "likes": 4,
+      "likesFormatted": "4"
+    },
     "dataset:JoeLeelyf/OVO-Bench": {
-      "downloads": 116001,
-      "downloadsFormatted": "116.0k",
+      "downloads": 118193,
+      "downloadsFormatted": "118.2k",
       "likes": 13,
       "likesFormatted": "13"
     },
     "dataset:yubo2333/MMLongBench-Doc": {
-      "downloads": 98856,
-      "downloadsFormatted": "98.9k",
+      "downloads": 99848,
+      "downloadsFormatted": "99.8k",
       "likes": 30,
       "likesFormatted": "30"
     },
     "dataset:laolao77/MMDU": {
-      "downloads": 11670,
-      "downloadsFormatted": "11.7k",
+      "downloads": 11756,
+      "downloadsFormatted": "11.8k",
       "likes": 44,
       "likesFormatted": "44"
     },
     "dataset:internlm/VC-RewardBench": {
-      "downloads": 7040,
-      "downloadsFormatted": "7.0k",
+      "downloads": 7052,
+      "downloadsFormatted": "7.1k",
       "likes": 7,
       "likesFormatted": "7"
     },
     "dataset:internlm/STAR-Bench": {
-      "downloads": 5115,
+      "downloads": 5143,
       "downloadsFormatted": "5.1k",
       "likes": 7,
       "likesFormatted": "7"
     },
     "dataset:internlm/RNGBench-Game-Trajectories": {
-      "downloads": 843,
-      "downloadsFormatted": "843",
+      "downloads": 888,
+      "downloadsFormatted": "888",
       "likes": 5,
       "likesFormatted": "5"
     }

@@ -39,7 +39,7 @@
             <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
             <span>{{ if $isZh }}开源项目{{ else }}Open Source{{ end }}</span>
           </a>
-          <a href="#email" class="ac-btn ac-btn-ghost ac-email-link" data-user="{{ $profile.email.user }}" data-domain="{{ $profile.email.domain }}" aria-label="Email Yuhang Zang">
+          <a href="#email" class="ac-btn ac-btn-ghost ac-email-link" data-user="{{ $profile.email.user }}" data-domain="{{ $profile.email.domain }}" aria-label="{{ if $isZh }}给臧宇航发送邮件{{ else }}Email Yuhang Zang{{ end }}">
             <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             <span>{{ if $isZh }}联系我{{ else }}Email{{ end }}</span>
           </a>
@@ -88,7 +88,7 @@
               <span>{{ if $isZh }}微信{{ else }}WeChat{{ end }}</span>
             </button>
             <div class="ac-qr-popover" id="ac-wechat-qr" role="dialog" aria-label="{{ if $isZh }}微信二维码{{ else }}WeChat QR code{{ end }}" hidden>
-              <img src="/imgs/wechat.svg" alt="WeChat QR code" class="ac-qr-img" width="172" height="172" loading="lazy" decoding="async">
+              <img src="/imgs/wechat.svg" alt="{{ if $isZh }}微信二维码{{ else }}WeChat QR code{{ end }}" class="ac-qr-img" width="172" height="172" loading="lazy" decoding="async">
               <div class="ac-qr-caption">{{ if $isZh }}扫码添加微信{{ else }}Scan to connect{{ end }}</div>
             </div>
           </div>
@@ -178,7 +178,7 @@
                 {{- range $i, $e := .entries -}}
                   {{- if gt $i 0 }}, {{ end -}}
                   <a href="{{ $e.url }}" target="_blank" rel="noopener noreferrer">{{ $e.label }}</a>
-                  {{- with $e.noteUrl }} <small>(incl. <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $e.noteLabel }}</a>)</small>{{ end -}}
+                  {{- with $e.noteUrl }} <small>{{ if $isZh }}（含 <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $e.noteLabel }}</a>）{{ else }}(incl. <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $e.noteLabel }}</a>){{ end }}</small>{{ end -}}
                 {{- end -}}
               </dd>
             </div>

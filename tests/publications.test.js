@@ -26,6 +26,27 @@ test('data/publications.json passes strict schema validation and includes new pa
     assert(pave.authors.filter(a => a.equalContribution).length === 3);
     assert(pave.authors.some(a => a.name === 'Huaian Chen' && a.corresponding));
     assert(pave.authors.some(a => a.name === 'Yuhang Zang' && a.corresponding));
+
+    const unigenbench = data.papers.find(p => p.id === 'arxiv:2510.18701');
+    assert(unigenbench, 'Missing UniGenBench++');
+    assert.equal(unigenbench.publication.venueGroup, 'TMLR');
+    assert.equal(unigenbench.publication.year, 2026);
+    assert.equal(unigenbench.citation.status, 'published');
+    assert.equal(unigenbench.citation.source.url, 'https://jmlr.org/tmlr/papers/bib/Id3q3eJw4M.bib');
+
+    for (const id of ['arxiv:2606.19338', 'arxiv:2606.03890', 'arxiv:2602.08439', 'arxiv:2605.27955', 'arxiv:2601.16690']) {
+        const emnlp = data.papers.find(p => p.id === id);
+        assert(emnlp, `Missing EMNLP 2026 paper ${id}`);
+        assert.equal(emnlp.citation.status, 'published', `${id} should be upgraded to published`);
+        assert.equal(emnlp.citation.type, 'inproceedings', `${id} should be inproceedings`);
+        assert(emnlp.citation.source.url.startsWith('https://aclanthology.org/2026.'), `${id} should point to ACL Anthology`);
+        assert(emnlp.identifiers.doi?.startsWith('10.18653/2026.'), `${id} should have ACL Anthology DOI`);
+    }
+
+    const setcon = data.papers.find(p => p.id === 'arxiv:2605.20110');
+    assert(setcon, 'Missing SetCon');
+    assert.equal(setcon.dates.arxivLastUpdated, '2026-10-23');
+    assert.equal(setcon.content.sources.abstract.url, 'https://arxiv.org/abs/2605.20110v2');
 });
 
 test('data/blogs.json and data/profile.json are bilingual and obey content policies', async () => {
@@ -62,6 +83,7 @@ test('data/blogs.json and data/profile.json are bilingual and obey content polic
     assert(!/Intern-Decision|Sage-Interaction|Awesome-RSI|InternLM\/VSR|ViRFT-Datasets|VisualDecisionBench|Valen-Training-General-100k|Intern-S2-Mobius|Sage-Evolve-35B|JevalKit/i.test(ossBlob), 'Excluded projects must not appear in openSource');
     assert(profile.openSource.models.assets.length > 0 && profile.openSource.datasets.assets.length > 0 && profile.openSource.benchmarks.assets.length > 0);
     assert(/Valen-Team\/Valen/.test(ossBlob) && /InternLM\/WildClawBench/.test(ossBlob) && /yuhangzang\/ContextDET/.test(ossBlob) && /CodeGoat24\/UnifiedReward/.test(ossBlob));
+    assert(/internlm\/Sage-SciPerception-Training/.test(ossBlob) && /internlm\/WildClawBench-Harbor/.test(ossBlob));
 });
 
 test('Hugo build outputs all bilingual routes, paper pages, BibTeX, Schema.org, and llms.txt', async () => {
