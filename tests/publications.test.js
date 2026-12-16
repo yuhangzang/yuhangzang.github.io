@@ -47,6 +47,21 @@ test('data/publications.json passes strict schema validation and includes new pa
     assert(setcon, 'Missing SetCon');
     assert.equal(setcon.dates.arxivLastUpdated, '2026-10-23');
     assert.equal(setcon.content.sources.abstract.url, 'https://arxiv.org/abs/2605.20110v2');
+
+    const seagent = data.papers.find(p => p.id === 'arxiv:2508.04700');
+    assert.equal(seagent.citation.status, 'published');
+    assert.equal(seagent.citation.volume, '306');
+    assert.equal(seagent.citation.source.url, 'https://proceedings.mlr.press/v306/sun26w.html');
+
+    for (const [id, doi] of [['arxiv:2603.12252', '10.1007/978-3-032-37035-8_34'], ['arxiv:2603.12648', '10.1007/978-3-032-37029-7_23']]) {
+        const eccv = data.papers.find(p => p.id === id);
+        assert.equal(eccv.citation.status, 'published');
+        assert.equal(eccv.citation.type, 'inproceedings');
+        assert.equal(eccv.identifiers.doi, doi);
+    }
+
+    const newIds = data.papers.filter(p => p.display?.new).map(p => p.id).sort();
+    assert.deepEqual(newIds, ['arxiv:2606.01636', 'arxiv:2611.30193']);
 });
 
 test('data/blogs.json and data/profile.json are bilingual and obey content policies', async () => {
@@ -112,6 +127,9 @@ test('Hugo build outputs all bilingual routes, paper pages, BibTeX, Schema.org, 
     const homeHtml = await readFile('public/index.html', 'utf8');
     assert(homeHtml.includes('id="person-schema"') || homeHtml.includes('id=person-schema'), 'Missing Person JSON-LD on Home');
     assert(homeHtml.includes('data-td-preset=paper') || homeHtml.includes('data-td-preset="paper"'), 'Default OINK preset should be paper');
+    assert(homeHtml.includes('property=og:image') || homeHtml.includes('property="og:image"'), 'Missing og:image on Home');
+    assert(homeHtml.includes('/imgs/og-card.png'), 'Missing og-card.png preview image on Home');
+    assert(homeHtml.includes('summary_large_image'), 'Expected summary_large_image Twitter card on Home');
 
     const llmsTxt = await readFile('public/llms.txt', 'utf8');
     assert(llmsTxt.includes('Visual-RFT++'));

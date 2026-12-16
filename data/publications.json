@@ -535,7 +535,7 @@
         }
       ],
       "display": {
-        "new": true,
+        "new": false,
         "badges": [],
         "infoWrapper": true
       },
@@ -804,7 +804,7 @@
         }
       ],
       "display": {
-        "new": true,
+        "new": false,
         "badges": [],
         "infoWrapper": true
       },
@@ -1052,7 +1052,7 @@
         }
       ],
       "display": {
-        "new": true,
+        "new": false,
         "badges": [],
         "infoWrapper": true
       },
@@ -1234,7 +1234,7 @@
         }
       ],
       "display": {
-        "new": true,
+        "new": false,
         "badges": [
           "Oral"
         ],
@@ -1425,7 +1425,7 @@
         }
       ],
       "display": {
-        "new": true,
+        "new": false,
         "badges": [],
         "infoWrapper": true
       },
@@ -1597,7 +1597,7 @@
         }
       ],
       "display": {
-        "new": true,
+        "new": false,
         "badges": [],
         "infoWrapper": true
       },
@@ -1779,7 +1779,7 @@
         }
       ],
       "display": {
-        "new": true,
+        "new": false,
         "badges": [],
         "infoWrapper": true
       },
@@ -1981,7 +1981,7 @@
         }
       ],
       "display": {
-        "new": true,
+        "new": false,
         "badges": [],
         "infoWrapper": true
       },
@@ -2325,7 +2325,8 @@
       ],
       "identifiers": {
         "arxiv": "2603.12252",
-        "googleScholar": "hW23VKIAAAAJ:uLbwQdceFCQC"
+        "googleScholar": "hW23VKIAAAAJ:uLbwQdceFCQC",
+        "doi": "10.1007/978-3-032-37035-8_34"
       },
       "links": [
         {
@@ -2372,16 +2373,20 @@
         "Image-to-image generation"
       ],
       "citation": {
+        "type": "inproceedings",
         "key": "dai2026endocot",
-        "type": "article",
-        "journal": "arXiv preprint arXiv:2603.12252",
-        "source": {
-          "label": "arXiv record",
-          "url": "https://arxiv.org/abs/2603.12252"
-        },
-        "status": "preprint",
         "year": 2026,
-        "verifiedOn": "2026-09-12"
+        "booktitle": "Computer Vision – ECCV 2026",
+        "publisher": "Springer Nature Switzerland",
+        "source": {
+          "label": "ECCV publisher record",
+          "url": "https://doi.org/10.1007/978-3-032-37035-8_34"
+        },
+        "status": "published",
+        "firstPage": 621,
+        "lastPage": 638,
+        "pdfURL": "https://link.springer.com/content/pdf/10.1007/978-3-032-37035-8_34",
+        "verifiedOn": "2026-12-16"
       },
       "content": {
         "verifiedOn": "2026-09-12",
@@ -2579,7 +2584,8 @@
       ],
       "identifiers": {
         "arxiv": "2603.12648",
-        "googleScholar": "hW23VKIAAAAJ:Fu2w8maKXqMC"
+        "googleScholar": "hW23VKIAAAAJ:Fu2w8maKXqMC",
+        "doi": "10.1007/978-3-032-37029-7_23"
       },
       "links": [
         {
@@ -2589,6 +2595,10 @@
         {
           "type": "scholar",
           "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&citation_for_view=hW23VKIAAAAJ:Fu2w8maKXqMC"
+        },
+        {
+          "type": "project",
+          "url": "https://bujiazi.github.io/mvgrpo.github.io/"
         }
       ],
       "display": {
@@ -2613,16 +2623,20 @@
         "Group Relative Policy Optimization"
       ],
       "citation": {
-        "type": "article",
+        "type": "inproceedings",
         "key": "arxiv260312648",
         "year": 2026,
-        "journal": "arXiv preprint arXiv:2603.12648",
+        "booktitle": "Computer Vision – ECCV 2026",
+        "publisher": "Springer Nature Switzerland",
         "source": {
-          "label": "arXiv citation record",
-          "url": "https://arxiv.org/abs/2603.12648"
+          "label": "ECCV publisher record",
+          "url": "https://doi.org/10.1007/978-3-032-37029-7_23"
         },
-        "status": "preprint",
-        "verifiedOn": "2026-09-12"
+        "status": "published",
+        "firstPage": 371,
+        "lastPage": 389,
+        "pdfURL": "https://link.springer.com/content/pdf/10.1007/978-3-032-37029-7_23",
+        "verifiedOn": "2026-12-16"
       },
       "content": {
         "verifiedOn": "2026-09-12",
@@ -3319,13 +3333,18 @@
         "type": "inproceedings",
         "key": "arxiv250804700",
         "year": 2026,
-        "booktitle": "International Conference on Machine Learning (ICML)",
+        "booktitle": "Proceedings of the 43rd International Conference on Machine Learning",
         "source": {
-          "label": "ICML 2026 conference record",
-          "url": "https://icml.cc/virtual/2026/poster/65711"
+          "label": "ICML 2026 proceedings record",
+          "url": "https://proceedings.mlr.press/v306/sun26w.html"
         },
-        "status": "conference-record",
-        "verifiedOn": "2026-09-12"
+        "status": "published",
+        "firstPage": 116867,
+        "lastPage": 116893,
+        "volume": "306",
+        "publisher": "PMLR",
+        "pdfURL": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/sun26w/sun26w.pdf",
+        "verifiedOn": "2026-12-16"
       },
       "content": {
         "verifiedOn": "2026-09-12",

@@ -229,6 +229,10 @@ params:
   offline_search_index: content
   offline_search_max_results: 15
   logo: icons/avatar.png
+  images:
+    - /imgs/og-card.png
+  social:
+    twitter: "@yuhangzang"
   copyright:
     authors: Yuhang Zang
     from_year: 2023
