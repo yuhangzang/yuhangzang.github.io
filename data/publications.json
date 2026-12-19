@@ -10774,8 +10774,12 @@
         "verifiedOn": "2026-09-12"
       },
       "content": {
-        "verifiedOn": "2026-09-12",
+        "verifiedOn": "2026-12-19",
         "sources": {
+          "proceedings": {
+            "label": "NeurIPS 2024 proceedings record",
+            "url": "https://papers.nips.cc/paper_files/paper/2024/hash/ae0e43289bffea0c1fa34633fc608e92-Abstract-Datasets_and_Benchmarks_Track.html"
+          },
           "abstract": {
             "label": "arXiv abstract · v3",
             "url": "https://arxiv.org/abs/2407.01523v3"
@@ -10791,50 +10795,56 @@
           }
         },
         "abstract": {
-          "text": "Understanding documents with rich layouts and multi-modal components is a long-standing and practical task. Recent Large Vision-Language Models (LVLMs) have made remarkable strides in various tasks, particularly in single-page document understanding (DU). However, their abilities on long-context DU remain an open problem. This work presents MMLongBench-Doc, a long-context, multi-modal benchmark comprising 1,062 expert-annotated questions. Distinct from previous datasets, it is constructed upon 130 lengthy PDF-formatted documents with an average of 49.4 pages and 20,971 textual tokens. Towards comprehensive evaluation, answers to these questions rely on pieces of evidence from (1) different sources (text, image, chart, table, and layout structure) and (2) various locations (i.e. page number). Moreover, 33.2% of the questions are cross-page questions requiring evidence across multiple pages. 22.8% of the questions are designed to be unanswerable for detecting potential hallucinations. Experiments on 14 LVLMs demonstrate that long-context DU greatly challenges current models. Notably, the best-performing model, GPT-4o, achieves an F1 score of only 42.7%, while the second-best, GPT-4V, scores 31.4%. Furthermore, 12 LVLMs (all except GPT-4o and GPT-4V) even present worse performance than their LLM counterparts which are fed with lossy-parsed OCR documents. These results validate the necessity of future research toward more capable long-context LVLMs. Project Page: https://mayubo2333.github.io/MMLongBench-Doc",
-          "source": "abstract",
-          "locator": "arXiv abstract · v3"
+          "text": "Understanding documents with rich layouts and multi-modal components is a long-standing and practical task. Recent Large Vision-Language Models (LVLMs) have made remarkable strides in various tasks, particularly in single-page document understanding (DU). However, their abilities on long-context DU remain an open problem. This work presents MMLongBench-Doc, a long-context, multi-modal benchmark comprising 1,082 expert-annotated questions. Distinct from previous datasets, it is constructed upon 135 lengthy PDF-formatted documents with an average of 47.5 pages and 21,214 textual tokens. Towards comprehensive evaluation, answers to these questions rely on pieces of evidence from (1) different sources (text, image, chart, table, and layout structure) and (2) various locations (i.e., page number). Moreover, 33.7% of the questions are cross-page questions requiring evidence across multiple pages. 20.6% of the questions are designed to be unanswerable for detecting potential hallucinations. Experiments on 14 LVLMs demonstrate that long-context DU greatly challenges current models. Notably, the best-performing model, GPT-4o, achieves an F1 score of only 44.9%, while the second-best, GPT-4V, scores 30.5%. Furthermore, 12 LVLMs (all except GPT-4o and GPT-4V) even present worse performance than their LLM counterparts which are fed with lossy-parsed OCR documents. These results validate the necessity of future research toward more capable long-context LVLMs. Project Page: https://mayubo2333.github.io/MMLongBench-Doc",
+          "source": "fullText",
+          "fragment": "abstract1",
+          "locator": "Abstract · arXiv v3 & NeurIPS 2024"
         },
         "takeaway": {
           "text": "MMLongBench-Doc exposes a substantial gap in long-document visual understanding through questions requiring diverse evidence, cross-page reasoning and recognition of unanswerable queries.",
-          "source": "abstract",
-          "locator": "arXiv abstract · v3"
+          "source": "fullText",
+          "fragment": "abstract1",
+          "locator": "Abstract · arXiv v3"
         },
         "summary": {
           "text": "Strong single-page document results do not establish long-document competence. MMLongBench-Doc evaluates evidence integration over lengthy PDFs containing text, images, charts, tables and layout structure.",
-          "source": "abstract",
-          "locator": "arXiv abstract · v3"
+          "source": "fullText",
+          "fragment": "abstract1",
+          "locator": "Abstract · arXiv v3"
         },
         "contributions": [
           {
-            "text": "Provides 1,062 expert-annotated questions over 130 documents averaging 49.4 pages and 20,971 text tokens.",
-            "source": "abstract",
-            "locator": "arXiv abstract · v3"
+            "text": "Provides 1,082 expert-annotated questions over 135 documents averaging 47.5 pages and 21,214 text tokens.",
+            "source": "fullText",
+            "fragment": "S3.T2",
+            "locator": "Abstract & Table 2 · arXiv v3"
           },
           {
-            "text": "Includes 33.2% cross-page questions and 22.8% unanswerable questions to test evidence integration and hallucination.",
-            "source": "abstract",
-            "locator": "arXiv abstract · v3"
+            "text": "Includes 33.7% cross-page questions (365/1,082) and 20.6% unanswerable questions (223/1,082) to test evidence integration and hallucination.",
+            "source": "fullText",
+            "fragment": "S3.T2",
+            "locator": "Abstract & Table 2 · arXiv v3"
           }
         ],
         "results": [],
         "resultNotes": [
           {
-            "text": "MMLongBench-Doc averages 47.5 pages and 21,214.1 tokens per document. Cross-page questions account for 33.0%, and unanswerable questions for 22.5%; answer evidence is located at page 23.6 on average.",
-            "fragment": "S1.T1",
-            "locator": "Table 1 · long-document benchmark design · arXiv v3",
+            "text": "MMLongBench-Doc spans 135 documents across 7 document types, averaging 47.5 pages (median 28) and 21,214.1 tokens (median 12,179) per document, with answer evidence located at page 23.6 on average.",
+            "fragment": "S3.T2",
+            "locator": "Table 1 & Table 2 · dataset statistics · arXiv v3",
             "source": "fullText"
           },
           {
-            "text": "With Tesseract OCR, GPT-4o reaches 30.1 generalized accuracy and 30.5 F1. Its single-page accuracy is 35.4 versus 29.3 for cross-page questions, quantifying the gap under this text-extraction pipeline.",
+            "text": "Among 14 LVLMs, GPT-4o leads with 42.8 generalized accuracy and 44.9 F1; with Tesseract OCR, GPT-4o reaches 30.1 generalized accuracy and 30.5 F1 (35.4 single-page versus 29.3 cross-page accuracy).",
             "fragment": "S3.T3",
-            "locator": "Table 3 · OCR-plus-LLM evaluation · arXiv v3",
+            "locator": "Table 3 · LVLM and OCR-plus-LLM evaluation · arXiv v3",
             "source": "fullText"
           }
         ],
         "methodComparison": {
-          "source": "abstract",
-          "locator": "arXiv abstract · v3",
+          "source": "fullText",
+          "fragment": "abstract1",
+          "locator": "Abstract · arXiv v3",
           "columns": [
             {
               "key": "method",
