@@ -1,0 +1,196 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> [交互演示：差分机四拍流水线模拟器，请打开网页版体验]
+{{- else -}}
+<figure class="ac-interactive" id="lardner-engine" style="margin:1.5rem 0;padding:1rem 1.15rem;border:1px solid var(--bs-border-color,#d9cfb8);border-radius:10px;background:var(--bs-tertiary-bg,#fbf8f1);">
+  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+    <strong style="font-size:0.98rem;">交互式差分机：亲手转动曲柄</strong>
+    <div style="display:flex;flex-wrap:wrap;gap:0.35rem;" role="group" aria-label="预设数表">
+      <button type="button" data-preset="pow5" class="btn btn-sm btn-outline-secondary" style="font-size:0.8rem;">五次方 <i>n</i><sup>5</sup>（图 1–5）</button>
+      <button type="button" data-preset="pow4" class="btn btn-sm btn-outline-secondary" style="font-size:0.8rem;">四次方 <i>n</i><sup>4</sup>（第四章）</button>
+      <button type="button" data-preset="miracle" class="btn btn-sm btn-outline-secondary" style="font-size:0.8rem;">一亿规律突变（第七章）</button>
+    </div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.75rem;">
+    <button type="button" data-step class="btn btn-sm btn-primary" style="font-size:0.85rem;">转动 1/4 圈</button>
+    <button type="button" data-full class="btn btn-sm btn-outline-primary" style="font-size:0.85rem;">完整算出一项（4 拍）</button>
+    <button type="button" data-reset class="btn btn-sm btn-outline-secondary" style="font-size:0.85rem;">重置</button>
+    <span data-status style="font-size:0.85rem;color:var(--bs-secondary-color,#6d5b42);margin-left:0.25rem;"></span>
+  </div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;max-width:34rem;border-collapse:collapse;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.92rem;text-align:center;">
+      <thead>
+        <tr style="border-bottom:1px solid var(--bs-border-color,#d9cfb8);color:var(--bs-secondary-color,#8a6d3b);font-size:0.8rem;">
+          <th style="padding:0.25rem 0.5rem;text-align:left;">行</th>
+          <th style="padding:0.25rem;">F</th><th style="padding:0.25rem;">E</th><th style="padding:0.25rem;">D</th>
+          <th style="padding:0.25rem;">C</th><th style="padding:0.25rem;">B</th><th style="padding:0.25rem;">A</th>
+          <th style="padding:0.25rem 0.5rem;text-align:right;">数值</th>
+        </tr>
+      </thead>
+      <tbody data-grid></tbody>
+    </table>
+  </div>
+  <div data-log style="margin-top:0.65rem;font-size:0.84rem;color:var(--bs-secondary-color,#6d5b42);"></div>
+  <figcaption style="margin-top:0.6rem;font-size:0.84rem;color:var(--bs-secondary-color,#6d5b42);">译者按第五章与第七章原理编写。点“转动 1/4 圈”可逐拍观察奇数行相加、奇数行进位（★）、偶数行相加、偶数行进位的完整流水过程；选“一亿规律突变”可亲眼看到第 100,000,001 项之后规律如何自动切换。</figcaption>
+</figure>
+<script>
+(() => {
+  const root = document.getElementById('lardner-engine');
+  if (!root || root.dataset.init) return;
+  root.dataset.init = '1';
+  const LABELS = ['T', 'D¹', 'D²', 'D³', 'D⁴', 'D⁵'];
+  const PRESETS = {
+    pow5: { n: 6, rows: [7776, 9031, 4380, 2550, 720, 120], desc: '原刊图 1–5 五次方表（从 6⁵ = 7,776 起）', mode: 'pipelined' },
+    pow4: { n: 1, rows: [1, 15, 14, 36, 24, 0], desc: '第四章四次方表（按四拍流水线错位预置：T=1, D¹=15, D²=14, D³=36, D⁴=24；首轮即可依次现出 2⁴=16 与 D²=50、D¹=65、D³=60）', mode: 'simple' },
+    miracle: { n: 99999998, rows: [99999998, 1, 0, 0, 0, 0], desc: '第七章突变实验：前 1 亿项每次加 1，触及 100,000,001 后触发二阶差分 +10,000！', mode: 'miracle' }
+  };
+  let presetKey = 'pow5', phase = 0, rows = [], carries = [], changed = new Set(), nVal = 6, history = [];
+
+  const toDigs = v => String(Math.abs(v) % 1000000).padStart(6, '0').split('').map(Number);
+  const fromDigs = d => Number(d.join(''));
+
+  function load(key) {
+    presetKey = key;
+    const p = PRESETS[key];
+    nVal = p.n;
+    phase = 0;
+    carries = [];
+    changed = new Set();
+    if (p.mode === 'pipelined') {
+      rows = p.rows.map(toDigs);
+    } else if (p.mode === 'simple') {
+      // Pre-align pipelined state for n^4 starting at n=1:
+      // T=1 (1^4), D1=15 (2^4-1^4), D2=14? Wait: Δ2(0)=14, Δ3(0)=36, Δ4=24 -> Q1: T=16, D2=50, D4=24; Q3: D1=65, D3=60!
+      rows = [1, 15, 14, 36, 24, 0].map(toDigs);
+    } else {
+      rows = p.rows.map(v => v); // exact integers for 9-digit miracle sequence
+    }
+    history = [p.mode === 'miracle' ? rows[0] : fromDigs(rows[0])];
+    root.querySelectorAll('[data-preset]').forEach(b => {
+      b.classList.toggle('btn-secondary', b.dataset.preset === key);
+      b.classList.toggle('btn-outline-secondary', b.dataset.preset !== key);
+    });
+    render('初始状态就绪：' + p.desc);
+  }
+
+  function stepQuarter() {
+    const p = PRESETS[presetKey];
+    if (p.mode === 'miracle') {
+      // Simulate the 100,000,001 discontinuity trigger from Ch 7
+      if (phase === 0) {
+        rows[0] += rows[1];
+        nVal += 1;
+        let msg = `表值增至 ${rows[0].toLocaleString('en-US')}`;
+        if (rows[0] === 100000001) {
+          rows[2] = 10000;
+          rows[1] += rows[2];
+          msg += ' — 触发隐藏齿轮！二阶差分瞬间接入 +10,000，此后规律改换！';
+        } else if (rows[0] > 100000001) {
+          rows[1] += rows[2];
+          msg += `（新规律生效，下次一阶差分 D¹ = ${rows[1].toLocaleString('en-US')}）`;
+        }
+        history.push(rows[0]);
+        if (history.length > 7) history.shift();
+        render(msg);
+      }
+      return;
+    }
+    changed = new Set();
+    if (phase === 0) {
+      carries = [];
+      for (const r of [0, 2, 4]) {
+        for (let c = 0; c < 6; c++) {
+          const sum = rows[r][c] + rows[r + 1][c];
+          rows[r][c] = sum % 10;
+          if (rows[r + 1][c]) changed.add(`${r},${c}`);
+          if (sum >= 10 && c > 0) carries.push([r, c - 1]);
+        }
+      }
+      phase = 1;
+      render(`第 1 拍（1/4 圈）：奇数行加上偶数行（暂不进位），${carries.length} 只盘亮起 ★`);
+    } else if (phase === 1) {
+      const pend = new Set(carries.map(([r, c]) => `${r},${c}`));
+      for (let r of [0, 2, 4]) {
+        for (let c = 5; c >= 0; c--) {
+          if (pend.has(`${r},${c}`)) {
+            rows[r][c] = (rows[r][c] + 1) % 10;
+            changed.add(`${r},${c}`);
+            if (rows[r][c] === 0 && c > 0) pend.add(`${r},${c - 1}`);
+          }
+        }
+      }
+      carries = [];
+      nVal += 1;
+      history.push(fromDigs(rows[0]));
+      if (history.length > 7) history.shift();
+      phase = 2;
+      render(`第 2 拍（2/4 圈）：奇数行完成进位，T 现出新表值 ${fromDigs(rows[0]).toLocaleString('en-US')}（n = ${nVal}）`);
+    } else if (phase === 2) {
+      carries = [];
+      for (const r of [1, 3]) {
+        for (let c = 0; c < 6; c++) {
+          const sum = rows[r][c] + rows[r + 1][c];
+          rows[r][c] = sum % 10;
+          if (rows[r + 1][c]) changed.add(`${r},${c}`);
+          if (sum >= 10 && c > 0) carries.push([r, c - 1]);
+        }
+      }
+      phase = 3;
+      render(`第 3 拍（3/4 圈）：偶数行加上奇数行（暂不进位），${carries.length} 只盘亮起 ★`);
+    } else {
+      const pend = new Set(carries.map(([r, c]) => `${r},${c}`));
+      for (let r of [1, 3]) {
+        for (let c = 5; c >= 0; c--) {
+          if (pend.has(`${r},${c}`)) {
+            rows[r][c] = (rows[r][c] + 1) % 10;
+            changed.add(`${r},${c}`);
+            if (rows[r][c] === 0 && c > 0) pend.add(`${r},${c - 1}`);
+          }
+        }
+      }
+      carries = [];
+      phase = 0;
+      render(`第 4 拍（4/4 圈）：偶数行进位完毕，整轮结束，准备求下一项（n = ${nVal + 1}）`);
+    }
+  }
+
+  function render(msg) {
+    const p = PRESETS[presetKey];
+    const tbody = root.querySelector('[data-grid]');
+    const cset = new Set(carries.map(([r, c]) => `${r},${c}`));
+    if (p.mode === 'miracle') {
+      tbody.innerHTML = rows.slice(0, 3).map((val, r) => {
+        const s = String(val).padStart(9, '0').slice(-6);
+        return `<tr style="border-bottom:1px solid var(--bs-border-color,#eee);${r===0?'font-weight:700;color:#c23b22;':''}">
+          <td style="padding:0.35rem 0.5rem;text-align:left;">${LABELS[r]}</td>
+          ${s.split('').map(d => `<td style="padding:0.35rem;">${d}</td>`).join('')}
+          <td style="padding:0.35rem 0.5rem;text-align:right;">${val.toLocaleString('en-US')}</td>
+        </tr>`;
+      }).join('');
+    } else {
+      tbody.innerHTML = rows.map((digs, r) => `<tr style="border-bottom:1px solid var(--bs-border-color,#eee);">
+        <td style="padding:0.3rem 0.5rem;text-align:left;font-weight:700;color:${r===0?'#c23b22':'inherit'};">${LABELS[r]}</td>
+        ${digs.map((d, c) => {
+          const isC = cset.has(`${r},${c}`), isCh = changed.has(`${r},${c}`);
+          const bg = isC ? 'rgba(194,59,34,0.16)' : (isCh ? 'rgba(27,124,158,0.14)' : 'transparent');
+          const col = isC ? '#c23b22' : (isCh ? '#1b7c9e' : 'inherit');
+          return `<td style="padding:0.3rem;background:${bg};color:${col};font-weight:${isC||isCh?700:400};border-radius:4px;">${d}${isC?'<sup style="color:#c23b22;">★</sup>':''}</td>`;
+        }).join('')}
+        <td style="padding:0.3rem 0.5rem;text-align:right;color:${r===0?'#c23b22':'var(--bs-secondary-color,#8a6d3b)'};font-weight:${r===0?700:400};">${fromDigs(digs).toLocaleString('en-US')}</td>
+      </tr>`).join('');
+    }
+    root.querySelector('[data-status]').textContent = msg;
+    root.querySelector('[data-log]').textContent = '已算出的表值序列：' + history.map(v => v.toLocaleString('en-US')).join('  →  ');
+  }
+
+  root.querySelector('[data-step]').addEventListener('click', stepQuarter);
+  root.querySelector('[data-full]').addEventListener('click', () => {
+    if (PRESETS[presetKey].mode === 'miracle') { stepQuarter(); return; }
+    const rem = 4 - phase;
+    for (let i = 0; i < rem; i++) stepQuarter();
+  });
+  root.querySelector('[data-reset]').addEventListener('click', () => load(presetKey));
+  root.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => load(b.dataset.preset)));
+  load('pow5');
+})();
+</script>
+{{- end -}}

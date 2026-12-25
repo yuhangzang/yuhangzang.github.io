@@ -3,17 +3,296 @@
     {
       "id": "thinking-machines",
       "icon": "fa-solid fa-gears",
-      "zh": { "title": "会思考的机器", "description": "从自动木偶到分析机" },
-      "en": { "title": "Thinking Machines", "description": "Automata to the Analytical Engine" }
+      "zh": {
+        "title": "会思考的机器",
+        "description": "从自动木偶到分析机"
+      },
+      "en": {
+        "title": "Thinking Machines",
+        "description": "Automata to the Analytical Engine"
+      }
     },
     {
       "id": "seeing-the-world",
       "icon": "fa-solid fa-eye",
-      "zh": { "title": "眼睛看见世界", "description": "双眼怎样看出立体" },
-      "en": { "title": "How Eyes See the World", "description": "How two eyes see depth" }
+      "zh": {
+        "title": "眼睛看见世界",
+        "description": "双眼怎样看出立体"
+      },
+      "en": {
+        "title": "How Eyes See the World",
+        "description": "How two eyes see depth"
+      }
     }
   ],
   "books": [
+    {
+      "id": "smee",
+      "thread": "thinking-machines",
+      "url": "/zh/translation/smee/",
+      "tocUrl": "/zh/translation/smee/toc/",
+      "cover": "/imgs/translation/smee/cover.svg",
+      "original": "The Process of Thought Adapted to Words and Language",
+      "originalYear": 1851,
+      "zh": {
+        "title": "思维的过程",
+        "author": "阿尔弗雷德·史密 著 · 臧宇航 译（AI 辅助）",
+        "summary": "英国外科医生兼电学发明家史密试图把观念分解为神经纤维的组合，进而构想出最早的逻辑思维机器：用铰链叶板体现概念层级的“关系机”，以及用对置滑块判断陈述异同的“差异机”。全部原图重绘，并附交互式演示。",
+        "tags": [
+          "逻辑机器",
+          "计算机史"
+        ]
+      },
+      "en": {
+        "title": "The Process of Thought Adapted to Words and Language",
+        "author": "Alfred Smee · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Alfred Smee’s 1851 treatise connecting nerve combinations, language, and reasoning, featuring his Relational and Differential Machines. In Chinese, translated from the public-domain original, with every diagram redrawn and an interactive machine simulator.",
+        "tags": [
+          "Logical machines",
+          "Computing history"
+        ]
+      },
+      "groups": [
+        {
+          "title": "思维与语言",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "序言与思维的自然过程",
+              "en": "Preface and the natural process of thought"
+            },
+            {
+              "n": 2,
+              "title": "词语与语言",
+              "en": "On words and language"
+            },
+            {
+              "n": 3,
+              "title": "句子的分解",
+              "en": "Resolution of a sentence"
+            }
+          ]
+        },
+        {
+          "title": "推理与思维机器",
+          "chapters": [
+            {
+              "n": 4,
+              "title": "归纳",
+              "en": "On induction"
+            },
+            {
+              "n": 5,
+              "title": "演绎与思维定律",
+              "en": "Deduction and the laws of thought"
+            },
+            {
+              "n": 6,
+              "title": "关系机与差异机",
+              "en": "The relational and differential machines"
+            }
+          ]
+        },
+        {
+          "title": "公式、证据与诡辩",
+          "chapters": [
+            {
+              "n": 7,
+              "title": "代数公式与代词“我”的价值",
+              "en": "Algebraic formulae and the pronoun I"
+            },
+            {
+              "n": 8,
+              "title": "证据与证词",
+              "en": "On evidence and testimony"
+            },
+            {
+              "n": 9,
+              "title": "逻辑，或诡辩的艺术",
+              "en": "On logic or the art of quibbling"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boole",
+      "thread": "thinking-machines",
+      "url": "/zh/translation/boole/",
+      "tocUrl": "/zh/translation/boole/toc/",
+      "cover": "/imgs/translation/boole/cover.svg",
+      "original": "The Mathematical Analysis of Logic",
+      "originalYear": 1847,
+      "zh": {
+        "title": "逻辑的数学分析",
+        "author": "乔治·布尔 著 · 臧宇航 译（AI 辅助）",
+        "summary": "数理逻辑与布尔代数的奠基小书。布尔用论域 1、选择符号和指数律 x² = x，把亚里士多德两千年来的三段论与假言推理全部化为代数方程，并证明了布尔展开定理与一般选择方程的解法。附原理图与交互式三段论消元器。",
+        "tags": [
+          "布尔代数",
+          "数理逻辑"
+        ]
+      },
+      "en": {
+        "title": "The Mathematical Analysis of Logic",
+        "author": "George Boole · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Boole’s 1847 founding essay of symbolic logic, turning categorical syllogisms and hypothetical propositions into algebra governed by x² = x, with the expansion theorem and general equation solver. In Chinese, with redrawn diagrams and an interactive syllogism solver.",
+        "tags": [
+          "Boolean algebra",
+          "Mathematical logic"
+        ]
+      },
+      "groups": [
+        {
+          "title": "原理与直言命题",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "序言与导论",
+              "en": "Preface and introduction"
+            },
+            {
+              "n": 2,
+              "title": "第一原理",
+              "en": "First principles"
+            },
+            {
+              "n": 3,
+              "title": "表达与解释",
+              "en": "Of expression and interpretation"
+            },
+            {
+              "n": 4,
+              "title": "命题的换位",
+              "en": "Of the conversion of propositions"
+            }
+          ]
+        },
+        {
+          "title": "三段论与假言推理",
+          "chapters": [
+            {
+              "n": 5,
+              "title": "三段论",
+              "en": "Of syllogisms"
+            },
+            {
+              "n": 6,
+              "title": "假言命题",
+              "en": "Of hypotheticals"
+            }
+          ]
+        },
+        {
+          "title": "一般演算理论",
+          "chapters": [
+            {
+              "n": 7,
+              "title": "选择函数的性质",
+              "en": "Properties of elective functions"
+            },
+            {
+              "n": 8,
+              "title": "选择方程的解法",
+              "en": "Of the solution of elective equations"
+            },
+            {
+              "n": 9,
+              "title": "后记",
+              "en": "Postscript"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lardner",
+      "thread": "thinking-machines",
+      "url": "/zh/translation/lardner/",
+      "tocUrl": "/zh/translation/lardner/toc/",
+      "cover": "/imgs/translation/lardner/cover.svg",
+      "original": "Babbage’s Calculating Engine",
+      "originalYear": 1834,
+      "zh": {
+        "title": "巴贝奇的计算机器",
+        "author": "狄奥尼修斯·拉德纳 著 · 臧宇航 译（AI 辅助）",
+        "summary": "同时代关于巴贝奇差分机最详尽的长篇介绍，连洛夫莱斯伯爵夫人也在《分析机概论》里专门推荐。从航海历表与普罗尼的大分工讲起，细拆差分法、三十六只数字盘的四拍进位、自动压印铜版与一亿之后的规律突变。附重绘图版与交互式差分机。",
+        "tags": [
+          "差分机",
+          "计算机史"
+        ]
+      },
+      "en": {
+        "title": "Babbage’s Calculating Engine",
+        "author": "Dionysius Lardner · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Lardner’s celebrated 1834 Edinburgh Review exposition of Babbage’s Difference Engine—from error-ridden tables and Prony’s division of labour to the four-stroke dial mechanism, stereotyping, and discontinuous laws. In Chinese, with redrawn plates and an interactive simulator.",
+        "tags": [
+          "Difference Engine",
+          "Computing history"
+        ]
+      },
+      "groups": [
+        {
+          "title": "为什么需要计算机器",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "一台为科学而造的机器",
+              "en": "A machine built for science"
+            },
+            {
+              "n": 2,
+              "title": "人类为何需要数表",
+              "en": "Why numerical tables matter"
+            },
+            {
+              "n": 3,
+              "title": "普罗尼的分工与数表里的错误",
+              "en": "Prony and the errors of tables"
+            }
+          ]
+        },
+        {
+          "title": "原理与机械结构",
+          "chapters": [
+            {
+              "n": 4,
+              "title": "差分法：把一切计算化为加法",
+              "en": "The method of differences"
+            },
+            {
+              "n": 5,
+              "title": "数字盘、加法与进位机构",
+              "en": "Dials, adding, and carrying"
+            },
+            {
+              "n": 6,
+              "title": "自动压印铜版与整机结构",
+              "en": "Stereotyping and the full machine"
+            }
+          ]
+        },
+        {
+          "title": "延伸、记号与历史",
+          "chapters": [
+            {
+              "n": 7,
+              "title": "超越恒定差分：会改换规律的机器",
+              "en": "Beyond constant differences"
+            },
+            {
+              "n": 8,
+              "title": "机械记号与精密制造",
+              "en": "Mechanical notation and machine tools"
+            },
+            {
+              "n": 9,
+              "title": "前人的计算器与工程的现状",
+              "en": "Earlier machines and present state"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "mechanical-notation",
       "thread": "thinking-machines",
@@ -26,26 +305,66 @@
         "title": "用符号表示机器动作的方法",
         "author": "查尔斯·巴贝奇 著 · 臧宇航 译（AI 辅助）",
         "summary": "图纸只能画出机器的一个瞬间，巴贝奇便造了一套符号：每个零件一条竖线，时间从上往下走，动、停、快、慢和传动关系都画在线上。文中用它写下一座会报时的钟和一台水锤泵，图版全部重画。",
-        "tags": ["机械记号", "计算机史"]
+        "tags": [
+          "机械记号",
+          "计算机史"
+        ]
       },
       "en": {
         "title": "On a Method of Expressing by Signs the Action of Machinery",
         "author": "Charles Babbage · Chinese translation by Yuhang Zang (AI-assisted)",
         "summary": "Babbage’s 1826 notation for showing what every part of a machine is doing at every moment, worked out for a striking clock and a hydraulic ram. In Chinese, translated from the public-domain original, with every plate redrawn.",
-        "tags": ["Mechanical notation", "Computing history"]
+        "tags": [
+          "Mechanical notation",
+          "Computing history"
+        ]
       },
       "groups": [
-        { "title": "记号", "chapters": [
-          { "n": 1, "title": "图纸说不清的事", "en": "What drawings cannot show" },
-          { "n": 2, "title": "给每个零件一条线", "en": "A line for every part" },
-          { "n": 3, "title": "五种箭头", "en": "Five kinds of arrow" },
-          { "n": 4, "title": "调整", "en": "Adjustments" },
-          { "n": 5, "title": "画出每一刻的动作", "en": "Drawing motion through time" }
-        ] },
-        { "title": "两个例子", "chapters": [
-          { "n": 6, "title": "八日钟", "en": "The eight-day clock" },
-          { "n": 7, "title": "水锤泵", "en": "The hydraulic ram" }
-        ] }
+        {
+          "title": "记号",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "图纸说不清的事",
+              "en": "What drawings cannot show"
+            },
+            {
+              "n": 2,
+              "title": "给每个零件一条线",
+              "en": "A line for every part"
+            },
+            {
+              "n": 3,
+              "title": "五种箭头",
+              "en": "Five kinds of arrow"
+            },
+            {
+              "n": 4,
+              "title": "调整",
+              "en": "Adjustments"
+            },
+            {
+              "n": 5,
+              "title": "画出每一刻的动作",
+              "en": "Drawing motion through time"
+            }
+          ]
+        },
+        {
+          "title": "两个例子",
+          "chapters": [
+            {
+              "n": 6,
+              "title": "八日钟",
+              "en": "The eight-day clock"
+            },
+            {
+              "n": 7,
+              "title": "水锤泵",
+              "en": "The hydraulic ram"
+            }
+          ]
+        }
       ]
     },
     {
@@ -60,28 +379,71 @@
         "title": "自动下棋机解析",
         "author": "罗伯特·威利斯 著 · 臧宇航 译（AI 辅助）",
         "summary": "会下棋的“土耳其人”轰动欧洲，二十岁的威利斯却推断柜子里藏着人。他从开门的次序和上发条的次数里找出破绽，画出一套藏人的办法。书后附 38 条骑士巡游路线，全部重画。",
-        "tags": ["自动机", "国际象棋"]
+        "tags": [
+          "自动机",
+          "国际象棋"
+        ]
       },
       "en": {
         "title": "An Attempt to Analyse the Automaton Chess Player",
         "author": "Robert Willis · Chinese translation by Yuhang Zang (AI-assisted)",
         "summary": "Willis’s 1821 argument that the famous chess-playing Turk hid a human player, with his account of how it could be done and 38 knight’s tours. In Chinese, translated from the public-domain original, with every figure redrawn.",
-        "tags": ["Automata", "Chess"]
+        "tags": [
+          "Automata",
+          "Chess"
+        ]
       },
       "groups": [
-        { "title": "推理", "chapters": [
-          { "n": 1, "title": "一台会下棋的机器", "en": "The exhibition" },
-          { "n": 2, "title": "三类自动机", "en": "Three classes of automata" },
-          { "n": 3, "title": "齿轮真的在转吗", "en": "Does the machinery move?" }
-        ] },
-        { "title": "解法", "chapters": [
-          { "n": 4, "title": "柜子里的地方", "en": "Room inside the chest" },
-          { "n": 5, "title": "每扇门为什么那样开", "en": "The hidden player’s three positions" },
-          { "n": 6, "title": "图版说明", "en": "Explanation of the plates" }
-        ] },
-        { "title": "附录", "chapters": [
-          { "n": 7, "title": "骑士走遍棋盘", "en": "The knight’s move over the chess board" }
-        ] }
+        {
+          "title": "推理",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "一台会下棋的机器",
+              "en": "The exhibition"
+            },
+            {
+              "n": 2,
+              "title": "三类自动机",
+              "en": "Three classes of automata"
+            },
+            {
+              "n": 3,
+              "title": "齿轮真的在转吗",
+              "en": "Does the machinery move?"
+            }
+          ]
+        },
+        {
+          "title": "解法",
+          "chapters": [
+            {
+              "n": 4,
+              "title": "柜子里的地方",
+              "en": "Room inside the chest"
+            },
+            {
+              "n": 5,
+              "title": "每扇门为什么那样开",
+              "en": "The hidden player’s three positions"
+            },
+            {
+              "n": 6,
+              "title": "图版说明",
+              "en": "Explanation of the plates"
+            }
+          ]
+        },
+        {
+          "title": "附录",
+          "chapters": [
+            {
+              "n": 7,
+              "title": "骑士走遍棋盘",
+              "en": "The knight’s move over the chess board"
+            }
+          ]
+        }
       ]
     },
     {
@@ -96,30 +458,81 @@
         "title": "自动长笛演奏者的机械装置",
         "author": "雅克·德·沃康松 著 · 臧宇航 译（AI 辅助）",
         "summary": "一尊木像用嘴唇、舌头和手指，真的吹响了长笛。沃康松向法国科学院讲解它的原理：滚筒上长短不一的铜片，怎样指挥十五根杠杆。书后的信介绍会消化的鸭子和自动鼓手。",
-        "tags": ["自动机", "论文"]
+        "tags": [
+          "自动机",
+          "论文"
+        ]
       },
       "en": {
         "title": "The Mechanism of the Automaton Flute-Player",
         "author": "Jacques de Vaucanson · Chinese translation by Yuhang Zang (AI-assisted)",
         "summary": "Vaucanson’s 1738 account of a life-size figure that really played the flute, driven by a barrel set with brass bars, with his letter on the digesting duck and the pipe-and-tabor player. In Chinese, translated from the public-domain French original, with newly drawn figures.",
-        "tags": ["Automata", "Paper"]
+        "tags": [
+          "Automata",
+          "Paper"
+        ]
       },
       "groups": [
-        { "title": "第一部分：人怎样吹长笛", "chapters": [
-          { "n": 1, "title": "长笛的吹口", "en": "The mouth-hole of the flute" },
-          { "n": 2, "title": "声音为什么有高有低", "en": "Low and high notes" },
-          { "n": 3, "title": "强弱、回声与吐音", "en": "Loudness, echo and tonguing" }
-        ] },
-        { "title": "第二部分：机器怎样吹长笛", "chapters": [
-          { "n": 4, "title": "九只风箱", "en": "The nine bellows" },
-          { "n": 5, "title": "滚筒与十五根杠杆", "en": "The barrel and the fifteen levers" },
-          { "n": 6, "title": "让它吹出第一个音", "en": "Producing the notes" }
-        ] },
-        { "title": "评语与书信", "chapters": [
-          { "n": 7, "title": "同时代人的评语", "en": "Certificate, approbation and Desaguliers’s note" },
-          { "n": 8, "title": "会消化的鸭子", "en": "The digesting duck" },
-          { "n": 9, "title": "左手吹笛，右手打鼓", "en": "The pipe-and-tabor player" }
-        ] }
+        {
+          "title": "第一部分：人怎样吹长笛",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "长笛的吹口",
+              "en": "The mouth-hole of the flute"
+            },
+            {
+              "n": 2,
+              "title": "声音为什么有高有低",
+              "en": "Low and high notes"
+            },
+            {
+              "n": 3,
+              "title": "强弱、回声与吐音",
+              "en": "Loudness, echo and tonguing"
+            }
+          ]
+        },
+        {
+          "title": "第二部分：机器怎样吹长笛",
+          "chapters": [
+            {
+              "n": 4,
+              "title": "九只风箱",
+              "en": "The nine bellows"
+            },
+            {
+              "n": 5,
+              "title": "滚筒与十五根杠杆",
+              "en": "The barrel and the fifteen levers"
+            },
+            {
+              "n": 6,
+              "title": "让它吹出第一个音",
+              "en": "Producing the notes"
+            }
+          ]
+        },
+        {
+          "title": "评语与书信",
+          "chapters": [
+            {
+              "n": 7,
+              "title": "同时代人的评语",
+              "en": "Certificate, approbation and Desaguliers’s note"
+            },
+            {
+              "n": 8,
+              "title": "会消化的鸭子",
+              "en": "The digesting duck"
+            },
+            {
+              "n": 9,
+              "title": "左手吹笛，右手打鼓",
+              "en": "The pipe-and-tabor player"
+            }
+          ]
+        }
       ]
     },
     {
@@ -134,65 +547,236 @@
         "title": "一个哲学家的生涯片段",
         "author": "查尔斯·巴贝奇 著 · 臧宇航 译（AI 辅助）",
         "summary": "计算机先驱巴贝奇晚年写下的自传。他在书中讲述差分机与分析机的由来，也写童年、剑桥、铁路、撬锁、竞选，以及他与街头乐师的长年争斗。",
-        "tags": ["计算机史", "自传"]
+        "tags": [
+          "计算机史",
+          "自传"
+        ]
       },
       "en": {
         "title": "Passages from the Life of a Philosopher",
         "author": "Charles Babbage · Chinese translation by Yuhang Zang (AI-assisted)",
         "summary": "The 1864 memoir of computing pioneer Charles Babbage, on the Difference and Analytical Engines, Cambridge, railways, lock-picking and street musicians. In Chinese, translated from the public-domain first edition.",
-        "tags": ["History of computing", "Memoir"]
+        "tags": [
+          "History of computing",
+          "Memoir"
+        ]
       },
       "groups": [
-        { "title": "少年与求学", "chapters": [
-          { "n": 1, "title": "我的祖先", "en": "My Ancestors" },
-          { "n": 2, "title": "童年", "en": "Childhood" },
-          { "n": 3, "title": "少年", "en": "Boyhood" },
-          { "n": 4, "title": "剑桥", "en": "Cambridge" }
-        ] },
-        { "title": "计算机器", "chapters": [
-          { "n": 5, "title": "差分机一号", "en": "Difference Engine No. 1" },
-          { "n": 6, "title": "关于差分机的陈述", "en": "Statement relative to the Difference Engine" },
-          { "n": 7, "title": "差分机二号", "en": "Difference Engine No. 2" },
-          { "n": 8, "title": "论分析机", "en": "Of the Analytical Engine" },
-          { "n": 9, "title": "论机械记号", "en": "Of the Mechanical Notation" },
-          { "n": 10, "title": "1862 年博览会", "en": "The Exhibition of 1862" }
-        ] },
-        { "title": "人物回忆", "chapters": [
-          { "n": 11, "title": "已故的亲王", "en": "The late Prince Consort" },
-          { "n": 12, "title": "回忆惠灵顿公爵", "en": "Recollections of the Duke of Wellington" },
-          { "n": 13, "title": "回忆沃拉斯顿、戴维与罗杰斯", "en": "Recollections of Wollaston, Davy, and Rogers" },
-          { "n": 14, "title": "回忆拉普拉斯、毕奥与洪堡", "en": "Recollections of Laplace, Biot, and Humboldt" }
-        ] },
-        { "title": "亲身经历", "chapters": [
-          { "n": 15, "title": "水中历险", "en": "Experience by Water" },
-          { "n": 16, "title": "火中历险", "en": "Experience by Fire" },
-          { "n": 17, "title": "与工人相处", "en": "Experience amongst Workmen" },
-          { "n": 18, "title": "撬锁与破译", "en": "Picking Locks and Deciphering" },
-          { "n": 19, "title": "圣吉尔斯见闻", "en": "Experience in St. Giles’s" },
-          { "n": 20, "title": "剧院经历", "en": "Theatrical Experience" },
-          { "n": 21, "title": "竞选经历", "en": "Electioneering Experience" },
-          { "n": 22, "title": "一出新余兴剧的一幕", "en": "Scene from a New After-Piece" },
-          { "n": 23, "title": "宫廷经历（一）", "en": "Experience at Courts" },
-          { "n": 24, "title": "宫廷经历（二）", "en": "Experience at Courts" }
-        ] },
-        { "title": "铁路、街头与旅途", "chapters": [
-          { "n": 25, "title": "铁路", "en": "Railways" },
-          { "n": 26, "title": "街头滋扰", "en": "Street Nuisances" },
-          { "n": 27, "title": "机智", "en": "Wit" },
-          { "n": 28, "title": "给旅行者的建议", "en": "Hints for Travellers" }
-        ] },
-        { "title": "信仰与幻象", "chapters": [
-          { "n": 29, "title": "奇迹", "en": "Miracles" },
-          { "n": 30, "title": "宗教", "en": "Religion" },
-          { "n": 31, "title": "一个幻象", "en": "A Vision" }
-        ] },
-        { "title": "贡献与回顾", "chapters": [
-          { "n": 32, "title": "往事杂忆", "en": "Various Reminiscences" },
-          { "n": 33, "title": "作者对人类知识的贡献", "en": "The Author’s Contributions to Human Knowledge" },
-          { "n": 34, "title": "作者对人类知识的更多贡献", "en": "The Author’s further Contributions to Human Knowledge" },
-          { "n": 35, "title": "科学的成果", "en": "Results of Science" },
-          { "n": 36, "title": "愉快的回忆", "en": "Agreeable Recollections" }
-        ] }
+        {
+          "title": "少年与求学",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "我的祖先",
+              "en": "My Ancestors"
+            },
+            {
+              "n": 2,
+              "title": "童年",
+              "en": "Childhood"
+            },
+            {
+              "n": 3,
+              "title": "少年",
+              "en": "Boyhood"
+            },
+            {
+              "n": 4,
+              "title": "剑桥",
+              "en": "Cambridge"
+            }
+          ]
+        },
+        {
+          "title": "计算机器",
+          "chapters": [
+            {
+              "n": 5,
+              "title": "差分机一号",
+              "en": "Difference Engine No. 1"
+            },
+            {
+              "n": 6,
+              "title": "关于差分机的陈述",
+              "en": "Statement relative to the Difference Engine"
+            },
+            {
+              "n": 7,
+              "title": "差分机二号",
+              "en": "Difference Engine No. 2"
+            },
+            {
+              "n": 8,
+              "title": "论分析机",
+              "en": "Of the Analytical Engine"
+            },
+            {
+              "n": 9,
+              "title": "论机械记号",
+              "en": "Of the Mechanical Notation"
+            },
+            {
+              "n": 10,
+              "title": "1862 年博览会",
+              "en": "The Exhibition of 1862"
+            }
+          ]
+        },
+        {
+          "title": "人物回忆",
+          "chapters": [
+            {
+              "n": 11,
+              "title": "已故的亲王",
+              "en": "The late Prince Consort"
+            },
+            {
+              "n": 12,
+              "title": "回忆惠灵顿公爵",
+              "en": "Recollections of the Duke of Wellington"
+            },
+            {
+              "n": 13,
+              "title": "回忆沃拉斯顿、戴维与罗杰斯",
+              "en": "Recollections of Wollaston, Davy, and Rogers"
+            },
+            {
+              "n": 14,
+              "title": "回忆拉普拉斯、毕奥与洪堡",
+              "en": "Recollections of Laplace, Biot, and Humboldt"
+            }
+          ]
+        },
+        {
+          "title": "亲身经历",
+          "chapters": [
+            {
+              "n": 15,
+              "title": "水中历险",
+              "en": "Experience by Water"
+            },
+            {
+              "n": 16,
+              "title": "火中历险",
+              "en": "Experience by Fire"
+            },
+            {
+              "n": 17,
+              "title": "与工人相处",
+              "en": "Experience amongst Workmen"
+            },
+            {
+              "n": 18,
+              "title": "撬锁与破译",
+              "en": "Picking Locks and Deciphering"
+            },
+            {
+              "n": 19,
+              "title": "圣吉尔斯见闻",
+              "en": "Experience in St. Giles’s"
+            },
+            {
+              "n": 20,
+              "title": "剧院经历",
+              "en": "Theatrical Experience"
+            },
+            {
+              "n": 21,
+              "title": "竞选经历",
+              "en": "Electioneering Experience"
+            },
+            {
+              "n": 22,
+              "title": "一出新余兴剧的一幕",
+              "en": "Scene from a New After-Piece"
+            },
+            {
+              "n": 23,
+              "title": "宫廷经历（一）",
+              "en": "Experience at Courts"
+            },
+            {
+              "n": 24,
+              "title": "宫廷经历（二）",
+              "en": "Experience at Courts"
+            }
+          ]
+        },
+        {
+          "title": "铁路、街头与旅途",
+          "chapters": [
+            {
+              "n": 25,
+              "title": "铁路",
+              "en": "Railways"
+            },
+            {
+              "n": 26,
+              "title": "街头滋扰",
+              "en": "Street Nuisances"
+            },
+            {
+              "n": 27,
+              "title": "机智",
+              "en": "Wit"
+            },
+            {
+              "n": 28,
+              "title": "给旅行者的建议",
+              "en": "Hints for Travellers"
+            }
+          ]
+        },
+        {
+          "title": "信仰与幻象",
+          "chapters": [
+            {
+              "n": 29,
+              "title": "奇迹",
+              "en": "Miracles"
+            },
+            {
+              "n": 30,
+              "title": "宗教",
+              "en": "Religion"
+            },
+            {
+              "n": 31,
+              "title": "一个幻象",
+              "en": "A Vision"
+            }
+          ]
+        },
+        {
+          "title": "贡献与回顾",
+          "chapters": [
+            {
+              "n": 32,
+              "title": "往事杂忆",
+              "en": "Various Reminiscences"
+            },
+            {
+              "n": 33,
+              "title": "作者对人类知识的贡献",
+              "en": "The Author’s Contributions to Human Knowledge"
+            },
+            {
+              "n": 34,
+              "title": "作者对人类知识的更多贡献",
+              "en": "The Author’s further Contributions to Human Knowledge"
+            },
+            {
+              "n": 35,
+              "title": "科学的成果",
+              "en": "Results of Science"
+            },
+            {
+              "n": 36,
+              "title": "愉快的回忆",
+              "en": "Agreeable Recollections"
+            }
+          ]
+        }
       ]
     },
     {
@@ -207,31 +791,91 @@
         "title": "视觉生理学贡献",
         "author": "查尔斯·惠斯通 著 · 臧宇航 译（AI 辅助）",
         "summary": "人为什么有两只眼睛，却只看到一个立体的世界？惠斯通在 1838 年和 1852 年的两篇论文里，用两面镜子和几幅线条图回答了这个问题，也由此发明了立体镜。全部插图重新绘制，光路图配有动画。",
-        "tags": ["视觉科学", "论文"]
+        "tags": [
+          "视觉科学",
+          "论文"
+        ]
       },
       "en": {
         "title": "Contributions to the Physiology of Vision",
         "author": "Charles Wheatstone · Chinese translation by Yuhang Zang (AI-assisted)",
         "summary": "The two papers, of 1838 and 1852, in which Charles Wheatstone explained stereoscopic vision and introduced the stereoscope and the pseudoscope. In Chinese, translated from the public-domain originals, with redrawn figures and animated light paths.",
-        "tags": ["Vision science", "Papers"]
+        "tags": [
+          "Vision science",
+          "Papers"
+        ]
       },
       "groups": [
-        { "title": "1838 年：第一篇", "chapters": [
-          { "n": 1, "title": "两只眼睛看到的不一样", "en": "Two dissimilar projections (§ 1)" },
-          { "n": 2, "title": "把两幅图合成一个物体", "en": "Uniting two pictures (§ 2)" },
-          { "n": 3, "title": "立体镜", "en": "The stereoscope (§§ 3–4)" },
-          { "n": 4, "title": "左右对调之后", "en": "The converse figure (§§ 5–8)" },
-          { "n": 5, "title": "一只眼睛怎样看出立体", "en": "Relief with a single eye (§§ 9–11)" },
-          { "n": 6, "title": "对应点并不可靠", "en": "Corresponding points (§§ 12–14)" },
-          { "n": 7, "title": "两只眼睛为什么只看到一个", "en": "Theories of single vision (§§ 15–16)" }
-        ] },
-        { "title": "1852 年：第二篇", "chapters": [
-          { "n": 8, "title": "像没有变大，为什么看上去大了", "en": "Convergence and perceived magnitude (§ 17)" },
-          { "n": 9, "title": "新的立体镜，新的照相术", "en": "New stereoscopes and photography (§§ 18–19)" },
-          { "n": 10, "title": "立体感太强或太弱", "en": "Mismatched projections (§§ 20–21)" },
-          { "n": 11, "title": "凹凸反转的规律", "en": "Conversions of relief (§ 22)" },
-          { "n": 12, "title": "拟视镜里的颠倒世界", "en": "The pseudoscope (§§ 23–24)" }
-        ] }
+        {
+          "title": "1838 年：第一篇",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "两只眼睛看到的不一样",
+              "en": "Two dissimilar projections (§ 1)"
+            },
+            {
+              "n": 2,
+              "title": "把两幅图合成一个物体",
+              "en": "Uniting two pictures (§ 2)"
+            },
+            {
+              "n": 3,
+              "title": "立体镜",
+              "en": "The stereoscope (§§ 3–4)"
+            },
+            {
+              "n": 4,
+              "title": "左右对调之后",
+              "en": "The converse figure (§§ 5–8)"
+            },
+            {
+              "n": 5,
+              "title": "一只眼睛怎样看出立体",
+              "en": "Relief with a single eye (§§ 9–11)"
+            },
+            {
+              "n": 6,
+              "title": "对应点并不可靠",
+              "en": "Corresponding points (§§ 12–14)"
+            },
+            {
+              "n": 7,
+              "title": "两只眼睛为什么只看到一个",
+              "en": "Theories of single vision (§§ 15–16)"
+            }
+          ]
+        },
+        {
+          "title": "1852 年：第二篇",
+          "chapters": [
+            {
+              "n": 8,
+              "title": "像没有变大，为什么看上去大了",
+              "en": "Convergence and perceived magnitude (§ 17)"
+            },
+            {
+              "n": 9,
+              "title": "新的立体镜，新的照相术",
+              "en": "New stereoscopes and photography (§§ 18–19)"
+            },
+            {
+              "n": 10,
+              "title": "立体感太强或太弱",
+              "en": "Mismatched projections (§§ 20–21)"
+            },
+            {
+              "n": 11,
+              "title": "凹凸反转的规律",
+              "en": "Conversions of relief (§ 22)"
+            },
+            {
+              "n": 12,
+              "title": "拟视镜里的颠倒世界",
+              "en": "The pseudoscope (§§ 23–24)"
+            }
+          ]
+        }
       ]
     },
     {
@@ -246,32 +890,96 @@
         "title": "分析机概论",
         "author": "梅纳布雷亚 著 · 艾达·洛夫莱斯 注 · 臧宇航 译（AI 辅助）",
         "summary": "巴贝奇没有造出来的那台计算机，究竟怎样工作？梅纳布雷亚写下介绍，洛夫莱斯译成英文，又加上七条注释，其中有常被称为第一个计算机程序的伯努利数算法。图表重新绘制，程序配有逐步执行的动画。",
-        "tags": ["计算机史", "论文"]
+        "tags": [
+          "计算机史",
+          "论文"
+        ]
       },
       "en": {
         "title": "Sketch of the Analytical Engine",
         "author": "L. F. Menabrea, with notes by Ada Lovelace · Chinese translation by Yuhang Zang (AI-assisted)",
         "summary": "Menabrea's 1842 account of Babbage's Analytical Engine with all seven of Ada Lovelace's Notes, including the program for the numbers of Bernoulli. In Chinese, translated from the public-domain original of 1843, with redrawn figures and an animation that runs the program step by step.",
-        "tags": ["History of computing", "Papers"]
+        "tags": [
+          "History of computing",
+          "Papers"
+        ]
       },
       "groups": [
-        { "title": "梅纳布雷亚的论文", "chapters": [
-          { "n": 1, "title": "编者按：巴贝奇机器的来历", "en": "Editorial note: the engine's history" },
-          { "n": 2, "title": "从差分机到分析机", "en": "From the Difference to the Analytical Engine" },
-          { "n": 3, "title": "机器怎样工作", "en": "How the engine works" },
-          { "n": 4, "title": "符号、变量、循环与条件", "en": "Signs, variables, loops and conditions" },
-          { "n": 5, "title": "两条原理与它的用处", "en": "Two principles and the engine's uses" }
-        ] },
-        { "title": "洛夫莱斯的注释", "chapters": [
-          { "n": 6, "title": "注释 A　分析机不是计算器", "en": "Note A: not a calculating machine" },
-          { "n": 7, "title": "注释 B　变量柱", "en": "Note B: the Variable-columns" },
-          { "n": 8, "title": "注释 C　让卡片倒退", "en": "Note C: backing the cards" },
-          { "n": 9, "title": "注释 D　变量的三种身份", "en": "Note D: three kinds of Variables" },
-          { "n": 10, "title": "注释 E　循环，以及循环的循环", "en": "Note E: cycles, and cycles of cycles" },
-          { "n": 11, "title": "注释 F　三张卡片顶三百三十张", "en": "Note F: three cards for 330" },
-          { "n": 12, "title": "注释 G（上）　分析机不能做什么", "en": "Note G (1): what the engine cannot do" },
-          { "n": 13, "title": "注释 G（下）　计算伯努利数", "en": "Note G (2): the numbers of Bernoulli" }
-        ] }
+        {
+          "title": "梅纳布雷亚的论文",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "编者按：巴贝奇机器的来历",
+              "en": "Editorial note: the engine's history"
+            },
+            {
+              "n": 2,
+              "title": "从差分机到分析机",
+              "en": "From the Difference to the Analytical Engine"
+            },
+            {
+              "n": 3,
+              "title": "机器怎样工作",
+              "en": "How the engine works"
+            },
+            {
+              "n": 4,
+              "title": "符号、变量、循环与条件",
+              "en": "Signs, variables, loops and conditions"
+            },
+            {
+              "n": 5,
+              "title": "两条原理与它的用处",
+              "en": "Two principles and the engine's uses"
+            }
+          ]
+        },
+        {
+          "title": "洛夫莱斯的注释",
+          "chapters": [
+            {
+              "n": 6,
+              "title": "注释 A　分析机不是计算器",
+              "en": "Note A: not a calculating machine"
+            },
+            {
+              "n": 7,
+              "title": "注释 B　变量柱",
+              "en": "Note B: the Variable-columns"
+            },
+            {
+              "n": 8,
+              "title": "注释 C　让卡片倒退",
+              "en": "Note C: backing the cards"
+            },
+            {
+              "n": 9,
+              "title": "注释 D　变量的三种身份",
+              "en": "Note D: three kinds of Variables"
+            },
+            {
+              "n": 10,
+              "title": "注释 E　循环，以及循环的循环",
+              "en": "Note E: cycles, and cycles of cycles"
+            },
+            {
+              "n": 11,
+              "title": "注释 F　三张卡片顶三百三十张",
+              "en": "Note F: three cards for 330"
+            },
+            {
+              "n": 12,
+              "title": "注释 G（上）　分析机不能做什么",
+              "en": "Note G (1): what the engine cannot do"
+            },
+            {
+              "n": 13,
+              "title": "注释 G（下）　计算伯努利数",
+              "en": "Note G (2): the numbers of Bernoulli"
+            }
+          ]
+        }
       ]
     }
   ]

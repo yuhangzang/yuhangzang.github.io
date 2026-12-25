@@ -261,7 +261,7 @@ test('Blog external card index works in EN and ZH', async ({ page }) => {
 });
 
 test('Translation index, contents page and chapters work and carry their rights notice', async ({ page }) => {
-    test.slow(); // Opens every chapter of every book.
+    test.setTimeout(Math.max(120000, books.length * 20000)); // Opens every chapter of every book.
     const errors = trackErrors(page);
     for (const lang of ['en', 'zh']) {
         await page.goto(lang === 'zh' ? '/zh/translation/' : '/translation/');
@@ -471,6 +471,7 @@ test('All pages share identical container, navbar, and footer widths on desktop'
 });
 
 test('Mobile layout has no horizontal overflow', async ({ page }) => {
+    test.slow();
     await page.setViewportSize({ width: 390, height: 844 });
     for (const route of ['/', '/zh/', '/publications/', '/zh/publications/', '/open-source/', '/zh/open-source/', '/blog/', '/zh/translation/', ...bookPages, samplePaper, paperPath(withResults, 'zh')]) {
         await page.goto(route);
@@ -611,4 +612,38 @@ test('Book chapters offer corrections in the page action menu', async ({ page })
     const issue = new URL(await menu.getByRole('link', { name: '反馈错误' }).getAttribute('href'));
     expect(issue.origin + issue.pathname).toBe(`${repo}/issues/new`);
     expect(issue.searchParams.get('title')).toBe(chapter.title);
+});
+
+test('Interactive widgets for Lardner, Boole and Smee work without errors', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+
+    // Lardner: 4-stroke Difference Engine computes 6^5 = 7,776 -> 7^5 = 16,807
+    await page.goto('/zh/translation/lardner/ch05/');
+    const eng = page.locator('#lardner-engine');
+    await expect(eng).toContainText('7,776');
+    await eng.locator('[data-full]').click();
+    await expect(eng).toContainText('16,807');
+    await eng.locator('[data-preset="miracle"]').click();
+    for (let i = 0; i < 4; i++) await eng.locator('[data-step]').click();
+    await expect(eng).toContainText('100,010,002');
+
+    // Boole: Syllogism elimination produces Barbara and Celarent
+    await page.goto('/zh/translation/boole/ch05/');
+    const boolW = page.locator('#boole-syllogism');
+    await expect(boolW.locator('[data-out]')).toContainText('Barbara');
+    await boolW.locator('[data-major]').selectOption('E_YX');
+    await expect(boolW.locator('[data-out]')).toContainText('Celarent');
+
+    // Smee: Relational tree and Differential comparator
+    await page.goto('/zh/translation/smee/ch06/');
+    const smeeW = page.locator('#smee-machine');
+    await smeeW.locator('[data-leaf="0100"]').click();
+    await expect(smeeW.locator('[data-rel-out]')).toContainText('金属');
+    await smeeW.locator('[data-tab="diff"]').click();
+    await expect(smeeW.locator('[data-diff-out]')).toContainText('很可能');
+    await smeeW.locator('[data-p2="0"]').selectOption('4');
+    await expect(smeeW.locator('[data-diff-out]')).toContainText('否（No）');
+
+    expect(errors).toEqual([]);
 });

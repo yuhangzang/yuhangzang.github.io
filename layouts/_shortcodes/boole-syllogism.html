@@ -1,0 +1,102 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> [交互演示：布尔三段论代数消元器，请打开网页版体验]
+{{- else -}}
+<figure class="ac-interactive" id="boole-syllogism" style="margin:1.5rem 0;padding:1rem 1.15rem;border:1px solid var(--bs-border-color,#d9cfb8);border-radius:10px;background:var(--bs-tertiary-bg,#fbf8f1);">
+  <strong style="display:block;font-size:0.98rem;margin-bottom:0.65rem;">交互式布尔三段论消元器（采用原书记号：大项 X、中项 Y、小项 Z）</strong>
+  <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin-bottom:0.75rem;font-size:0.88rem;">
+    <label>大前提（含 X 与 Y）：
+      <select data-major style="padding:0.2rem 0.4rem;border-radius:4px;border:1px solid var(--bs-border-color,#c8bda4);">
+        <option value="A_YX">A：凡 Y 皆 X（y(1−x) = 0）</option>
+        <option value="E_YX">E：无 Y 为 X（yx = 0）</option>
+        <option value="A_XY">A：凡 X 皆 Y（x(1−y) = 0）</option>
+        <option value="I_YX">I：有 Y 为 X（vy = vx）</option>
+        <option value="O_YX">O：有 Y 非 X（vy = v(1−x)）</option>
+      </select>
+    </label>
+    <label>小前提（含 Z 与 Y）：
+      <select data-minor style="padding:0.2rem 0.4rem;border-radius:4px;border:1px solid var(--bs-border-color,#c8bda4);">
+        <option value="A_ZY">A：凡 Z 皆 Y（z(1−y) = 0）</option>
+        <option value="E_ZY">E：无 Z 为 Y（zy = 0）</option>
+        <option value="A_YZ">A：凡 Y 皆 Z（y(1−z) = 0）</option>
+        <option value="I_ZY">I：有 Z 为 Y（vz = vy）</option>
+        <option value="O_ZY">O：有 Z 非 Y（vz = v(1−y)）</option>
+      </select>
+    </label>
+  </div>
+  <div data-out style="padding:0.75rem 0.9rem;border-radius:6px;background:var(--bs-body-bg,#fff);border:1px solid var(--bs-border-color,#e2d9c5);font-size:0.9rem;line-height:1.65;"></div>
+  <figcaption style="margin-top:0.6rem;font-size:0.84rem;color:var(--bs-secondary-color,#6d5b42);">译者按第五章的消元法编写，沿用布尔的原书字母约定（大项 X、中项 Y、小项 Z）。任选一组大、小前提，程序自动检验八种原子状态并消去中项 y，列出代数结论与对应的古典三段论式。</figcaption>
+</figure>
+<script>
+(() => {
+  const root = document.getElementById('boole-syllogism');
+  if (!root || root.dataset.init) return;
+  root.dataset.init = '1';
+  const PREMS = {
+    A_YX: { text: '凡 Y 皆 X', eq: 'y(1 − x) = 0', forbid: (x,y,z) => y === 1 && x === 0 },
+    E_YX: { text: '无 Y 为 X', eq: 'yx = 0', forbid: (x,y,z) => y === 1 && x === 1 },
+    A_XY: { text: '凡 X 皆 Y', eq: 'x(1 − y) = 0', forbid: (x,y,z) => x === 1 && y === 0 },
+    I_YX: { text: '有 Y 为 X', eq: 'vy = vx', witness: (x,y,z) => y === 1 && x === 1 },
+    O_YX: { text: '有 Y 非 X', eq: 'vy = v(1 − x)', witness: (x,y,z) => y === 1 && x === 0 },
+    A_ZY: { text: '凡 Z 皆 Y', eq: 'z(1 − y) = 0', forbid: (x,y,z) => z === 1 && y === 0 },
+    E_ZY: { text: '无 Z 为 Y', eq: 'zy = 0', forbid: (x,y,z) => z === 1 && y === 1 },
+    A_YZ: { text: '凡 Y 皆 Z', eq: 'y(1 − z) = 0', forbid: (x,y,z) => y === 1 && z === 0 },
+    I_ZY: { text: '有 Z 为 Y', eq: 'vz = vy', witness: (x,y,z) => z === 1 && y === 1 },
+    O_ZY: { text: '有 Z 非 Y', eq: 'vz = v(1 − y)', witness: (x,y,z) => z === 1 && y === 0 }
+  };
+  const NAMES = {
+    'A_YX+A_ZY': 'Barbara（第一格 AAA）',
+    'E_YX+A_ZY': 'Celarent（第一格 EAE）',
+    'A_YX+I_ZY': 'Darii（第一格 AII）',
+    'E_YX+I_ZY': 'Ferio（第一格 EIO）',
+    'A_XY+E_ZY': 'Camestres（第二格 AEE）',
+    'A_XY+O_ZY': 'Baroco（第二格 AOO）',
+    'I_YX+A_YZ': 'Disamis（第三格 IAI）',
+    'O_YX+A_YZ': 'Bocardo（第三格 OAO）',
+    'E_YX+A_YZ': 'Felapton（第三格 EAO，须假定 Y 非空）',
+    'A_YX+A_YZ': 'Darapti（第三格 AAI，须假定 Y 非空）',
+    'A_XY+A_YZ': 'Bramantip（第四格 AAI，须假定 X 非空）'
+  };
+
+  function solve() {
+    const k1 = root.querySelector('[data-major]').value;
+    const k2 = root.querySelector('[data-minor]').value;
+    const p1 = PREMS[k1], p2 = PREMS[k2];
+    const allowed = [];
+    for (let x = 0; x <= 1; x++) for (let y = 0; y <= 1; y++) for (let z = 0; z <= 1; z++) {
+      if ((p1.forbid && p1.forbid(x,y,z)) || (p2.forbid && p2.forbid(x,y,z))) continue;
+      allowed.push([x,y,z]);
+    }
+    const xzAllowed = new Set(allowed.map(([x,y,z]) => `${x}${z}`));
+    const conclusions = [];
+    if (!xzAllowed.has('01')) conclusions.push({ eq: 'z(1 − x) = 0', zh: '凡 Z 皆 X（全称肯定 A）' });
+    if (!xzAllowed.has('11')) conclusions.push({ eq: 'zx = 0', zh: '无 Z 为 X（全称否定 E）' });
+    if (!xzAllowed.has('10')) conclusions.push({ eq: 'x(1 − z) = 0', zh: '凡 X 皆 Z（全称肯定，X 为主项）' });
+    for (const pr of [p1, p2]) {
+      if (pr.witness) {
+        const w = allowed.filter(([x,y,z]) => pr.witness(x,y,z));
+        if (w.length > 0) {
+          if (w.every(([x,y,z]) => z === 1 && x === 1)) conclusions.push({ eq: 'vz = vx', zh: '有 Z 为 X（特称肯定 I）' });
+          if (w.every(([x,y,z]) => z === 1 && x === 0)) conclusions.push({ eq: 'vz = v(1 − x)', zh: '有 Z 非 X（特称否定 O）' });
+          if (w.every(([x,y,z]) => x === 1 && z === 0)) conclusions.push({ eq: 'vx = v(1 − z)', zh: '有 X 非 Z（特称否定，X 为主项）' });
+        }
+      }
+    }
+    const mood = NAMES[`${k1}+${k2}`];
+    const out = root.querySelector('[data-out]');
+    let html = `<div><strong>前提方程：</strong><code>${p1.eq}</code>（${p1.text}），<code>${p2.eq}</code>（${p2.text}）</div>`;
+    if (conclusions.length) {
+      html += `<div style="margin-top:0.35rem;color:#c23b22;"><strong>消去中项 y 后的结论：</strong>${conclusions.map(c => `<code>${c.eq}</code> → ${c.zh}`).join('；')}</div>`;
+      if (mood) html += `<div style="margin-top:0.2rem;color:#1b7c9e;"><strong>对应古典三段论式：</strong>${mood}</div>`;
+    } else if (mood) {
+      html += `<div style="margin-top:0.35rem;color:#8a6d3b;"><strong>纯代数消元结果：</strong>未对 Z、X 施加绝对空类约束；若按古典逻辑额外假定中项非空，则对应 <strong>${mood}</strong>。</div>`;
+    } else {
+      html += `<div style="margin-top:0.35rem;color:#8a6d3b;"><strong>消去中项 y 后：</strong>Z 与 X 的四种组合均未被排除，<strong>推不出必然的 Z–X 结论</strong>。</div>`;
+    }
+    out.innerHTML = html;
+  }
+
+  root.querySelectorAll('select').forEach(s => s.addEventListener('change', solve));
+  solve();
+})();
+</script>
+{{- end -}}

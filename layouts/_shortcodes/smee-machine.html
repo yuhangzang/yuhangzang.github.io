@@ -1,0 +1,111 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> [交互演示：史密关系机与差异机模拟，请打开网页版体验]
+{{- else -}}
+<figure class="ac-interactive" id="smee-machine" style="margin:1.5rem 0;padding:1rem 1.15rem;border:1px solid var(--bs-border-color,#d9cfb8);border-radius:10px;background:var(--bs-tertiary-bg,#fbf8f1);">
+  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+    <strong style="font-size:0.98rem;">交互式体验：史密的关系机与差异机</strong>
+    <div role="group" aria-label="切换机器" style="display:flex;gap:0.35rem;">
+      <button type="button" data-tab="rel" style="font-size:0.82rem;padding:0.25rem 0.65rem;border-radius:5px;border:1.5px solid #1b7c9e;background:#1b7c9e;color:#fff;font-weight:600;cursor:pointer;">关系机（层级归并）</button>
+      <button type="button" data-tab="diff" style="font-size:0.82rem;padding:0.25rem 0.65rem;border-radius:5px;border:1.5px solid var(--bs-border-color,#b9ab8f);background:var(--bs-body-bg,#fff);color:var(--bs-body-color,#3b3226);font-weight:500;cursor:pointer;">差异机（滑块比对）</button>
+    </div>
+  </div>
+
+  <div data-panel="rel">
+    <p style="font-size:0.86rem;margin-bottom:0.55rem;color:var(--bs-secondary-color,#6d5b42);">点击最底层任一概念叶板，观察它如何沿着铰链向上逐级牵动所属大类（仿原书第 41 页）：</p>
+    <div data-tree style="display:flex;flex-direction:column;gap:0.4rem;"></div>
+    <div data-rel-out style="margin-top:0.65rem;font-size:0.88rem;color:#1b7c9e;font-weight:600;"></div>
+  </div>
+
+  <div data-panel="diff" hidden>
+    <p style="font-size:0.86rem;margin-bottom:0.55rem;color:var(--bs-secondary-color,#6d5b42);">为两项陈述的三个要素分别调整滑块，下方将实时模拟两排销尺合拢，并按最厚的一对阻挡给出读数（仿原书第 47–48 页）：</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.6rem;margin-bottom:0.65rem;" data-slots></div>
+    <div data-diff-out style="padding:0.65rem 0.85rem;border-radius:6px;background:var(--bs-body-bg,#fff);border:1px solid var(--bs-border-color,#e2d9c5);font-size:0.9rem;"></div>
+  </div>
+
+  <figcaption style="margin-top:0.6rem;font-size:0.84rem;color:var(--bs-secondary-color,#6d5b42);">译者按第七章原理编写。关系机用二叉树铰链体现概念的从属关系；差异机用厚度为 1、2、4 的对置滑块合拢间距（2=是，3=很可能，4=或许可能，5+=否）作机械判断。</figcaption>
+</figure>
+<script>
+(() => {
+  const root = document.getElementById('smee-machine');
+  if (!root || root.dataset.init) return;
+  root.dataset.init = '1';
+
+  // Tab switch with high-contrast active/inactive styling
+  root.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => {
+    const t = btn.dataset.tab;
+    root.querySelectorAll('[data-tab]').forEach(b => {
+      const on = b.dataset.tab === t;
+      b.style.background = on ? '#1b7c9e' : 'var(--bs-body-bg,#fff)';
+      b.style.color = on ? '#fff' : 'var(--bs-body-color,#3b3226)';
+      b.style.borderColor = on ? '#1b7c9e' : 'var(--bs-border-color,#b9ab8f)';
+      b.style.fontWeight = on ? '600' : '500';
+    });
+    root.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== t; });
+  }));
+
+  // 1. Relational Machine (4-level binary hierarchy: 8 leaves for compact clarity)
+  const LEVELS = [
+    [{ id: '0', label: '𝐀 存在物（顶层）' }],
+    [{ id: '00', label: 'A 有机体' }, { id: '01', label: 'B 无机物' }],
+    [{ id: '000', label: 'A 动物' }, { id: '001', label: 'B 植物' }, { id: '010', label: 'C 矿物' }, { id: '011', label: 'D 气体' }],
+    [{ id: '0000', label: 'a 人类' }, { id: '0001', label: 'b 鸟类' }, { id: '0010', label: 'c 乔木' }, { id: '0011', label: 'd 草本' },
+     { id: '0100', label: 'e 金属' }, { id: '0101', label: 'f 岩石' }, { id: '0110', label: 'g 氧气' }, { id: '0111', label: 'h 氮气' }]
+  ];
+  let activeLeaf = '0000';
+  function renderTree() {
+    const box = root.querySelector('[data-tree]');
+    box.innerHTML = LEVELS.map((row, lv) => `<div style="display:grid;grid-template-columns:repeat(${row.length},1fr);gap:0.3rem;">`
+      + row.map(node => {
+        const hit = activeLeaf.startsWith(node.id);
+        const bg = hit ? (lv === 3 ? '#c23b22' : 'rgba(27,124,158,0.18)') : 'var(--bs-body-bg,#fff)';
+        const col = hit ? (lv === 3 ? '#fff' : '#1b7c9e') : 'inherit';
+        const bd = hit ? (lv === 3 ? '#c23b22' : '#1b7c9e') : 'var(--bs-border-color,#d9cfb8)';
+        const tag = lv === 3 ? `button type="button" data-leaf="${node.id}"` : 'div';
+        const end = lv === 3 ? 'button' : 'div';
+        return `<${tag} style="padding:0.35rem 0.25rem;border:1.5px solid ${bd};border-radius:5px;background:${bg};color:${col};font-size:0.82rem;text-align:center;font-weight:${hit?700:400};cursor:${lv===3?'pointer':'default'};">${node.label}</${end}>`;
+      }).join('') + '</div>').join('');
+    box.querySelectorAll('[data-leaf]').forEach(b => b.addEventListener('click', () => { activeLeaf = b.dataset.leaf; renderTree(); }));
+    const chain = LEVELS.map(row => row.find(n => activeLeaf.startsWith(n.id)).label).reverse().join('  ⊂  ');
+    root.querySelector('[data-rel-out]').textContent = '被牵动的层级链：' + chain;
+  }
+  renderTree();
+
+  // 2. Differential Machine (3 attribute slots)
+  const SLOTS = [
+    { name: '要素一（如：动物）', p1: 1, p2: 1 },
+    { name: '要素二（如：有理性）', p1: 1, p2: 2 },
+    { name: '要素三（如：能飞翔）', p1: 1, p2: 1 }
+  ];
+  function renderDiff() {
+    const box = root.querySelector('[data-slots]');
+    box.innerHTML = SLOTS.map((s, i) => `<div style="padding:0.55rem;border:1px solid var(--bs-border-color,#e2d9c5);border-radius:6px;background:var(--bs-body-bg,#fff);font-size:0.82rem;">
+      <strong style="display:block;margin-bottom:0.35rem;">${s.name}</strong>
+      <label style="display:block;margin-bottom:0.25rem;">陈述一：
+        <select data-p1="${i}" style="font-size:0.8rem;">
+          <option value="1" ${s.p1===1?'selected':''}>A 已知（厚 1）</option>
+          <option value="2" ${s.p1===2?'selected':''}>B 未知（厚 2）</option>
+        </select>
+      </label>
+      <label style="display:block;">陈述二：
+        <select data-p2="${i}" style="font-size:0.8rem;">
+          <option value="1" ${s.p2===1?'selected':''}>A 相同（厚 1）</option>
+          <option value="2" ${s.p2===2?'selected':''}>B 未知（厚 2）</option>
+          <option value="4" ${s.p2===4?'selected':''}>C 相异（厚 4）</option>
+        </select>
+      </label>
+      <div style="margin-top:0.3rem;color:var(--bs-secondary-color,#8a6d3b);">本位间距：<strong>${s.p1 + s.p2}</strong></div>
+    </div>`).join('');
+    box.querySelectorAll('[data-p1]').forEach(el => el.addEventListener('change', () => { SLOTS[+el.dataset.p1].p1 = +el.value; renderDiff(); }));
+    box.querySelectorAll('[data-p2]').forEach(el => el.addEventListener('change', () => { SLOTS[+el.dataset.p2].p2 = +el.value; renderDiff(); }));
+    const maxGap = Math.max(...SLOTS.map(s => s.p1 + s.p2));
+    let verdict, color;
+    if (maxGap === 2) { verdict = '是（Yes）—— 所有要素完全一致'; color = '#1b7c9e'; }
+    else if (maxGap === 3) { verdict = '很可能（Probable）—— 至少有一项单侧未知，但无矛盾'; color = '#8a6d3b'; }
+    else if (maxGap === 4) { verdict = '或许可能（Possibly）—— 至少有一项双侧均未知'; color = '#6d5b42'; }
+    else { verdict = '否（No）—— 存在明确相异（滑块 C=4 顶住框架，拒绝合拢）'; color = '#c23b22'; }
+    root.querySelector('[data-diff-out]').innerHTML = `最大阻挡间距 = <strong>${maxGap}</strong>　→　机械判定：<strong style="color:${color};">${verdict}</strong>`;
+  }
+  renderDiff();
+})();
+</script>
+{{- end -}}
