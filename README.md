@@ -22,7 +22,7 @@ Open the URL printed by Hugo. Restart `npm run dev` after editing JSON or genera
 | Bio, affiliations, news and service | Edit both language blocks and the shared conference and editor lists in `data/profile.json`. Navigation links are in `hugo.yaml`. |
 | Homepage project | Set `openSource.featuredRepo` to a single repository with a `projectPage`. Its model links come from matching `relatedRepo` entries. |
 | Publications | Add a record to `data/publications.json` with a stable ID, verified author order, links, citation metadata and sourced takeaways. Use an existing record as a schema example. |
-| Chinese paper summaries | Add translations under the same paper ID in `data/publications_zh.json`. The list falls back to English when a translation is absent. Add translated topics here and keyword aliases in `scripts/catalog.mjs`. |
+| Chinese paper text | Add translations under the same paper ID in `data/publications_zh.json`: the one-line summary in `takeaways`, the page body in `papers`. Keep contributions, table rows and columns in the English order. The list and paper pages fall back to English when a translation is absent. Add translated topics here and keyword aliases in `scripts/catalog.mjs`. |
 | Open source | Add a repository with an `area` key under `openSource.code.repos`. Add weights, datasets and benchmarks to their respective `assets` arrays. A `relatedRepo` creates reciprocal links and inherits the repository’s area. Standalone assets need their own `area`. |
 | Blog | Add a stable ID, external URL, date, localized titles and summaries to `data/blogs.json`. Put covers in `static/imgs/blog/`. |
 

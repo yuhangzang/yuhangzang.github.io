@@ -206,7 +206,7 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
             await writeFile(path.join(staticPapersDir, `${slug}.bib`), bibtex);
         }
 
-        // Both languages share the English paper text; the template localizes navigation and buttons.
+        // The template reads the paper text from data/, with Chinese text from publications_zh.json where it exists.
         const paperPage = lang => [
             '---',
             `title: ${yamlStr(paper.title)}`,

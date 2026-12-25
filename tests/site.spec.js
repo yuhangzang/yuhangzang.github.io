@@ -270,12 +270,15 @@ test('Paper detail pages in both languages and /research.html redirect work clea
     }
     await expect(page.locator('.ac-paper-footer a')).toHaveAttribute('href', '/publications/');
 
-    // Chinese readers keep Chinese navigation and buttons around the English text.
+    // Chinese pages show the translated text and keep the English title.
     await page.goto('/zh/publications/');
     await page.locator('.ac-pub-item:visible .ac-pub-title a').first().click();
     await expect(page).toHaveURL(/\/zh\/papers\/[^/]+\.html$/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-    await expect(page.locator('.ac-paper-article')).toHaveAttribute('lang', 'en');
+    const zhID = papers.find(p => paperMeta[p.id].htmlPathZh === new URL(page.url()).pathname).id;
+    await expect(page.locator('.ac-paper-article')).toHaveAttribute('lang', 'zh-CN');
+    await expect(page.locator('.ac-paper-title')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('#abstract-heading + p')).toHaveText(zhData.papers[zhID].abstract);
     await expect(page.locator('.ac-breadcrumb')).toContainText('论文');
     await expect(page.locator('.ac-paper-actionbar .ac-bibtex-trigger')).toHaveText('复制 BibTeX');
     await expect(page.locator('.ac-paper-footer a')).toHaveAttribute('href', '/zh/publications/');

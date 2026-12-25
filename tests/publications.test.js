@@ -23,6 +23,28 @@ test('data/publications_zh.json only refers to existing papers and topics', asyn
     for (const topic of Object.keys(zh.topics)) assert(topics.has(topic), `Translation for unknown topic ${topic}`);
 });
 
+test('Chinese paper bodies line up with the English records', async () => {
+    const { papers } = await readJSON('data/publications.json');
+    const zh = await readJSON('data/publications_zh.json');
+    const byID = new Map(papers.map(p => [p.id, p]));
+    for (const [id, body] of Object.entries(zh.papers)) {
+        const content = byID.get(id)?.content;
+        assert(content, `Translation for a paper without content: ${id}`);
+        assert(zh.takeaways[id], `Missing Chinese takeaway: ${id}`);
+        assert(body.abstract && body.summary, `Missing Chinese abstract or summary: ${id}`);
+        assert.equal(body.contributions.length, content.contributions.length, `Contributions: ${id}`);
+        const table = content.methodComparison;
+        assert.equal(Boolean(body.methodComparison), Boolean(table), `Method comparison: ${id}`);
+        if (table) {
+            assert.equal(body.methodComparison.columns.length, table.columns.length, `Comparison columns: ${id}`);
+            assert.deepEqual(body.methodComparison.rows.map(r => r.length), table.rows.map(() => table.columns.length), `Comparison rows: ${id}`);
+        }
+        const results = content.results || [];
+        assert.equal(body.results?.rows.length || 0, results.length, `Results: ${id}`);
+        if (results.length) assert.equal(body.results.columns.length, content.resultColumns.length, `Result columns: ${id}`);
+    }
+});
+
 test('data/blogs.json and data/profile.json are complete in both languages', async () => {
     const blogs = await readJSON('data/blogs.json');
     assert.equal(blogs.schemaVersion, 1);

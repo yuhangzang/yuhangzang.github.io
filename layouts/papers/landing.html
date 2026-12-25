@@ -11,6 +11,9 @@
 {{- end -}}
 {{- $pm := index hugo.Data.paper_meta.papers $paperID -}}
 {{- $snap := hugo.Data.metrics_snapshot -}}
+{{- /* Set only on Chinese pages with a translated body; every field below falls back to English without it. */ -}}
+{{- $zh := false -}}
+{{- if $isZh }}{{ $zh = index hugo.Data.publications_zh.papers $paperID }}{{ end -}}
 
 <div class="ac-canvas">
   <div class="ac-canvas__glow" aria-hidden="true"></div>
@@ -24,7 +27,7 @@
   </nav>
 
   {{- with $paper }}
-  <article class="ac-paper-article"{{ if $isZh }} lang="en"{{ end }}>
+  <article class="ac-paper-article"{{ if $isZh }} lang="{{ if $zh }}zh-CN{{ else }}en{{ end }}"{{ end }}>
     <header class="ac-paper-header">
       <div class="ac-pub-badges">
         <span class="ac-venue-badge">{{ .publication.venueGroup }} · {{ .publication.year }}</span>
@@ -32,9 +35,9 @@
         {{- range .display.badges }}<span class="ac-award-badge">{{ . }}</span>{{ end }}
       </div>
 
-      <h1 class="ac-paper-title">{{ .title }}</h1>
+      <h1 class="ac-paper-title"{{ if $zh }} lang="en"{{ end }}>{{ .title }}</h1>
 
-      <p class="ac-paper-authors">
+      <p class="ac-paper-authors"{{ if $zh }} lang="en"{{ end }}>
         {{- range $i, $a := .authors -}}
           {{- if gt $i 0 }}, {{ end -}}
           {{- if eq $a.name "Yuhang Zang" }}<strong class="ac-author-self">{{ $a.name }}</strong>{{ else }}{{ $a.name }}{{ end -}}
@@ -51,13 +54,13 @@
       {{- end -}}
       {{- if or $hasEq $hasCorr }}
       <p class="ac-paper-legend">
-        {{- if $hasEq }}<span>* Equal contribution</span>{{ end -}}
+        {{- if $hasEq }}<span>* {{ if $zh }}共同一作{{ else }}Equal contribution{{ end }}</span>{{ end -}}
         {{- if and $hasEq $hasCorr }} · {{ end -}}
-        {{- if $hasCorr }}<span>† Corresponding author</span>{{ end -}}
+        {{- if $hasCorr }}<span>† {{ if $zh }}通讯作者{{ else }}Corresponding author{{ end }}</span>{{ end -}}
       </p>
       {{- end }}
 
-      <p class="ac-paper-citation-line">{{ .publication.citationText }}</p>
+      <p class="ac-paper-citation-line"{{ if $zh }} lang="en"{{ end }}>{{ .publication.citationText }}</p>
 
       <div class="ac-paper-actionbar"{{ if $isZh }} lang="zh-CN"{{ end }}>
         {{- range .links }}
@@ -97,31 +100,34 @@
     {{- with .content }}
       {{- with .takeaway }}
       <section class="ac-takeaway-box" aria-labelledby="takeaway-heading">
-        <h2 id="takeaway-heading">Key Takeaway</h2>
-        <p>{{ .text }}</p>
+        <h2 id="takeaway-heading">{{ if $zh }}核心结论{{ else }}Key Takeaway{{ end }}</h2>
+        <p>{{ if $zh }}{{ index hugo.Data.publications_zh.takeaways $paperID | default .text }}{{ else }}{{ .text }}{{ end }}</p>
       </section>
       {{- end }}
 
       {{- with .abstract }}
       <section class="ac-paper-section" aria-labelledby="abstract-heading">
-        <h2 id="abstract-heading">Abstract</h2>
-        <p>{{ .text }}</p>
+        <h2 id="abstract-heading">{{ if $zh }}摘要{{ else }}Abstract{{ end }}</h2>
+        <p>{{ if $zh }}{{ $zh.abstract }}{{ else }}{{ .text }}{{ end }}</p>
+        {{- if $zh }}
+        <p class="ac-muted-note">中文摘要为译文，以<a href="{{ $pm.htmlPath }}" hreflang="en">英文原文</a>为准。</p>
+        {{- end }}
       </section>
       {{- end }}
 
       {{- with .summary }}
       <section class="ac-paper-section" aria-labelledby="summary-heading">
-        <h2 id="summary-heading">Research Problem and Approach</h2>
-        <p>{{ .text }}</p>
+        <h2 id="summary-heading">{{ if $zh }}研究问题与方法{{ else }}Research Problem and Approach{{ end }}</h2>
+        <p>{{ if $zh }}{{ $zh.summary }}{{ else }}{{ .text }}{{ end }}</p>
       </section>
       {{- end }}
 
       {{- with .contributions }}
       <section class="ac-paper-section" aria-labelledby="contributions-heading">
-        <h2 id="contributions-heading">Main Contributions</h2>
+        <h2 id="contributions-heading">{{ if $zh }}主要贡献{{ else }}Main Contributions{{ end }}</h2>
         <ul class="ac-bullet-list">
-          {{- range . }}
-          <li>{{ .text }}</li>
+          {{- range $i, $c := . }}
+          <li>{{ if $zh }}{{ index $zh.contributions $i }}{{ else }}{{ $c.text }}{{ end }}</li>
           {{- end }}
         </ul>
       </section>
@@ -129,20 +135,22 @@
 
       {{- with .methodComparison }}
       <section class="ac-paper-section" aria-labelledby="comparison-heading">
-        <h2 id="comparison-heading">Method Comparison</h2>
+        <h2 id="comparison-heading">{{ if $zh }}方法对比{{ else }}Method Comparison{{ end }}</h2>
         <div class="ac-table-wrap">
           <table class="ac-table">
             <thead>
               <tr>
-                {{- range .columns }}<th scope="col">{{ .label }}</th>{{ end }}
+                {{- range $i, $col := .columns }}<th scope="col">{{ if $zh }}{{ index $zh.methodComparison.columns $i }}{{ else }}{{ $col.label }}{{ end }}</th>{{ end }}
               </tr>
             </thead>
             <tbody>
               {{- $cols := .columns -}}
-              {{- range $row := .rows }}
+              {{- range $r, $row := .rows }}
               <tr>
                 {{- range $idx, $col := $cols -}}
-                  {{- if eq $idx 0 }}<th scope="row">{{ index $row $col.key }}</th>{{ else }}<td>{{ index $row $col.key }}</td>{{ end -}}
+                  {{- $cell := index $row $col.key -}}
+                  {{- if $zh }}{{ $cell = index $zh.methodComparison.rows $r $idx }}{{ end -}}
+                  {{- if eq $idx 0 }}<th scope="row">{{ $cell }}</th>{{ else }}<td>{{ $cell }}</td>{{ end -}}
                 {{- end -}}
               </tr>
               {{- end }}
@@ -154,26 +162,28 @@
 
       {{- if .results }}
       <section class="ac-paper-section" aria-labelledby="results-heading">
-        <h2 id="results-heading">Selected Results</h2>
-        {{- with .resultsCaption }}<p class="ac-table-caption">{{ . }}</p>{{ end }}
+        <h2 id="results-heading">{{ if $zh }}部分结果{{ else }}Selected Results{{ end }}</h2>
+        {{- with .resultsCaption }}<p class="ac-table-caption">{{ if $zh }}{{ $zh.results.caption }}{{ else }}{{ . }}{{ end }}</p>{{ end }}
         <div class="ac-table-wrap">
           <table class="ac-table">
             <thead>
               <tr>
-                <th scope="col">Setting / Metric</th>
-                {{- range .resultColumns }}<th scope="col">{{ .label }}</th>{{ end }}
-                <th scope="col">Delta</th>
-                <th scope="col">Locator</th>
+                <th scope="col">{{ if $zh }}设置 / 指标{{ else }}Setting / Metric{{ end }}</th>
+                {{- range $i, $col := .resultColumns }}<th scope="col">{{ if $zh }}{{ index $zh.results.columns $i }}{{ else }}{{ $col.label }}{{ end }}</th>{{ end }}
+                <th scope="col">{{ if $zh }}差值{{ else }}Delta{{ end }}</th>
+                <th scope="col">{{ if $zh }}出处{{ else }}Locator{{ end }}</th>
               </tr>
             </thead>
             <tbody>
               {{- $cols := .resultColumns -}}
-              {{- range $row := .results }}
+              {{- range $r, $row := .results }}
+              {{- $label := $row }}
+              {{- if $zh }}{{ $label = index $zh.results.rows $r }}{{ end }}
               {{- $delta := sub $row.result $row.baseline }}
               <tr>
                 <th scope="row">
-                  {{ $row.setting }}
-                  <span class="ac-table-sub">{{ $row.metric }}</span>
+                  {{ $label.setting }}
+                  <span class="ac-table-sub">{{ $label.metric }}</span>
                 </th>
                 {{- range $col := $cols }}
                 <td>{{ printf "%.2f" (float (index $row $col.key)) }}</td>
@@ -185,16 +195,16 @@
             </tbody>
           </table>
         </div>
-        {{- with .resultsNote }}<p class="ac-muted-note">{{ . }}</p>{{ end }}
+        {{- with .resultsNote }}<p class="ac-muted-note">{{ if $zh }}{{ $zh.results.note }}{{ else }}{{ . }}{{ end }}</p>{{ end }}
       </section>
       {{- end }}
     {{- end }}
 
     <section class="ac-paper-section" aria-labelledby="topics-heading">
-      <h2 id="topics-heading">Topics &amp; Keywords</h2>
+      <h2 id="topics-heading">{{ if $zh }}主题与关键词{{ else }}Topics &amp; Keywords{{ end }}</h2>
       <div class="ac-tag-row">
         {{- range (.keywords | default .topics) }}
-        <span class="ac-tag">{{ . }}</span>
+        <span class="ac-tag">{{ if $zh }}{{ index hugo.Data.publications_zh.topics . | default . }}{{ else }}{{ . }}{{ end }}</span>
         {{- end }}
       </div>
     </section>
