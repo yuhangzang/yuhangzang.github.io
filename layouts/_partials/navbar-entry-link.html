@@ -17,6 +17,8 @@
   {{- $active = true -}}
 {{- else if and (eq $entry.Identifier "open-source") (eq $page.Type "opensource") -}}
   {{- $active = true -}}
+{{- else if and (eq $entry.Identifier "translation") (or (eq $page.Type "translation") (eq $page.Type "book")) -}}
+  {{- $active = true -}}
 {{- end -}}
 {{- $link := partial "content/menu-link.html" . -}}
 {{- with $entry.Page -}}

@@ -16,6 +16,8 @@ const selected = papers.filter(p => p.authors[0].name === author.name || p.autho
 const cited = selected.find(p => p.citation && p.shortName);
 const withResults = papers.find(p => p.content?.results?.length && p.content.takeaway);
 const samplePaper = paperPath(withResults);
+const { books } = readJSON('data/translations.json');
+const bookPages = books.flatMap(b => [b.url, b.tocUrl, `${b.url}copyright/`, `${b.url}ch05/`]);
 const snapshot = readJSON('data/metrics_snapshot.json');
 
 async function expectImageLoaded(locator) {
@@ -258,6 +260,67 @@ test('Blog external card index works in EN and ZH', async ({ page }) => {
     expect(errors).toEqual([]);
 });
 
+test('Translation index, contents page and chapters work and carry their rights notice', async ({ page }) => {
+    test.slow(); // Opens every chapter of every book.
+    const errors = trackErrors(page);
+    for (const lang of ['en', 'zh']) {
+        await page.goto(lang === 'zh' ? '/zh/translation/' : '/translation/');
+        await expect(page.locator('.ac-blog-card')).toHaveCount(books.length);
+        for (const book of books) {
+            const card = page.locator(`#${book.id}`);
+            await expect(card.locator('.ac-blog-card__link')).toHaveText(book[lang].title);
+            await expect(card.locator('.ac-blog-card__link')).toHaveAttribute('href', book.url);
+            await expectImageLoaded(card.locator('.ac-blog-card__image'));
+        }
+    }
+    for (const book of books) {
+        const chapters = book.groups.flatMap(g => g.chapters);
+        expect(chapters.map(c => c.n)).toEqual(chapters.map((_, i) => i + 1));
+        await page.goto(book.tocUrl);
+        await expect(page.locator('.ac-book-chapters > li')).toHaveCount(chapters.length);
+        const done = page.locator('.ac-book-chapters > li:not(.is-pending)');
+        const links = await done.locator('> a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+        expect(links.length).toBeGreaterThan(0);
+        await expect(page.locator('.ac-book-progress')).toContainText(`${links.length} / ${chapters.length}`);
+        for (const href of links) {
+            await page.goto(href);
+            // Only figures drawn for this site may appear in a translated chapter.
+            const images = page.locator('.td-content img');
+            for (const image of await images.all()) {
+                expect(await image.getAttribute('src')).toContain(`/imgs/translation/${book.id}/`);
+                await image.scrollIntoViewIfNeeded();
+                await expectImageLoaded(image);
+            }
+        }
+        // Book pages name the book, not the site owner, who is only its translator.
+        await page.goto(book.url);
+        await expect(page).toHaveTitle(new RegExp(`^${book.zh.title} \\| .*著.*译$`));
+        await page.goto(links[0]);
+        await expect(page).toHaveTitle(`${chapters[0].title} | ${book.zh.title}`);
+        await expect(page.locator('#td-shell-sidebar .td-shell-wordmark')).toHaveText(/译$/);
+        // The section menu lists "Translations" once, not every book; the tree below is still the book's.
+        await expect(page.locator('.td-shell-root__trigger')).toHaveText('翻译');
+        await expect(page.locator(`.td-shell-root__item[href="${book.url}"]`)).toHaveCount(0);
+        // Same names and order as the top menu.
+        await expect(page.locator('.td-shell-root__item-title')).toHaveText(['论文', '开源', '博客', '翻译']);
+        // Descriptions fit on one line: the menu gives no way to read a cut-off one.
+        await page.locator('.td-shell-root__trigger').click();
+        expect(await page.locator('.td-shell-root__item-desc').evaluateAll(els => els.map(el => el.clientWidth > 0 && el.scrollWidth <= el.clientWidth)))
+            .toEqual([true, true, true, true]);
+        await page.keyboard.press('Escape');
+        expect(await page.locator('.td-shell-root__item').evaluateAll(as => as.map(a => a.getAttribute('href'))))
+            .toEqual(['/zh/publications/', '/zh/open-source/', '/zh/blog/', '/zh/translation/']);
+        await expect(page.locator(`.td-shell-root__item.td-is-active`)).toHaveAttribute('href', '/zh/translation/');
+        await expect(page.locator(`#td-section-nav a[href="${book.url}"]`)).toHaveCount(1);
+        const left = selector => page.locator(selector).first().evaluate(el => el.getBoundingClientRect().left);
+        expect(await left('#td-section-nav .td-book-number')).toBeCloseTo(await left('#td-section-nav a[href$="/toc/"] > span'), 0);
+        await page.goto(`${book.url}copyright/`);
+        await expect(page.locator('.td-content')).toContainText('公有领域');
+        await expect(page.locator('.td-content')).toContainText('权利通知');
+    }
+    expect(errors).toEqual([]);
+});
+
 test('Paper detail pages in both languages and /research.html redirect work cleanly', async ({ page }) => {
     const errors = trackErrors(page);
 
@@ -341,6 +404,8 @@ test('All pages share identical container, navbar, and footer widths on desktop'
         '/zh/open-source/',
         '/blog/',
         '/zh/blog/',
+        '/translation/',
+        '/zh/translation/',
         samplePaper, paperPath(withResults, 'zh')
     ];
 
@@ -400,7 +465,7 @@ test('All pages share identical container, navbar, and footer widths on desktop'
 
 test('Mobile layout has no horizontal overflow', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const route of ['/', '/zh/', '/publications/', '/zh/publications/', '/open-source/', '/zh/open-source/', '/blog/', samplePaper, paperPath(withResults, 'zh')]) {
+    for (const route of ['/', '/zh/', '/publications/', '/zh/publications/', '/open-source/', '/zh/open-source/', '/blog/', '/zh/translation/', ...bookPages, samplePaper, paperPath(withResults, 'zh')]) {
         await page.goto(route);
         if (route === '/' || route === '/zh/') {
             await expect(page.locator('#featured')).toBeInViewport({ ratio: 1 });
@@ -496,4 +561,18 @@ test('A failed live refresh preserves the card and its contribution to totals', 
     await model.scrollIntoViewIfNeeded();
     await expect(model.locator('.ac-hf-likes')).toHaveText('9');
     await expect(page.locator('[data-oss-summary="models"]')).toContainText(snapshot.summary.modelsDownloadsFormatted);
+});
+
+test('Book chapters offer corrections in the page action menu', async ({ page }) => {
+    const repo = 'https://github.com/yuhangzang/yuhangzang.github.io';
+    const { url } = books[0];
+    await page.goto(`${url}ch05/`);
+    await page.locator('[data-td-page-actions-toggle]').click();
+    const menu = page.locator('[data-td-page-actions-menu]');
+    const edit = menu.getByRole('link', { name: '修改本页' });
+    await expect(edit).toBeVisible();
+    await expect(edit).toHaveAttribute('href', `${repo}/edit/main/content${url}ch05.md`);
+    const issue = new URL(await menu.getByRole('link', { name: '反馈错误' }).getAttribute('href'));
+    expect(issue.origin + issue.pathname).toBe(`${repo}/issues/new`);
+    expect(issue.searchParams.get('title')).toBe('差分机一号');
 });

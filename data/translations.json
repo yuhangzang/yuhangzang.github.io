@@ -1,0 +1,76 @@
+{
+  "books": [
+    {
+      "id": "babbage",
+      "url": "/zh/translation/babbage/",
+      "tocUrl": "/zh/translation/babbage/toc/",
+      "cover": "/imgs/translation/babbage/cover.svg",
+      "original": "Passages from the Life of a Philosopher",
+      "originalYear": 1864,
+      "zh": {
+        "title": "一个哲学家的生涯片段",
+        "author": "查尔斯·巴贝奇 著 · 臧宇航 译（AI 辅助）",
+        "summary": "计算机先驱巴贝奇晚年写下的自传。他在书中讲述差分机与分析机的由来，也写童年、剑桥、铁路、撬锁、竞选，以及他与街头乐师的长年争斗。",
+        "tags": ["公有领域", "计算机史", "自传"]
+      },
+      "en": {
+        "title": "Passages from the Life of a Philosopher",
+        "author": "Charles Babbage · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "The 1864 memoir of computing pioneer Charles Babbage, on the Difference and Analytical Engines, Cambridge, railways, lock-picking and street musicians. In Chinese, translated from the public-domain first edition.",
+        "tags": ["Public domain", "History of computing", "Memoir"]
+      },
+      "groups": [
+        { "title": "少年与求学", "chapters": [
+          { "n": 1, "title": "我的祖先", "en": "My Ancestors" },
+          { "n": 2, "title": "童年", "en": "Childhood" },
+          { "n": 3, "title": "少年", "en": "Boyhood" },
+          { "n": 4, "title": "剑桥", "en": "Cambridge" }
+        ] },
+        { "title": "计算机器", "chapters": [
+          { "n": 5, "title": "差分机一号", "en": "Difference Engine No. 1" },
+          { "n": 6, "title": "关于差分机的陈述", "en": "Statement relative to the Difference Engine" },
+          { "n": 7, "title": "差分机二号", "en": "Difference Engine No. 2" },
+          { "n": 8, "title": "论分析机", "en": "Of the Analytical Engine" },
+          { "n": 9, "title": "论机械记号", "en": "Of the Mechanical Notation" },
+          { "n": 10, "title": "1862 年博览会", "en": "The Exhibition of 1862" }
+        ] },
+        { "title": "人物回忆", "chapters": [
+          { "n": 11, "title": "已故的亲王", "en": "The late Prince Consort" },
+          { "n": 12, "title": "回忆威灵顿公爵", "en": "Recollections of the Duke of Wellington" },
+          { "n": 13, "title": "回忆沃拉斯顿、戴维与罗杰斯", "en": "Recollections of Wollaston, Davy, and Rogers" },
+          { "n": 14, "title": "回忆拉普拉斯、毕奥与洪堡", "en": "Recollections of Laplace, Biot, and Humboldt" }
+        ] },
+        { "title": "亲身经历", "chapters": [
+          { "n": 15, "title": "水中历险", "en": "Experience by Water" },
+          { "n": 16, "title": "火中历险", "en": "Experience by Fire" },
+          { "n": 17, "title": "与工人相处", "en": "Experience amongst Workmen" },
+          { "n": 18, "title": "撬锁与破译", "en": "Picking Locks and Deciphering" },
+          { "n": 19, "title": "圣吉尔斯见闻", "en": "Experience in St. Giles’s" },
+          { "n": 20, "title": "剧院经历", "en": "Theatrical Experience" },
+          { "n": 21, "title": "竞选经历", "en": "Electioneering Experience" },
+          { "n": 22, "title": "一出新余兴剧的一幕", "en": "Scene from a New After-Piece" },
+          { "n": 23, "title": "宫廷经历（一）", "en": "Experience at Courts" },
+          { "n": 24, "title": "宫廷经历（二）", "en": "Experience at Courts" }
+        ] },
+        { "title": "铁路、街头与旅途", "chapters": [
+          { "n": 25, "title": "铁路", "en": "Railways" },
+          { "n": 26, "title": "街头滋扰", "en": "Street Nuisances" },
+          { "n": 27, "title": "机智", "en": "Wit" },
+          { "n": 28, "title": "给旅行者的建议", "en": "Hints for Travellers" }
+        ] },
+        { "title": "信仰与幻象", "chapters": [
+          { "n": 29, "title": "奇迹", "en": "Miracles" },
+          { "n": 30, "title": "宗教", "en": "Religion" },
+          { "n": 31, "title": "一个幻象", "en": "A Vision" }
+        ] },
+        { "title": "贡献与回顾", "chapters": [
+          { "n": 32, "title": "往事杂忆", "en": "Various Reminiscences" },
+          { "n": 33, "title": "作者对人类知识的贡献", "en": "The Author’s Contributions to Human Knowledge" },
+          { "n": 34, "title": "作者对人类知识的更多贡献", "en": "The Author’s further Contributions to Human Knowledge" },
+          { "n": 35, "title": "科学的成果", "en": "Results of Science" },
+          { "n": 36, "title": "愉快的回忆", "en": "Agreeable Recollections" }
+        ] }
+      ]
+    }
+  ]
+}

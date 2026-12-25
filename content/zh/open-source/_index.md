@@ -1,6 +1,8 @@
 ---
 title: "开源项目"
-description: "臧宇航（Yuhang Zang）参与开源的多模态模型权重、数据集、评测基准与代码库。"
+linkTitle: "开源"
+weight: 25 # Same as the top menu in hugo.yaml
+description: "模型、数据集、评测基准与代码"
 type: "opensource"
 layout: "landing"
 outputs: ["HTML"]
