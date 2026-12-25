@@ -590,6 +590,11 @@ test('The 3D chess automaton cabinet steps, opens and cuts', async ({ page }) =>
     await expect(cabinet.locator('[data-depth]')).toBeVisible();
     const model = await page.request.get(await cabinet.getByRole('link', { name: /下载模型/ }).getAttribute('href'));
     expect(model.ok()).toBe(true);
+    const kit = await page.request.get(await page.getByRole('link', { name: /下载打印文件/ }).getAttribute('href'));
+    expect(kit.ok()).toBe(true);
+    // The archive holds all thirty parts.
+    const names = new Set((await kit.body()).toString('latin1').match(/\d\d-[a-zA-Z0-9-]+\.stl/g));
+    expect(names.size).toBe(30);
     expect(errors).toEqual([]);
 });
 

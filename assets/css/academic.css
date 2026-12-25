@@ -2088,6 +2088,7 @@ html {
 .td-book-figure--fig:not(.ac-wide) img { max-height: 26rem; }
 .td-book-figure--fig.ac-figure-detail img { max-height: 38rem; }
 .td-book-figure--fig.ac-figure-sheet img { max-height: 52rem; }
+.td-book-figure--fig.ac-figure-paper img { border-radius: 10px; background: #fbf8f1; }
 .td-content .ac-wide figcaption { position: sticky; left: 0; }
 
 .ac-book-cover {
