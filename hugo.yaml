@@ -92,11 +92,19 @@ languages:
           weight: 30
           params:
             icon: fa-solid fa-pen-nib
+        - identifier: blog-tool-image-order
+          parent: blog
+          name: Parallel Tool Image Order
+          url: https://huggingface.co/blog/yuhangzang/tool-image-order
+          weight: 31
+          params:
+            icon: fa-solid fa-shuffle
+            description: Why out-of-order tool results drop VLM accuracy 100% → 0%
         - identifier: blog-qwen4-vs-inkling2
           parent: blog
           name: Qwen4 vs. Inkling 2 Image Processors
           url: https://huggingface.co/blog/yuhangzang/qwen4-vs-inkling2-image-processors
-          weight: 31
+          weight: 32
           params:
             icon: fa-solid fa-crop-simple
             description: Stretch-to-grid vs. pad-to-grid & GUI grounding
@@ -104,7 +112,7 @@ languages:
           parent: blog
           name: Code Mode Empirical Study
           url: https://huggingface.co/blog/yuhangzang/code-mode-empirical-study
-          weight: 32
+          weight: 33
           params:
             icon: fa-solid fa-chart-column
             description: Why 71.3% of Codex exec calls run one tool
@@ -223,11 +231,19 @@ languages:
           weight: 30
           params:
             icon: fa-solid fa-pen-nib
+        - identifier: blog-tool-image-order
+          parent: blog
+          name: 并行读图乱序错配实测
+          url: /zh/blog/#tool-image-order
+          weight: 31
+          params:
+            icon: fa-solid fa-shuffle
+            description: 为什么并行工具乱序会让开源多模态准确率从 100% 跌到 0%
         - identifier: blog-qwen4-vs-inkling2
           parent: blog
           name: Qwen4 与 Inkling 2 图像处理器对比
           url: /zh/blog/#qwen4-vs-inkling2-image-processors
-          weight: 31
+          weight: 32
           params:
             icon: fa-solid fa-crop-simple
             description: 拉伸对齐 vs. 填充对齐与 GUI 定位实测
@@ -235,7 +251,7 @@ languages:
           parent: blog
           name: Code Mode 实证研究
           url: /zh/blog/#code-mode-empirical-study
-          weight: 32
+          weight: 33
           params:
             icon: fa-solid fa-chart-column
             description: 为什么 71.3% 的 Codex exec 只调用一个工具

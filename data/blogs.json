@@ -2,6 +2,46 @@
   "schemaVersion": 1,
   "posts": [
     {
+      "id": "tool-image-order",
+      "date": "2026-12-25",
+      "platform": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/yuhangzang/tool-image-order",
+      "cover": "/imgs/blog/tool-image-order.webp",
+      "wordCount": 2342,
+      "readingMinutes": 11,
+      "featured": true,
+      "tags": [
+        "Multimodal Agents",
+        "Tool Use",
+        "Chat Templates",
+        "vLLM"
+      ],
+      "en": {
+        "title": "Why Out-of-Order Parallel Tool Results Drop Open-Source VLM Accuracy from 100% to 0%",
+        "author": "Yuhang Zang",
+        "summary": "A controlled 892-case evaluation across Qwen4, Inkling-2, GLM-5.3, and DeepSeek-V4.1 showing how a three-way contract gap between agent harnesses (like Claude Code), ID-stripping chat templates, and multimodal serving engines causes silent drop-id and split-order image swaps.",
+        "tags": [
+          "Multimodal Agents",
+          "Tool Use",
+          "Chat Templates",
+          "vLLM"
+        ]
+      },
+      "zh": {
+        "title": "并行读图一乱序，准确率为何从 100% 跌到 0%？",
+        "author": "臧宇航",
+        "platform": "小红书",
+        "url": "https://www.xiaohongshu.com/explore/6b2e4ef8000000000c00dd2f?xsec_token=ABN9UUkqKAI6iJwqMloosTcd4wQdQPeAYthzCqiaTK4K8=&xsec_source=pc_user",
+        "summary": "基于 Qwen4、Inkling-2、GLM-5.3 与 DeepSeek-V4.1 的控制变量实测，拆解模型 Chat Template、Agent Harness（如 Claude Code）与推理引擎三侧契约断层如何引发静默图文错配与图文分家，并附开源复现套件 tool-image-order。",
+        "tags": [
+          "多模态智能体",
+          "工具调用",
+          "Chat Template",
+          "vLLM"
+        ]
+      }
+    },
+    {
       "id": "qwen4-vs-inkling2-image-processors",
       "date": "2026-12-13",
       "platform": "Hugging Face Blog",
