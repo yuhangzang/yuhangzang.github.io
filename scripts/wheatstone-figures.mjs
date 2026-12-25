@@ -366,7 +366,7 @@ function trace(o, d, poly, n = 1.6) {
     let art = '';
     for (const [s, c] of [[1, '#e2705c'], [-1, '#69b7cf']]) art += path([m([s * 6.2, 0]), m([s * hit[0], hit[1]]), m([s * EYE, -.6])], { c, w: 3.4 }) + path([m([s * hit[0], hit[1]]), m([0, 6.2])], { c, w: 2.2, dash: '6 8' }) + path([m([0, 0]), m([s * 2.6, 2.6])], { c: E, w: 6 }) + path([m([s * 6.3, -1.5]), m([s * 6.3, 1.5])], { c: E, w: 8 }) + circle(...m([s * EYE, -.75]), 13, { c: E, w: 2.8, fill: BG });
     save('cover', 1280, 720, '《视觉生理学贡献》封面，右侧为立体镜光路和合成的立方体', `<rect width="1280" height="720" fill="${BG}"/>` + grid + art + cube(-EYE, '#69b7cf', 975, 222, 1.02) + cube(EYE, '#e2705c', 975, 222, 1.02)
-        + `<g fill="${E}" font-family="Songti SC,Noto Serif CJK SC,Source Han Serif SC,serif"><text x="90" y="314" font-size="66" font-weight="700">视觉生理学贡献</text><rect x="92" y="355" width="80" height="4"/><text x="90" y="412" font-size="25" font-style="italic" font-family="Georgia,serif">Contributions to the Physiology of Vision</text><text x="90" y="476" font-size="26">查尔斯·惠斯通 著</text><text x="90" y="516" font-size="26">臧宇航 译</text><text x="90" y="566" font-size="22" opacity=".72">1838 · 1852 年出版</text></g>`);
+        + `<g fill="${E}" font-family="Songti SC,Noto Serif CJK SC,Source Han Serif SC,serif"><text x="90" y="314" font-size="66" font-weight="700">视觉生理学贡献</text><rect x="92" y="355" width="80" height="4"/><text x="90" y="412" font-size="25" font-style="italic" font-family="Georgia,serif">Contributions to the Physiology of Vision</text><text x="90" y="476" font-size="26">查尔斯·惠斯通 著</text><text x="90" y="516" font-size="26">臧宇航 译</text><text x="90" y="566" font-size="22" opacity=".72">1838 · 1852 年原著</text></g>`);
 }
 
 await mkdir(OUT, { recursive: true });
