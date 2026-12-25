@@ -111,7 +111,7 @@ weight: 200
 39. 关于哺乳动物描述的短注。[*Edin. Jour. of Science*](https://archive.org/details/edinburghjourna06edingoog "原刊或原文扫描")，1829，第一卷，第 187 页。*Ferussac Bull*，第二十五卷，第 296 页。
 40. [《论英国科学的衰落及其若干原因》](https://archive.org/details/b28744597 "原书扫描")，四开本和八开本，1830。
 41. [沃拉斯顿](https://zh.wikipedia.org/wiki/威廉·海德·渥拉斯頓)博士与 H. 戴维爵士哲学品格略述。摘自《论英国科学的衰落》，1830。
-42. 论各种语言中字母出现的比例，致[凯特莱](https://zh.wikipedia.org/wiki/阿道夫·凯特尔)先生的信。*Correspondence Mathematique et Physique*，第六卷，第 136 页。
+42. 论各种语言中字母出现的比例，致[凯特勒](https://zh.wikipedia.org/wiki/阿道夫·凯特尔)先生的信。*Correspondence Mathematique et Physique*，第六卷，第 136 页。
 43. 对数表样本，用不同颜色的墨水印在各种颜色的纸上，二十一卷，八开本，伦敦，1831。
 
     这部著作**只印了一份**，目的是用实验确定哪些纸色和墨色最不使眼睛疲劳。
@@ -130,7 +130,7 @@ weight: 200
 
     有许多版本，也有美国翻印本，以及[德文](https://archive.org/details/uebermaschinenu00babbgoog "1833 年德译本扫描")、[法文](https://archive.org/details/bub_gb_YKz-01cdO_4C "1834 年法译本扫描")、[意大利文](https://archive.org/details/bub_gb_kxFIoGAjaXAC "1834 年意大利文译本扫描")、西班牙文等多种译本。
 
-45. 致[戴维·布儒斯特](https://zh.wikipedia.org/wiki/大卫·布儒斯特)爵士的信，论汇集自然与技艺常数的益处。[*Brewster’s Edin. Jour. of Science*](https://archive.org/details/edinburghjourna09edingoog "原刊或原文扫描")，1832，第六卷，第 334 页。[英国科学促进会](https://zh.wikipedia.org/wiki/不列顛科學協會)下令翻印，剑桥，1833。又见英国科学促进会第三次会议报告，第 484、490 页。翻印于 *Compte Rendu des Traveaux du Congres Général de Statistique*，布鲁塞尔，1853 年 9 月。
+45. 致[大卫·布儒斯特](https://zh.wikipedia.org/wiki/大卫·布儒斯特)爵士的信，论汇集自然与技艺常数的益处。[*Brewster’s Edin. Jour. of Science*](https://archive.org/details/edinburghjourna09edingoog "原刊或原文扫描")，1832，第六卷，第 334 页。[英国科学促进会](https://zh.wikipedia.org/wiki/不列顛科學協會)下令翻印，剑桥，1833。又见英国科学促进会第三次会议报告，第 484、490 页。翻印于 *Compte Rendu des Traveaux du Congres Général de Statistique*，布鲁塞尔，1853 年 9 月。
 46. 施陶布巴赫瀑布的气压观测，从男爵约翰·赫歇尔爵士与 C. 巴贝奇先生。*Brewster’s Edin. Jour. of Science*，第六卷，第 224 页，1832。
 47. 论文摘要：[那不勒斯](https://zh.wikipedia.org/wiki/那不勒斯)附近[波佐利](https://zh.wikipedia.org/wiki/波佐利)[塞拉皮斯神庙](https://en.wikipedia.org/wiki/Macellum_of_Pozzuoli "英文维基百科")观察记；兼试解释地球表面大片地区在远古时期屡次升降的原因，并证明这些原因至今仍在起作用。1834 年 3 月 12 日在[地质学会](https://zh.wikipedia.org/wiki/伦敦地质学会)宣读。见 [*Abstract of Proceedings of Geol. Soc.*](https://archive.org/details/proceedings218331838geol "原刊或原文扫描")，第二卷，第 72 页。
 

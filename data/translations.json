@@ -71,6 +71,44 @@
           { "n": 36, "title": "愉快的回忆", "en": "Agreeable Recollections" }
         ] }
       ]
+    },
+    {
+      "id": "wheatstone",
+      "url": "/zh/translation/wheatstone/",
+      "tocUrl": "/zh/translation/wheatstone/toc/",
+      "cover": "/imgs/translation/wheatstone/cover.svg",
+      "original": "Contributions to the Physiology of Vision",
+      "originalYear": 1838,
+      "zh": {
+        "title": "视觉生理学贡献",
+        "author": "查尔斯·惠斯通 著 · 臧宇航 译（AI 辅助）",
+        "summary": "人为什么有两只眼睛，却只看到一个立体的世界？惠斯通在 1838 年和 1852 年的两篇论文里，用两面镜子和几幅线条图回答了这个问题，也由此发明了立体镜。全部插图重新绘制，光路图配有动画。",
+        "tags": ["公有领域", "视觉科学", "论文"]
+      },
+      "en": {
+        "title": "Contributions to the Physiology of Vision",
+        "author": "Charles Wheatstone · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "The two papers, of 1838 and 1852, in which Charles Wheatstone explained stereoscopic vision and introduced the stereoscope and the pseudoscope. In Chinese, translated from the public-domain originals, with redrawn figures and animated light paths.",
+        "tags": ["Public domain", "Vision science", "Papers"]
+      },
+      "groups": [
+        { "title": "1838 年：第一篇", "chapters": [
+          { "n": 1, "title": "两只眼睛看到的不一样", "en": "Two dissimilar projections (§ 1)" },
+          { "n": 2, "title": "把两幅图合成一个物体", "en": "Uniting two pictures (§ 2)" },
+          { "n": 3, "title": "立体镜", "en": "The stereoscope (§§ 3–4)" },
+          { "n": 4, "title": "左右对调之后", "en": "The converse figure (§§ 5–8)" },
+          { "n": 5, "title": "一只眼睛怎样看出立体", "en": "Relief with a single eye (§§ 9–11)" },
+          { "n": 6, "title": "对应点并不可靠", "en": "Corresponding points (§§ 12–14)" },
+          { "n": 7, "title": "两只眼睛为什么只看到一个", "en": "Theories of single vision (§§ 15–16)" }
+        ] },
+        { "title": "1852 年：第二篇", "chapters": [
+          { "n": 8, "title": "像没有变大，为什么看上去大了", "en": "Convergence and perceived magnitude (§ 17)" },
+          { "n": 9, "title": "新的立体镜，新的照相术", "en": "New stereoscopes and photography (§§ 18–19)" },
+          { "n": 10, "title": "立体感太强或太弱", "en": "Mismatched projections (§§ 20–21)" },
+          { "n": 11, "title": "凹凸反转的规律", "en": "Conversions of relief (§ 22)" },
+          { "n": 12, "title": "拟视镜里的颠倒世界", "en": "The pseudoscope (§§ 23–24)" }
+        ] }
+      ]
     }
   ]
 }

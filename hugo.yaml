@@ -122,6 +122,14 @@ languages:
           params:
             icon: fa-solid fa-gears
             description: Passages from the Life of a Philosopher, in Chinese
+        - identifier: translation-wheatstone
+          parent: translation
+          name: Wheatstone on Vision
+          url: /translation/#wheatstone
+          weight: 42
+          params:
+            icon: fa-solid fa-eye
+            description: Contributions to the Physiology of Vision, in Chinese
   zh:
     label: 简体中文
     locale: zh-CN
@@ -235,6 +243,14 @@ languages:
           params:
             icon: fa-solid fa-gears
             description: 《一个哲学家的生涯片段》
+        - identifier: translation-wheatstone
+          parent: translation
+          name: 惠斯通论视觉
+          url: /zh/translation/wheatstone/
+          weight: 42
+          params:
+            icon: fa-solid fa-eye
+            description: 《视觉生理学贡献》
 
 markup:
   goldmark:
