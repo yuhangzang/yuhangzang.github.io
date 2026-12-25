@@ -572,7 +572,8 @@ test('A failed live refresh preserves the card and its contribution to totals', 
 
 test('Book chapters offer corrections in the page action menu', async ({ page }) => {
     const repo = 'https://github.com/yuhangzang/yuhangzang.github.io';
-    const { url } = books[0];
+    const { url, groups } = books[0];
+    const chapter = groups.flatMap(group => group.chapters).find(({ n }) => n === 5);
     await page.goto(`${url}ch05/`);
     await page.locator('[data-td-page-actions-toggle]').click();
     const menu = page.locator('[data-td-page-actions-menu]');
@@ -581,5 +582,5 @@ test('Book chapters offer corrections in the page action menu', async ({ page })
     await expect(edit).toHaveAttribute('href', `${repo}/edit/main/content${url}ch05.md`);
     const issue = new URL(await menu.getByRole('link', { name: '反馈错误' }).getAttribute('href'));
     expect(issue.origin + issue.pathname).toBe(`${repo}/issues/new`);
-    expect(issue.searchParams.get('title')).toBe('差分机一号');
+    expect(issue.searchParams.get('title')).toBe(chapter.title);
 });

@@ -1,0 +1,1083 @@
+{
+ "parts": [
+  {
+   "zh": "重力",
+   "en": "Gravity",
+   "sign": "",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "摆",
+   "en": "Pendulum",
+   "sign": "",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": "2 6"
+  },
+  {
+   "zh": "摆叉",
+   "en": "Crutch",
+   "sign": "",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": "1"
+  },
+  {
+   "zh": "擒纵爪 a",
+   "en": "Pallet a",
+   "sign": "a",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "擒纵爪 b",
+   "en": "Pallet b",
+   "sign": "b",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "擒纵轮（第三轮）",
+   "en": "Escapement or 3rd wheel",
+   "sign": "I",
+   "teeth": "60",
+   "angular": "1",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "其小齿轮",
+   "en": "Pinion on ditto",
+   "sign": "",
+   "teeth": "8",
+   "angular": "1",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "第二轮",
+   "en": "2nd wheel",
+   "sign": "H",
+   "teeth": "60",
+   "angular": "2/15",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "其小齿轮",
+   "en": "Pinion on do.",
+   "sign": "",
+   "teeth": "8",
+   "angular": "2/15",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "中心轮（小时轮）",
+   "en": "Centre or hour wheel",
+   "sign": "G",
+   "teeth": "64",
+   "angular": "1/60",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "其小齿轮",
+   "en": "Pinion on hour wheel",
+   "sign": "",
+   "teeth": "8",
+   "angular": "1/60",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "大轮",
+   "en": "Great wheel",
+   "sign": "",
+   "teeth": "96",
+   "angular": "1/720",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "均力圆锥轮",
+   "en": "Fusee",
+   "sign": "",
+   "teeth": "",
+   "angular": "1/720",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "主发条盒",
+   "en": "Barrel for main spring",
+   "sign": "",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": "P1"
+  },
+  null,
+  {
+   "zh": "分轮",
+   "en": "Cannon pinion",
+   "sign": "",
+   "teeth": "40",
+   "angular": "1/60",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "过轮",
+   "en": "Pinion of report",
+   "sign": "g",
+   "teeth": "40",
+   "angular": "1/60",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "其小齿轮",
+   "en": "Small pinion on do.",
+   "sign": "",
+   "teeth": "6",
+   "angular": "1/60",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "时轮",
+   "en": "12 hour wheel",
+   "sign": "i",
+   "teeth": "72",
+   "angular": "1/720",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "过轮上的销钉",
+   "en": "Pin on pinion of report",
+   "sign": "",
+   "teeth": "",
+   "angular": "1/60",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "时轮上的蜗形轮",
+   "en": "Snail on 12 hour wheel",
+   "sign": "",
+   "teeth": "",
+   "angular": "1/720",
+   "comparative": "",
+   "adjust": "3"
+  },
+  null,
+  {
+   "zh": "时针",
+   "en": "Hour hand",
+   "sign": "",
+   "teeth": "",
+   "angular": "1/720",
+   "comparative": "1",
+   "adjust": "3 5"
+  },
+  {
+   "zh": "分针",
+   "en": "Minute hand",
+   "sign": "",
+   "teeth": "",
+   "angular": "1/60",
+   "comparative": "",
+   "adjust": "3 5"
+  },
+  {
+   "zh": "秒针",
+   "en": "Seconds hand",
+   "sign": "",
+   "teeth": "",
+   "angular": "1",
+   "comparative": "",
+   "adjust": "4"
+  },
+  null,
+  {
+   "zh": "预报杆的轴",
+   "en": "Arbor of warning piece",
+   "sign": "O",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "风叶",
+   "en": "Fanner",
+   "sign": "S",
+   "teeth": "",
+   "angular": "3024",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "风叶轴上的小齿轮",
+   "en": "Pinion on axis of do.",
+   "sign": "",
+   "teeth": "8",
+   "angular": "3024",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "横轮",
+   "en": "Cross wheel",
+   "sign": "R",
+   "teeth": "48",
+   "angular": "504",
+   "comparative": "351",
+   "adjust": ""
+  },
+  {
+   "zh": "横轮上的销钉",
+   "en": "Pin on cross wheel",
+   "sign": "",
+   "teeth": "1",
+   "angular": "504",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "横轮的小齿轮",
+   "en": "Pinion on do.",
+   "sign": "",
+   "teeth": "8",
+   "angular": "504",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "翻转轮",
+   "en": "Tumbler wheel",
+   "sign": "Q",
+   "teeth": "48",
+   "angular": "84",
+   "comparative": "58½",
+   "adjust": ""
+  },
+  {
+   "zh": "其小齿轮",
+   "en": "Pinion of do.",
+   "sign": "",
+   "teeth": "8",
+   "angular": "84",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "销轮",
+   "en": "Pin wheel",
+   "sign": "P",
+   "teeth": "64",
+   "angular": "10½",
+   "comparative": "9¾",
+   "adjust": ""
+  },
+  {
+   "zh": "销轮上的 8 根销钉",
+   "en": "Pins on do., 8",
+   "sign": "",
+   "teeth": "8",
+   "angular": "10½",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "其小齿轮",
+   "en": "Pinion to do.",
+   "sign": "",
+   "teeth": "8",
+   "angular": "10½",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "报时圆锥轮的齿轮",
+   "en": "Fusee wheel",
+   "sign": "F",
+   "teeth": "84",
+   "angular": "1",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "报时均力圆锥轮",
+   "en": "Striking fusee",
+   "sign": "",
+   "teeth": "",
+   "angular": "1",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "报时发条",
+   "en": "Striking spring",
+   "sign": "",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": "P2"
+  },
+  {
+   "zh": "带动钟锤的轴",
+   "en": "Arbor moving hammer for bell",
+   "sign": "T",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "横杆",
+   "en": "Cross-piece",
+   "sign": "t",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "齿条",
+   "en": "Rack",
+   "sign": "m",
+   "teeth": "12",
+   "angular": "",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "齿尾",
+   "en": "Rack-tail",
+   "sign": "n",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "齿尾弹簧",
+   "en": "Rack-tail spring",
+   "sign": "o",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "鹰嘴",
+   "en": "Hawk’s bill",
+   "sign": "q",
+   "teeth": "1",
+   "angular": "",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "拨齿爪",
+   "en": "Gathering pallet",
+   "sign": "s",
+   "teeth": "1",
+   "angular": "84",
+   "comparative": "58½",
+   "adjust": ""
+  },
+  {
+   "zh": "预报杆",
+   "en": "Warning piece",
+   "sign": "w",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "预报杆",
+   "en": "Warning piece",
+   "sign": "V",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": ""
+  },
+  {
+   "zh": "预报杆",
+   "en": "Warning piece",
+   "sign": "u",
+   "teeth": "",
+   "angular": "",
+   "comparative": "",
+   "adjust": ""
+  }
+ ],
+ "arrows": [
+  [
+   0,
+   1,
+   "I",
+   9041
+  ],
+  [
+   2,
+   1,
+   "X",
+   9126
+  ],
+  [
+   3,
+   2,
+   "P",
+   8946
+  ],
+  [
+   4,
+   2,
+   "P",
+   8946
+  ],
+  [
+   3,
+   4,
+   "P",
+   9218
+  ],
+  [
+   5,
+   3,
+   "I",
+   9041
+  ],
+  [
+   5,
+   4,
+   "I",
+   9126
+  ],
+  [
+   6,
+   5,
+   "P",
+   9306
+  ],
+  [
+   7,
+   6,
+   "D",
+   9218
+  ],
+  [
+   8,
+   7,
+   "P",
+   9130
+  ],
+  [
+   9,
+   8,
+   "D",
+   9041
+  ],
+  [
+   10,
+   9,
+   "P",
+   8950
+  ],
+  [
+   11,
+   10,
+   "D",
+   9041
+  ],
+  [
+   12,
+   11,
+   "R",
+   9133
+  ],
+  [
+   13,
+   12,
+   "D",
+   9218
+  ],
+  [
+   9,
+   15,
+   "F",
+   8865
+  ],
+  [
+   15,
+   16,
+   "D",
+   8794
+  ],
+  [
+   16,
+   17,
+   "P",
+   8711
+  ],
+  [
+   17,
+   18,
+   "D",
+   8630
+  ],
+  [
+   16,
+   19,
+   "P",
+   9223
+  ],
+  [
+   18,
+   20,
+   "P",
+   9050
+  ],
+  [
+   18,
+   22,
+   "F",
+   8708
+  ],
+  [
+   15,
+   23,
+   "P",
+   8477
+  ],
+  [
+   5,
+   24,
+   "F",
+   8560
+  ],
+  [
+   19,
+   48,
+   "I",
+   8394
+  ],
+  [
+   28,
+   27,
+   "F",
+   8564
+  ],
+  [
+   29,
+   28,
+   "D",
+   8477
+  ],
+  [
+   29,
+   30,
+   "P",
+   8728
+  ],
+  [
+   31,
+   29,
+   "P",
+   8564
+  ],
+  [
+   32,
+   31,
+   "D",
+   8646
+  ],
+  [
+   33,
+   32,
+   "P",
+   8728
+  ],
+  [
+   34,
+   33,
+   "D",
+   8813
+  ],
+  [
+   36,
+   34,
+   "P",
+   8902
+  ],
+  [
+   34,
+   35,
+   "P",
+   9144
+  ],
+  [
+   32,
+   46,
+   "P",
+   8564
+  ],
+  [
+   35,
+   41,
+   "X",
+   8815
+  ],
+  [
+   37,
+   36,
+   "D",
+   9057
+  ],
+  [
+   38,
+   37,
+   "R",
+   9144
+  ],
+  [
+   39,
+   38,
+   "D",
+   9228
+  ],
+  [
+   41,
+   40,
+   "P",
+   9228
+  ],
+  [
+   43,
+   42,
+   "P",
+   9228
+  ],
+  [
+   46,
+   42,
+   "X",
+   9064
+  ],
+  [
+   44,
+   43,
+   "D",
+   9149
+  ],
+  [
+   42,
+   45,
+   "X",
+   8733
+  ],
+  [
+   47,
+   45,
+   "I",
+   8825
+  ]
+ ],
+ "marks": [
+  {
+   "part": 27,
+   "side": "R",
+   "runs": [
+    [
+     -5.06,
+     26.84
+    ]
+   ]
+  },
+  {
+   "part": 28,
+   "side": "R",
+   "runs": [
+    [
+     -5.05,
+     23.84
+    ]
+   ]
+  },
+  {
+   "part": 29,
+   "side": "L",
+   "runs": [
+    [
+     -5.05,
+     23.84
+    ]
+   ]
+  },
+  {
+   "part": 30,
+   "side": "L",
+   "runs": [
+    [
+     -5.05,
+     23.86
+    ]
+   ]
+  },
+  {
+   "part": 31,
+   "side": "L",
+   "runs": [
+    [
+     -5.04,
+     23.87
+    ]
+   ]
+  },
+  {
+   "part": 32,
+   "side": "R",
+   "runs": [
+    [
+     -5.05,
+     23.89
+    ]
+   ]
+  },
+  {
+   "part": 33,
+   "side": "R",
+   "runs": [
+    [
+     -5.04,
+     23.88
+    ]
+   ]
+  },
+  {
+   "part": 34,
+   "side": "L",
+   "runs": [
+    [
+     -5.05,
+     23.89
+    ]
+   ]
+  },
+  {
+   "part": 35,
+   "side": "L",
+   "runs": [
+    [
+     -5.04,
+     -0.24
+    ],
+    [
+     0.96,
+     6.75
+    ],
+    [
+     7.96,
+     13.74
+    ],
+    [
+     14.96,
+     20.65
+    ],
+    [
+     21.88,
+     23.9
+    ]
+   ]
+  },
+  {
+   "part": 36,
+   "side": "L",
+   "runs": [
+    [
+     -5.04,
+     23.91
+    ]
+   ]
+  },
+  {
+   "part": 37,
+   "side": "R",
+   "runs": [
+    [
+     -5.04,
+     23.93
+    ]
+   ]
+  },
+  {
+   "part": 38,
+   "side": "R",
+   "runs": [
+    [
+     -5.04,
+     23.95
+    ]
+   ]
+  },
+  {
+   "part": 39,
+   "side": "L",
+   "runs": [
+    [
+     -5.04,
+     23.94
+    ]
+   ]
+  },
+  {
+   "part": 40,
+   "side": "L",
+   "runs": [
+    [
+     -0.03,
+     0.7
+    ],
+    [
+     6.97,
+     7.75
+    ],
+    [
+     13.95,
+     14.73
+    ],
+    [
+     20.93,
+     21.74
+    ]
+   ]
+  },
+  {
+   "part": 40,
+   "side": "R",
+   "runs": [
+    [
+     -5.04,
+     -0.25
+    ],
+    [
+     0.97,
+     6.76
+    ],
+    [
+     7.97,
+     13.75
+    ],
+    [
+     14.96,
+     20.72
+    ],
+    [
+     21.94,
+     23.95
+    ]
+   ]
+  },
+  {
+   "part": 41,
+   "side": "L",
+   "runs": [
+    [
+     -0.02,
+     0.72
+    ],
+    [
+     6.97,
+     7.75
+    ],
+    [
+     13.97,
+     14.74
+    ],
+    [
+     20.93,
+     21.71
+    ]
+   ]
+  },
+  {
+   "part": 41,
+   "side": "R",
+   "runs": [
+    [
+     -5.04,
+     -0.25
+    ],
+    [
+     0.96,
+     6.76
+    ],
+    [
+     7.97,
+     13.77
+    ],
+    [
+     14.95,
+     20.73
+    ],
+    [
+     21.94,
+     23.96
+    ]
+   ]
+  },
+  {
+   "part": 42,
+   "side": "L",
+   "runs": [
+    [
+     1.2,
+     2.74
+    ],
+    [
+     8.22,
+     9.75
+    ],
+    [
+     15.2,
+     16.75
+    ],
+    [
+     22.18,
+     23.73
+    ]
+   ]
+  },
+  {
+   "part": 43,
+   "side": "L",
+   "runs": [
+    [
+     1.21,
+     2.75
+    ],
+    [
+     8.21,
+     9.75
+    ],
+    [
+     15.21,
+     16.75
+    ],
+    [
+     22.19,
+     23.74
+    ]
+   ]
+  },
+  {
+   "part": 46,
+   "side": "R",
+   "runs": [
+    [
+     1.21,
+     2.79
+    ],
+    [
+     8.21,
+     9.76
+    ],
+    [
+     15.2,
+     16.79
+    ],
+    [
+     22.14,
+     23.78
+    ]
+   ]
+  },
+  {
+   "part": 45,
+   "side": "R",
+   "runs": [
+    [
+     -0.9,
+     -0.22
+    ],
+    [
+     6.11,
+     6.79
+    ],
+    [
+     13.15,
+     13.81
+    ],
+    [
+     21.12,
+     21.77
+    ]
+   ]
+  },
+  {
+   "part": 45,
+   "side": "L",
+   "runs": [
+    [
+     -0.22,
+     0
+    ],
+    [
+     6.79,
+     7
+    ],
+    [
+     13.81,
+     14
+    ],
+    [
+     21.77,
+     22
+    ]
+   ]
+  },
+  {
+   "part": 45,
+   "side": "L",
+   "dotted": true,
+   "runs": [
+    [
+     -5,
+     -0.9
+    ],
+    [
+     0,
+     6.11
+    ],
+    [
+     7,
+     13.15
+    ],
+    [
+     14,
+     21.12
+    ],
+    [
+     22,
+     24
+    ]
+   ]
+  }
+ ]
+}

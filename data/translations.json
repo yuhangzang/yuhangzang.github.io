@@ -2,20 +2,129 @@
   "threads": [
     {
       "id": "thinking-machines",
-      "zh": { "title": "会思考的机器" },
-      "en": { "title": "Thinking Machines" }
+      "icon": "fa-solid fa-gears",
+      "zh": { "title": "会思考的机器", "description": "从自动木偶到分析机" },
+      "en": { "title": "Thinking Machines", "description": "Automata to the Analytical Engine" }
     },
     {
       "id": "seeing-the-world",
-      "zh": { "title": "眼睛看见世界" },
-      "en": { "title": "How Eyes See the World" }
+      "icon": "fa-solid fa-eye",
+      "zh": { "title": "眼睛看见世界", "description": "双眼怎样看出立体" },
+      "en": { "title": "How Eyes See the World", "description": "How two eyes see depth" }
     }
   ],
   "books": [
     {
+      "id": "mechanical-notation",
+      "thread": "thinking-machines",
+      "url": "/zh/translation/mechanical-notation/",
+      "tocUrl": "/zh/translation/mechanical-notation/toc/",
+      "cover": "/imgs/translation/mechanical-notation/cover.svg",
+      "original": "On a Method of Expressing by Signs the Action of Machinery",
+      "originalYear": 1826,
+      "zh": {
+        "title": "用符号表示机器动作的方法",
+        "author": "查尔斯·巴贝奇 著 · 臧宇航 译（AI 辅助）",
+        "summary": "图纸只能画出机器的一个瞬间，巴贝奇便造了一套符号：每个零件一条竖线，时间从上往下走，动、停、快、慢和传动关系都画在线上。文中用它写下一座会报时的钟和一台水锤泵，图版全部重画。",
+        "tags": ["机械记号", "计算机史"]
+      },
+      "en": {
+        "title": "On a Method of Expressing by Signs the Action of Machinery",
+        "author": "Charles Babbage · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Babbage’s 1826 notation for showing what every part of a machine is doing at every moment, worked out for a striking clock and a hydraulic ram. In Chinese, translated from the public-domain original, with every plate redrawn.",
+        "tags": ["Mechanical notation", "Computing history"]
+      },
+      "groups": [
+        { "title": "记号", "chapters": [
+          { "n": 1, "title": "图纸说不清的事", "en": "What drawings cannot show" },
+          { "n": 2, "title": "给每个零件一条线", "en": "A line for every part" },
+          { "n": 3, "title": "五种箭头", "en": "Five kinds of arrow" },
+          { "n": 4, "title": "调整", "en": "Adjustments" },
+          { "n": 5, "title": "画出每一刻的动作", "en": "Drawing motion through time" }
+        ] },
+        { "title": "两个例子", "chapters": [
+          { "n": 6, "title": "八日钟", "en": "The eight-day clock" },
+          { "n": 7, "title": "水锤泵", "en": "The hydraulic ram" }
+        ] }
+      ]
+    },
+    {
+      "id": "willis",
+      "thread": "thinking-machines",
+      "url": "/zh/translation/willis/",
+      "tocUrl": "/zh/translation/willis/toc/",
+      "cover": "/imgs/translation/willis/cover.svg",
+      "original": "An Attempt to Analyse the Automaton Chess Player",
+      "originalYear": 1821,
+      "zh": {
+        "title": "自动下棋机解析",
+        "author": "罗伯特·威利斯 著 · 臧宇航 译（AI 辅助）",
+        "summary": "会下棋的“土耳其人”轰动欧洲，二十岁的威利斯却推断柜子里藏着人。他从开门的次序和上发条的次数里找出破绽，画出一套藏人的办法。书后附 38 条骑士巡游路线，全部重画。",
+        "tags": ["自动机", "国际象棋"]
+      },
+      "en": {
+        "title": "An Attempt to Analyse the Automaton Chess Player",
+        "author": "Robert Willis · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Willis’s 1821 argument that the famous chess-playing Turk hid a human player, with his account of how it could be done and 38 knight’s tours. In Chinese, translated from the public-domain original, with every figure redrawn.",
+        "tags": ["Automata", "Chess"]
+      },
+      "groups": [
+        { "title": "推理", "chapters": [
+          { "n": 1, "title": "一台会下棋的机器", "en": "The exhibition" },
+          { "n": 2, "title": "三类自动机", "en": "Three classes of automata" },
+          { "n": 3, "title": "齿轮真的在转吗", "en": "Does the machinery move?" }
+        ] },
+        { "title": "解法", "chapters": [
+          { "n": 4, "title": "柜子里的地方", "en": "Room inside the chest" },
+          { "n": 5, "title": "每扇门为什么那样开", "en": "The hidden player’s three positions" },
+          { "n": 6, "title": "图版说明", "en": "Explanation of the plates" }
+        ] },
+        { "title": "附录", "chapters": [
+          { "n": 7, "title": "骑士走遍棋盘", "en": "The knight’s move over the chess board" }
+        ] }
+      ]
+    },
+    {
+      "id": "vaucanson",
+      "thread": "thinking-machines",
+      "url": "/zh/translation/vaucanson/",
+      "tocUrl": "/zh/translation/vaucanson/toc/",
+      "cover": "/imgs/translation/vaucanson/cover.svg",
+      "original": "Le Mécanisme du fluteur automate",
+      "originalYear": 1738,
+      "zh": {
+        "title": "自动长笛演奏者的机械装置",
+        "author": "雅克·德·沃康松 著 · 臧宇航 译（AI 辅助）",
+        "summary": "一尊木像用嘴唇、舌头和手指，真的吹响了长笛。沃康松向法国科学院讲解它的原理：滚筒上长短不一的铜片，怎样指挥十五根杠杆。书后的信介绍会消化的鸭子和自动鼓手。",
+        "tags": ["自动机", "论文"]
+      },
+      "en": {
+        "title": "The Mechanism of the Automaton Flute-Player",
+        "author": "Jacques de Vaucanson · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Vaucanson’s 1738 account of a life-size figure that really played the flute, driven by a barrel set with brass bars, with his letter on the digesting duck and the pipe-and-tabor player. In Chinese, translated from the public-domain French original, with newly drawn figures.",
+        "tags": ["Automata", "Paper"]
+      },
+      "groups": [
+        { "title": "第一部分：人怎样吹长笛", "chapters": [
+          { "n": 1, "title": "长笛的吹口", "en": "The mouth-hole of the flute" },
+          { "n": 2, "title": "声音为什么有高有低", "en": "Low and high notes" },
+          { "n": 3, "title": "强弱、回声与吐音", "en": "Loudness, echo and tonguing" }
+        ] },
+        { "title": "第二部分：机器怎样吹长笛", "chapters": [
+          { "n": 4, "title": "九只风箱", "en": "The nine bellows" },
+          { "n": 5, "title": "滚筒与十五根杠杆", "en": "The barrel and the fifteen levers" },
+          { "n": 6, "title": "让它吹出第一个音", "en": "Producing the notes" }
+        ] },
+        { "title": "评语与书信", "chapters": [
+          { "n": 7, "title": "同时代人的评语", "en": "Certificate, approbation and Desaguliers’s note" },
+          { "n": 8, "title": "会消化的鸭子", "en": "The digesting duck" },
+          { "n": 9, "title": "左手吹笛，右手打鼓", "en": "The pipe-and-tabor player" }
+        ] }
+      ]
+    },
+    {
       "id": "babbage",
       "thread": "thinking-machines",
-      "menu": { "icon": "fa-solid fa-gears", "en": "Babbage’s Memoir", "zh": "巴贝奇自传" },
       "url": "/zh/translation/babbage/",
       "tocUrl": "/zh/translation/babbage/toc/",
       "cover": "/imgs/translation/babbage/cover.svg",
@@ -89,7 +198,6 @@
     {
       "id": "wheatstone",
       "thread": "seeing-the-world",
-      "menu": { "icon": "fa-solid fa-eye", "en": "Wheatstone on Vision", "zh": "惠斯通论视觉" },
       "url": "/zh/translation/wheatstone/",
       "tocUrl": "/zh/translation/wheatstone/toc/",
       "cover": "/imgs/translation/wheatstone/cover.svg",
@@ -129,7 +237,6 @@
     {
       "id": "analytical-engine",
       "thread": "thinking-machines",
-      "menu": { "icon": "fa-solid fa-table-cells", "en": "Lovelace on the Analytical Engine", "zh": "洛夫莱斯论分析机" },
       "url": "/zh/translation/analytical-engine/",
       "tocUrl": "/zh/translation/analytical-engine/toc/",
       "cover": "/imgs/translation/analytical-engine/cover.svg",

@@ -122,32 +122,24 @@ languages:
           weight: 40
           params:
             icon: fa-solid fa-language
-        # BEGIN translation books (en): generated from data/translations.json, do not edit
-        - identifier: translation-analytical-engine
+        # BEGIN translation threads (en): generated from data/translations.json, do not edit
+        - identifier: translation-thinking-machines
           parent: translation
-          name: "Lovelace on the Analytical Engine"
-          url: /translation/#analytical-engine
+          name: "Thinking Machines"
+          url: /translation/#thinking-machines
           weight: 1
           params:
-            icon: fa-solid fa-table-cells
-            description: "Sketch of the Analytical Engine, in Chinese"
-        - identifier: translation-babbage
+            icon: fa-solid fa-gears
+            description: "5 books · Automata to the Analytical Engine"
+        - identifier: translation-seeing-the-world
           parent: translation
-          name: "Babbage’s Memoir"
-          url: /translation/#babbage
+          name: "How Eyes See the World"
+          url: /translation/#seeing-the-world
           weight: 2
           params:
-            icon: fa-solid fa-gears
-            description: "Passages from the Life of a Philosopher, in Chinese"
-        - identifier: translation-wheatstone
-          parent: translation
-          name: "Wheatstone on Vision"
-          url: /translation/#wheatstone
-          weight: 3
-          params:
             icon: fa-solid fa-eye
-            description: "Contributions to the Physiology of Vision, in Chinese"
-        # END translation books (en)
+            description: "1 book · How two eyes see depth"
+        # END translation threads (en)
   zh:
     label: 简体中文
     locale: zh-CN
@@ -261,32 +253,24 @@ languages:
           weight: 40
           params:
             icon: fa-solid fa-language
-        # BEGIN translation books (zh): generated from data/translations.json, do not edit
-        - identifier: translation-analytical-engine
+        # BEGIN translation threads (zh): generated from data/translations.json, do not edit
+        - identifier: translation-thinking-machines
           parent: translation
-          name: "洛夫莱斯论分析机"
-          url: /zh/translation/analytical-engine/
+          name: "会思考的机器"
+          url: /zh/translation/#thinking-machines
           weight: 1
           params:
-            icon: fa-solid fa-table-cells
-            description: "《分析机概论》"
-        - identifier: translation-babbage
+            icon: fa-solid fa-gears
+            description: "5 本 · 从自动木偶到分析机"
+        - identifier: translation-seeing-the-world
           parent: translation
-          name: "巴贝奇自传"
-          url: /zh/translation/babbage/
+          name: "眼睛看见世界"
+          url: /zh/translation/#seeing-the-world
           weight: 2
           params:
-            icon: fa-solid fa-gears
-            description: "《一个哲学家的生涯片段》"
-        - identifier: translation-wheatstone
-          parent: translation
-          name: "惠斯通论视觉"
-          url: /zh/translation/wheatstone/
-          weight: 3
-          params:
             icon: fa-solid fa-eye
-            description: "《视觉生理学贡献》"
-        # END translation books (zh)
+            description: "1 本 · 双眼怎样看出立体"
+        # END translation threads (zh)
 
 markup:
   goldmark:
