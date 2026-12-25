@@ -570,6 +570,29 @@ test('A failed live refresh preserves the card and its contribution to totals', 
     await expect(page.locator('[data-oss-summary="models"]')).toContainText(snapshot.summary.modelsDownloadsFormatted);
 });
 
+test('The 3D chess automaton cabinet steps, opens and cuts', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/zh/translation/willis/ch04/');
+    const cabinet = page.locator('#cabinet-3d');
+    await cabinet.scrollIntoViewIfNeeded();
+    await expect(cabinet).toHaveClass(/is-ready/, { timeout: 20000 });
+    await expect(cabinet.locator('[data-title]')).toHaveText('准备就绪');
+    const state = () => cabinet.evaluate(el => ({ ...el.cabinet.model.state }));
+    expect(await state()).toMatchObject({ A: 0, flap: 1, player: 1 });
+    await cabinet.getByRole('button', { name: '第 5 步：打开大柜' }).click();
+    // While the great cupboard is open, the player sits behind the machinery and the false back is down.
+    expect(await state()).toMatchObject({ C: 1, D: 1, B: 0, flap: 0, player: 2 });
+    await cabinet.getByRole('button', { name: '下一步' }).click();
+    expect(await state()).toMatchObject({ B: 0, D: 0, E: 1, F: 1 });
+    await cabinet.getByRole('button', { name: '从正面剖开' }).click();
+    await expect(cabinet.locator('[data-depth]')).toBeVisible();
+    const model = await page.request.get(await cabinet.getByRole('link', { name: /下载模型/ }).getAttribute('href'));
+    expect(model.ok()).toBe(true);
+    expect(errors).toEqual([]);
+});
+
 test('Book chapters offer corrections in the page action menu', async ({ page }) => {
     const repo = 'https://github.com/yuhangzang/yuhangzang.github.io';
     const { url, groups } = books[0];

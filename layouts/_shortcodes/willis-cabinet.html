@@ -1,0 +1,24 @@
+{{- /* The 3D cabinet of the chess automaton. The picture stands in until the viewer runs, and in Markdown output. */ -}}
+{{- $poster := "/imgs/translation/willis/cabinet-3d.webp" -}}
+{{- $alt := "三维模型：下棋机的柜子，木像坐在后面，藏着的人在柜内" -}}
+{{- $model := "/imgs/translation/willis/cabinet-3d.glb" -}}
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+{{- printf "![%s](%s)" $alt ($poster | absURL) | safeHTML -}}
+{{- else -}}
+{{- $viewer := resources.Get "js/willis-cabinet/viewer.js" | js.Build (dict "targetPath" "js/willis-cabinet.js" "format" "esm" "target" "es2022" "minify" true) | fingerprint -}}
+{{- $loader := resources.Get "js/willis-cabinet/loader.js" | js.Build (dict "targetPath" "js/willis-cabinet-loader.js" "format" "esm" "target" "es2022" "minify" true) | fingerprint -}}
+<figure class="ac-cabinet" id="cabinet-3d" data-willis-cabinet data-viewer="{{ $viewer.RelPermalink }}">
+  <div class="ac-cabinet__body">
+  <div class="ac-cabinet__stage" data-stage><img src="{{ $poster }}" alt="{{ $alt }}" width="1200" height="900" loading="lazy"></div>
+  <div class="ac-cabinet__panel">
+    <div class="ac-cabinet__row"><button type="button" data-prev aria-label="上一步">←</button><span class="ac-cabinet__steps" data-steps></span><button type="button" data-next aria-label="下一步">→</button></div>
+    <p class="ac-cabinet__text" aria-live="polite"><small data-count></small><strong data-title></strong><span data-text></span></p>
+    <div class="ac-cabinet__row" role="group" aria-label="看法"><button type="button" data-look="solid">外观</button><button type="button" data-look="clear">看穿柜子</button><button type="button" data-look="front">从正面剖开</button><button type="button" data-look="side">从侧面剖开</button></div>
+    <label class="ac-cabinet__cut" data-cut hidden>切到多深 <input type="range" data-depth step="0.1"></label>
+    <div class="ac-cabinet__row ac-cabinet__row--quiet" role="group" aria-label="视角"><button type="button" data-view="front">正面</button><button type="button" data-view="side">侧面</button><button type="button" data-view="back">背面</button><button type="button" data-view="top">俯视</button><label><input type="checkbox" data-letters checked> 字母</label></div>
+  </div>
+  </div>
+  <figcaption>可以转动的三维模型（译者按原书图版重建）。拖动旋转，点一下门或抽屉可以开关。红色的是藏在柜里的人。<a href="{{ $model }}" download>下载模型（GLB，可用 Blender 打开）</a></figcaption>
+</figure>
+<script type="module" src="{{ $loader.RelPermalink }}"></script>
+{{- end -}}

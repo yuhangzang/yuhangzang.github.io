@@ -2084,11 +2084,15 @@ html {
 /* Drawings of very wide tables keep a readable size and scroll sideways. */
 .td-content .ac-wide { overflow-x: auto; }
 .td-content .ac-wide img { width: 1200px; max-width: none; }
+/* Drawn figures stay well within one screen; plates with much lettering get more room. */
+.td-book-figure--fig:not(.ac-wide) img { max-height: 26rem; }
+.td-book-figure--fig.ac-figure-detail img { max-height: 38rem; }
+.td-book-figure--fig.ac-figure-sheet img { max-height: 52rem; }
 .td-content .ac-wide figcaption { position: sticky; left: 0; }
 
 .ac-book-cover {
   display: block;
-  width: 100%;
+  width: min(100%, 36rem);
   height: auto;
   margin: 0 0 1.5rem;
   border: 1px solid var(--bs-border-color);
@@ -2161,3 +2165,36 @@ body.td-book .td-shell-tree__link > .td-book-number {
 }
 
 .td-content table.ac-calc .is-sum td:last-child { border-top: 1px solid currentColor; }
+
+/* The 3D cabinet in the Willis translation. The stage stays paper-coloured in dark mode, like the drawn figures. */
+.ac-cabinet { container-type: inline-size; margin: 1.75rem 0; }
+.ac-cabinet__stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: #fbf8f1; }
+.ac-cabinet__stage > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; }
+.ac-cabinet__stage img { object-fit: contain; }
+.ac-cabinet:not(.is-ready) .ac-cabinet__stage canvas, .ac-cabinet:not(.is-ready) .ac-cabinet__panel { display: none; }
+.ac-cabinet__panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; padding-top: .75rem; }
+.ac-cabinet__row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.ac-cabinet__row:first-child { flex-wrap: nowrap; }
+.ac-cabinet__steps { display: flex; flex: 0 1 auto; gap: .3rem; min-width: 0; }
+.ac-cabinet button { min-width: 2.25rem; min-height: 2.25rem; padding: .2rem .7rem; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: .875rem; cursor: pointer; }
+.ac-cabinet .ac-cabinet__steps button { flex: 0 1 2.25rem; min-width: 1.5rem; padding: 0; }
+.ac-cabinet button:hover:not(:disabled, [aria-pressed="true"], [aria-current="step"]) { background: color-mix(in srgb, currentColor 8%, transparent); }
+.ac-cabinet button[aria-pressed="true"], .ac-cabinet button[aria-current="step"] { border-color: #1b5a8a; background: #1b5a8a; color: #fff; }
+.ac-cabinet button:disabled { opacity: .35; cursor: default; }
+.ac-cabinet button:focus-visible, .ac-cabinet input:focus-visible { outline: 2px solid #1b7c9e; outline-offset: 2px; }
+.ac-cabinet__text { min-height: 4.8em; margin: 0; line-height: 1.6; }
+.ac-cabinet__text small { display: block; opacity: .7; }
+.ac-cabinet__text strong { margin-right: .6em; }
+.ac-cabinet__row--quiet button { border-color: transparent; text-decoration: underline; text-underline-offset: .25em; }
+.ac-cabinet__row--quiet label { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.25rem; font-size: .875rem; }
+.ac-cabinet__cut { display: flex; align-items: center; gap: .75rem; font-size: .875rem; }
+.ac-cabinet__cut[hidden] { display: none; }
+/* On a wide page the controls stand beside a smaller stage. */
+.ac-cabinet__stage { max-width: 32rem; }
+@container (min-width: 44rem) {
+  .ac-cabinet__body { display: grid; grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); gap: 1.25rem; align-items: center; }
+  .ac-cabinet__panel { padding-top: 0; }
+  .ac-cabinet [data-prev], .ac-cabinet [data-next] { min-width: 1.9rem; padding: .2rem; }
+}
+.ac-cabinet__cut input { flex: 1; max-width: 24rem; accent-color: #1b5a8a; }
+.ac-cabinet figcaption { margin-top: .6rem; font-size: .875rem; opacity: .85; }

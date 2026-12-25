@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" role="img" aria-label="复合遮光圆筒示意图" font-family="Georgia, 'Songti SC', serif" fill="none" stroke="#8a6d3b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="360" height="320" role="img" aria-label="复合遮光圆筒示意图" font-family="Georgia, 'Songti SC', serif" fill="none" stroke="#8a6d3b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M150 14V36"/>
   <path d="M143 21l7-8 7 8"/>
   <path d="M143 28l7 8 7-8"/>
