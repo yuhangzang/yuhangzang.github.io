@@ -2,6 +2,7 @@
 // "The Mathematical Analysis of Logic" (1847).
 // Run `node scripts/boole-figures.mjs` after a change; the SVG files are committed.
 import assert from 'node:assert/strict';
+import { renderCover } from './translation-covers.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const OUT = new URL('../static/imgs/translation/boole/', import.meta.url);
@@ -192,34 +193,7 @@ const text = (x, y, s, o = {}) => `<text x="${f(x)}" y="${f(y)}" fill="${o.c || 
     save('fig-expansion', 700, 362, '图 4：二元选择函数的布尔展开定理', s);
 }
 
-/* ---------- Cover: 1280x720 dark slate with Boolean lattice & x² = x ---------- */
-{
-    const BG = '#1f2a30', CREAM = '#e9d8b4', C1 = '#69b7cf', C2 = '#e2705c';
-    const grid = Array.from({ length: 17 }, (_, i) => `<path d="M0 ${40 * (i + 1)}H1280" stroke="${CREAM}" stroke-opacity=".05"/>`).join('');
-    // Right side: Three interlocking Venn rings representing Universe 1, x, y, z + glowing equation x² = x
-    const cx = 965, cy = 340, r = 108;
-    const p1 = [cx - 56, cy - 36], p2 = [cx + 56, cy - 36], p3 = [cx, cy + 56];
-    let art = rect(748, 128, 434, 424, { r: 14, c: CREAM, w: 1.8, dash: '6 6' });
-    art += text(774, 166, '1', { a: 'start', s: 26, b: 1, c: CREAM });
-    art += circle(p1[0], p1[1], r, { c: C1, w: 2.8, fill: C1, op: .12 });
-    art += circle(p2[0], p2[1], r, { c: C2, w: 2.8, fill: C2, op: .12 });
-    art += circle(p3[0], p3[1], r, { c: CREAM, w: 2.6, fill: CREAM, op: .08 });
-    art += text(p1[0] - 46, p1[1] - 28, 'x', { s: 32, i: 1, b: 1, c: C1 });
-    art += text(p2[0] + 46, p2[1] - 28, 'y', { s: 32, i: 1, b: 1, c: C2 });
-    art += text(p3[0], p3[1] + 54, 'z', { s: 32, i: 1, b: 1, c: CREAM });
-    art += text(cx, cy - 2, 'xyz', { s: 24, i: 1, b: 1, c: CREAM });
-    art += text(cx, 598, 'x² = x    ·    xy = yx    ·    x(1 − x) = 0', { s: 23, i: 1, c: CREAM });
-
-    const t = (y, s, size, extra = '') => `<text x="90" y="${y}" fill="${CREAM}" font-family="${/^[A-Za-z]/.test(s) ? 'Georgia,serif' : 'Songti SC,Noto Serif CJK SC,Source Han Serif SC,serif'}" font-size="${size}"${extra}>${s}</text>`;
-    save('cover', 1280, 720, '《逻辑的数学分析》封面，右侧是论域 1 中的三个选择类与指数律',
-        `<rect width="1280" height="720" fill="${BG}"/>` + grid + art
-        + t(252, '逻辑的', 66, ' font-weight="700"') + t(336, '数学分析', 66, ' font-weight="700"')
-        + `<rect x="92" y="375" width="80" height="4" fill="${CREAM}"/>`
-        + t(424, 'The Mathematical Analysis of Logic', 25, ' font-style="italic"')
-        + t(490, '乔治·布尔 著', 26)
-        + t(530, '臧宇航 译', 26)
-        + t(580, '1847 年原著', 22, ' opacity=".72"'));
-}
+files.cover = renderCover('boole');
 
 await mkdir(OUT, { recursive: true });
 await Promise.all(Object.entries(files).map(([name, svg]) => writeFile(new URL(`${name}.svg`, OUT), svg)));

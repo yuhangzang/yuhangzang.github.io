@@ -130,7 +130,7 @@ languages:
           weight: 1
           params:
             icon: fa-solid fa-gears
-            description: "8 books · Automata to the Analytical Engine"
+            description: "12 books · Automata to the Analytical Engine"
         - identifier: translation-seeing-the-world
           parent: translation
           name: "How Eyes See the World"
@@ -261,7 +261,7 @@ languages:
           weight: 1
           params:
             icon: fa-solid fa-gears
-            description: "8 本 · 从自动木偶到分析机"
+            description: "12 本 · 从自动木偶到分析机"
         - identifier: translation-seeing-the-world
           parent: translation
           name: "眼睛看见世界"

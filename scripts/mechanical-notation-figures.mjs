@@ -2,6 +2,7 @@
 // The eight-day clock's notation is plotted from mechanical-notation.json, measured from Plate IX of the original.
 // Run `node scripts/mechanical-notation-figures.mjs` after a change; the SVG files are committed.
 import assert from 'node:assert/strict';
+import { renderCover } from './translation-covers.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const OUT = new URL('../static/imgs/translation/mechanical-notation/', import.meta.url);
@@ -242,19 +243,7 @@ save('plate-10', 680, 446, '图 9：水锤泵的剖面', ram({ great: false }));
     save('fig-ram', 930, 488, '图 11：水锤泵一个循环中的五步', base + k.body, k.css);
 }
 
-/* ---------- Cover: a few seconds of the clock's notation ---------- */
-{
-    const BG = '#1f2a30', CREAM = '#e9d8b4', C1 = '#69b7cf', C2 = '#e2705c';
-    const grid = Array.from({ length: 17 }, (_, i) => `<path d="M0 ${40 * (i + 1)}H1280" stroke="${CREAM}" stroke-opacity=".05"/>`).join('');
-    const X = i => 770 + i * 62, Y = t => 240 + t * 62, seg = (i, d, a, b, c, dot) => line([[X(i) + d, Y(a)], [X(i) + d, Y(b)]], { c, w: dot ? 5 : 4, dash: dot ? '.01 12' : undefined });
-    let s = Array.from({ length: 7 }, (_, i) => line([[X(i), 120], [X(i), Y(6)]], { c: CREAM, w: 1.6, op: .55 })).join('') + line([[740, 210], [1172, 210]], { c: CREAM, w: 2 });
-    s += [[1, 0, 'D', 150], [2, 1, 'P', 180], [2, 4, 'F', 134], [6, 5, 'I', 176]].map(([a, b, k, y]) => arrow(X(a), y, X(b), y, k, { c: CREAM, w: 2.4, h: 11 })).join('');
-    for (let t = 0; t < 6; t++) s += half(X(0), Y(t), Y(t + .5), 1, 26).replace(INK, C1).replace('width="1.5"', 'width="4"') + half(X(0), Y(t + .5), Y(t + 1), -1, 26).replace(INK, C1).replace('width="1.5"', 'width="4"') + seg(1, -9, t + .1, t + .4, CREAM);
-    s += seg(2, 9, 0, 6, CREAM) + seg(3, -9, 0, 6, CREAM) + seg(4, 9, 0, 2.7, CREAM) + seg(4, -9, 3, 3.75, C2) + seg(4, 9, 4, 6, CREAM) + seg(5, -9, 0, 2.1, C1, 1) + seg(5, 9, 2.1, 2.8, C2) + seg(5, -9, 3, 6, C1, 1) + seg(6, 9, 4.2, 5.75, CREAM) + line([[740, Y(3)], [1172, Y(3)]], { c: C2, w: 2 });
-    const t = (y, s, size, extra = '') => `<text x="90" y="${y}" fill="${CREAM}" font-family="${/^[A-Za-z]/.test(s) ? 'Georgia,serif' : 'Songti SC,Noto Serif CJK SC,Source Han Serif SC,serif'}" font-size="${size}"${extra}>${s}</text>`;
-    save('cover', 1280, 720, '《用符号表示机器动作的方法》封面，右侧是几秒钟的机械记号', `<rect width="1280" height="720" fill="${BG}"/>` + grid + s
-        + t(240, '用符号表示', 66, ' font-weight="700"') + t(322, '机器动作的方法', 66, ' font-weight="700"') + `<rect x="92" y="361" width="80" height="4" fill="${CREAM}"/>` + t(410, 'On a Method of Expressing by Signs', 25, ' font-style="italic"') + t(442, 'the Action of Machinery', 25, ' font-style="italic"') + t(506, '查尔斯·巴贝奇 著', 26) + t(546, '臧宇航 译', 26) + t(596, '1826 年原著', 22, ' opacity=".72"'));
-}
+files.cover = renderCover('mechanical-notation');
 
 await mkdir(OUT, { recursive: true });
 await Promise.all(Object.entries(files).map(([name, svg]) => writeFile(new URL(`${name}.svg`, OUT), svg)));

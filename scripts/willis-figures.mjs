@@ -3,6 +3,7 @@
 // The knight's tours are plotted from the move lists in willis-tours.json, each of which is checked here.
 // Run `node scripts/willis-figures.mjs` after a change; the SVG files are committed.
 import assert from 'node:assert/strict';
+import { renderCover } from './translation-covers.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const OUT = new URL('../static/imgs/translation/willis/', import.meta.url);
@@ -187,19 +188,7 @@ function tour(x, y, q, n) {
     save('fig-tour', 560, 420, '图 19：骑士走完 64 格并回到起点', board(x, y, q, t) + circle(...p[0], 6, { fill: RED, c: RED }) + text(488, 150, '已走过的格数', { s: 14, c: GOLD }) + text(488, 234, '共 64 格', { s: 14, c: GOLD }) + k.body, k.css);
 }
 
-/* ---------- Cover: the chess player over a knight's tour ---------- */
-{
-    const BG = '#1f2a30', CREAM = '#e9d8b4', C1 = '#69b7cf', C2 = '#e2705c', L = { c: CREAM, w: 2.8 };
-    const grid = Array.from({ length: 17 }, (_, i) => `<path d="M0 ${40 * (i + 1)}H1280" stroke="${CREAM}" stroke-opacity=".05"/>`).join('');
-    const X = 790, Y = 380, Wd = 370, H = 200, box = (x, y, w, h, o = {}) => rect(x, y, w, h, { c: CREAM, w: 2.8, fill: BG, r: 2, ...o });
-    const figure = line([[868, Y - 18], [866, 296], [894, 270], [956, 270], [984, 296], [982, Y - 18]], { ...L, fill: BG }) + circle(925, 226, 27, { c: CREAM, w: 2.8, fill: BG }) + `<path d="M905 180Q907 152 925 152T945 180Z" fill="${C2}" stroke="${CREAM}" stroke-width="2.8"/><path d="M891 212C873 194 888 168 925 168S977 194 959 212Q925 200 891 212Z" fill="${BG}" stroke="${CREAM}" stroke-width="2.8"/><path d="M886 197Q918 191 948 171M918 204Q946 197 964 185" stroke="${CREAM}" stroke-width="1.8"/>` + line([[976, 300], [1040, 330], [1078, 348]], { c: CREAM, w: 18 }) + line([[976, 300], [1040, 330], [1078, 348]], { c: BG, w: 12.5 }) + line([[872, 304], [838, 344], [880, 352]], { c: CREAM, w: 18 }) + line([[872, 304], [838, 344], [880, 352]], { c: BG, w: 12.5 });
-    const chest = box(X - 14, Y - 20, Wd + 28, 22) + box(X, Y, Wd, H) + box(X + 14, Y + 14, 94, 126) + box(X + 122, Y + 14, Wd - 136, 126) + box(X + 14, Y + 152, Wd - 28, 36) + [[X + 44, Y + 48, 21], [X + 80, Y + 72, 14], [X + 46, Y + 98, 13]].map(([a, b, r]) => circle(a, b, r, { c: C1, w: 2.6 }) + circle(a, b, 3, { c: C1, fill: C1 })).join('') + line([[X + 24, Y + 126], [X + 98, Y + 126]], { c: C1, w: 5 });
-    const hidden = line([[X + 72, Y + 170], [X + 118, Y + 110], [X + 178, Y + 72]], { c: C2, w: 26, op: .9 }) + line([[X + 76, Y + 170], [X + 200, Y + 166], [X + 320, Y + 172]], { c: C2, w: 14, op: .9 }) + circle(X + 222, Y + 62, 22, { c: C2, fill: C2 });
-    const chess = `<text x="1098" y="350" fill="${CREAM}" font-size="46" text-anchor="middle">♞</text>`;
-    const t = (y, s, size, extra = '') => `<text x="90" y="${y}" fill="${CREAM}" font-family="${/^[A-Za-z]/.test(s) ? 'Georgia,serif' : 'Songti SC,Noto Serif CJK SC,Source Han Serif SC,serif'}" font-size="${size}"${extra}>${s}</text>`;
-    save('cover', 1280, 720, '《自动下棋机解析》封面，右侧为坐在柜子后面的下棋木像，柜子里藏着一个人', `<rect width="1280" height="720" fill="${BG}"/>` + grid + figure + chest + hidden + chess
-        + t(314, '自动下棋机解析', 66, ' font-weight="700"') + `<rect x="92" y="355" width="80" height="4" fill="${CREAM}"/>` + t(404, 'An Attempt to Analyse', 25, ' font-style="italic"') + t(436, 'the Automaton Chess Player', 25, ' font-style="italic"') + t(500, '罗伯特·威利斯 著', 26) + t(540, '臧宇航 译', 26) + t(590, '1821 年原著', 22, ' opacity=".72"'));
-}
+files.cover = renderCover('willis');
 
 await mkdir(OUT, { recursive: true });
 await Promise.all(Object.entries(files).map(([name, svg]) => writeFile(new URL(`${name}.svg`, OUT), svg)));

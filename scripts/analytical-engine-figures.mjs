@@ -2,6 +2,7 @@
 // The tables and the Bernoulli animation are produced by executing Lovelace's operations, not typed in.
 // Run `node scripts/analytical-engine-figures.mjs` after a change; the SVG files are committed.
 import assert from 'node:assert/strict';
+import { renderCover } from './translation-covers.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const OUT = new URL('../static/imgs/translation/analytical-engine/', import.meta.url);
@@ -274,20 +275,7 @@ function run(n, B, trace = () => {}, asPrinted = false) {
     save('fig-run', 720, 406, '图 12：逐步执行注释 G 的程序', base + legend + k.body, k.css);
 }
 
-/* ---------- Cover: columns of discs fed by a chain of punched cards ---------- */
-{
-    const BG = '#1f2a30', CREAM = '#e9d8b4', C1 = '#69b7cf', C2 = '#e2705c';
-    const grid = Array.from({ length: 17 }, (_, i) => `<path d="M0 ${40 * (i + 1)}H1280" stroke="${CREAM}" stroke-opacity=".05"/>`).join('');
-    const art = Array.from({ length: 5 }, (_, i) => {   // Cards; the hole pattern is decorative.
-        const x = 748 + 94 * i; return rect(x, 150, 80, 122, { c: CREAM, w: 2.6, fill: BG, r: 5 }) + (i ? line([[x - 14, 178], [x, 178]], { c: CREAM, w: 2 }) + line([[x - 14, 244], [x, 244]], { c: CREAM, w: 2 }) : '')
-            + Array.from({ length: 12 }, (_, q) => circle(x + 20 + 20 * (q % 3), 172 + 26 * Math.floor(q / 3), 5.5, '100101011010 011010110001 110001010110 001110100101 101010011100'.split(' ')[i][q] === '0' ? { c: CREAM, w: 1.4 } : { c: C2, w: 0, fill: C2 })).join('');
-    }).join('') + ['0001', '0002', '0042', '0030', '0007'].map((n, i) => {
-        const x = 788 + 94 * i; return line([[x, 312], [x, 566]], { c: CREAM, w: 5 }) + [...n].map((d, q) => { const c = q < n.search(/[1-9]/) ? CREAM : C1; return `<ellipse cx="${x}" cy="${350 + 58 * q}" rx="38" ry="22" fill="${BG}" stroke="${c}" stroke-width="2.8"/>` + text(x, 359 + 58 * q, d, { s: 26, c }); }).join('');
-    }).join('');
-    const t = (y, s, size, extra = '') => `<text x="90" y="${y}" fill="${CREAM}" font-family="${/^[A-Z]/.test(s) ? 'Georgia,serif' : 'Songti SC,Noto Serif CJK SC,Source Han Serif SC,serif'}" font-size="${size}"${extra}>${s}</text>`;
-    save('cover', 1280, 720, '《分析机概论》封面，右侧为打孔卡片和数字柱', `<rect width="1280" height="720" fill="${BG}"/>` + grid + art
-        + t(314, '分析机概论', 66, ' font-weight="700"') + `<rect x="92" y="355" width="80" height="4" fill="${CREAM}"/>` + t(412, 'Sketch of the Analytical Engine', 25, ' font-style="italic"') + t(476, '梅纳布雷亚 著　艾达·洛夫莱斯 注', 26) + t(516, '臧宇航 译', 26) + t(566, '1843 年原著', 22, ' opacity=".72"'));
-}
+files.cover = renderCover('analytical-engine');
 
 await mkdir(OUT, { recursive: true });
 await Promise.all(Object.entries(files).map(([name, svg]) => writeFile(new URL(`${name}.svg`, OUT), svg)));

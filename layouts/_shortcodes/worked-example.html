@@ -1,0 +1,165 @@
+{{- $kind := .Get 0 -}}
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上逐步演算]({{ .Page.Permalink }}#worked-example)
+{{- else -}}
+<figure class="worked-example" id="worked-example" hidden>
+  <figcaption><strong>译者演示　{{ if eq $kind "venn" }}多一笔，差一格{{ else if eq $kind "cards" }}跟着卡片算 (ab + c)d{{ else }}跟着滚筒算 ax(y − z)²{{ end }}</strong></figcaption>
+  {{ if eq $kind "venn" }}
+  <div class="example-venn">
+    <img width="440" height="391" src="/imgs/translation/venn/test-0.svg" alt="四个词项的十六格图"/>
+    <div>
+      <label><input type="checkbox" data-original checked> 保留原刊 X 上的横线</label>
+      <p data-rule></p>
+      <p data-remaining></p>
+    </div>
+  </div>
+  {{ else }}
+  <div data-variables></div>
+  <div data-states></div>
+  {{ end }}
+  <div class="example-track" aria-hidden="true"></div>
+  <div class="example-actions">
+    <button type="button" data-back>上一步</button>
+    <button type="button" data-next class="btn btn-sm btn-primary">下一步</button>
+    <button type="button" data-end>到末步</button>
+    <button type="button" data-start>回到开头</button>
+  </div>
+  <output aria-live="polite"></output>
+</figure>
+<style>
+.worked-example{padding:1rem;margin:1.5rem 0;border:1px solid var(--bs-border-color,#d7cbbb);border-radius:10px}
+.worked-example figcaption{margin:0 0 1rem;font-size:1rem}
+.worked-example :is(.example-actions,.example-venn,[data-variables],[data-states]){display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.worked-example .example-venn img{width:min(240px,100%);height:auto;margin:auto}
+.worked-example .example-venn>div{flex:1 1 12rem}
+.worked-example [data-variables]{margin-bottom:1rem}
+.worked-example select{color:inherit;background:transparent;font-size:1rem;padding:.12rem;border-radius:4px}
+.worked-example option{color:#222;background:white}
+.worked-example [data-states] div{flex:1 0 3.3rem;min-width:fit-content;border:1px solid #a0927066;padding:.3rem;text-align:center;border-radius:.25rem}
+.worked-example [data-states] span{display:block;font-size:.85rem}
+.worked-example [data-states] b{font-size:1.1rem;font-weight:600;font-variant-numeric:tabular-nums}
+.worked-example .changed{background:#bf8a3633;box-shadow:inset 0 -3px #b78449}
+.worked-example .example-track{display:flex;gap:3px;margin:1rem 0}
+.worked-example .example-track div{height:6px;flex:1;background:#91826442}
+.worked-example .example-track .past{background:#508985}
+.worked-example .example-track .now{background:#c27732}
+.worked-example button:not(.btn){background:transparent;color:inherit;border:1px solid #94876280;font:inherit;font-size:.875rem;border-radius:5px;padding:.28rem .5rem;cursor:pointer}
+.worked-example button:disabled{opacity:.45;cursor:default}
+.worked-example output{display:block;min-height:3.5em;margin-top:.75rem;font-size:.95rem}
+</style>
+<script>
+(() => {
+    const root = document.getElementById('worked-example');
+    const find = sel => root.querySelector(sel);
+    const create = (kind, parent, value = '') => {
+        const el = document.createElement(kind);
+        parent.append(el);
+        el.textContent = value;
+        return el;
+    };
+    let position = 0;
+    {{ if eq $kind "venn" }}
+    const length = 3;
+    function show(i) {
+        const original = find('[data-original]').checked;
+        const name = i === 3 && !original ? 'no-y' : 'test-' + i;
+        const img = find('img');
+        img.src = '/imgs/translation/venn/' + name + '.svg';
+        find('[data-rule]').textContent = '第三条前半句读作“凡' + (original ? '非 X 而为 Y 的' : ' XY') + '都是 W 或 Z”。';
+        const left = [8,4,2,original ? 1 : 0][i];
+        img.alt = find('[data-remaining]').textContent = 'Y 的八格里，还有 ' + left + ' 格未涂。';
+        return ['先找出 Y 椭圆。圆里的八格都还没有排除。',
+            '第一条规定 X、Z 恰有一个成立。同时成立和同时不成立的格子都涂掉。',
+            '第二条规定 WY 中的 X、Z 必须同真同假。和第一条合看，Y 中再不能有 W。',
+            original ? '星号这一格既是 X 又是 Y，既非 Z 也非 W。它满足原刊的三条前提。试着去掉横线。'
+                     : '改读 XY 后，最后一格也被排除。此时才有维恩图上的结论，Y 为空。'][i];
+    }
+    {{ else }}
+    const variables = {};
+    function inputs(names, values) {
+        [...names].forEach((letter,index) => {
+            const label = create('label',find('[data-variables]'),letter + ' = ');
+            const sel = create('select',label);
+            sel.setAttribute('aria-label',letter);
+            for (let n=0;n<10;n++) create('option',sel,n);
+            sel.value=values[index];
+            variables[letter]=sel;
+        });
+    }
+    function states(labels, values, active) {
+        const row = find('[data-states]');
+        row.replaceChildren();
+        labels.forEach((label,i) => {
+            const cell = create('div',row);
+            if (active.includes(i)) cell.className='changed';
+            create('span',cell,label);
+            create('b',cell,values[i] ?? '—');
+        });
+    }
+    {{ if eq $kind "cards" }}
+    const length = 17;
+    inputs('abcd',[3,4,5,2]);
+    function show(i) {
+        const [a,b,c,d]=Object.values(variables).map(el=>+el.value);
+        const p=a*b, q=p+c, result=q*d;
+        const stored=[a,b,c,d,p,q,result].map((v,j)=>i>=[1,2,3,4,8,12,16][j]?v:null);
+        const mill=[null,null,null,null,null,a,a+' × '+b,p,null,p,p+' + '+c,q,null,d,d+' × '+q,result,null,null];
+        const step=[
+            ['四张数卡备好。按“下一步”，先让四个已知数各归一柱。'],
+            ['指挥卡 1　把 a 送到第一柱。',0],['指挥卡 2　把 b 送到第二柱。',1],
+            ['指挥卡 3　把 c 送到第三柱。',2],['指挥卡 4　把 d 送到第四柱。',3],
+            ['指挥卡 5　把 a 送进磨坊。',0,7],['指挥卡 6　再送入 b。',1,7],
+            ['运算卡 1　相乘得 p = '+p+'。',7],['指挥卡 7　把积送回仓库第五柱。',4],
+            ['指挥卡 8　把 p 取回来。原数留在仓库。',4,7],['指挥卡 9　送入 c。',2,7],
+            ['运算卡 2　相加得 q = '+q+'。',7],['指挥卡 10　把和送回第六柱。',5],
+            ['指挥卡 11　送入 d。',3,7],['指挥卡 12　送入 q。',5,7],
+            ['运算卡 3　相乘得 p₂ = '+result+'。',7],['指挥卡 13　把最后的积记在第七柱。',6],
+            ['指挥卡 14　印出 '+result+'。试换一张数卡，运算次序仍然相同。',6,8]
+        ][i];
+        states(['一 · a','二 · b','三 · c','四 · d','五 · p','六 · q','七 · p₂','磨坊','印出'],[...stored,mill[i],i===17?result:null],step.slice(1));
+        return step[0];
+    }
+    {{ else }}
+    const length = 16;
+    inputs('axyz',[2,3,1,5]);
+    function show(i) {
+        const [a,x,y,z]=Object.values(variables).map(el=>+el.value);
+        const gap=Math.abs(y-z), same=y===z;
+        const later=i>=7 && same, t=later?7:i;
+        const output=later?0:t>=15?a*x*gap*gap:null;
+        const m=t>=14?a*x*gap*gap:t>=13?a*x+' × …':t>=11?gap*gap:t>=3?a*x:t>=1?x+' × …':null;
+        const statesNow=[t>=10?a*x:t>=4?y:null,t>=12?gap*gap:t>=6?z:null,
+            t>=7?(same?'β　=':y>z?'γ　>':'δ　<'):null,t>=9?gap:t>=8?(y>z?y+' − …':'… − '+y):null,m,output];
+        const steps=['参数和第一组数值已就绪。可以把 y 和 z 调成相等，看看何时印出零。',
+            '读 x，印出并送进乘法器。','板 P 前进一步，准备读 y。','接入 a，乘法器中已有 ax = '+a*x+'。',
+            '印出 y，存入 R₁，也送给比较器。','板 P 再走一步。','印出 z，存入 R₂，也送给比较器。',
+            same?'两数相等，立刻印出零。E′ 切断其余电磁铁的回路。':y>z?'y 大，接通 t′，下一拍把 y 写到被减数的位置。':'z 大，接通 t″，下一拍把 y 写到减数的位置。',
+            '从 R₁ 读出 y，送到'+(y>z?'第一尺。':'第二尺。'),
+            '从 R₂ 读出 z，得 '+Math.max(y,z)+' − '+Math.min(y,z)+' = '+gap+'。',
+            '把 ax 存进 R₁，覆盖不再用的 y。','把差同时送到两根尺上，乘法器得到平方。',
+            '把平方记在 R₂，覆盖 z。','从 R₁ 取回 ax。','从 R₂ 取回差的平方，再乘一次。',
+            '印出结果 '+output+'。','打一个空格，准备读下一组数据。'];
+        const changed=[[],[4],[],[4],[0],[],[1],[2],[3],[3],[0],[4],[1],[4],[4],[5],[]];
+        states(['R₁','R₂','比较','减法器','乘法器','印出的 α'],statesNow,later?[5]:changed[i]);
+        return later && i>7 && i<16?'滚筒照转，K 仍接通。结果已在第七拍印出，本拍不运算。':steps[i];
+    }
+    {{ end }}
+    {{ end }}
+    function render() {
+        const track = find('.example-track');
+        track.replaceChildren();
+        for (let j=1;j<=length;j++) create('div',track).className=j===position?'now':j<position?'past':'';
+        find('output').textContent=position+' / '+length+'　'+show(position);
+        find('[data-back]').disabled=find('[data-start]').disabled=position===0;
+        find('[data-next]').disabled=find('[data-end]').disabled=position===length;
+    }
+    find('[data-next]').onclick=()=>{position++;render();};
+    find('[data-back]').onclick=()=>{position--;render();};
+    find('[data-end]').onclick=()=>{position=length;render();};
+    find('[data-start]').onclick=()=>{position=0;render();};
+    root.addEventListener('change',render);
+    render();
+    root.hidden=false;
+})();
+</script>
+{{- end -}}

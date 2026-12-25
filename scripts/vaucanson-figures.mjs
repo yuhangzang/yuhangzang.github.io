@@ -2,6 +2,7 @@
 // The original has no mechanical drawings; these follow the measurements and descriptions in its text.
 // Run `node scripts/vaucanson-figures.mjs` after a change; the SVG files are committed.
 import assert from 'node:assert/strict';
+import { renderCover } from './translation-covers.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const OUT = new URL('../static/imgs/translation/vaucanson/', import.meta.url);
@@ -152,21 +153,7 @@ function frames(list, seconds, still = 0) {
         + rect(X - 14, 222, W + 28, 52, { fill: '#fff', r: 0 }) + text(X + W / 2 / 1, 298, '展开的筒面：点距就是小节的长短', { s: 14, c: GOLD }) + k.body, k.css);
 }
 
-/* ---------- Cover: a flute above the pinned barrel ---------- */
-{
-    const BG = '#1f2a30', CREAM = '#e9d8b4', C1 = '#69b7cf', C2 = '#e2705c';
-    const grid = Array.from({ length: 17 }, (_, i) => `<path d="M0 ${40 * (i + 1)}H1280" stroke="${CREAM}" stroke-opacity=".05"/>`).join('');
-    const flute = rect(748, 176, 456, 40, { c: CREAM, w: 2.8, fill: BG, r: 16 }) + line([[838, 176], [838, 216]], { c: CREAM, w: 2 }) + line([[1146, 176], [1146, 216]], { c: CREAM, w: 2 }) + `<ellipse cx="800" cy="196" rx="13" ry="9" fill="${C2}"/>`
-        + [908, 946, 984, 1040, 1078, 1116].map((x, i) => circle(x, 196, 7.5, i === 5 ? { c: C1, w: 2.6 } : { c: CREAM, w: 1, fill: CREAM })).join('');
-    const bars = [[0, 0, 70], [1, 90, 60], [2, 30, 40], [2, 130, 50], [3, 60, 90], [4, 10, 46], [4, 150, 36], [5, 96, 44], [6, 20, 100], [7, 74, 34], [7, 140, 46], [8, 0, 56], [9, 110, 76], [10, 36, 60], [11, 84, 40], [11, 150, 30], [12, 10, 80], [13, 120, 60], [14, 50, 50]];   // Decorative.
-    const X = 776, Y = 330, W = 400, H = 220, dx = W / 15;
-    const barrel = `<path d="M${X} ${Y}a26 ${H / 2} 0 0 0 0 ${H}H${X + W}a26 ${H / 2} 0 0 0 0 ${-H}Z" fill="${BG}" stroke="${CREAM}" stroke-width="2.8"/><ellipse cx="${X + W}" cy="${Y + H / 2}" rx="26" ry="${H / 2}" fill="${BG}" stroke="${CREAM}" stroke-width="2.8"/>` + line([[X + W, Y + H / 2], [X + W + 58, Y + H / 2]], { c: CREAM, w: 7 })
-        + bars.map(([c, y, h]) => `<rect x="${f(X + 2 + c * dx - 8)}" y="${Y + 12 + y}" width="10" height="${h}" rx="3" fill="${c % 5 === 2 ? C2 : c % 3 === 0 ? C1 : CREAM}"/>`).join('');
-    const nibs = Array.from({ length: 15 }, (_, c) => { const x = X - 1 + c * dx; return line([[x, 262], [x, 316]], { c: CREAM, w: 3 }) + circle(x, 318, 3.5, { c: CREAM, fill: CREAM }); }).join('') + line([[X - 14, 262], [X + 14 * dx + 12, 262]], { c: CREAM, w: 5 });
-    const t = (y, s, size, extra = '') => `<text x="90" y="${y}" fill="${CREAM}" font-family="${/^[A-Za-z]/.test(s) ? 'Georgia,serif' : 'Songti SC,Noto Serif CJK SC,Source Han Serif SC,serif'}" font-size="${size}"${extra}>${s}</text>`;
-    save('cover', 1280, 720, '《自动长笛演奏者的机械装置》封面，右侧为长笛和镶着铜片的滚筒', `<rect width="1280" height="720" fill="${BG}"/>` + grid + flute + nibs + barrel
-        + t(244, '自动长笛演奏者的', 66, ' font-weight="700"') + t(328, '机械装置', 66, ' font-weight="700"') + `<rect x="92" y="367" width="80" height="4" fill="${CREAM}"/>` + t(424, 'Le Mécanisme du fluteur automate', 25, ' font-style="italic"') + t(488, '雅克·德·沃康松 著', 26) + t(528, '臧宇航 译', 26) + t(578, '1738 年原著', 22, ' opacity=".72"'));
-}
+files.cover = renderCover('vaucanson');
 
 await mkdir(OUT, { recursive: true });
 await Promise.all(Object.entries(files).map(([name, svg]) => writeFile(new URL(`${name}.svg`, OUT), svg)));

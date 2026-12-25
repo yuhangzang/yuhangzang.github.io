@@ -1,0 +1,96 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上推一推灰片和红片]({{ .Page.Permalink }}#stanhope)
+{{- else -}}
+<figure class="stanhope" id="stanhope">
+  <figcaption>译者演示 · 推动灰片和红片，观察深红色的部分</figcaption>
+  <div class="stanhope-ui">
+    <svg viewBox="0 0 260 260" width="260" role="img" aria-label="方窗中的两片及其重叠区域">
+      <defs>
+        <pattern id="cell" width="20" height="20" patternUnits="userSpaceOnUse" x="30" y="30">
+          <path d="M0 20V0H20" fill="none" stroke="#423527" stroke-opacity=".46"/>
+        </pattern>
+        <pattern id="overlap" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+          <rect width="6" height="6" fill="#85261d"/><path d="M0 0V6" stroke="#efc4ac" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <rect width="260" height="260" rx="6" fill="#f5edda"/>
+      <rect x="30" y="30" width="140" height="200" fill="#a0abae" id="grey"/>
+      <rect x="110" y="30" width="120" height="200" fill="#d97660" id="red"/>
+      <rect x="110" y="30" width="60" height="200" fill="url(#overlap)" id="joint"/>
+      <rect x="30" y="30" width="200" height="200" stroke="#45392e" stroke-width="2" fill="url(#cell)"/>
+      <g font-size="12" fill="#392e26" text-anchor="middle">
+      {{ range seq 0 10 }}{{ $pos := add 30 (mul . 20) }}
+        <text x="{{ $pos }}" y="21">{{ . }}</text>
+        <text x="15" y="{{ add $pos 4 }}">{{ . }}</text>
+        <text class="bottom-scale" x="{{ $pos }}" y="248">{{ sub 10 . }}</text>
+      {{ end }}
+      </g>
+    </svg>
+    <div>
+      <label>插法
+        <select id="insertion">
+          <option value="lower">相向推入 · 下限</option>
+          <option value="upper">同向推入 · 上限</option>
+          <option value="chance">灰片从上插入 · 概率</option>
+        </select>
+      </label>
+      <label>灰片　<span>7</span><input type="range" min="0" max="10" value="7"></label>
+      <label>红片　<span>6</span><input type="range" min="0" max="10" value="6"></label>
+      <output aria-live="polite">至少 3 棵（7 + 6 − 10）</output>
+      <button type="button">回到例七</button>
+    </div>
+  </div>
+</figure>
+<style>
+.stanhope{margin:1.6rem auto;padding:1rem;border:1px solid #95825c66;border-radius:.5rem}
+.stanhope-ui{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.25rem;margin-top:1rem}
+.stanhope-ui svg{max-width:100%;height:auto}
+.stanhope-ui label,.stanhope-ui input,.stanhope-ui output{display:block;margin-bottom:.6rem}
+.stanhope-ui input,.stanhope-ui select{width:100%;accent-color:#912d22}
+.stanhope-ui select,.stanhope-ui button{font:inherit;color:inherit;background:transparent;border:1px solid #95825c99;border-radius:.25rem;padding:.25rem .5rem;cursor:pointer}
+.stanhope-ui option{color:#222;background:white}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('stanhope');
+  const [grey, red] = root.querySelectorAll('input');
+  const mode = root.querySelector('select');
+  function draw(id, x, w, h) {
+    const box = root.querySelector(id);
+    box.setAttribute('x', 30 + x * 20);
+    box.setAttribute('width', w * 20);
+    box.setAttribute('height', h * 20);
+  }
+  function render() {
+    const a = +grey.value, b = +red.value;
+    const upper = mode.value === 'upper', chance = mode.value === 'chance';
+    const width = chance ? b : upper ? Math.min(a, b) : Math.max(0, a + b - 10);
+    grey.previousElementSibling.textContent = a;
+    red.previousElementSibling.textContent = b;
+    root.querySelectorAll('.bottom-scale').forEach((el, i) => { el.textContent = upper ? i : 10 - i; });
+    draw('#grey', 0, chance ? 10 : a, chance ? a : 10);
+    draw('#red', upper ? 0 : 10 - b, b, 10);
+    draw('#joint', upper ? 0 : 10 - b, width, chance ? a : 10);
+    root.querySelector('output').textContent = chance
+      ? a + '/10 × ' + b + '/10 = ' + a * b + '%'
+      : upper ? '至多 ' + width + ' 棵（取两数中较小的）'
+      : '至少 ' + width + ' 棵（' + a + ' + ' + b + ' − 10' + (a + b < 10 ? '，负数取零' : '') + '）';
+  }
+  function reset() {
+    grey.value = mode.value === 'chance' ? 5 : 7;
+    red.value = mode.value === 'chance' ? 5 : 6;
+    render();
+  }
+  root.addEventListener('input', render);
+  mode.addEventListener('change', () => {
+    if ((mode.value === 'chance') !== (mode.dataset.last === 'chance')) reset();
+    mode.dataset.last = mode.value;
+    render();
+  });
+  root.querySelector('button').addEventListener('click', () => {
+    mode.value = mode.dataset.last = 'lower';
+    reset();
+  });
+})();
+</script>
+{{- end -}}

@@ -27,6 +27,307 @@
   ],
   "books": [
     {
+      "id": "torres-quevedo",
+      "thread": "thinking-machines",
+      "url": "/zh/translation/torres-quevedo/",
+      "tocUrl": "/zh/translation/torres-quevedo/toc/",
+      "cover": "/imgs/translation/torres-quevedo/cover.svg",
+      "original": "Ensayos sobre Automática. Su definición. Extensión teórica de sus aplicaciones",
+      "originalYear": 1914,
+      "zh": {
+        "title": "自动学论集",
+        "author": "莱奥纳多·托雷斯·克维多 著 · 臧宇航 译（AI 辅助）",
+        "summary": "自动机能不能看情形挑一条路走？从答话的留声机到一只转过十六拍的滚筒，托雷斯用电刷和触点说明一台机器怎样比较、取舍、记数和停机。",
+        "tags": [
+          "自动机",
+          "机电计算"
+        ]
+      },
+      "en": {
+        "title": "Essays on Automatics",
+        "author": "Leonardo Torres y Quevedo · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "From a talking automaton to a drum that evaluates a formula in sixteen beats. Translated from the 1914 Spanish paper with the switching diagrams and the drum schedule.",
+        "tags": [
+          "Automata",
+          "Electromechanical computing"
+        ]
+      },
+      "groups": [
+        {
+          "title": "自动机怎样作选择",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "机器怎样看情形行事",
+              "en": "I. Defining Automatics"
+            },
+            {
+              "n": 2,
+              "title": "一架能答话的机器",
+              "en": "II. Switches and an automaton that answers"
+            }
+          ]
+        },
+        {
+          "title": "一架机电分析机",
+          "chapters": [
+            {
+              "n": 3,
+              "title": "把一个数记在滑尺上",
+              "en": "III. Registers and elementary operations"
+            },
+            {
+              "n": 4,
+              "title": "先由人按键",
+              "en": "III continued. Directing the instruments by hand"
+            },
+            {
+              "n": 5,
+              "title": "滚筒转一周",
+              "en": "IV. One revolution of the drum"
+            }
+          ]
+        },
+        {
+          "title": "适用范围和实用的难处",
+          "chapters": [
+            {
+              "n": 6,
+              "title": "怎样试探，怎样写大数",
+              "en": "V–VI. Decisions and numerical representation"
+            },
+            {
+              "n": 7,
+              "title": "为什么我改用电",
+              "en": "VII. Why I chose electromechanics"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "henry-babbage",
+      "thread": "thinking-machines",
+      "url": "/zh/translation/henry-babbage/",
+      "tocUrl": "/zh/translation/henry-babbage/toc/",
+      "cover": "/imgs/translation/henry-babbage/cover.svg",
+      "original": "The Analytical Engine",
+      "originalYear": 1888,
+      "zh": {
+        "title": "分析机",
+        "author": "亨利·P. 巴贝奇 著 · 臧宇航 译（AI 辅助）",
+        "summary": "十年前，委员会不肯建议出资造分析机。十年后，发明人的儿子拿同一道算式，把卡片逐张排给听众看。附委员会 1878 年报告全文。",
+        "tags": [
+          "分析机",
+          "计算机史"
+        ]
+      },
+      "en": {
+        "title": "The Analytical Engine",
+        "author": "Henry P. Babbage · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Henry Babbage’s 1888 reply to the British Association, with its 1878 committee report in full. Both follow the same expression through the engine, card by card.",
+        "tags": [
+          "Analytical Engine",
+          "History of computing"
+        ]
+      },
+      "groups": [
+        {
+          "title": "亨利·巴贝奇的讲演（1888）",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "怎样把题交给机器",
+              "en": "Setting the question"
+            },
+            {
+              "n": 2,
+              "title": "一道算式，三串卡片",
+              "en": "Three trains of cards"
+            },
+            {
+              "n": 3,
+              "title": "九后面还是九",
+              "en": "The store, the mill and anticipating carriage"
+            },
+            {
+              "n": 4,
+              "title": "除法非试不可吗",
+              "en": "Is division tentative?"
+            },
+            {
+              "n": 5,
+              "title": "谁会出钱造它",
+              "en": "Who would build it?"
+            }
+          ]
+        },
+        {
+          "title": "附录　委员会报告（1878）",
+          "chapters": [
+            {
+              "n": 6,
+              "title": "附录　计算机的一般原理",
+              "en": "Report I. Principles of calculating engines"
+            },
+            {
+              "n": 7,
+              "title": "附录　分析机的特点和能力",
+              "en": "Report II–III. Features and capability"
+            },
+            {
+              "n": 8,
+              "title": "附录　图纸、造价和寿命",
+              "en": "Report IV–VI. Design, cost and durability"
+            },
+            {
+              "n": 9,
+              "title": "附录　分析机可能的用途",
+              "en": "Report VII. Probable uses"
+            },
+            {
+              "n": 10,
+              "title": "附录　改造方案和十二条结论",
+              "en": "Report VIII–IX. Modifications and conclusions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "venn",
+      "thread": "thinking-machines",
+      "url": "/zh/translation/venn/",
+      "tocUrl": "/zh/translation/venn/toc/",
+      "cover": "/imgs/translation/venn/cover.svg",
+      "original": "On the Diagrammatic and Mechanical Representation of Propositions and Reasonings",
+      "originalYear": 1880,
+      "zh": {
+        "title": "论命题与推理的图解和机械表示",
+        "author": "约翰·维恩 著 · 臧宇航 译（AI 辅助）",
+        "summary": "画两个相交的圆，维恩说，这时还一句话也没说。等有了前提，才动笔涂掉不可能的部分。从两个圆到五项图，再到一架有十六块木塞的逻辑机。",
+        "tags": [
+          "维恩图",
+          "符号逻辑"
+        ]
+      },
+      "en": {
+        "title": "On the Diagrammatic and Mechanical Representation of Propositions and Reasonings",
+        "author": "John Venn · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Venn explains how to draw what we do not know, how shading encodes a denial, and how to turn a four-term diagram into a machine with sixteen falling plugs.",
+        "tags": [
+          "Venn diagrams",
+          "Symbolic logic"
+        ]
+      },
+      "groups": [
+        {
+          "title": "怎样画图",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "圆把话说得太满",
+              "en": "What the circles take for granted"
+            },
+            {
+              "n": 2,
+              "title": "先把所有可能画出来",
+              "en": "A framework for every combination"
+            }
+          ]
+        },
+        {
+          "title": "命题、推理与机械",
+          "chapters": [
+            {
+              "n": 3,
+              "title": "涂掉哪一格",
+              "en": "Shading out the impossible"
+            },
+            {
+              "n": 4,
+              "title": "看哪些格子还空着",
+              "en": "Reading off the result"
+            },
+            {
+              "n": 5,
+              "title": "我造的两架逻辑机",
+              "en": "Two machines for logical diagrams"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harley",
+      "thread": "thinking-machines",
+      "url": "/zh/translation/harley/",
+      "tocUrl": "/zh/translation/harley/toc/",
+      "cover": "/imgs/translation/harley/cover.svg",
+      "original": "The Stanhope Demonstrator",
+      "originalYear": 1879,
+      "zh": {
+        "title": "斯坦诺普演示器",
+        "author": "罗伯特·哈利 著 · 臧宇航 译（AI 辅助）",
+        "summary": "一片红玻璃，一片灰木板，推进去多远，就能从两个前提推出多少。哈利从伯爵的遗稿和实物中复原了这套方法，还教人用两张卡片照做。",
+        "tags": [
+          "逻辑机器",
+          "三段论"
+        ]
+      },
+      "en": {
+        "title": "The Stanhope Demonstrator",
+        "author": "Robert Harley · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Harley reconstructs Earl Stanhope’s logic from his manuscripts and a surviving instrument. Ten worked problems, a table of syllogisms and a working model of the slides.",
+        "tags": [
+          "Logic machines",
+          "Syllogisms"
+        ]
+      },
+      "groups": [
+        {
+          "title": "伯爵的遗稿",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "迟了六十年的发明",
+              "en": "An invention kept secret"
+            },
+            {
+              "n": 2,
+              "title": "两种说法，同一些东西",
+              "en": "Two descriptions of the same things"
+            },
+            {
+              "n": 3,
+              "title": "五幅画能推出什么",
+              "en": "Five pictures and a rule"
+            }
+          ]
+        },
+        {
+          "title": "演示器的用法",
+          "chapters": [
+            {
+              "n": 4,
+              "title": "两块滑片，一扇方窗",
+              "en": "Two slides and a square opening"
+            },
+            {
+              "n": 5,
+              "title": "十道例题",
+              "en": "Ten worked examples"
+            },
+            {
+              "n": 6,
+              "title": "附表　三十六式",
+              "en": "Appendix: the thirty-six forms"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "smee",
       "thread": "thinking-machines",
       "url": "/zh/translation/smee/",

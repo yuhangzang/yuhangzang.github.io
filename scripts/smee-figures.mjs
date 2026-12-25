@@ -3,6 +3,7 @@
 // All diagrams are programmatically redrawn from the original 1851 woodcuts and frontispiece.
 // Run `node scripts/smee-figures.mjs` after a change; the SVG files are committed.
 import assert from 'node:assert/strict';
+import { renderCover } from './translation-covers.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const OUT = new URL('../static/imgs/translation/smee/', import.meta.url);
@@ -281,50 +282,7 @@ function drawBinaryTree(ox, oy, width, levelH, levels, opts = {}) {
     save('fig-differential-cases', W, H, '图 8：差异机合拢时的四种判定读数', s);
 }
 
-/* ---------- Cover: 1280x720 dark slate with Relational binary tree + Differential comparator ---------- */
-{
-    const BG = '#1f2a30', CREAM = '#e9d8b4', C1 = '#69b7cf', C2 = '#e2705c';
-    const grid = Array.from({ length: 17 }, (_, i) => `<path d="M0 ${40 * (i + 1)}H1280" stroke="${CREAM}" stroke-opacity=".05"/>`).join('');
-    // Right side: 5-level glowing binary tree (1->2->4->8->16) representing Smee's Relational Machine
-    let art = '';
-    const ox = 736, Wtree = 468, y0 = 152, lh = 94;
-    const counts = [1, 2, 4, 8, 16];
-    const lbls = [['A'], ['A', 'B'], ['A', 'B', 'C', 'D'], ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'], 'abcdefghijklmnop'.split('')];
-    for (let lv = 0; lv < counts.length; lv++) {
-        const n = counts[lv], step = Wtree / n, y = y0 + lv * lh;
-        for (let i = 0; i < n; i++) {
-            const x = ox + (i + 0.5) * step;
-            if (lv < counts.length - 1) {
-                const ns = Wtree / counts[lv + 1];
-                const c1 = ox + (2 * i + 0.5) * ns, c2 = ox + (2 * i + 1.5) * ns;
-                const midY = y + lh * 0.48;
-                const hi = (lv === 0) || (lv === 1 && i === 0) || (lv === 2 && i === 0) || (lv === 3 && i === 0);
-                art += line([[x, y + 16], [x, midY]], { c: hi ? C2 : CREAM, w: hi ? 2.4 : 1.5, op: hi ? 1 : .65 });
-                art += line([[c1, midY], [c2, midY]], { c: CREAM, w: 1.5, op: .65 });
-                art += line([[c1, midY], [c1, y + lh - 16]], { c: hi ? C2 : CREAM, w: hi ? 2.4 : 1.5, op: hi ? 1 : .65 });
-                art += line([[c2, midY], [c2, y + lh - 16]], { c: CREAM, w: 1.5, op: .65 });
-            }
-            const r = lv === 0 ? 18 : (lv === 4 ? 11 : 14);
-            const col = lv === 0 ? C2 : (lv === 4 ? C1 : CREAM);
-            art += circle(x, y, r, { fill: BG, c: col, w: lv === 0 ? 2.6 : 1.8 });
-            art += text(x, y + (lv === 4 ? 4 : 6), lbls[lv][i], { s: lv === 0 ? 20 : (lv === 4 ? 13 : 15), b: 1, c: col });
-        }
-    }
-    art += line([[ox, 586], [ox + Wtree, 586]], { c: C1, w: 2, dash: '6 5' });
-    art += text(ox + Wtree / 2, 616, 'RELATIONAL  &amp;  DIFFERENTIAL  MACHINES', { s: 16, c: CREAM });
-
-    const t = (y, s, size, extra = '') => `<text x="90" y="${y}" fill="${CREAM}" font-family="${/^[A-Za-z]/.test(s) ? 'Georgia,serif' : 'Songti SC,Noto Serif CJK SC,Source Han Serif SC,serif'}" font-size="${size}"${extra}>${s}</text>`;
-    save('cover', 1280, 720, '《思维的过程》封面，右侧是关系机的二进制几何级数树',
-        `<rect width="1280" height="720" fill="${BG}"/>` + grid + art
-        + t(252, '思维的过程', 66, ' font-weight="700"')
-        + t(324, '与关系机、差异机', 40, ' font-weight="700" opacity=".9"')
-        + `<rect x="92" y="365" width="80" height="4" fill="${CREAM}"/>`
-        + t(418, 'The Process of Thought', 25, ' font-style="italic"')
-        + t(450, 'Adapted to Words and Language', 25, ' font-style="italic"')
-        + t(512, '阿尔弗雷德·史密 著', 26)
-        + t(552, '臧宇航 译', 26)
-        + t(602, '1851 年原著', 22, ' opacity=".72"'));
-}
+files.cover = renderCover('smee');
 
 await mkdir(OUT, { recursive: true });
 await Promise.all(Object.entries(files).map(([name, svg]) => writeFile(new URL(`${name}.svg`, OUT), svg)));

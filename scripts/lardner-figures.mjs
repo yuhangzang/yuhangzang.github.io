@@ -4,6 +4,7 @@
 // and verified against the original figures of the 1834 article.
 // Run `node scripts/lardner-figures.mjs` after a change; the SVG files are committed.
 import assert from 'node:assert/strict';
+import { renderCover } from './translation-covers.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const OUT = new URL('../static/imgs/translation/lardner/', import.meta.url);
@@ -231,44 +232,7 @@ for (const [id, st, t, sub] of figSpecs) {
     save('fig-cycle', W, H, '图 6：差分机一圈四拍流水加法与进位演示', base + k.body, k.css);
 }
 
-/* ---------- Cover: 1280x720 dark slate with 4x4 figure-wheel columns ---------- */
-{
-    const BG = '#1f2a30', CREAM = '#e9d8b4', C1 = '#69b7cf', C2 = '#e2705c';
-    const grid = Array.from({ length: 17 }, (_, i) => `<path d="M0 ${40 * (i + 1)}H1280" stroke="${CREAM}" stroke-opacity=".05"/>`).join('');
-    // Right side: 4 vertical columns of interlocking brass figure wheels (T, D1, D2, D3) showing 16807, 9031, 6930, 2550
-    const cols = [
-        { x: 790, label: 'T', digits: [1, 6, 8, 0, 7], accent: C2 },
-        { x: 910, label: 'D¹', digits: [0, 9, 0, 3, 1], accent: C1 },
-        { x: 1030, label: 'D²', digits: [0, 6, 9, 3, 0], accent: CREAM },
-        { x: 1150, label: 'D³', digits: [0, 2, 5, 5, 0], accent: CREAM },
-    ];
-    let art = '';
-    for (let i = 0; i < cols.length; i++) {
-        const col = cols[i];
-        art += line([[col.x, 126], [col.x, 614]], { c: CREAM, w: 3, op: .35 });
-        art += text(col.x, 108, col.label, { s: 22, b: 1, c: col.accent });
-        for (let r = 0; r < 5; r++) {
-            const cy = 178 + r * 96;
-            const d = col.digits[r];
-            art += `<ellipse cx="${col.x}" cy="${cy}" rx="42" ry="26" fill="${BG}" stroke="${col.accent}" stroke-width="${i === 0 ? 2.6 : 1.8}"/>`;
-            art += `<ellipse cx="${col.x}" cy="${cy - 10}" rx="42" ry="12" fill="none" stroke="${col.accent}" stroke-opacity=".45" stroke-width="1.2"/>`;
-            art += text(col.x, cy + 12, String(d), { s: 24, b: 1, c: col.accent });
-            if (i < cols.length - 1 && r === 2) {
-                art += line([[col.x + 48, cy], [cols[i + 1].x - 48, cy]], { c: C1, w: 2, dash: '4 4' });
-                art += line([[col.x + 56, cy - 6], [col.x + 48, cy], [col.x + 56, cy + 6]], { c: C1, w: 2 });
-            }
-        }
-    }
-    const t = (y, s, size, extra = '') => `<text x="90" y="${y}" fill="${CREAM}" font-family="${/^[A-Za-z]/.test(s) ? 'Georgia,serif' : 'Songti SC,Noto Serif CJK SC,Source Han Serif SC,serif'}" font-size="${size}"${extra}>${s}</text>`;
-    save('cover', 1280, 720, '《巴贝奇的计算机器》封面，右侧是差分机的立柱数字轮',
-        `<rect width="1280" height="720" fill="${BG}"/>` + grid + art
-        + t(252, '巴贝奇的', 66, ' font-weight="700"') + t(336, '计算机器', 66, ' font-weight="700"')
-        + `<rect x="92" y="375" width="80" height="4" fill="${CREAM}"/>`
-        + t(430, 'Babbage’s Calculating Engine', 25, ' font-style="italic"')
-        + t(494, '狄奥尼修斯·拉德纳 著', 26)
-        + t(534, '臧宇航 译', 26)
-        + t(584, '1834 年原著', 22, ' opacity=".72"'));
-}
+files.cover = renderCover('lardner');
 
 await mkdir(OUT, { recursive: true });
 await Promise.all(Object.entries(files).map(([name, svg]) => writeFile(new URL(`${name}.svg`, OUT), svg)));

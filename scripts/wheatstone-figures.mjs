@@ -1,5 +1,6 @@
 // Draws every figure in the Wheatstone translation from geometry, not from the engraved plates.
 // Run `node scripts/wheatstone-figures.mjs` after a change; the SVG files are committed.
+import { renderCover } from './translation-covers.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const OUT = new URL('../static/imgs/translation/wheatstone/', import.meta.url);
@@ -358,16 +359,7 @@ function trace(o, d, poly, n = 1.6) {
     const k = frames(list, 8, 16);
     save('fig-2-B', 520, 328, '动画：物体靠近时，直接看会聚角增大，透过拟视镜看会聚角反而减小', path([[260, 20], [260, 310]], { c: FAINT, w: 1 }) + text(130, 24, '直接看', { s: 12, c: GOLD }) + text(390, 24, '透过拟视镜看', { s: 12, c: GOLD }) + k.body, k.css);
 }
-{   // Cover: the stereoscope above a stereo pair of a cube, matching the series layout of Babbage's cover.
-    const r = .72, a = square(r, D - r), b = square(r, D + r), E = '#e9d8b4', BG = '#1f2a30';
-    const grid = Array.from({ length: 17 }, (_, i) => `<path d="M0 ${(i + 1) * 40}H1280" stroke="${E}" stroke-opacity=".05"/>`).join('');
-    const cube = (ex, c, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">` + [a, b, ...join(a, b).slice(0, 4)].map(l => path(l.map(p => project(p, ex, 1.6)), { c, w: 2.2 })).join('') + '</g>';
-    const m = p => [975 + p[0] * 36, 530 - p[1] * 36], hit = mirrorHit([EYE, -.6], [0, 6.2]);
-    let art = '';
-    for (const [s, c] of [[1, '#e2705c'], [-1, '#69b7cf']]) art += path([m([s * 6.2, 0]), m([s * hit[0], hit[1]]), m([s * EYE, -.6])], { c, w: 3.4 }) + path([m([s * hit[0], hit[1]]), m([0, 6.2])], { c, w: 2.2, dash: '6 8' }) + path([m([0, 0]), m([s * 2.6, 2.6])], { c: E, w: 6 }) + path([m([s * 6.3, -1.5]), m([s * 6.3, 1.5])], { c: E, w: 8 }) + circle(...m([s * EYE, -.75]), 13, { c: E, w: 2.8, fill: BG });
-    save('cover', 1280, 720, '《视觉生理学贡献》封面，右侧为立体镜光路和合成的立方体', `<rect width="1280" height="720" fill="${BG}"/>` + grid + art + cube(-EYE, '#69b7cf', 975, 222, 1.02) + cube(EYE, '#e2705c', 975, 222, 1.02)
-        + `<g fill="${E}" font-family="Songti SC,Noto Serif CJK SC,Source Han Serif SC,serif"><text x="90" y="314" font-size="66" font-weight="700">视觉生理学贡献</text><rect x="92" y="355" width="80" height="4"/><text x="90" y="412" font-size="25" font-style="italic" font-family="Georgia,serif">Contributions to the Physiology of Vision</text><text x="90" y="476" font-size="26">查尔斯·惠斯通 著</text><text x="90" y="516" font-size="26">臧宇航 译</text><text x="90" y="566" font-size="22" opacity=".72">1838 · 1852 年原著</text></g>`);
-}
+files.cover = renderCover('wheatstone');
 
 await mkdir(OUT, { recursive: true });
 await Promise.all(Object.entries(files).map(([name, svg]) => writeFile(new URL(`${name}.svg`, OUT), svg)));
