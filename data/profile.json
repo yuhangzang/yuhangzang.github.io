@@ -256,14 +256,6 @@
           "area": "perception"
         },
         {
-          "label": "Sage-Evolve",
-          "repo": "InternLM/Sage-Evolve",
-          "url": "https://github.com/InternLM/Sage-Evolve",
-          "en": "Post-training self-evolving framework with dual-loop optimization.",
-          "zh": "双循环后训练自我演化框架。",
-          "area": "post"
-        },
-        {
           "label": "Sage-SciPerception",
           "repo": "InternLM/Sage-SciPerception",
           "url": "https://github.com/InternLM/Sage-SciPerception",

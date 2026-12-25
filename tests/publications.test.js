@@ -95,7 +95,7 @@ test('data/blogs.json and data/profile.json are bilingual and obey content polic
         }
     }
     const ossBlob = JSON.stringify(profile.openSource);
-    assert(!/Intern-Decision|Sage-Interaction|Awesome-RSI|InternLM\/VSR|ViRFT-Datasets|VisualDecisionBench|Valen-Training-General-100k|Intern-S2-Mobius|Sage-Evolve-35B|JevalKit/i.test(ossBlob), 'Excluded projects must not appear in openSource');
+    assert(!/Intern-Decision|Sage-Interaction|Awesome-RSI|InternLM\/VSR|ViRFT-Datasets|VisualDecisionBench|Valen-Training-General-100k|Intern-S2-Mobius|Sage-Evolve|JevalKit/i.test(ossBlob), 'Excluded projects must not appear in openSource');
     assert(profile.openSource.models.assets.length > 0 && profile.openSource.datasets.assets.length > 0 && profile.openSource.benchmarks.assets.length > 0);
     assert(/Valen-Team\/Valen/.test(ossBlob) && /InternLM\/WildClawBench/.test(ossBlob) && /yuhangzang\/ContextDET/.test(ossBlob) && /CodeGoat24\/UnifiedReward/.test(ossBlob));
     assert(/internlm\/Sage-SciPerception-Training/.test(ossBlob) && /internlm\/WildClawBench-Harbor/.test(ossBlob));
