@@ -5,7 +5,6 @@ description: "查尔斯·巴贝奇自传 Passages from the Life of a Philosopher
 book_byline: "巴贝奇著，臧宇航译"
 book_brand: "臧宇航 译"
 type: book
-weight: 1
 sidebar_root_for: self
 sidebar_root_menu: false
 simple_list: true

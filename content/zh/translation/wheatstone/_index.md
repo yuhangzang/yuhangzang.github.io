@@ -5,7 +5,6 @@ description: "查尔斯·惠斯通两篇论文 Contributions to the Physiology o
 book_byline: "惠斯通著，臧宇航译"
 book_brand: "臧宇航 译"
 type: book
-weight: 2
 sidebar_root_for: self
 sidebar_root_menu: false
 simple_list: true

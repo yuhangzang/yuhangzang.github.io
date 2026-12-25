@@ -17,6 +17,7 @@ import {
     siteURL,
     structuredJSON
 } from './render-paper.mjs';
+import { updateMenu } from './translation-menu.mjs';
 import { renderBibliography, renderLLMsFull, renderLLMsIndex } from './render-llms.mjs';
 
 function paperSlug(paper) {
@@ -125,7 +126,11 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
     const zh = JSON.parse(await readFile(path.join(rootDir, 'data/publications_zh.json'), 'utf8'));
 
     validatePublications(pubData);
-    const { books } = JSON.parse(await readFile(path.join(rootDir, 'data/translations.json'), 'utf8'));
+    const translations = JSON.parse(await readFile(path.join(rootDir, 'data/translations.json'), 'utf8'));
+    const { books } = translations;
+    const configPath = path.join(rootDir, 'hugo.yaml');
+    const config = await readFile(configPath, 'utf8'), updated = updateMenu(config, translations);
+    if (updated !== config) await writeFile(configPath, updated);
     validateBlogs(blogData);
 
     const papersContentDirs = {

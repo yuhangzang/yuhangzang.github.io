@@ -16,7 +16,7 @@ const selected = papers.filter(p => p.authors[0].name === author.name || p.autho
 const cited = selected.find(p => p.citation && p.shortName);
 const withResults = papers.find(p => p.content?.results?.length && p.content.takeaway);
 const samplePaper = paperPath(withResults);
-const { books } = readJSON('data/translations.json');
+const { books, threads } = readJSON('data/translations.json');
 const bookPages = books.flatMap(b => [b.url, b.tocUrl, `${b.url}copyright/`, `${b.url}ch05/`]);
 const snapshot = readJSON('data/metrics_snapshot.json');
 
@@ -266,8 +266,15 @@ test('Translation index, contents page and chapters work and carry their rights 
     for (const lang of ['en', 'zh']) {
         await page.goto(lang === 'zh' ? '/zh/translation/' : '/translation/');
         await expect(page.locator('.ac-blog-card')).toHaveCount(books.length);
+        await expect(page.locator('.ac-thread > h2')).toHaveText(threads.map(thread => thread[lang].title));
+        // Within a thread, the oldest original comes first.
+        for (const { id } of threads) {
+            const expected = books.filter(book => book.thread === id).sort((x, y) => x.originalYear - y.originalYear);
+            expect(await page.locator(`section[aria-labelledby="${id}"] .ac-blog-card`).evaluateAll(cards => cards.map(card => card.id)))
+                .toEqual(expected.map(book => book.id));
+        }
         for (const book of books) {
-            const card = page.locator(`#${book.id}`);
+            const card = page.locator(`section[aria-labelledby="${book.thread}"] #${book.id}`);
             await expect(card.locator('.ac-blog-card__link')).toHaveText(book[lang].title);
             await expect(card.locator('.ac-blog-card__link')).toHaveAttribute('href', book.url);
             await expectImageLoaded(card.locator('.ac-blog-card__image'));
@@ -299,10 +306,10 @@ test('Translation index, contents page and chapters work and carry their rights 
         await expect(page).toHaveTitle(`${chapters[0].title} | ${book.zh.title}`);
         await expect(page.locator('#td-shell-sidebar .td-shell-wordmark')).toHaveText(/译$/);
         // The section menu lists "Translations" once, not every book; the tree below is still the book's.
-        await expect(page.locator('.td-shell-root__trigger')).toHaveText('翻译');
+        await expect(page.locator('.td-shell-root__trigger')).toHaveText('译丛');
         await expect(page.locator(`.td-shell-root__item[href="${book.url}"]`)).toHaveCount(0);
         // Same names and order as the top menu.
-        await expect(page.locator('.td-shell-root__item-title')).toHaveText(['论文', '开源', '博客', '翻译']);
+        await expect(page.locator('.td-shell-root__item-title')).toHaveText(['论文', '开源', '博客', '译丛']);
         // Descriptions fit on one line: the menu gives no way to read a cut-off one.
         await page.locator('.td-shell-root__trigger').click();
         expect(await page.locator('.td-shell-root__item-desc').evaluateAll(els => els.map(el => el.clientWidth > 0 && el.scrollWidth <= el.clientWidth)))

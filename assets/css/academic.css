@@ -2063,7 +2063,28 @@ html {
 }
 
 /* Translated books */
+.ac-thread + .ac-thread { margin-top: 2.75rem; }
+.ac-thread > .ac-section-title { margin-bottom: 1.1rem; scroll-margin-top: 80px; }
+.ac-thread .ac-blog-card-summary { display: block; overflow: visible; }
+
 .ac-blog-card__image[src$='.svg'] { object-fit: cover; }
+
+/* Formulas stay on one line in table cells; the table scrolls instead. */
+.td-content table:has(.katex) :is(.katex, td:first-child, th),
+.td-content .ac-nowrap td { white-space: nowrap; }
+
+/* Keep the number of a numbered formula clear of a formula that has to scroll. */
+.td-content .katex-display > .katex > .katex-html:has(> .katex-tag, > .tag) {
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  padding-inline: 2rem;
+}
+
+/* Drawings of very wide tables keep a readable size and scroll sideways. */
+.td-content .ac-wide { overflow-x: auto; }
+.td-content .ac-wide img { width: 1200px; max-width: none; }
+.td-content .ac-wide figcaption { position: sticky; left: 0; }
 
 .ac-book-cover {
   display: block;
