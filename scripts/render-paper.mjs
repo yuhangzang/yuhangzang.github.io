@@ -51,7 +51,7 @@ export const escapeHTML = value => String(value).replace(/[&<>"']/g, character =
 }[character]));
 
 // IDs keep published addresses stable when titles or venues are corrected.
-export const paperPath = paper => `/papers/${paper.id.replaceAll(':', '-')}.html`;
+export const paperPath = (paper, lang = 'en') => `${lang === 'zh' ? '/zh' : ''}/papers/${paper.id.replaceAll(':', '-')}.html`;
 export const paperURL = paper => `${siteURL}${paperPath(paper)}`;
 export const structuredJSON = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 // A published version can have a different title or author list from an expanded preprint.

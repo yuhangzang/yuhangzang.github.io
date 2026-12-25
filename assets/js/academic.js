@@ -69,6 +69,7 @@ import { formatCount, githubClient, hfMetrics, SCHOLAR_URL } from './metrics.js'
   const modalDownload = document.getElementById('ac-bibtex-download');
   let activeBibtex = '';
   let lastTrigger = null;
+  let inertSiblings = [];
 
   function openBibtexModal(trigger) {
     if (!modalOverlay || !modalContent) return;
@@ -85,12 +86,17 @@ import { formatCount, githubClient, hfMetrics, SCHOLAR_URL } from './metrics.js'
       }
     }
     modalOverlay.hidden = false;
+    // Keep keyboard focus and screen readers inside the dialog while it is open.
+    inertSiblings = [...modalOverlay.parentElement.children].filter(el => el !== modalOverlay && !el.inert);
+    for (const el of inertSiblings) el.inert = true;
     modalClose?.focus();
   }
 
   function closeBibtexModal() {
     if (!modalOverlay || modalOverlay.hidden) return;
     modalOverlay.hidden = true;
+    for (const el of inertSiblings) el.inert = false;
+    inertSiblings = [];
     lastTrigger?.focus();
   }
 

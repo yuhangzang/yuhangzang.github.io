@@ -6,6 +6,7 @@ defaultContentLanguageInSubdir: false
 enableGitInfo: false
 enableRobotsTXT: true
 enableEmoji: true
+disableKinds: [taxonomy, term]
 timeZone: Asia/Shanghai
 
 languages:
@@ -157,7 +158,7 @@ languages:
         - identifier: pub-visual-rft-pp
           parent: publications
           name: Visual-RFT++
-          url: /papers/arxiv-2611.30193.html
+          url: /zh/papers/arxiv-2611.30193.html
           weight: 21
           params:
             icon: fa-solid fa-wand-magic-sparkles
@@ -165,7 +166,7 @@ languages:
         - identifier: pub-unified-reward
           parent: publications
           name: UnifiedReward
-          url: /papers/arxiv-2505.03318.html
+          url: /zh/papers/arxiv-2505.03318.html
           weight: 22
           params:
             icon: fa-solid fa-award

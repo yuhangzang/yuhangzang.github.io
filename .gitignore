@@ -8,6 +8,7 @@ public/
 resources/
 .hugo_build.lock
 content/en/papers/
+content/zh/papers/
 data/paper_meta.json
 static/papers/
 static/data/

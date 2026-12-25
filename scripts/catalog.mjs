@@ -60,7 +60,7 @@ export function buildCatalog(oss, { papers, author }, meta) {
             const card = {
                 ...item, anchor, area, resources: [],
                 papers: linked.map(p => ({
-                    label: p.shortName || p.title, url: meta[p.id].htmlPath, role: byline(p, author.name)
+                    label: p.shortName || p.title, url: meta[p.id].htmlPath, urlZh: meta[p.id].htmlPathZh, role: byline(p, author.name)
                 }))
             };
             if (item.repo) repos.set(item.repo, card);
@@ -79,7 +79,7 @@ export function buildCatalog(oss, { papers, author }, meta) {
 }
 
 // JSON-backed landing pages have no Markdown body. Index their actual content in
-// both languages and keep the single canonical URL of each English paper.
+// both languages. Each index points to the paper pages of its own language.
 export function searchIndex(lang, { papers, posts, catalog, meta, profile }) {
     const zh = lang === 'zh';
     const prefix = zh ? '/zh/' : '/';
@@ -92,7 +92,7 @@ export function searchIndex(lang, { papers, posts, catalog, meta, profile }) {
     add('home', prefix, loc.name, loc.researchFocus, [loc.subtitle, ...loc.researchTags]);
     for (const p of papers) {
         const pm = meta[p.id];
-        add('publications', pm.htmlPath, p.title, (zh && pm.takeawayZh) || pm.description,
+        add('publications', zh ? pm.htmlPathZh : pm.htmlPath, p.title, (zh && pm.takeawayZh) || pm.description,
             pm.keywords, [p.content?.abstract?.text, p.content?.summary?.text, pm.description,
                 ...(p.content?.contributions || []).map(c => c.text)].filter(Boolean).join(' '));
     }

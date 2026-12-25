@@ -125,29 +125,34 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
     validatePublications(pubData);
     validateBlogs(blogData);
 
-    const papersContentDir = path.join(rootDir, 'content/en/papers');
+    const papersContentDirs = {
+        en: path.join(rootDir, 'content/en/papers'),
+        zh: path.join(rootDir, 'content/zh/papers')
+    };
     const staticPapersDir = path.join(rootDir, 'static/papers');
     const staticDataDir = path.join(rootDir, 'static/data');
 
-    await rm(papersContentDir, { recursive: true, force: true });
     await rm(staticPapersDir, { recursive: true, force: true });
-    await mkdir(papersContentDir, { recursive: true });
     await mkdir(staticPapersDir, { recursive: true });
     await mkdir(staticDataDir, { recursive: true });
 
-    await writeFile(
-        path.join(papersContentDir, '_index.md'),
-        [
-            '---',
-            'title: "Papers"',
-            'description: "Individual citation-ready paper pages."',
-            'build:',
-            '  render: never',
-            '  list: always',
-            '---',
-            ''
-        ].join('\n')
-    );
+    for (const [lang, dir] of Object.entries(papersContentDirs)) {
+        await rm(dir, { recursive: true, force: true });
+        await mkdir(dir, { recursive: true });
+        await writeFile(
+            path.join(dir, '_index.md'),
+            [
+                '---',
+                `title: ${yamlStr(lang === 'zh' ? '论文' : 'Papers')}`,
+                'description: "Individual citation-ready paper pages."',
+                'build:',
+                '  render: never',
+                '  list: always',
+                '---',
+                ''
+            ].join('\n')
+        );
+    }
 
     const paperMetaMap = {};
     const yearsSet = new Set();
@@ -181,6 +186,7 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
             id: paper.id,
             slug,
             htmlPath,
+            htmlPathZh: paperPath(paper, 'zh'),
             url: paperURL(paper),
             bibPath,
             bibFile: bibPath ? path.basename(bibPath) : '',
@@ -198,12 +204,13 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
             await writeFile(path.join(staticPapersDir, `${slug}.bib`), bibtex);
         }
 
-        const fm = [
+        // Both languages share the English paper text; the template localizes navigation and buttons.
+        const paperPage = lang => [
             '---',
             `title: ${yamlStr(paper.title)}`,
-            `description: ${yamlStr(description)}`,
+            `description: ${yamlStr((lang === 'zh' && zh.takeaways[paper.id]) || description)}`,
             `date: ${yamlStr(dateStr)}`,
-            `url: ${yamlStr(htmlPath)}`,
+            `url: ${yamlStr(paperPath(paper, lang))}`,
             'type: "papers"',
             'layout: "landing"',
             'outputs: ["HTML"]',
@@ -218,7 +225,9 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
             renderPaperMarkdownBody(paper, bibtex)
         ].join('\n');
 
-        await writeFile(path.join(papersContentDir, `${slug}.md`), fm);
+        for (const [lang, dir] of Object.entries(papersContentDirs)) {
+            await writeFile(path.join(dir, `${slug}.md`), paperPage(lang));
+        }
     }
 
     const person = personSchema(pubData.author);

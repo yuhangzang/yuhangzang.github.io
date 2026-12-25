@@ -2,7 +2,7 @@
 {{- $zh := eq $lang "zh" -}}
 {{- range .card.papers }}
 <div class="ac-related-paper">
-  <a href="{{ .url }}"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> {{ .label }}</a>
+  <a href="{{ if $zh }}{{ .urlZh }}{{ else }}{{ .url }}{{ end }}"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> {{ .label }}</a>
   <span>{{ index .role $lang }}</span>
 </div>
 {{- end }}

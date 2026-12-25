@@ -136,6 +136,7 @@
         {{- range $p := $papers }}
           {{- if eq $p.publication.year $year }}
             {{- $pm := index $paperMeta.papers $p.id }}
+            {{- $paperUrl := cond $isZh $pm.htmlPathZh $pm.htmlPath }}
             <li class="ac-pub-item"
               data-selected="{{ if $pm.selected }}true{{ else }}false{{ end }}"
               data-year="{{ $p.publication.year }}"
@@ -150,7 +151,7 @@
                 </div>
 
                 <h3 class="ac-pub-title">
-                  <a href="{{ $pm.htmlPath }}">{{ $p.title }}</a>
+                  <a href="{{ $paperUrl }}">{{ $p.title }}</a>
                 </h3>
 
                 <p class="ac-pub-authors">
@@ -168,7 +169,7 @@
                 <p class="ac-takeaway-line">{{ if and $isZh $pm.takeawayZh }}{{ $pm.takeawayZh }}{{ else }}{{ $p.content.takeaway.text }}{{ end }}</p>
                 {{- end }}
                 <div class="ac-pub-actions">
-                  <a href="{{ $pm.htmlPath }}" class="ac-chip-link ac-chip-link--accent">{{ if $isZh }}论文详情{{ else }}Paper Page{{ end }}</a>
+                  <a href="{{ $paperUrl }}" class="ac-chip-link ac-chip-link--accent">{{ if $isZh }}论文详情{{ else }}Paper Page{{ end }}</a>
                   {{- range $p.links }}
                     {{- if eq .type "code" }}
                     {{- $ghSnap := index $snap.github .repository -}}

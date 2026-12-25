@@ -3,6 +3,7 @@ name: Deploy Hugo site to GitHub Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
   schedule:
     # Twice-weekly rebuild refreshes build-time GitHub, Hugging Face, and Scholar metrics snapshot
     - cron: "23 3 * * 1,4"
@@ -10,12 +11,11 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# Deployments queue up; a newer push to a pull request replaces its running check.
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
   run:
@@ -24,6 +24,9 @@ defaults:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     env:
       HUGO_VERSION: 0.170.1
     steps:
@@ -52,6 +55,7 @@ jobs:
 
       - name: Setup Pages
         id: pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Refresh live metrics snapshot
@@ -65,17 +69,23 @@ jobs:
       - name: Build with Hugo
         env:
           HUGO_ENVIRONMENT: production
-        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+          BASE_URL: ${{ steps.pages.outputs.base_url || 'https://yuhangzang.github.io' }}
+        run: hugo --gc --minify --baseURL "${BASE_URL}/"
 
       - name: Check the generated site before deployment
         run: npm run check
 
       - name: Upload artifact
+        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
   deploy:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -2,6 +2,8 @@
 {{- .Store.Set "tdStyleLayout/html" "landing" -}}
 {{- end }}
 {{ define "main" -}}
+{{- $isZh := eq .Site.Language.Lang "zh" -}}
+{{- $pubUrl := cond $isZh "/zh/publications/" "/publications/" -}}
 {{- $paperID := .Params.paper_id -}}
 {{- $paper := false -}}
 {{- range hugo.Data.publications.papers -}}
@@ -13,16 +15,16 @@
 <div class="ac-canvas">
   <div class="ac-canvas__glow" aria-hidden="true"></div>
   <div class="ac-shell">
-  <nav class="ac-breadcrumb" aria-label="Breadcrumb">
-    <a href="/">Home</a>
+  <nav class="ac-breadcrumb" aria-label="{{ if $isZh }}面包屑导航{{ else }}Breadcrumb{{ end }}">
+    <a href="{{ if $isZh }}/zh/{{ else }}/{{ end }}">{{ if $isZh }}首页{{ else }}Home{{ end }}</a>
     <span aria-hidden="true">/</span>
-    <a href="/publications/">Publications</a>
+    <a href="{{ $pubUrl }}">{{ if $isZh }}论文{{ else }}Publications{{ end }}</a>
     <span aria-hidden="true">/</span>
     <span aria-current="page">{{ $paper.shortName | default $paper.publication.venueGroup }}</span>
   </nav>
 
   {{- with $paper }}
-  <article class="ac-paper-article">
+  <article class="ac-paper-article"{{ if $isZh }} lang="en"{{ end }}>
     <header class="ac-paper-header">
       <div class="ac-pub-badges">
         <span class="ac-venue-badge">{{ .publication.venueGroup }} · {{ .publication.year }}</span>
@@ -57,13 +59,13 @@
 
       <p class="ac-paper-citation-line">{{ .publication.citationText }}</p>
 
-      <div class="ac-paper-actionbar">
+      <div class="ac-paper-actionbar"{{ if $isZh }} lang="zh-CN"{{ end }}>
         {{- range .links }}
           {{- if eq .type "code" }}
           {{- $ghSnap := index $snap.github .repository -}}
           <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="ac-chip-link ac-github-btn" data-repo="{{ .repository }}">
             <i class="fa-brands fa-github" aria-hidden="true"></i>
-            <span>Code ({{ .repository }})</span>
+            <span>{{ if $isZh }}代码{{ else }}Code{{ end }} ({{ .repository }})</span>
             <span class="ac-metric-pill"><i class="fa-solid fa-star ac-star-icon" aria-hidden="true"></i><span class="ac-star-count">{{ with $ghSnap }}{{ .formatted }}{{ else }}--{{ end }}</span></span>
           </a>
           {{- else if eq .type "scholar" }}
@@ -76,7 +78,7 @@
           {{- else }}
             {{- $lbl := "" -}}
             {{- if eq .type "arxiv" }}{{ $lbl = printf "arXiv:%s" $paper.identifiers.arxiv }}
-            {{- else if eq .type "project" }}{{ $lbl = "Project Page" }}
+            {{- else if eq .type "project" }}{{ $lbl = cond $isZh "项目主页" "Project Page" }}
             {{- else if eq .type "huggingface" }}{{ $lbl = printf "Hugging Face · %s" (.label | default "Resource") }}
             {{- else if eq .type "paper" }}{{ $lbl = .label | default "Paper" }}
             {{- end }}
@@ -84,10 +86,10 @@
           {{- end }}
         {{- end }}
         {{- with $pm.bibPath }}
-        <a href="{{ . }}" download class="ac-chip-link">Download .bib</a>
+        <a href="{{ . }}" download class="ac-chip-link"{{ if $isZh }} lang="zh-CN"{{ end }}>{{ if $isZh }}下载 .bib{{ else }}Download .bib{{ end }}</a>
         {{- end }}
         {{- with $pm.bibtex }}
-        <button type="button" class="ac-chip-link ac-chip-link--accent ac-bibtex-trigger" data-bibtex="{{ . }}" data-bibfile="{{ $pm.bibFile }}" data-bibpath="{{ $pm.bibPath }}" data-title="{{ $paper.title }}">Copy BibTeX</button>
+        <button type="button" class="ac-chip-link ac-chip-link--accent ac-bibtex-trigger" data-bibtex="{{ . }}" data-bibfile="{{ $pm.bibFile }}" data-bibpath="{{ $pm.bibPath }}" data-title="{{ $paper.title }}">{{ if $isZh }}复制 BibTeX{{ else }}Copy BibTeX{{ end }}</button>
         {{- end }}
       </div>
     </header>
@@ -202,8 +204,8 @@
       <div class="ac-bibtex-head">
         <h2 id="bibtex-heading">BibTeX</h2>
         <div class="ac-bibtex-actions">
-          <a href="{{ $pm.bibPath }}" download class="ac-chip-link">Download .bib</a>
-          <button type="button" class="ac-chip-link ac-inline-copy" data-copy-text="{{ . }}" data-copied-label="Copied!" data-default-label="Copy">Copy</button>
+          <a href="{{ $pm.bibPath }}" download class="ac-chip-link"{{ if $isZh }} lang="zh-CN"{{ end }}>{{ if $isZh }}下载 .bib{{ else }}Download .bib{{ end }}</a>
+          <button type="button" class="ac-chip-link ac-inline-copy" data-copy-text="{{ . }}" data-copied-label="{{ if $isZh }}已复制{{ else }}Copied!{{ end }}" data-default-label="{{ if $isZh }}复制{{ else }}Copy{{ end }}"{{ if $isZh }} lang="zh-CN"{{ end }}>{{ if $isZh }}复制{{ else }}Copy{{ end }}</button>
         </div>
       </div>
       <pre class="ac-bibtex-code"><code>{{ . }}</code></pre>
@@ -211,7 +213,7 @@
     {{- end }}
 
     <footer class="ac-paper-footer">
-      <a href="/publications/" class="ac-more-link">← Back to all publications</a>
+      <a href="{{ $pubUrl }}" class="ac-more-link"{{ if $isZh }} lang="zh-CN"{{ end }}>← {{ if $isZh }}返回全部论文{{ else }}Back to all publications{{ end }}</a>
     </footer>
   </article>
   {{- end }}

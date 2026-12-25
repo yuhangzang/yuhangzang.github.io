@@ -20,6 +20,8 @@
 {{- else if eq .Type "papers" -}}
   {{- $paperMeta := index $meta.papers .Params.paper_id -}}
   {{- with $paperMeta -}}
+    {{- /* Citation metadata stays on the English page so indexers see one record per paper. */ -}}
+    {{- if eq $.Site.Language.Lang "en" -}}
     {{- range .scholarMeta }}
 <meta name="{{ .name }}" content="{{ .content }}">
     {{- end -}}
@@ -28,6 +30,7 @@
     {{- end -}}
     {{- with .schemaJSON }}
 <script id="paper-schema" type="application/ld+json">{{ . | safeJS }}</script>
+    {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

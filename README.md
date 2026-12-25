@@ -28,7 +28,7 @@ Open the URL printed by Hugo. Restart `npm run dev` after editing JSON or genera
 
 The selected publication list includes first and last authorship. A card shows a paper byline only when its URL matches a paper link. Project leadership is never inferred from authorship. Share the current publication view by copying its address, for example [2026 papers about tools](https://yuhangzang.github.io/publications/?scope=full&year=2026&q=tool).
 
-The search template reads both language indexes from `data/paper_meta.json`. Each language points to the same canonical paper detail pages. The generator overwrites that metadata file, `content/en/papers/`, `static/papers/`, `static/data/publications.json`, the bibliography and the two LLM text exports.
+The search template reads both language indexes from `data/paper_meta.json`. Paper pages exist in both languages: `/zh/papers/` has Chinese navigation and buttons around the same English text, and only the English page carries citation metadata. The generator overwrites that metadata file, `content/en/papers/`, `content/zh/papers/`, `static/papers/`, `static/data/publications.json`, the bibliography and the two LLM text exports.
 
 ## Build and check
 
@@ -37,4 +37,6 @@ The search template reads both language indexes from `data/paper_meta.json`. Eac
 - `npm run check` runs both suites against the existing build. Playwright serves it on localhost port 8765 and mocks metric providers.
 - `npm run metrics` refreshes `data/metrics_snapshot.json` over the network. An optional `GITHUB_TOKEN` increases the GitHub API quota. Rebuild to publish those numbers.
 
-GitHub Actions refreshes metrics on pushes to `main`, manual runs and the Monday/Thursday schedule. It tests the built site before uploading it to Pages. The browser refreshes nearby cards as they enter view and caches responses for six hours. Missing counters and failed requests retain the snapshot values.
+The tests read their expectations from `data/`, so ordinary content edits do not need test changes.
+
+GitHub Actions refreshes metrics, builds and tests on pull requests, pushes to `main`, manual runs and the Monday/Thursday schedule. Only runs on `main` deploy to Pages, and only after the tests pass. The browser refreshes nearby cards as they enter view and caches responses for six hours. Missing counters and failed requests retain the snapshot values.
