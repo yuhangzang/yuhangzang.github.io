@@ -1,6 +1,8 @@
 ---
 title: "论文发表"
-description: "臧宇航（Yuhang Zang）完整学术论文列表，涵盖 TPAMI、NeurIPS、ICLR、ICML、CVPR、ICCV、ECCV、AAAI、ACL、EMNLP、TMLR 等顶级期刊与会议。"
+linkTitle: "论文"
+weight: 20 # Same as the top menu in hugo.yaml
+description: "已发表学术论文的完整列表"
 type: "publications"
 layout: "landing"
 outputs: ["HTML"]

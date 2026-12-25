@@ -108,6 +108,20 @@ languages:
           params:
             icon: fa-solid fa-chart-column
             description: Why 71.3% of Codex exec calls run one tool
+        - identifier: translation
+          name: Translations
+          url: /translation/
+          weight: 40
+          params:
+            icon: fa-solid fa-language
+        - identifier: translation-babbage
+          parent: translation
+          name: Babbage’s Memoir
+          url: /translation/#babbage
+          weight: 41
+          params:
+            icon: fa-solid fa-gears
+            description: Passages from the Life of a Philosopher, in Chinese
   zh:
     label: 简体中文
     locale: zh-CN
@@ -207,6 +221,20 @@ languages:
           params:
             icon: fa-solid fa-chart-column
             description: 为什么 71.3% 的 Codex exec 只调用一个工具
+        - identifier: translation
+          name: 翻译
+          url: /zh/translation/
+          weight: 40
+          params:
+            icon: fa-solid fa-language
+        - identifier: translation-babbage
+          parent: translation
+          name: 巴贝奇自传
+          url: /zh/translation/babbage/
+          weight: 41
+          params:
+            icon: fa-solid fa-gears
+            description: 《一个哲学家的生涯片段》
 
 markup:
   goldmark:

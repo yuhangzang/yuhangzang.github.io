@@ -125,6 +125,7 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
     const zh = JSON.parse(await readFile(path.join(rootDir, 'data/publications_zh.json'), 'utf8'));
 
     validatePublications(pubData);
+    const { books } = JSON.parse(await readFile(path.join(rootDir, 'data/translations.json'), 'utf8'));
     validateBlogs(blogData);
 
     const papersContentDirs = {
@@ -281,7 +282,7 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
     const search = {};
     for (const lang of ['en', 'zh']) {
         search[lang] = searchIndex(lang, {
-            papers: pubData.papers, posts: blogData.posts, catalog, meta: paperMetaMap, profile
+            papers: pubData.papers, posts: blogData.posts, books, catalog, meta: paperMetaMap, profile
         });
     }
     const metaBundle = {

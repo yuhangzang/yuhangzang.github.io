@@ -1,0 +1,57 @@
+{{- with partial "content/home-redirect.html" . -}}{{ . }}{{- else -}}
+{{- .Page.Store.Set "tdOutputFormat" "html" -}}
+{{- $crumbs := partial "shell/breadcrumb-enabled.html" . -}}
+{{- .Store.Set "tdBreadcrumbs" $crumbs -}}
+<!doctype html>
+<html{{ partial "shell/document-attrs.html" (dict "page" .) }}>
+  {{- /* Copy of the theme's book/baseof.html. Two changes: the tab title names the book
+         instead of the site, and the sidebar credits the site owner as translator. */ -}}
+  {{ $root := .FirstSection -}}
+  {{ range .Ancestors }}{{ if .Params.book_byline }}{{ $root = . }}{{ end }}{{ end -}}
+  {{ if .Params.book_byline }}{{ $root = . }}{{ end -}}
+  {{ $tab := printf "%s | %s" .Title (cond (eq . $root) (string $root.Params.book_byline) $root.Title) -}}
+  {{ $head := partial "head.html" . -}}
+  {{ $sidebarBrand := "" -}}
+  {{ with $root.Params.book_brand }}{{ $sidebarBrand = . }}{{ end -}}
+  <head>{{ replaceRE `(?s)<title>.*?</title>` (printf "<title>%s</title>" (htmlEscape $tab)) $head 1 | safeHTML }}</head>
+  {{ $toc := "" -}}
+  {{ if not .Params.notoc }}{{ $toc = .TableOfContents }}{{ end -}}
+  {{ $hasToc := and $toc (ne $toc `<nav id="TableOfContents"></nav>`) -}}
+  {{ $sidebarMetrics := partial "shell/sidebar-metrics.html" (dict "page" .) -}}
+  {{ $sidebarMin := $sidebarMetrics.min -}}
+  {{ $sidebarMax := $sidebarMetrics.max -}}
+  {{ $navWrap := $sidebarMetrics.wrap -}}
+  {{ $hasSidebar := partial "shell/sidebar-enabled.html" . -}}
+  {{ $navbar := partial "shell/navbar-enabled.html" . -}}
+  {{ $pageWidth := partial "shell/page-width.html" . -}}
+  {{ $readingWidth := partial "validate.html" (dict
+      "value" (.Param "reading_width") "kind" "enum"
+      "allowed" (slice "slim" "normal" "wide") "fallback" "normal"
+      "key" "params.reading_width" "where" (cond (isset .Params "reading_width") .Path "")) -}}
+  <body class="td-{{ .Kind }} td-book td-book-content--{{ $readingWidth }} td-shell-chrome{{ if $navbar }} td-shell-chrome--navbar{{ end }}{{ with .Page.Params.body_class }} {{ . }}{{ end }}">
+    {{ partial "skip-link.html" . }}
+    {{ partial "ribbons.html" (dict "page" . "hasSidebar" $hasSidebar "sidebarMin" $sidebarMin "sidebarMax" $sidebarMax) }}
+    {{ if $navbar }}{{ partial "navbar.html" . }}{{ else }}{{ partial "shell/subnav.html" . }}{{ end }}
+    <div class="container-fluid td-outer">
+      <div class="td-main td-shell-layout td-shell-layout--w-{{ $pageWidth }}{{ if eq (partial "shell/toc-style.html" .) "flow" }} td-shell-layout--toc-flow{{ end }}{{ if not $hasToc }} td-shell-layout--no-toc{{ end }}{{ if not $hasSidebar }} td-shell-layout--no-sidebar{{ end }}{{ if $navWrap }} td-shell-layout--nav-wrap{{ end }}"
+           style="--td-shell-sidebar-min: {{ $sidebarMin }}px; --td-shell-sidebar-max: {{ $sidebarMax }}px;">
+        {{ if $hasSidebar -}}
+          {{ $sidebar := partial "shell/sidebar-drawer.html" . -}}
+          {{ with $sidebarBrand }}{{ $sidebar = replace $sidebar (htmlEscape $.Site.Title) (htmlEscape .) }}{{ end -}}
+          {{ $sidebar | safeHTML -}}
+        {{ end }}
+        <main id="td-main-content" class="td-shell-main" tabindex="-1">
+          <article class="td-shell-article">
+            {{ $actionsHTML := partial "actions/title-menu.html" . -}}
+            {{ partial "shell/article-topline.html" (dict "page" . "crumbs" $crumbs "actions" $actionsHTML) }}
+            {{ block "main" . }}{{ end }}
+          </article>
+        </main>
+        {{ partial "shell/toc-aside.html" (dict "page" . "hasToc" $hasToc) }}
+      </div>
+      {{ partial "footer.html" . }}
+    </div>
+    {{ partial "scripts.html" . }}
+  </body>
+</html>
+{{ end -}}

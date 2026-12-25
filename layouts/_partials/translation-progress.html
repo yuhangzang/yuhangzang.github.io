@@ -1,0 +1,10 @@
+{{- /* Count chapters that have a published page. The translated text only exists on the Chinese site. */ -}}
+{{- $id := .id -}}
+{{- $total := 0 -}}
+{{- $done := 0 -}}
+{{- range .groups }}{{ range .chapters -}}
+  {{- $path := printf "/translation/%s/ch%02d" $id (int .n) -}}
+  {{- $total = add $total 1 -}}
+  {{- range where hugo.Sites "Language.Lang" "zh" }}{{ if .GetPage $path }}{{ $done = add $done 1 }}{{ end }}{{ end -}}
+{{- end }}{{ end -}}
+{{- return dict "done" $done "total" $total -}}

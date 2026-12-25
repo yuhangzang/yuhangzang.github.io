@@ -80,7 +80,7 @@ export function buildCatalog(oss, { papers, author }, meta) {
 
 // JSON-backed landing pages have no Markdown body. Index their actual content in
 // both languages. Each index points to the paper pages of its own language.
-export function searchIndex(lang, { papers, posts, catalog, meta, profile }) {
+export function searchIndex(lang, { papers, posts, books = [], catalog, meta, profile }) {
     const zh = lang === 'zh';
     const prefix = zh ? '/zh/' : '/';
     const docs = [];
@@ -103,6 +103,12 @@ export function searchIndex(lang, { papers, posts, catalog, meta, profile }) {
     }
     for (const post of posts) {
         add('blog', prefix + 'blog/#' + post.id, post[lang].title, post[lang].summary, post[lang].tags || post.tags);
+    }
+    for (const book of books) {
+        const chapters = book.groups.flatMap(g => g.chapters);
+        add('translation', book.url, book[lang].title, book[lang].summary,
+            [book.original, book[lang].author, ...book[lang].tags],
+            chapters.map(c => `${c.title} ${c.en}`).join(' '));
     }
     return docs;
 }

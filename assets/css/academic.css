@@ -2061,3 +2061,82 @@ html {
   .ac-hero .ac-btn-primary i, .ac-export summary.ac-btn i { display: none; }
   .ac-export summary.ac-btn { padding-inline: 0.45rem; }
 }
+
+/* Translated books */
+.ac-blog-card__image[src$='.svg'] { object-fit: cover; }
+
+.ac-book-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 12px;
+}
+
+.ac-book-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.9rem;
+}
+
+.ac-book-progress progress {
+  width: 160px;
+  height: 6px;
+  accent-color: var(--bs-link-color);
+}
+
+/* Chapter numbers start on the same edge as the unnumbered sidebar entries. */
+body.td-book .td-shell-tree__link > .td-book-number {
+  min-width: 1.25rem;
+  text-align: start;
+}
+
+.td-shell-tree__row:has(> .td-shell-tree__link > .td-book-number) + .td-shell-tree__headings {
+  --td-book-heading-number: calc(1.25rem + 8px);
+}
+
+.ac-book-chapters > li { margin-block: 0.45rem; }
+.ac-book-chapters > li.is-pending { color: var(--bs-secondary-color); }
+
+.ac-book-chapters__en {
+  margin-inline-start: 0.4rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.85em;
+}
+
+.ac-book-chapters__todo {
+  margin-inline-start: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 999px;
+  font-size: 0.72em;
+  white-space: nowrap;
+}
+
+.ac-book-sections {
+  padding-inline-start: 1.1rem;
+  list-style: none;
+  font-size: 0.9em;
+}
+
+.td-content table.ac-calc {
+  width: auto;
+  margin-block: 1rem;
+}
+
+.td-content table.ac-calc :is(td, th) {
+  padding: 0.15rem 0.75rem;
+  border: 0;
+  background: none;
+}
+
+.td-content table.ac-calc :is(td, th):last-child {
+  font-family: var(--bs-font-monospace);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.td-content table.ac-calc .is-sum td:last-child { border-top: 1px solid currentColor; }

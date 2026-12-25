@@ -1,0 +1,27 @@
+{{- /* Full chapter list from data/translations.json. Chapters with a page are linked. */ -}}
+{{- $page := .Page -}}
+{{- $id := .Get "book" -}}
+{{- range where hugo.Data.translations.books "id" $id -}}
+{{- $progress := partial "translation-progress.html" . }}
+<p class="ac-book-progress"><progress value="{{ $progress.done }}" max="{{ $progress.total }}">{{ $progress.done }}/{{ $progress.total }}</progress><span>已译 {{ $progress.done }} / {{ $progress.total }} 章</span></p>
+{{- range .groups }}
+<section class="ac-book-group">
+<h2>{{ .title }}</h2>
+<ol class="ac-book-chapters" start="{{ (index .chapters 0).n }}">
+{{- range .chapters }}
+{{- $chapter := $page.Site.GetPage (printf "/translation/%s/ch%02d" $id (int .n)) }}
+<li value="{{ .n }}"{{ if not $chapter }} class="is-pending"{{ end }}>
+{{- with $chapter }}<a href="{{ .RelPermalink }}">{{ end }}{{ .title }}{{ if $chapter }}</a>{{ end }} <span class="ac-book-chapters__en" lang="en">{{ .en }}</span>{{ if not $chapter }} <span class="ac-book-chapters__todo">待译</span>{{ end }}
+{{- with $chapter }}{{ with .Fragments.Headings }}
+<ol class="ac-book-sections">
+{{- range . }}{{ $h := slice . }}{{ if eq .Level 0 }}{{ $h = .Headings }}{{ end }}{{ range $h }}
+<li><a href="{{ $chapter.RelPermalink }}#{{ .ID }}">{{ .Title | plainify | htmlUnescape }}</a></li>
+{{- end }}{{ end }}
+</ol>
+{{- end }}{{ end }}
+</li>
+{{- end }}
+</ol>
+</section>
+{{- end }}
+{{- end -}}
