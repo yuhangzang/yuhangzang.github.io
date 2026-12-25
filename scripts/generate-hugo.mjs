@@ -52,6 +52,8 @@ function buildScholarMeta(paper, author) {
     }
     if (paper.citation?.type === 'inproceedings') {
         push('citation_conference_title', citation.booktitle);
+    } else if (paper.citation?.type === 'incollection') {
+        push('citation_inbook_title', citation.booktitle);
     } else if (paper.citation?.type === 'article') {
         push('citation_journal_title', citation.journal);
     }
@@ -259,7 +261,7 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
         'NeurIPS', 'ICLR', 'ICML',
         'CVPR', 'ICCV', 'ECCV',
         'AAAI', 'ACL', 'EMNLP', 'ACM MM',
-        'Thesis', 'arXiv'
+        'Book Chapter', 'Thesis', 'arXiv'
     ];
     const sortVenues = set => [...set].sort((a, b) => {
         const ia = VENUE_ORDER.indexOf(a);

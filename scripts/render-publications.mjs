@@ -51,13 +51,13 @@ export function validatePublications(data) {
         const validURL = url => assert(['http:', 'https:'].includes(new URL(url).protocol), `Invalid source URL: ${paper.id}`);
         if (paper.citation) {
             const citation = citationRecord(paper);
-            assert(['inproceedings', 'article', 'phdthesis'].includes(paper.citation.type) && /^[A-Za-z0-9_-]+$/.test(paper.citation.key), `Invalid citation: ${paper.id}`);
+            assert(['inproceedings', 'incollection', 'article', 'phdthesis'].includes(paper.citation.type) && /^[A-Za-z0-9_-]+$/.test(paper.citation.key), `Invalid citation: ${paper.id}`);
             if (paper.citation.year !== undefined) assert(Number.isInteger(paper.citation.year) && paper.citation.year > 0, `Invalid citation year: ${paper.id}`);
             assert(typeof citation.title === 'string' && citation.title.trim() && Array.isArray(citation.authors) && citation.authors.length && citation.authors.every(author => author.name && !/et al\./i.test(author.name)), `Incomplete citation identity: ${paper.id}`);
             if (citation.month !== undefined) assert(Number.isInteger(citation.month) && citation.month >= 1 && citation.month <= 12, `Invalid citation month: ${paper.id}`);
             if (citation.firstPage !== undefined || citation.lastPage !== undefined) assert(Number.isInteger(citation.firstPage) && citation.firstPage > 0 && Number.isInteger(citation.lastPage) && citation.lastPage >= citation.firstPage, `Invalid citation pages: ${paper.id}`);
             if (citation.pdfURL) validURL(citation.pdfURL);
-            if (paper.citation.type === 'inproceedings') {
+            if (['inproceedings', 'incollection'].includes(paper.citation.type)) {
                 assert(typeof citation.booktitle === 'string' && citation.booktitle.trim(), `Incomplete citation: ${paper.id}`);
             } else if (paper.citation.type === 'article') {
                 assert(typeof paper.citation.journal === 'string' && paper.citation.journal.trim(), `Missing citation journal: ${paper.id}`);

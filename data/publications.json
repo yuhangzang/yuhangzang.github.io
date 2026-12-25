@@ -255,6 +255,152 @@
       }
     },
     {
+      "id": "arxiv:2610.23986",
+      "title": "BlenderWorld: Benchmarking Visual Agents for 3D Creation from Real-World References",
+      "authors": [
+        {
+          "name": "Xinyu Fang"
+        },
+        {
+          "name": "Yuchi Wang"
+        },
+        {
+          "name": "Weihao Yu"
+        },
+        {
+          "name": "Rongyao Fang"
+        },
+        {
+          "name": "Zhaohai Li"
+        },
+        {
+          "name": "Zhixun Li"
+        },
+        {
+          "name": "Tiancheng Gu"
+        },
+        {
+          "name": "Xilin Wei"
+        },
+        {
+          "name": "Yuhang Zang"
+        },
+        {
+          "name": "Hongsheng Li"
+        },
+        {
+          "name": "Dahua Lin"
+        },
+        {
+          "name": "Guofeng Zhang"
+        },
+        {
+          "name": "Shuai Bai"
+        },
+        {
+          "name": "Zhibo Yang"
+        },
+        {
+          "name": "Dayiheng Liu"
+        }
+      ],
+      "publication": {
+        "year": 2027,
+        "venueGroup": "ICLR",
+        "citationText": "International Conference on Learning Representations (ICLR), 2027"
+      },
+      "dates": {
+        "arxivFirstPosted": "2026-10-14",
+        "arxivLastUpdated": "2026-10-14"
+      },
+      "topics": [
+        "Multimodal Large Language Models"
+      ],
+      "identifiers": {
+        "arxiv": "2610.23986",
+        "googleScholar": "hW23VKIAAAAJ:b1wdh0AR-JQC"
+      },
+      "links": [
+        {
+          "type": "arxiv",
+          "url": "https://arxiv.org/abs/2610.23986"
+        },
+        {
+          "type": "scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&citation_for_view=hW23VKIAAAAJ:b1wdh0AR-JQC"
+        }
+      ],
+      "display": {
+        "new": false,
+        "badges": [],
+        "infoWrapper": false
+      },
+      "shortName": "BlenderWorld",
+      "keywords": [
+        "BlenderWorld",
+        "Visual agents",
+        "3D creation",
+        "Blender",
+        "Agent benchmark",
+        "Rubric-based evaluation"
+      ],
+      "citation": {
+        "type": "inproceedings",
+        "key": "arxiv261023986",
+        "year": 2027,
+        "booktitle": "International Conference on Learning Representations",
+        "source": {
+          "label": "arXiv record",
+          "url": "https://arxiv.org/abs/2610.23986"
+        },
+        "status": "accepted",
+        "verifiedOn": "2026-12-25",
+        "verificationNote": "Venue provided by the author on 2026-12-25; proceedings record not yet published."
+      },
+      "content": {
+        "verifiedOn": "2026-12-25",
+        "sources": {
+          "abstract": {
+            "label": "arXiv abstract · v1",
+            "url": "https://arxiv.org/abs/2610.23986v1"
+          },
+          "paper": {
+            "label": "Paper · arXiv v1",
+            "url": "https://arxiv.org/pdf/2610.23986v1",
+            "encodingFormat": "application/pdf"
+          }
+        },
+        "abstract": {
+          "text": "Recent advances in multimodal large language models (MLLMs) have enabled them to act as autonomous agents, creating and editing 3D models via code or direct software manipulation. In practical workflows, these models must infer object shapes, materials, spatial layouts, and lighting from diverse references while strictly following instructions to reconstruct, modify, or design 3D content. However, existing benchmarks provide limited coverage of such open-ended requests across real-world scenarios. To bridge this gap, we introduce BlenderWorld, the first comprehensive benchmark dedicated to evaluating frontier models on realistic 3D creation tasks. BlenderWorld comprises 223 tasks spanning architecture, products, natural environments, and scientific visualization, driven by text, image, video, and structured specification inputs. To rigorously assess these complex deliverables, we establish a unified evaluation protocol: we render the submitted Blender projects from multiple viewpoints and evaluate them against 2,651 task-specific binary rubrics alongside holistic visual quality scores. Benchmarking thirteen frontier models reveals that GPT-6-Astra achieves the highest overall fused score of 79.9, followed by Opus-5 (73.0) and GPT-5.6-Sol (67.7). Ultimately, our findings reveal a critical bottleneck: while current models can parse broad instructions, they still profoundly struggle with fine-grained 3D spatial coherence and accurate structural reproduction in Blender, leaving substantial headroom for future 3D-native agentics.",
+          "source": "abstract",
+          "locator": "arXiv abstract · v1"
+        },
+        "takeaway": {
+          "text": "BlenderWorld evaluates visual agents on 223 realistic 3D creation tasks in Blender; the best of thirteen frontier models reaches an overall score of 79.9, with fine-grained spatial coherence and structural accuracy the main weaknesses.",
+          "source": "abstract",
+          "locator": "arXiv abstract · v1"
+        },
+        "summary": {
+          "text": "Existing benchmarks offer limited coverage of open-ended 3D creation requests. BlenderWorld collects tasks across architecture, products, natural environments and scientific visualization, specified through text, images, video or structured inputs, and scores multi-view renders of the submitted Blender projects.",
+          "source": "abstract",
+          "locator": "arXiv abstract · v1"
+        },
+        "contributions": [
+          {
+            "text": "Introduces a benchmark of 223 realistic 3D creation tasks with text, image, video and structured-specification inputs.",
+            "source": "abstract",
+            "locator": "arXiv abstract · v1"
+          },
+          {
+            "text": "Establishes a unified evaluation protocol that combines 2,651 task-specific binary rubrics with holistic visual quality scores.",
+            "source": "abstract",
+            "locator": "arXiv abstract · v1"
+          }
+        ],
+        "results": []
+      }
+    },
+    {
       "id": "arxiv:2611.30193",
       "title": "Visual-RFT++: Extending Visual Reinforcement Fine-Tuning to Multimodal Tool Use",
       "authors": [
@@ -12816,6 +12962,77 @@
             }
           ]
         }
+      }
+    },
+    {
+      "id": "doi-10.1007-978-3-031-94969-2_10",
+      "title": "Open-Vocabulary Object Detection Based on Detection Transformers",
+      "authors": [
+        {
+          "name": "Yuhang Zang"
+        },
+        {
+          "name": "Wei Li"
+        },
+        {
+          "name": "Kaiyang Zhou"
+        },
+        {
+          "name": "Chen Huang"
+        },
+        {
+          "name": "Chen Change Loy"
+        }
+      ],
+      "publication": {
+        "year": 2025,
+        "venueGroup": "Book Chapter",
+        "citationText": "Chapter in Large Vision-Language Models: Pre-training, Prompting, and Applications, Springer, 2025"
+      },
+      "topics": [
+        "Image Understanding"
+      ],
+      "identifiers": {
+        "googleScholar": "hW23VKIAAAAJ:738O_yMBCRsC",
+        "doi": "10.1007/978-3-031-94969-2_10"
+      },
+      "links": [
+        {
+          "type": "paper",
+          "url": "https://doi.org/10.1007/978-3-031-94969-2_10",
+          "label": "Springer"
+        },
+        {
+          "type": "scholar",
+          "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=hW23VKIAAAAJ&citation_for_view=hW23VKIAAAAJ:738O_yMBCRsC"
+        }
+      ],
+      "display": {
+        "new": false,
+        "badges": [],
+        "infoWrapper": false
+      },
+      "shortName": "Open-Vocabulary Detection Chapter",
+      "keywords": [
+        "Open-vocabulary object detection",
+        "Detection transformers",
+        "Vision-language models",
+        "Book chapter"
+      ],
+      "citation": {
+        "type": "incollection",
+        "key": "zang2025openvocabulary",
+        "year": 2025,
+        "booktitle": "Large Vision-Language Models: Pre-training, Prompting, and Applications",
+        "publisher": "Springer Nature Switzerland",
+        "source": {
+          "label": "Springer publisher record",
+          "url": "https://doi.org/10.1007/978-3-031-94969-2_10"
+        },
+        "status": "published",
+        "firstPage": 229,
+        "lastPage": 248,
+        "verifiedOn": "2026-12-25"
       }
     },
     {

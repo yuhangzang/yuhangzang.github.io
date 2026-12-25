@@ -64,7 +64,7 @@ const citationVenue = paper => paper.citation?.type === 'article' ? paper.citati
 function publicationContainer(paper) {
     const citation = citationRecord(paper);
     const name = citationVenue(paper);
-    let container = { '@type': citation.type === 'article' && citation.status === 'published' ? 'Periodical' : 'CreativeWork', name };
+    let container = { '@type': citation.type === 'article' && citation.status === 'published' ? 'Periodical' : citation.type === 'incollection' ? 'Book' : 'CreativeWork', name };
     if (citation.volume) container = { '@type': 'PublicationVolume', name, volumeNumber: citation.volume, isPartOf: container };
     if (citation.number) container = { '@type': 'PublicationIssue', name, issueNumber: citation.number, isPartOf: container };
     return container;
@@ -83,7 +83,7 @@ export function paperSchema(paper, includeContent = false) {
         sameAs: paper.links.find(link => ['arxiv', 'paper'].includes(link.type))?.url
     };
     return {
-        '@type': paper.publication.venueGroup === 'Thesis' ? 'Thesis' : 'ScholarlyArticle',
+        '@type': { phdthesis: 'Thesis', incollection: 'Chapter' }[paper.citation?.type] || 'ScholarlyArticle',
         '@id': `${paperURL(paper)}#paper`,
         name: citation.title,
         ...(citation.title !== paper.title ? { alternateName: paper.title } : {}),
