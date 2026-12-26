@@ -26,7 +26,7 @@ All source files live in [ClassicsLean4/Kempe1877/](https://github.com/yuhangzan
 |:--|:--|:--|
 | [Peaucellier.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Peaucellier.lean) | [Ch. 3 · Peaucellier’s Seven Bars](/zh/translations/kempe-straight-line-1877/peaucellier/) | `midpoint_eq`, `inner_eq`, `mul_dist_eq`, `eq_inversion`, `mem_perpBisector`, `inner_tracer_eq` |
 | [Hart.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Hart.lean) | [Ch. 4 · Four Bars Are Enough](/zh/translations/kempe-straight-line-1877/four-bars/) | `C_sub_A_eq_smul_u`, `hart_inner_eq`, `hart_eq_inversion`, `hart_mem_perpBisector`, `hart_straight_line` |
-| [Trisector.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Trisector.lean) | [Ch. 6 · Trisecting an Angle](/zh/translations/kempe-straight-line-1877/trisection/) | `E_eq`, `pinned_point_eq_mul`, `kempe_angle_doubler`, `kempe_angle_trisector` |
+| [Trisector.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Trisector.lean) | [Ch. 6 · Trisecting an Angle](/zh/translations/kempe-straight-line-1877/trisection/) | `E_eq`, `pinned_point_eq_mul`, `kempe_angle_doubler`, `kempe_angle_trisector`, `kempe_internal_trisection` |
 
 ### Peaucellier–Lipkin Seven-Bar Linkage {#peaucellier}
 
@@ -53,11 +53,15 @@ Placing the shared pivot at \(0 \in \mathbb{C}\), any crossed antiparallelogram 
 
 $$E = \frac{a^2 - b^2}{\overline{A} - \overline{B}}.$$
 
-Pinning \(F\) on bar \(BE\) at ratio \(b^2 / a^2\) forces \(F = (B / A)E\) (`pinned_point_eq_mul`). Nesting a second similar antiparallelogram \((0, B, F, C)\) (\(ac = b^2\)) yields \(C / B = B / A\) (**Kempe’s angle doubler**, `kempe_angle_doubler`), and nesting a third (\(bd = c^2\)) yields \(D / C = C / B = B / A\) and \(D / A = (B / A)^3\) (**Kempe’s angle trisector**, `kempe_angle_trisector`).
+Pinning \(F\) on bar \(BE\) at ratio \(b^2 / a^2\) forces \(F = (B / A)E\) (`pinned_point_eq_mul`). Nesting a second similar antiparallelogram \((0, B, F, C)\) (\(ac = b^2\)) yields \(C / B = B / A\) (**Kempe’s angle doubler**, `kempe_angle_doubler`), and nesting a third (\(bd = c^2\)) yields \(D / C = C / B = B / A\) and \(D / A = (B / A)^3\) (`kempe_angle_trisector`).
+
+Complex ratios record turns modulo one revolution. Three successive \(90^\circ\) turns accumulate to \(270^\circ\), yet the smaller angle between the outer bars is only \(90^\circ\). We therefore need a bound on each turn.
+
+Let \(\theta=\arg(B/A)\) be the principal signed turn between successive bars. If \(0<|\theta|<\pi/3\), three steps cover less than half a revolution in either direction. Writing \(\alpha=\arg(D/A)\), `kempe_internal_trisection` derives \(\arg(B/A)=\alpha/3\) and \(\arg(C/A)=2\alpha/3\) from the ratios above. Thus \(OB\) and \(OC\) trisect the smaller angle between \(OA\) and \(OD\).
 
 ## Reproduction
 
-Clone the repository and run `lake exe cache get && lake build` to rebuild all proofs locally. `#print axioms` on the six main theorems reports only Lean’s standard axioms `[propext, Classical.choice, Quot.sound]`.
+Clone the repository and run `lake exe cache get && lake build` to rebuild all proofs locally. `#print axioms` on the seven main theorems reports only Lean’s standard axioms `[propext, Classical.choice, Quot.sound]`.
 
 ## Conclusion
 

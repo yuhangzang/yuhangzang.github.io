@@ -28,7 +28,7 @@ $$\Delta d = |d_L - d_R|.$$
 
 ### 透镜立体镜实验（原书第 54 页）
 
-帕努姆先用布儒斯特式透镜立体镜，令 \(\Delta d\) 依次取 \(1, 2, 3, 4\ \text{mm}\)，并在当地物理研究所请物理学家古斯塔夫·卡斯滕教授（Prof. Gustav Karsten）对照观察。原书第 54 页的各档记录如下：
+第 54 页记载，帕努姆用普通透镜立体镜观察间距差 \(\Delta d\) 为 \(1, 2, 3, 4\ \text{mm}\) 的线对，并记下卡斯滕教授在 \(3\ \text{mm}\) 时仍能完全融合。原书在[前一节的电火花照明实验](https://upload.wikimedia.org/wikipedia/commons/e/ef/Physiologische_Untersuchungen_%C3%BCber_das_Sehen_mit_zwei_Augen_%28IA_physiologischeun00panu%29.pdf#page=69)中提到当地物理研究所。这一节没有交代阈值实验的地点，也没有指明立体镜的具体型号。
 
 | 纸面间距差 \(\Delta d\) | 透镜立体镜下的观察记录（原书第 54 页） |
 |---:|:---|

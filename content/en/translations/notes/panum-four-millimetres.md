@@ -10,7 +10,7 @@ book_number: "N002"
 
 In 1858 the Danish physiologist Peter Ludvig Panum (1820–1885) published *Physiologische Untersuchungen über das Sehen mit zwei Augen* in Kiel, challenging the classical claim that only stimuli falling on strictly identical retinal points can fuse into a single image. Through simple geometric experiments he proposed that every point on one retina corresponds to a finite “corresponding sensory circle” (*correspondirender Empfindungskreis*) on the other—now universally called **Panum’s fusional area**.
 
-Pages 54–55 of Part II, Chapter 2 (translated in [Chapter 3, *The Fourth Millimetre*](/translations/panum-binocular-vision-1858/fusion-threshold/)) are remarkably compact, yet within two pages Panum switches between two optical instruments (a Brewster lenticular stereoscope and a pair of lensless blackened tubes), records two different observers (himself and Professor Gustav Karsten), and converts paper distances into retinal spans and cone counts. This note collates those two pages directly against the 1858 Kiel first edition to separate apparatus records, sentence boundaries, and reduced-eye conversions that are easily conflated in translation or secondary summaries.
+Pages 54–55 of Part II, Chapter 2 (translated in [Chapter 3, *The Fourth Millimetre*](/translations/panum-binocular-vision-1858/fusion-threshold/)) are remarkably compact, yet within two pages Panum switches between two optical instruments (an ordinary lenticular stereoscope and a pair of lensless blackened tubes), records two different observers (himself and Professor Gustav Karsten), and converts paper distances into retinal spans and cone counts. This note collates those two pages directly against the 1858 Kiel first edition to separate apparatus records, sentence boundaries, and reduced-eye conversions that are easily conflated in translation or secondary summaries.
 
 ## Related Work
 
@@ -28,7 +28,7 @@ Two distinctions in the original text must be kept sharp. First, the values \(1\
 
 ### Lenticular stereoscope trials (p. 54)
 
-Panum first tested \(\Delta d = 1, 2, 3, 4\ \text{mm}\) in a commercial Brewster lenticular stereoscope, comparing his own readings with those of physicist Professor Gustav Karsten at Kiel’s physics institute:
+On p. 54 Panum reports observations at \(\Delta d = 1, 2, 3, 4\ \text{mm}\) with an ordinary lenticular stereoscope. He adds that Professor Karsten could still fuse the pair at \(3\ \text{mm}\). The reference to the local physics institute occurs in the [preceding experiment with spark illumination](https://upload.wikimedia.org/wikipedia/commons/e/ef/Physiologische_Untersuchungen_%C3%BCber_das_Sehen_mit_zwei_Augen_%28IA_physiologischeun00panu%29.pdf#page=69). The threshold passage specifies neither the location of the trial nor the model of stereoscope.
 
 | Paper spacing difference \(\Delta d\) | Lenticular stereoscope observation (1858, p. 54) |
 |---:|:---|

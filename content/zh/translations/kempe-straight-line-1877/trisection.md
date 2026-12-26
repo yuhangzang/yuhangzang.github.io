@@ -56,7 +56,7 @@ aliases: ["/translation/kempe/ch06/"]
 
 [^n10]: 原注　参看上一条注释所引的论文便知，小风筝和小反平行四边形不一定要是大的一半，长杆也不一定要是短杆的两倍。选择这些长度，只是为了讲演时便于描述。
 [^n11]: 原注　用胡克接头（纯粹的空间连杆）加以安排，可以使两根轴以相等的速度朝相反方向转动（见威利斯《机构学原理》，第二版，第 516 节，第 456 页），从而得到精确的平行运动机构。{{< t-note "n11" >}}　这位威利斯，年轻时写过一本小书，论证[下棋机器人](../../willis-chess-player-1821/)肚里藏着人。
-[^wantzel]: {{< t-note "wantzel" >}}　单用没有刻度的直尺和圆规不能三等分任意角，由法国人[旺策尔](https://en.wikipedia.org/wiki/Pierre_Wantzel "英文维基百科")在 1837 年证明。连杆能画出更复杂的曲线，所以不受这个限制。本节倍角器与三等分角连杆的 Lean 4 / Mathlib4 机器证明见[定理形式化 F001](/zh/translations/formalization/kempe-1877/#trisector)（[`Trisector.lean`](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Trisector.lean)）。
+[^wantzel]: {{< t-note "wantzel" >}}　单用没有刻度的直尺和圆规不能三等分任意角，由法国人[旺策尔](https://en.wikipedia.org/wiki/Pierre_Wantzel "英文维基百科")在 1837 年证明。连杆能画出更复杂的曲线，所以不受这个限制。相邻两杆沿同一方向每次转过相等的角度，若每步大于 0° 且小于 60°，中间两杆就三等分首尾两杆的较小夹角。倍角器与这一条件下的三等分角证明见[定理形式化 F001](/zh/translations/formalization/kempe-1877/#trisector)（[`Trisector.lean`](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Trisector.lean)）。
 [^n12]: 原注　“风筝”和“反平行四边形”有一个不便之处（在数学上很重要），就是有“死点”。不过，采用勒洛教授指出的办法，使用销钉和叉口，很容易消除。（见勒洛《机械运动学》，肯尼迪教授译，麦克米伦，第 290–294 页。）
 [^n13]: 原注　《皇家学会会刊》，第 163 号，1875 年，“论用连杆装置得到精确直线运动的一般方法”。借此机会我要指出，从下面这个简单的考虑出发，那里所得的结果可以大大推广。如果直杆 OB 同直杆 OA 成任意角 D，又如果不用直杆，而用板片 A′OA 和 B′OB，并且角 A′OA 等于角 B′OB，那么角 B′OA′ 就等于 D。（见图三十四。）认识这个很明显的事实，就能从哈特先生的机构推出西尔维斯特－肯普平行运动机构。 ![图三十四　两块相等的扇形板 A′OA 和 B′OB 以 O 为公共顶点。（译者重绘）](/imgs/translation/kempe/fig-34.svg)
 [^n14]: 原注　除了已经提到的文献，想更多了解“连杆”数学方面的人，还可参看 V. 利古因先生的《论铰接杆系统》，载《新年刊》，1875 年 12 月，第 520–560 页。凯莱教授和 S. 罗伯茨先生的两篇《论三条机构》，载《伦敦数学会会刊》，1876 年，第 7 卷，第 14 和 136 页。以及《伦敦数学会会刊》第 5、6、7 卷和《数学信使》第 4、5 卷中的其他短文。

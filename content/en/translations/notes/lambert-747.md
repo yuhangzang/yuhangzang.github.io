@@ -58,17 +58,17 @@ First, could \(A = 0.4172\) itself be a misprint? Summing all eleven printed val
 
 $$\sum_{i=1}^{11} A_i = 4.5126,\qquad \bar{A} = \frac{4.5126}{11} \approx 0.410236 \approx 0.4102.$$
 
-Both sum and mean match Lambert’s text to the last digit, proving that \(0.4172\) is genuinely the figure Lambert summed and averaged. Any transcription or typesetting error therefore lies in the left-hand distance columns (\(LG\) or \(LD\)).
+Including \(0.4172\) in row 8 reproduces the sum and mean in §748. This checks the internal consistency of the table and its summary. A calculation error made before summation could have carried through to both, so the agreement alone cannot locate the discrepancy.
 
 Holding \(LD = 110\), \(CF = 6.72\), and \(A = 0.4172\) fixed and solving for \(LG\) gives:
 
 $$LG \approx \frac{LD \cdot AC}{CF}\sqrt{\frac{5}{6}A} = \frac{110 \times 0.93}{6.72}\sqrt{\frac{5}{6}\times 0.4172} \approx 8.976\ \text{Paris inches}.$$
 
-This sits remarkably close to the integer \(9\) (which yields \(A \approx 0.4194\), residual \(+0.0022\)) and fits the ascending sequence of \(LG\) across rows 7–9 (\(8,\,[9?],\,10\)). Still, one equation cannot uniquely identify the corrupted column: holding \(LG = 8\) fixed and solving for \(LD\) yields \(LD \approx 98.0\) (vs. printed \(110\)). Thus \(LG = 9\) is plausible in both sequence and numeral shape, yet remains a conjecture without original manuscript notes.
+With \(LG = 9\) Paris inches, rows 7–9 form the sequence \(8, 9, 10\), and the formula gives \(A \approx 0.4194\). The residual falls to \(+0.0022\) but still exceeds the largest absolute residual among the other ten rows (\(0.0014\) to four decimal places). Alternatively, retaining \(LG = 8\) and solving for \(LD\) gives about \(98.0\) Paris inches. Each calculation assumes that the other entries are correct.
 
 ## Conclusion
 
-Collation of the 1760 Latin and 1892 German editions together with full recalculation of §747 yields two clear conclusions: (1) row 1 follows the 1760 first edition (\(LD = 65\)), rejecting Anding’s 1892 misprint (\(68\)); (2) row 8’s albedo \(0.4172\) is confirmed by §748’s exact sum \(4.5126\), locating the \(-0.0858\) inconsistency in the distance columns (most plausibly \(LG = 9\) printed as \(8\)). Our [Chinese translation](/zh/translations/lambert-photometria-1760/albedo/#sec-747) reproduces the 1760 values verbatim without silent emendation and records the recalculation in the [translator’s note](/zh/translations/lambert-photometria-1760/albedo/#note-distance).
+For row 1 the first edition’s \(LD = 65\) agrees much more closely with the printed albedo than Anding’s \(68\). For row 8 the printed \(0.4172\) agrees with the sum in §748, yet the tabulated distances yield an albedo lower by \(0.0858\). A misprint of \(8\) for \(9\) in the \(LG\) column is one possible explanation. The evidence does not identify the faulty column or calculation. The [Chinese translation](/zh/translations/lambert-photometria-1760/albedo/#sec-747) preserves the first edition’s figures and records the conjecture in a [translator’s note](/zh/translations/lambert-photometria-1760/albedo/#note-distance).
 
 ## References
 

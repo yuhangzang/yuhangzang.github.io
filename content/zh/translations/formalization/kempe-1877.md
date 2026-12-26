@@ -26,7 +26,7 @@ Mathlib4 已经在 `Mathlib.Geometry.Euclidean.Inversion.Basic` 与 `ImageHyperp
 |:--|:--|:--|
 | [Peaucellier.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Peaucellier.lean) | [第 3 章〈一位军官的七根杆〉](/zh/translations/kempe-straight-line-1877/peaucellier/) | `midpoint_eq`、`inner_eq`、`mul_dist_eq`、`eq_inversion`、`mem_perpBisector`、`inner_tracer_eq` |
 | [Hart.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Hart.lean) | [第 4 章〈四根杆就够，还能转弯〉](/zh/translations/kempe-straight-line-1877/four-bars/) | `C_sub_A_eq_smul_u`、`hart_inner_eq`、`hart_eq_inversion`、`hart_mem_perpBisector`、`hart_straight_line` |
-| [Trisector.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Trisector.lean) | [第 6 章〈把一个角分成三份〉](/zh/translations/kempe-straight-line-1877/trisection/) | `E_eq`、`pinned_point_eq_mul`、`kempe_angle_doubler`、`kempe_angle_trisector` |
+| [Trisector.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Trisector.lean) | [第 6 章〈把一个角分成三份〉](/zh/translations/kempe-straight-line-1877/trisection/) | `E_eq`、`pinned_point_eq_mul`、`kempe_angle_doubler`、`kempe_angle_trisector`、`kempe_internal_trisection` |
 
 ### 波塞利耶–利普金七杆连杆 {#peaucellier}
 
@@ -53,11 +53,15 @@ Mathlib4 已经在 `Mathlib.Geometry.Euclidean.Inversion.Basic` 与 `ImageHyperp
 
 $$E = \frac{a^2 - b^2}{\overline{A} - \overline{B}}.$$
 
-由此在杆 \(BE\) 上按相似比 \(b^2 / a^2\) 铰接点 \(F\) 时，必有 \(F = (B / A)E\)（`pinned_point_eq_mul`）；进而嵌套第二个相似反平行四边形 \((0, B, F, C)\)（\(ac = b^2\)）强制推出 \(C / B = B / A\)（**肯普倍角器定理** `kempe_angle_doubler`），再嵌套第三个相似单元（\(bd = c^2\)）即得 \(D / C = C / B = B / A\) 且 \(D / A = (B / A)^3\)（**肯普三等分角定理** `kempe_angle_trisector`）。
+由此在杆 \(BE\) 上按相似比 \(b^2 / a^2\) 铰接点 \(F\) 时，必有 \(F = (B / A)E\)（`pinned_point_eq_mul`）；进而嵌套第二个相似反平行四边形 \((0, B, F, C)\)（\(ac = b^2\)）强制推出 \(C / B = B / A\)（**肯普倍角器定理** `kempe_angle_doubler`），再嵌套第三个相似单元（\(bd = c^2\)）即得 \(D / C = C / B = B / A\) 且 \(D / A = (B / A)^3\)（`kempe_angle_trisector`）。
+
+复数的辐角相差一整圈就表示同一方向。若每步转 \(90^\circ\)，三步共转 \(270^\circ\)，首尾两杆的较小夹角却只有 \(90^\circ\)。要判断中间两杆是否落在这个角内，还需限定转角范围。
+
+令 \(\theta=\arg(B/A)\) 为相邻两杆的有向转角（取主值）。在 \(0<|\theta|<\pi/3\) 时，顺时针或逆时针转三步都未到半圈。`kempe_internal_trisection` 由上述比例关系证明，若 \(\alpha=\arg(D/A)\)，则 \(\arg(B/A)=\alpha/3\)，\(\arg(C/A)=2\alpha/3\)。这时 \(OB\) 和 \(OC\) 正好三等分 \(OA\) 与 \(OD\) 的较小夹角。
 
 ## 复现方式
 
-克隆仓库后运行 `lake exe cache get && lake build` 即可本地复现全部证明；对六个主定理执行 `#print axioms` 仅依赖 Lean 4 标准公理 `[propext, Classical.choice, Quot.sound]`。
+克隆仓库后运行 `lake exe cache get && lake build` 即可本地复现全部证明；对七个主定理执行 `#print axioms` 仅依赖 Lean 4 标准公理 `[propext, Classical.choice, Quot.sound]`。
 
 ## 结论
 
