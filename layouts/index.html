@@ -20,7 +20,7 @@
         <div class="ac-identity">
           <h1 class="ac-hero-title">
             <span>{{ $loc.name }}</span>
-            <span class="ac-hero-subname">{{ if $isZh }}Yuhang Zang{{ else }}臧宇航{{ end }}</span>
+            <span class="ac-hero-subname">{{ if $isZh }}{{ $profile.en.name }}{{ else }}{{ $profile.zh.name }}{{ end }}</span>
           </h1>
           <a class="ac-affiliation" href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">{{ $loc.subtitle }}</a>
         </div>
@@ -123,7 +123,7 @@
               type="image/webp">
             <img
               src="/imgs/yuhang_zang.jpg"
-              alt="Yuhang Zang"
+              alt="{{ $loc.name }}"
               class="ac-portrait-img"
               width="400"
               height="500"

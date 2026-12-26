@@ -1,22 +1,7 @@
 ---
 title: "论光觉"
-linkTitle: "论光觉"
 description: "埃瓦尔德·赫林《论光觉》（1878）核心章节选译，附约翰内斯·冯·克里斯论色适应的两篇文字（1902、1905）。前者提出对立色，后者提出系数定律，后来的白平衡算法也用到这个想法。"
 book_byline: "埃瓦尔德·赫林著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/hering-kries/"]
 ---
 
@@ -39,9 +24,4 @@ aliases: ["/translation/hering-kries/"]
 
 两个人在颜色理论上站在不同的阵营，一个讲“四色”，一个替“三色”说话。后来发现，眼睛两样都用：先三色，后对立。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　余像边上的光](afterimages/)
-- [版权与声明](copyright/)
+{{% book-start %}}

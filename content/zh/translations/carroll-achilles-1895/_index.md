@@ -1,22 +1,7 @@
 ---
 title: "乌龟对阿基里斯说了什么"
-linkTitle: "乌龟对阿基里斯说了什么"
 description: "刘易斯·卡罗尔《乌龟对阿基里斯说了什么》（1895）全文，附《符号逻辑》（1896）选译。一条规则写进本子，就不再是规则。两种棋子、八个格子，推出小鸡会法语。"
 book_byline: "刘易斯·卡罗尔著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/carroll/"]
 ---
 
@@ -36,9 +21,4 @@ aliases: ["/translation/carroll/"]
 
 这不到三页的笑话，哲学家讨论到今天。写它的人那时正忙着另一件事，用一张棋盘和九个棋子，把逻辑教给十二岁的孩子。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　乌龟对阿基里斯说了什么](tortoise/)
-- [版权与声明](copyright/)
+{{% book-start %}}

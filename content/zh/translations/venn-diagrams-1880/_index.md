@@ -1,22 +1,7 @@
 ---
 title: "论命题与推理的图解和机械表示"
-linkTitle: "论命题与推理的图解和机械表示"
 description: "约翰·维恩《论命题与推理的图解和机械表示》（1880）中文翻译。画两个相交的圆，维恩说，这时还一句话也没说。等有了前提，才动笔涂掉不可能的部分。从两个圆到五项图，再到一架有十六块木塞的逻辑机。"
 book_byline: "约翰·维恩著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/venn/"]
 ---
 
@@ -33,9 +18,4 @@ aliases: ["/translation/venn/"]
 
 到[最后一章](machines/)，他把笔下的格子做成能一块块落下去的木塞，自己却说，真要找件帮手，他宁愿刻一枚图章。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　圆把话说得太满](circles/)
-- [版权与声明](copyright/)
+{{% book-start %}}

@@ -3,14 +3,12 @@ import { formatCount, githubClient, hfMetrics, SCHOLAR_URL } from './metrics.js'
 (() => {
   'use strict';
 
-  // 1. Email deobfuscation
   document.querySelectorAll('.ac-email-link[data-user][data-domain]').forEach(link => {
     const email = `${link.dataset.user}@${link.dataset.domain}`;
     link.setAttribute('href', `mailto:${email}`);
     link.setAttribute('title', email);
   });
 
-  // 2. WeChat QR popover
   const wechatBtn = document.querySelector('.ac-wechat-trigger');
   const wechatPop = document.getElementById('ac-wechat-qr');
   if (wechatBtn && wechatPop) {
@@ -34,7 +32,6 @@ import { formatCount, githubClient, hfMetrics, SCHOLAR_URL } from './metrics.js'
     });
   }
 
-  // 3. Clipboard helper
   async function copyText(text, button) {
     try {
       await navigator.clipboard.writeText(text);
@@ -56,12 +53,10 @@ import { formatCount, githubClient, hfMetrics, SCHOLAR_URL } from './metrics.js'
     }
   }
 
-  // Inline BibTeX copy on paper detail pages
   document.querySelectorAll('.ac-inline-copy').forEach(btn => {
     btn.addEventListener('click', () => copyText(btn.dataset.copyText || '', btn));
   });
 
-  // 4. Shared BibTeX modal
   const modalOverlay = document.getElementById('ac-bibtex-modal');
   const modalContent = document.getElementById('ac-bibtex-content');
   const modalClose = document.getElementById('ac-bibtex-close');
@@ -117,7 +112,6 @@ import { formatCount, githubClient, hfMetrics, SCHOLAR_URL } from './metrics.js'
     if (event.key === 'Escape') closeBibtexModal();
   });
 
-  // 5. Publications interactive filtering & Selected/Full scope toggle
   const pubListRoot = document.getElementById('ac-pub-list');
   if (pubListRoot) {
     const pubPage = document.getElementById('ac-pub-page');
@@ -275,7 +269,6 @@ import { formatCount, githubClient, hfMetrics, SCHOLAR_URL } from './metrics.js'
     restoreFilters();
   }
 
-  // The catalogue of translated books. The filters live in the address, so a view can be shared.
   const catalog = document.getElementById('ac-catalog');
   if (catalog) {
     const rows = [...catalog.children];
@@ -382,7 +375,6 @@ import { formatCount, githubClient, hfMetrics, SCHOLAR_URL } from './metrics.js'
     });
   }
 
-  // 6. Lazy GitHub, Hugging Face and Scholar refresh
   (function initMetrics() {
     const citationEls = [...document.querySelectorAll('.ac-citation-count[data-scholar-id]')];
     const gsTotalEls = [...document.querySelectorAll('.ac-gs-total')];

@@ -7,7 +7,8 @@ import { biblatex, ris } from '../assets/js/translation-formats.js';
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const sources = read('data/translations.json');
 const { author } = read('data/publications.json');
-const { pages, volumes, works } = translationLibrary(sources, author);
+const nameZh = read('data/profile.json').zh.name;
+const { pages, volumes, works } = translationLibrary(sources, author, nameZh);
 const chapter = (id,n) => {
     const b = sources.books.find(b => b.id === id);
     return pages[b.url + b.groups.flatMap(g => g.chapters).find(c => c.n === n).slug + '/'];
@@ -31,7 +32,7 @@ test('Canonical volume, work and chapter addresses agree with every downloadable
         }
         const isEn = page.lang === 'en';
         if (page.kind === 'essay') {
-            assert.equal(schema.author[0].name, isEn ? author.name : author.alternateName[0]);
+            assert.equal(schema.author[0].name, isEn ? author.name : nameZh);
             assert(!schema.translator);
         } else {
             assert.equal(schema.translator.sameAs,'https://orcid.org/'+author.identifiers.orcid);
@@ -53,7 +54,7 @@ test('Collected translations attribute individual texts to their original author
         const { csl } = chapter(id,n);
         assert.equal(csl.author[0].family,name);
         assert.equal(csl['original-date']['date-parts'][0][0],year);
-        assert.equal(csl.issued['date-parts'][0][0],2026);
+        assert.equal(csl.issued['date-parts'][0][0],sources.books.find(book => book.id === id).edition.year);
     }
     assert.deepEqual(pages[chapter('lambert',1).bookURL].csl.author.map(a=>a.family),['Lambert']);
     assert.equal(pages[chapter('babbage',1).bookURL+'preface/'].csl.author[0].family,'Babbage');
@@ -116,6 +117,6 @@ test('Reject an ambiguous chapter, duplicate chapter path or missing author', ()
     ]) {
         const copy=structuredClone(sources);
         mutate(copy.books.find(b=>b.id==='lambert'));
-        assert.throws(()=>translationLibrary(copy,author));
+        assert.throws(()=>translationLibrary(copy, author, nameZh));
     }
 });

@@ -1,22 +1,7 @@
 ---
 title: "零与一"
-linkTitle: "零与一"
 description: "莱布尼茨《零与一》中文翻译，收入 1703 年《二进制算术阐释》和 1710 年《算术机器简述》全文。一篇用 0 和 1 写出所有的数，在八卦里认出了它们。一篇讲怎样转动大轮，算出 1709 × 365。"
 book_byline: "戈特弗里德·威廉·莱布尼茨著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/leibniz/"]
 ---
 
@@ -33,9 +18,4 @@ aliases: ["/translation/leibniz/"]
 
 让他最得意的，是远在北京的传教士来信说，中国的伏羲早已画过这些 0 和 1。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　到二就进一](binary/)
-- [版权与声明](copyright/)
+{{% book-start %}}

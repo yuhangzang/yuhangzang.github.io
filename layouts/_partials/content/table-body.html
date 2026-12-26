@@ -1,7 +1,3 @@
-{{- /* Renders the <table> for render-table.html: scroll wrapper, header/body
-       rows, optional matrix row headers, <caption>, id, generic attributes. 
-       Site override of the theme file: short cells carry a class, so that CSS
-       can keep words such as "女孩" or "3 先令 3 便士" on one line. */ -}}
 {{- $format := .format | default "html" -}}
 {{- $matrix := .matrix | default false -}}
 <div class="{{ delimit .wrapperClasses " " }}"{{ if in (slice "html" "print") $format }} tabindex="0" role="region" aria-label="{{ T "ui_table_scroll" }}"{{ end }}>

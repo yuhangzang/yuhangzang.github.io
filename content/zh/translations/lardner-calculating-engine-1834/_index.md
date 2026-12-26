@@ -1,22 +1,7 @@
 ---
 title: "巴贝奇的计算机器"
-linkTitle: "巴贝奇的计算机器"
 description: "狄奥尼修斯·拉德纳 Babbage’s Calculating Engine（1834）中文全译，附重绘数字盘图版与交互式差分机演示。"
 book_byline: "拉德纳著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/lardner/"]
 ---
 
@@ -32,9 +17,4 @@ aliases: ["/translation/lardner/"]
 
 各章的划分和标题由译者所加，原文是连续的一篇长评。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　一台为科学而造的机器](scientific-machine/)
-- [版权与声明](copyright/)
+{{% book-start %}}

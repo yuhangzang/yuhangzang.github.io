@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { renderCover, renderCoverEn } from '../scripts/translation-covers.mjs';
+import { renderCover, renderCoverEn, studyCovers } from '../scripts/translation-covers.mjs';
 
 const { books, threads } = JSON.parse(await readFile(new URL('../data/translations.json', import.meta.url), 'utf8'));
 
@@ -21,5 +21,13 @@ test('Catalogue covers match their plates, book titles and series', async () => 
             assert.ok(enSvg.includes(theme.en.title) && enSvg.includes('viewBox="0 0 1280 720"'), book.id + ' en');
             assert.doesNotMatch(enSvg, /<(image|script|foreignObject)\b/, book.id + ' en');
         }
+    }
+});
+
+test('Research covers match the current edition in both languages', async () => {
+    for (const [id, [zh, en]] of Object.entries(studyCovers)) {
+        const dir = new URL(`../static/imgs/translation/${id}/`, import.meta.url);
+        assert.equal(await readFile(new URL('cover.svg', dir), 'utf8'), zh(), id);
+        assert.equal(await readFile(new URL('cover-en.svg', dir), 'utf8'), en(), id);
     }
 });

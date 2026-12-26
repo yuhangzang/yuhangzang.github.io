@@ -3,19 +3,6 @@ title: "Physiological Investigations on Seeing with Two Eyes"
 linkTitle: "Panum on Binocular Vision"
 description: "Selected English translation of Peter Ludvig Panum’s Physiologische Untersuchungen über das Sehen mit zwei Augen (1858). Why do slightly disparate retinal images still fuse into one? Panum measured the limit—now known as Panum’s fusional area."
 book_byline: "Peter Ludvig Panum, trans. Yuhang Zang"
-book_brand: "Yuhang Zang"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 ---
 
 <img class="ac-book-cover" src="/imgs/translation/panum/cover-en.svg" alt="" width="1280" height="720">
@@ -39,13 +26,4 @@ The book also contains an even smaller, sharper experiment: two vertical lines s
 
 The original plates were printed to be viewed through a stereoscope. The redrawn stereo pairs in this edition can also be fused directly with the naked eyes; [instructions are given here](preface/#free-fusion).
 
-## Start reading
-
-- [Contents](toc/)
-- [Translator’s Note](preface/)
-- [Chapter 1 · Before Invoking the Mind](introduction/)
-- [Copyright and Edition Notes](copyright/)
-
-## Beyond the Text
-
-- [Textual Notes · N002 · Apparatus Boundaries, German Punctuation, and Retinal-Scale Conversion in Panum’s Binocular Fusion Thresholds (1858)](/translations/notes/panum-four-millimetres/)
+{{% book-start %}}

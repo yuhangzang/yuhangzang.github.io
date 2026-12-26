@@ -1,22 +1,7 @@
 ---
 title: "用符号表示机器动作的方法"
-linkTitle: "用符号表示机器动作的方法"
 description: "查尔斯·巴贝奇 On a Method of Expressing by Signs the Action of Machinery（1826）中文翻译，附重绘图版。"
 book_byline: "巴贝奇著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/mechanical-notation/"]
 ---
 
@@ -34,9 +19,4 @@ aliases: ["/translation/mechanical-notation/"]
 
 各章的划分和标题由译者所加，原文是连续的一篇。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　图纸说不清的事](drawings/)
-- [版权与声明](copyright/)
+{{% book-start %}}

@@ -40,7 +40,7 @@
       <p class="ac-paper-authors"{{ if $zh }} lang="en"{{ end }}>
         {{- range $i, $a := .authors -}}
           {{- if gt $i 0 }}, {{ end -}}
-          {{- if eq $a.name "Yuhang Zang" }}<strong class="ac-author-self">{{ $a.name }}</strong>{{ else }}{{ $a.name }}{{ end -}}
+          {{- if eq $a.name hugo.Data.publications.author.name }}<strong class="ac-author-self">{{ $a.name }}</strong>{{ else }}{{ $a.name }}{{ end -}}
           {{- if $a.equalContribution }}<sup title="Equal contribution">*</sup>{{ end -}}
           {{- if $a.corresponding }}<sup title="Corresponding author">†</sup>{{ end -}}
         {{- end -}}

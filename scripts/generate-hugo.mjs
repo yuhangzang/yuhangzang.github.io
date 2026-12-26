@@ -2,9 +2,9 @@ import { buildCatalog, paperKeywords, searchIndex } from './catalog.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { validatePublications } from './render-publications.mjs';
+import { validatePublications } from './validate-publications.mjs';
 import {
-    authorName,
+    paperSlug,
     authorProfiles,
     bibtexPath,
     citationRecord,
@@ -21,10 +21,6 @@ import { updateMenu } from './translation-menu.mjs';
 import { generateTranslations } from './translation-citations.mjs';
 import { renderBibliography, renderLLMsFull, renderLLMsIndex } from './render-llms.mjs';
 
-function paperSlug(paper) {
-    return paper.id.replaceAll(':', '-');
-}
-
 function buildScholarMeta(paper, author) {
     const citation = citationRecord(paper);
     const orcid = author?.identifiers?.orcid;
@@ -37,7 +33,7 @@ function buildScholarMeta(paper, author) {
     push('citation_title', citation.title);
     for (const a of citation.authors) {
         push('citation_author', a.name);
-        if (orcid && a.name === authorName) {
+        if (orcid && a.name === author.name) {
             push('citation_author_orcid', `https://orcid.org/${orcid}`);
         }
     }
@@ -127,13 +123,15 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
     const zh = JSON.parse(await readFile(path.join(rootDir, 'data/publications_zh.json'), 'utf8'));
 
     validatePublications(pubData);
+    const authorName = pubData.author.name;
+    assert.equal(profile.en.name, authorName);
     const translations = JSON.parse(await readFile(path.join(rootDir, 'data/translations.json'), 'utf8'));
     const { books } = translations;
-    const configPath = path.join(rootDir, 'hugo.yaml');
-    const config = await readFile(configPath, 'utf8'), updated = updateMenu(config, translations);
-    if (updated !== config) await writeFile(configPath, updated);
     validateBlogs(blogData);
-    await generateTranslations(rootDir, translations, pubData.author);
+    const series = await generateTranslations(rootDir, translations, pubData.author, profile.zh.name);
+    const configPath = path.join(rootDir, 'hugo.yaml');
+    const config = await readFile(configPath, 'utf8'), updated = updateMenu(config, translations, series);
+    if (updated !== config) await writeFile(configPath, updated);
 
     const papersContentDirs = {
         en: path.join(rootDir, 'content/en/papers'),
@@ -203,18 +201,17 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
             bibtex,
             description,
             selected: isSelected,
-            keywords: paperKeywords(paper, zh),
+            keywords: paperKeywords(paper, zh, profile.zh.name),
             takeawayZh: zh.takeaways[paper.id],
             authorPosition: isFirst && isLast ? 'sole' : isFirst ? 'first' : isLast ? 'last' : 'coauthor',
             scholarMeta: buildScholarMeta(paper, pubData.author),
-            schemaJSON: structuredJSON({ '@context': 'https://schema.org', ...paperSchema(paper, true) })
+            schemaJSON: structuredJSON({ '@context': 'https://schema.org', ...paperSchema(paper, authorName, true) })
         };
 
         if (paper.citation && bibtex) {
             await writeFile(path.join(staticPapersDir, `${slug}.bib`), bibtex);
         }
 
-        // The template reads the paper text from data/, with Chinese text from publications_zh.json where it exists.
         const paperPage = lang => [
             '---',
             `title: ${yamlStr(paper.title)}`,
@@ -248,7 +245,7 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
             {
                 '@type': 'CollectionPage',
                 '@id': `${siteURL}/publications/#page`,
-                name: 'Publications — Yuhang Zang',
+                name: `Publications — ${authorName}`,
                 url: `${siteURL}/publications/`,
                 about: { '@id': personID },
                 mainEntity: {
@@ -257,7 +254,7 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
                     itemListElement: pubData.papers.map((paper, index) => ({
                         '@type': 'ListItem',
                         position: index + 1,
-                        item: paperSchema(paper)
+                        item: paperSchema(paper, authorName)
                     }))
                 }
             }

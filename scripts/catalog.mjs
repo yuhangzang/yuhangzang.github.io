@@ -22,12 +22,12 @@ const aliases = [
     [/pre[- ]?train/i, '预训练']
 ];
 
-export function paperKeywords(paper, zh) {
+export function paperKeywords(paper, zh, authorZh) {
     const terms = [paper.shortName, paper.title, paper.publication.citationText,
         paper.publication.venueGroup, ...paper.topics, ...(paper.keywords || []),
         paper.identifiers.arxiv, paper.identifiers.doi];
     const english = terms.join(' ');
-    return [...terms, ...paper.authors.map(a => a.name), '臧宇航',
+    return [...terms, ...paper.authors.map(a => a.name), authorZh,
         ...paper.topics.map(t => zh.topics[t]), zh.takeaways[paper.id],
         ...aliases.filter(([pattern]) => pattern.test(english)).map(([, label]) => label)
     ].filter(Boolean);
@@ -78,8 +78,6 @@ export function buildCatalog(oss, { papers, author }, meta) {
     return sections;
 }
 
-// JSON-backed landing pages have no Markdown body. Index their actual content in
-// both languages. Each index points to the paper pages of its own language.
 export function searchIndex(lang, { papers, posts, books = [], catalog, meta, profile }) {
     const zh = lang === 'zh';
     const prefix = zh ? '/zh/' : '/';

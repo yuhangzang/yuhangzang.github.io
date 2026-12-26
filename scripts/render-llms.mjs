@@ -1,8 +1,5 @@
 import { siteURL, paperURL, bibtexPath, renderBibTeX, formatCitation, citationRecord, authorProfiles } from './render-paper.mjs';
 
-// Plain-text entry points for language-model crawlers and agents (https://llmstxt.org).
-// Everything here is derived from data/publications.json, so the text never drifts from the pages.
-
 const bibtexURL = paper => `${siteURL}${bibtexPath(paper)}`;
 const authorList = authors => authors.map(author => author.name).join(', ');
 const evidence = (content, item) => {

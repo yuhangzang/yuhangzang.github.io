@@ -1,22 +1,7 @@
 ---
 title: "光度学"
-linkTitle: "光度学"
 description: "约翰·海因里希·朗伯《光度学》（1760）核心章节选译，附皮埃尔·布格《论光的渐弱》（1729）选译。两个人用蜡烛、尺子和眼睛，定下了光怎样减弱、怎样照亮、怎样从白墙上散开的规律。"
 book_byline: "约翰·海因里希·朗伯著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/lambert/"]
 ---
 
@@ -37,13 +22,4 @@ aliases: ["/translation/lambert/"]
 
 本书先读布格，再读朗伯。读完可以回头看看电脑屏幕，看三维画面里的一面墙。给它打上灯光，常常还得借用这两个人的办法。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　一支蜡烛，一把尺子](candle-and-ruler/)
-- [版权与声明](copyright/)
-
-## 译本之外
-
-- [译丛校勘记 · N001　朗伯《光度学》（1760）第 747 节白纸反照率实验表的异文比勘与数值复算](/zh/translations/notes/lambert-747/)
+{{% book-start %}}

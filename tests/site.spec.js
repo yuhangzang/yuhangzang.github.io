@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import { formatCount } from '../assets/js/metrics.js';
 import { paperPath } from '../scripts/render-paper.mjs';
 
-// Expectations come from the data files, so editing content does not break these tests.
 const readJSON = file => JSON.parse(readFileSync(file, 'utf8'));
 const { papers, author } = readJSON('data/publications.json');
 const profile = readJSON('data/profile.json');
@@ -71,9 +70,9 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     const errors = trackErrors(page);
 
     await page.goto('/');
-    await expect(page).toHaveTitle(/Yuhang Zang/);
+    await expect(page).toHaveTitle(author.name);
     await expect(page.locator('html')).toHaveAttribute('data-td-preset', 'paper');
-    await expect(page.locator('h1.ac-hero-title')).toContainText('Yuhang Zang');
+    await expect(page.locator('h1.ac-hero-title')).toContainText(author.name);
     await expect(page.locator('.ac-focus-text')).toHaveText(profile.en.researchFocus);
 
     // Email deobfuscation works; HF, X, and RedNote links with vector logos are present
@@ -112,7 +111,7 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     // ZH homepage
     await page.goto('/zh/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-    await expect(page.locator('h1.ac-hero-title')).toContainText('臧宇航');
+    await expect(page.locator('h1.ac-hero-title')).toContainText(profile.zh.name);
     await expectFeatured(page);
     await expect(page.locator('header a[href="/zh/open-source/"]')).toBeVisible();
     await expect(page.locator('.ac-focus-text')).toHaveText(profile.zh.researchFocus);
@@ -267,7 +266,6 @@ test('Translation index, contents page and chapters work and carry their rights 
     const cardIds = root => root.locator('.ac-blog-card').evaluateAll(cards => cards.map(card => card.id));
     for (const lang of ['en', 'zh']) {
         const home = lang === 'zh' ? '/zh/translations/' : '/translations/';
-        // The landing page stays short: one row of featured books per thread.
         await page.goto(home);
         await expect(page.locator('.ac-thread h2')).toHaveText(threads.map(thread => thread[lang].title));
         for (const { id, featured } of threads) {
@@ -276,7 +274,6 @@ test('Translation index, contents page and chapters work and carry their rights 
             await expect(shelf.locator('.ac-more-link')).toHaveAttribute('href', `${home}${id}/`);
             await expect(shelf.locator('.ac-more-link')).toContainText(String(books.filter(book => book.thread === id).length));
         }
-        // A thread page has every book of the thread, oldest original first within each group.
         for (const thread of threads) {
             await page.goto(`${home}${thread.id}/`);
             await expect(page.locator('h1')).toHaveText(thread[lang].title);
@@ -648,7 +645,6 @@ test('The 3D chess automaton cabinet steps, opens and cuts', async ({ page }) =>
     expect(model.ok()).toBe(true);
     const kit = await page.request.get(await page.getByRole('link', { name: /下载打印文件/ }).getAttribute('href'));
     expect(kit.ok()).toBe(true);
-    // The archive holds all thirty parts.
     const names = new Set((await kit.body()).toString('latin1').match(/\d\d-[a-zA-Z0-9-]+\.stl/g));
     expect(names.size).toBe(30);
     expect(errors).toEqual([]);
@@ -693,6 +689,9 @@ test('Interactive widgets for Lardner, Boole and Smee work without errors', asyn
     await expect(eng).toContainText('7,776');
     await eng.locator('[data-full]').click();
     await expect(eng).toContainText('16,807');
+    await eng.locator('[data-preset="pow4"]').click();
+    await eng.locator('[data-full]').click();
+    await expect(eng.locator('[data-log]')).toContainText('1 → 16');
     await eng.locator('[data-preset="miracle"]').click();
     for (let i = 0; i < 4; i++) await eng.locator('[data-step]').click();
     await expect(eng).toContainText('100,010,002');
@@ -869,8 +868,11 @@ test('Translations keep the reading surface and page actions clean while preserv
     await expect(page.locator('.ac-book-cover')).toBeVisible();
     await expect(page.locator('#downloads')).toHaveCount(0);
     const noteLinks = page.locator('.td-content ul a[href$="/"]');
-    await expect(noteLinks.first()).toContainText('N002');
-    await expect(noteLinks.last()).toContainText('N001');
+    const research = readJSON('data/translation_research.json');
+    const ordered = research.notes.sort((a, b) =>
+        (b.date ?? research.date).localeCompare(a.date ?? research.date) || b.code.localeCompare(a.code, 'en', { numeric: true }));
+    await expect(noteLinks).toHaveCount(ordered.length);
+    await expect(noteLinks).toContainText(ordered.map(note => note.code));
     await page.locator('.td-content a[href$="lambert-747/"]').click();
     await expect(page).toHaveURL('/zh/translations/notes/lambert-747/');
     await expect(page.locator('[data-cite-open]')).toHaveCount(0);

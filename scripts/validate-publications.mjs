@@ -1,16 +1,13 @@
 import assert from 'node:assert/strict';
-import { renderSiteNavigation } from './render-site.mjs';
-import { renderLLMsIndex, renderLLMsFull, renderBibliography } from './render-llms.mjs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { escapeHTML, paperPath, paperURL, paperSchema, renderPaper, renderBibTeX, bibtexPath, siteURL, structuredJSON, citationRecord, personSchema, personID, authorName, authorProfiles } from './render-paper.mjs';
-const external = 'target="_blank" rel="noopener noreferrer"';
+import { authorProfiles, citationRecord, paperPath } from './render-paper.mjs';
+
 const isDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(value).toISOString().slice(0, 10) === value;
 
 export function validatePublications(data) {
     assert.equal(data.schemaVersion, 1, 'Unsupported publication schema');
     assert(data.papers.length, 'Publication data is empty');
     const author = data.author;
-    assert(author && author.name === authorName && author.givenName && author.familyName && author.description && author.jobTitle, 'Incomplete author profile');
+    assert(author && author.name?.trim() && author.givenName && author.familyName && author.description && author.jobTitle, 'Incomplete author profile');
     assert(Array.isArray(author.alternateName) && Array.isArray(author.knowsAbout) && author.knowsAbout.length && Array.isArray(author.alumniOf), 'Incomplete author profile');
     assert(author.affiliation?.name && author.affiliation.url, 'Missing author affiliation');
     assert(/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(author.identifiers?.orcid), 'Invalid ORCID');
@@ -115,129 +112,4 @@ export function validatePublications(data) {
             }
         }
     }
-}
-
-function renderAuthor(author) {
-    let name = escapeHTML(author.name);
-    if (author.name === authorName) name = `<span class="author-highlight">${name}</span>`;
-    if (author.corresponding) name += '<span class="author-annotation corresponding"><i class="fa fa-envelope"></i></span>';
-    return name;
-}
-
-function renderLink(link, paper) {
-    const href = escapeHTML(link.url);
-    switch (link.type) {
-        case 'arxiv':
-            return `<a href="${href}" ${external} class="arxiv-btn"><i class="fa fa-file-text"></i>arXiv:${escapeHTML(paper.identifiers.arxiv)}</a>`;
-        case 'scholar':
-            return `<a href="${href}" ${external} class="citations-btn"><i class="fa fa-quote-left"></i><span class="citation-count show_paper_citations" data="${escapeHTML(paper.identifiers.googleScholar)}">0</span></a>`;
-        case 'code':
-            return `<a href="${href}" ${external} class="github-btn" data-repo="${escapeHTML(link.repository)}"><i class="fa fa-star"></i><span class="star-count">0</span></a>`;
-        case 'project':
-            return `<a href="${href}" ${external} class="homepage-btn"><i class="fa fa-home"></i>Home</a>`;
-        case 'huggingface':
-            return `<a href="${href}" ${external} class="huggingface-btn ${link.variant}"><span class="hf-emoji">🤗</span>${escapeHTML(link.label)}</a>`;
-        case 'paper':
-            return `<a href="${href}" ${external} class="arxiv-btn"><i class="fa fa-file-pdf-o"></i>${escapeHTML(link.label)}</a>`;
-    }
-}
-
-// The "Selected" scope on the publications page keeps papers where the site author is first or last author.
-export function isSelectedPaper(paper) {
-    return [paper.authors[0], paper.authors.at(-1)].some(author => author.name === authorName);
-}
-
-function renderCard(paper) {
-    const info = [
-        `<a class="paper-title-link" href="${paperPath(paper).slice(1)}"><papertitle>${escapeHTML(paper.title)}</papertitle></a>`,
-        `<div class="author-names">${paper.authors.map(renderAuthor).join(', ')}</div>`,
-        `<div class="paper-venue">${escapeHTML(paper.publication.citationText).replace(/\(([^()]+)\)/, '(<b>$1</b>)')}${paper.display.badges.map(badge => ` <span class="oral-spotlight-badge ${badge === 'Oral' ? 'oral' : 'spotlight'}-badge">${escapeHTML(badge)}</span>`).join('')}</div>`
-    ].join('\n');
-    const isNew = paper.display.new;
-    // Preserve the existing spacing of older cards, which have no info wrapper.
-    const wrapInfo = paper.display.infoWrapper;
-    return `<div class="paper-card" data-paper-id="${escapeHTML(paper.id)}" data-year="${paper.publication.year}" data-topic="${escapeHTML(paper.topics[0])}" data-venue="${escapeHTML(paper.publication.venueGroup)}"${isSelectedPaper(paper) ? ' data-selected="true"' : ''}>
-${isNew ? '<div class="new-badge">New!</div>\n' : ''}<div class="paper-content">
-${wrapInfo ? `<div class="paper-info">\n${info}\n</div>` : info}
-<div class="paper-badges">
-${paper.links.map(link => renderLink(link, paper)).join('\n')}
-</div>
-${paper.citation ? `<template class="paper-citation" data-cite-key="${escapeHTML(paper.citation.key)}">${escapeHTML(renderBibTeX(paper))}</template>` : ''}
-</div>
-</div>`;
-}
-
-export function publicationSections(data) {
-    validatePublications(data);
-    return {
-        research: data.papers.map(renderCard).join('\n\n'),
-        items: data.papers.map((paper, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            item: paperSchema(paper)
-        }))
-    };
-}
-
-function replacePaperSection(html, cards) {
-    const marker = /<!-- BEGIN GENERATED PAPERS -->[\s\S]*?<!-- END GENERATED PAPERS -->/g;
-    assert.equal([...html.matchAll(marker)].length, 1, 'Expected exactly one generated paper section');
-    return html.replace(marker, () => `<!-- BEGIN GENERATED PAPERS -->\n${cards}\n<!-- END GENERATED PAPERS -->`);
-}
-
-// Scholarly profile links are visible page text, not only JSON-LD, so readers that skip <head> still see them.
-function renderProfileLinks(author) {
-    const scholarly = ['ORCID', 'Google Scholar', 'DBLP', 'OpenAlex', 'Semantic Scholar'];
-    const links = authorProfiles(author).filter(profile => scholarly.includes(profile.label))
-        .map(profile => `<a href="${escapeHTML(profile.url)}" target="_blank" rel="me noopener noreferrer">${escapeHTML(profile.label)}</a>`);
-    return `<p class="profile-links">Profiles: ${links.join(' · ')}</p>`;
-}
-
-function replaceProfileLinks(html, author) {
-    const marker = /<!-- BEGIN GENERATED PROFILES -->[\s\S]*?<!-- END GENERATED PROFILES -->/g;
-    assert.equal([...html.matchAll(marker)].length, 1, 'Expected exactly one generated profile section');
-    return html.replace(marker, () => `<!-- BEGIN GENERATED PROFILES -->\n                  ${renderProfileLinks(author)}\n                  <!-- END GENERATED PROFILES -->`);
-}
-
-function replaceNavigation(html, active) {
-    const navigation = /<nav class="main-nav"[^>]*>[\s\S]*?<\/nav>/g;
-    assert.equal([...html.matchAll(navigation)].length, 1, 'Expected exactly one main navigation');
-    return html.replace(navigation, () => renderSiteNavigation('./', active));
-}
-
-export async function renderPublicationPages(root = new URL('../', import.meta.url)) {
-    const data = JSON.parse(await readFile(new URL('data/publications.json', root), 'utf8'));
-    const sections = publicationSections(data);
-    const [home, research] = await Promise.all(['index.html', 'research.html'].map(name => readFile(new URL(name, root), 'utf8')));
-    const personPattern = /<script id="person-schema" type="application\/ld\+json">[\s\S]*?<\/script>/g;
-    assert.equal([...home.matchAll(personPattern)].length, 1, 'Expected exactly one person schema');
-    // The home page has no paper list; only its navigation, profile links and person schema are generated.
-    const homeOutput = replaceProfileLinks(replaceNavigation(home, 'home'), data.author)
-        .replace(personPattern, () => `<script id="person-schema" type="application/ld+json">\n${structuredJSON({ '@context': 'https://schema.org', ...personSchema(data.author) })}\n</script>`);
-    const schemaPattern = /<script id="publications-schema" type="application\/ld\+json">([\s\S]*?)<\/script>/g;
-    const schemaMatches = [...research.matchAll(schemaPattern)];
-    assert.equal(schemaMatches.length, 1, 'Expected exactly one publications schema');
-    const schema = JSON.parse(schemaMatches[0][1]);
-    schema.author = { '@type': 'Person', '@id': personID, name: data.author.name, url: `${siteURL}/` };
-    schema.mainEntity = { '@type': 'ItemList', itemListElement: sections.items };
-    // Escape '<' so a title cannot terminate the embedded JSON-LD script.
-    const researchOutput = replacePaperSection(replaceNavigation(research, 'publications'), sections.research).replace(schemaPattern,
-        () => `<script id="publications-schema" type="application/ld+json">\n${structuredJSON(schema)}\n</script>`);
-    const pages = data.papers.map(paper => ({ path: paperPath(paper).slice(1), html: renderPaper(paper, { author: data.author }) }));
-    for (const paper of data.papers.filter(paper => paper.citation)) {
-        pages.push({ path: bibtexPath(paper).slice(1), html: renderBibTeX(paper) });
-    }
-    // Sitemap dates follow the content verification date, so a rebuild without data changes is byte-identical.
-    const lastmod = paper => paper.content?.verifiedOn;
-    const latest = data.papers.map(lastmod).filter(Boolean).sort().at(-1);
-    const entries = [[`${siteURL}/`, latest], [`${siteURL}/research.html`, latest], ...data.papers.map(paper => [paperURL(paper), lastmod(paper)])];
-    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(([url, date]) => `  <url><loc>${escapeHTML(url)}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
-    await mkdir(new URL('papers/', root), { recursive: true });
-    for (const page of pages) await writeFile(new URL(page.path, root), page.html);
-    await writeFile(new URL('index.html', root), homeOutput);
-    await writeFile(new URL('research.html', root), researchOutput);
-    await writeFile(new URL('sitemap.xml', root), sitemap);
-    await writeFile(new URL('llms.txt', root), renderLLMsIndex(data));
-    await writeFile(new URL('llms-full.txt', root), renderLLMsFull(data));
-    await writeFile(new URL('publications.bib', root), renderBibliography(data));
 }

@@ -1,22 +1,7 @@
 ---
 title: "自动下棋机解析"
-linkTitle: "自动下棋机解析"
 description: "罗伯特·威利斯 An Attempt to Analyse the Automaton Chess Player（1821）中文翻译，附 38 条骑士巡游路线。"
 book_byline: "威利斯著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/willis/"]
 ---
 
@@ -34,9 +19,4 @@ aliases: ["/translation/willis/"]
 
 各章的划分和标题由译者所加，原文是连续的一篇。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　一台会下棋的机器](automaton/)
-- [版权与声明](copyright/)
+{{% book-start %}}

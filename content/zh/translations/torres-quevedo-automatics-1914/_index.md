@@ -1,22 +1,7 @@
 ---
 title: "自动学论集"
-linkTitle: "自动学论集"
 description: "莱奥纳多·托雷斯·克维多《自动学论集》（1914）中文翻译。自动机能不能看情形挑一条路走？从答话的留声机到一只转过十六拍的滚筒，托雷斯用电刷和触点说明一台机器怎样比较、取舍、记数和停机。"
 book_byline: "莱奥纳多·托雷斯·克维多著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/torres-quevedo/"]
 ---
 
@@ -33,9 +18,4 @@ aliases: ["/translation/torres-quevedo/"]
 
 《自动学论集》是这篇论文的题名。这里译的是 1914 年发表的这一篇，连同副题、七节正文、原注和折页的控制表。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　机器怎样看情形行事](decisions/)
-- [版权与声明](copyright/)
+{{% book-start %}}

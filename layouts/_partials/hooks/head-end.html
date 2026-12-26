@@ -22,7 +22,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Yuhang Zang · Researcher at Shanghai AI Laboratory">
+<meta property="og:image:alt" content="{{ with hugo.Data.publications.author }}{{ .name }} · {{ .jobTitle }} at {{ .affiliation.name }}{{ end }}">
 {{- $meta := hugo.Data.paper_meta -}}
 {{- if .IsHome -}}
   {{- with $meta.personSchemaJSON }}

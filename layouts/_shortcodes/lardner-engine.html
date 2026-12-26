@@ -39,11 +39,11 @@
   root.dataset.init = '1';
   const LABELS = ['T', 'D¹', 'D²', 'D³', 'D⁴', 'D⁵'];
   const PRESETS = {
-    pow5: { n: 6, rows: [7776, 9031, 4380, 2550, 720, 120], desc: '原刊图 1–5 五次方表（从 6⁵ = 7,776 起）', mode: 'pipelined' },
-    pow4: { n: 1, rows: [1, 15, 14, 36, 24, 0], desc: '第四章四次方表（按四拍流水线错位预置：T=1, D¹=15, D²=14, D³=36, D⁴=24；首轮即可依次现出 2⁴=16 与 D²=50、D¹=65、D³=60）', mode: 'simple' },
+    pow5: { n: 6, rows: [7776, 9031, 4380, 2550, 720, 120], desc: '原刊图 1–5 五次方表（从 6⁵ = 7,776 起）' },
+    pow4: { n: 1, rows: [1, 15, 14, 36, 24, 0], desc: '第四章四次方表（按四拍流水线错位预置：T=1, D¹=15, D²=14, D³=36, D⁴=24；首轮即可依次现出 2⁴=16 与 D²=50、D¹=65、D³=60）' },
     miracle: { n: 99999998, rows: [99999998, 1, 0, 0, 0, 0], desc: '第七章突变实验：前 1 亿项每次加 1，触及 100,000,001 后触发二阶差分 +10,000！', mode: 'miracle' }
   };
-  let presetKey = 'pow5', phase = 0, rows = [], carries = [], changed = new Set(), nVal = 6, history = [];
+  let presetKey, phase, rows, carries, changed, nVal, history;
 
   const toDigs = v => String(Math.abs(v) % 1000000).padStart(6, '0').split('').map(Number);
   const fromDigs = d => Number(d.join(''));
@@ -55,16 +55,8 @@
     phase = 0;
     carries = [];
     changed = new Set();
-    if (p.mode === 'pipelined') {
-      rows = p.rows.map(toDigs);
-    } else if (p.mode === 'simple') {
-      // Pre-align pipelined state for n^4 starting at n=1:
-      // T=1 (1^4), D1=15 (2^4-1^4), D2=14? Wait: Δ2(0)=14, Δ3(0)=36, Δ4=24 -> Q1: T=16, D2=50, D4=24; Q3: D1=65, D3=60!
-      rows = [1, 15, 14, 36, 24, 0].map(toDigs);
-    } else {
-      rows = p.rows.map(v => v); // exact integers for 9-digit miracle sequence
-    }
-    history = [p.mode === 'miracle' ? rows[0] : fromDigs(rows[0])];
+    rows = p.mode === 'miracle' ? [...p.rows] : p.rows.map(toDigs);
+    history = [p.rows[0]];
     root.querySelectorAll('[data-preset]').forEach(b => {
       b.classList.toggle('btn-secondary', b.dataset.preset === key);
       b.classList.toggle('btn-outline-secondary', b.dataset.preset !== key);
@@ -75,7 +67,6 @@
   function stepQuarter() {
     const p = PRESETS[presetKey];
     if (p.mode === 'miracle') {
-      // Simulate the 100,000,001 discontinuity trigger from Ch 7
       if (phase === 0) {
         rows[0] += rows[1];
         nVal += 1;

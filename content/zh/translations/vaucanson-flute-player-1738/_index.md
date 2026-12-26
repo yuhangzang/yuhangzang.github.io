@@ -3,20 +3,6 @@ title: "自动长笛演奏者的机械装置"
 linkTitle: "沃康松的自动机"
 description: "雅克·德·沃康松 Le Mécanisme du fluteur automate（1738）中文翻译，附论机械鸭与自动鼓手的信。"
 book_byline: "沃康松著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/vaucanson/"]
 ---
 
@@ -34,9 +20,4 @@ aliases: ["/translation/vaucanson/"]
 
 各章的划分和标题由译者所加，原文只分两个部分，另附三份文件。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　长笛的吹口](embouchure/)
-- [版权与声明](copyright/)
+{{% book-start %}}

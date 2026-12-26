@@ -1,22 +1,7 @@
 ---
 title: "立体镜"
-linkTitle: "立体镜"
 description: "大卫·布儒斯特《立体镜》（1856）选译。把一片透镜切成两半，装进一只小木匣，立体照片就进了千家万户。作者还不忘同惠斯通算账。"
 book_byline: "大卫·布儒斯特著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/brewster/"]
 ---
 
@@ -36,9 +21,4 @@ aliases: ["/translation/brewster/"]
 
 他赢了市场，还想赢回历史。这本书的第一章，就从欧几里得一路找到达·芬奇，要证明惠斯通的“新事实”一点也不新。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　第三种深浅](binocular-depth/)
-- [版权与声明](copyright/)
+{{% book-start %}}

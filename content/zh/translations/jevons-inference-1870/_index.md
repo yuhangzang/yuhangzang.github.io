@@ -1,22 +1,7 @@
 ---
 title: "论逻辑推理的机械实现"
-linkTitle: "论逻辑推理的机械实现"
 description: "威廉·斯坦利·杰文斯《论逻辑推理的机械实现》（1870）中文翻译。二十一个琴键，十六对木杆，按下一句前提，凡与它矛盾的组合就从格窗里消失。这就是后来所称的“逻辑钢琴”。"
 book_byline: "威廉·斯坦利·杰文斯著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/jevons/"]
 ---
 
@@ -33,9 +18,4 @@ aliases: ["/translation/jevons/"]
 
 划去的动作，木杆也会做。1870 年 1 月，他把这架像小钢琴的机器带到了皇家学会。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　从石子到差分机](counting/)
-- [版权与声明](copyright/)
+{{% book-start %}}

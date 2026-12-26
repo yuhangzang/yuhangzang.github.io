@@ -1,22 +1,7 @@
 ---
 title: "运动"
-linkTitle: "运动"
 description: "艾蒂安-朱尔·马雷《运动》（1894）选译。橡皮鞋底、烟熏纸、一支能连拍十二张的枪，把马蹄、蜂翅和琴师的手指都变成看得见的线条。"
 book_byline: "艾蒂安-朱尔·马雷著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/marey/"]
 ---
 
@@ -36,9 +21,4 @@ aliases: ["/translation/marey/"]
 
 他要的始终是**拆开**：把看不清的动作拆成一格一格，好去量它。至于把这些格子重新连起来，放到幕布上给人看，他试过，嫌机器太吵，画面又抖，就搁下了。书出版的第二年，卢米埃尔兄弟在巴黎卖起了电影票。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　让马蹄自己写字](hoof-traces/)
-- [版权与声明](copyright/)
+{{% book-start %}}

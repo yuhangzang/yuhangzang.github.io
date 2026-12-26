@@ -1,22 +1,7 @@
 ---
 title: "视觉理论的新进展"
-linkTitle: "视觉理论的新进展"
 description: "亥姆霍兹《视觉理论的新进展》（1868）全译。眼睛是一台毛病很多的照相机，颜色是记号而不是图像，看见世界要靠从小做实验学会。"
 book_byline: "赫尔曼·冯·亥姆霍兹著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/helmholtz-vision/"]
 ---
 
@@ -36,9 +21,4 @@ aliases: ["/translation/helmholtz-vision/"]
 
 他的回答是：眼睛交给我们的，只是一套记号。记号的意思，是我们从小伸手去抓、转头去看，一次次做实验学来的。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　眼睛是一台照相机](eye-as-camera/)
-- [版权与声明](copyright/)
+{{% book-start %}}

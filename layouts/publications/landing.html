@@ -157,7 +157,7 @@
                 <p class="ac-pub-authors">
                   {{- range $i, $a := $p.authors -}}
                     {{- if gt $i 0 }}, {{ end -}}
-                    {{- if eq $a.name "Yuhang Zang" }}<strong class="ac-author-self">{{ $a.name }}</strong>{{ else }}{{ $a.name }}{{ end -}}
+                    {{- if eq $a.name $pubData.author.name }}<strong class="ac-author-self">{{ $a.name }}</strong>{{ else }}{{ $a.name }}{{ end -}}
                     {{- if $a.equalContribution }}<sup title="{{ if $isZh }}共同一作{{ else }}Equal contribution{{ end }}">*</sup>{{ end -}}
                     {{- if $a.corresponding }}<sup title="{{ if $isZh }}通讯作者{{ else }}Corresponding author{{ end }}">†</sup>{{ end -}}
                   {{- end -}}

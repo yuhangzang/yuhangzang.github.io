@@ -1,4 +1,3 @@
-{{- /* Class for a short table cell: up to 5 characters, or a number, never wrap; up to 10 wrap only on a phone. */ -}}
 {{- $text := . | plainify | htmlUnescape | strings.TrimSpace -}}
 {{- $n := strings.RuneCount $text -}}
 {{- $class := "" -}}

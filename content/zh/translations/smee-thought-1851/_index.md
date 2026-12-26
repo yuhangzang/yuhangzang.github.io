@@ -1,22 +1,7 @@
 ---
 title: "思维的过程"
-linkTitle: "思维的过程"
 description: "阿尔弗雷德·史密 The Process of Thought Adapted to Words and Language（1851）中文全译，附重绘关系机与差异机图版及交互演示。"
 book_byline: "史密著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/smee/"]
 ---
 
@@ -32,9 +17,4 @@ aliases: ["/translation/smee/"]
 
 译文保留原书全部十一章与 143 条节号，将篇幅较短的几章合并为九章；全书八幅插图全部按 1851 年原版重绘，第六章附有关系机与差异机的交互式演示。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　序言与思维的自然过程](natural-thought/)
-- [版权与声明](copyright/)
+{{% book-start %}}

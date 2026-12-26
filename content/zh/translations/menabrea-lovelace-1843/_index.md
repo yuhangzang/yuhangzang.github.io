@@ -1,22 +1,7 @@
 ---
 title: "分析机概论"
-linkTitle: "分析机概论"
 description: "梅纳布雷亚论文 Sketch of the Analytical Engine 及艾达·洛夫莱斯注释 A 至 G（1843）中文翻译。"
 book_byline: "梅纳布雷亚著，艾达·洛夫莱斯注，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/analytical-engine/"]
 ---
 
@@ -33,9 +18,4 @@ aliases: ["/translation/analytical-engine/"]
 
 各章的划分和标题由译者所加，原文只分论文和注释 A 至 G。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　编者按：巴贝奇机器的来历](editorial-note/)
-- [版权与声明](copyright/)
+{{% book-start %}}

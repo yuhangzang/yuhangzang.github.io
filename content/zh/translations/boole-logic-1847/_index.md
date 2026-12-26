@@ -1,22 +1,7 @@
 ---
 title: "逻辑的数学分析"
-linkTitle: "逻辑的数学分析"
 description: "乔治·布尔 The Mathematical Analysis of Logic（1847）中文全译，现代数理逻辑与布尔代数的奠基之作。"
 book_byline: "布尔著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/boole/"]
 ---
 
@@ -32,9 +17,4 @@ aliases: ["/translation/boole/"]
 
 全书按原著的自然章节编排，仅将序言与导论合为第一章；全部公式以数学排版完整还原，另附译者补绘的原理图与交互式三段论消元器。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　序言与导论](introduction/)
-- [版权与声明](copyright/)
+{{% book-start %}}

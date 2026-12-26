@@ -1,22 +1,7 @@
 ---
 title: "斯坦诺普演示器"
-linkTitle: "斯坦诺普演示器"
 description: "罗伯特·哈利《斯坦诺普演示器》（1879）中文翻译。一片红玻璃，一片灰木板，推进去多远，就能从两个前提推出多少。哈利从伯爵的遗稿和实物中复原了这套方法，还教人用两张卡片照做。"
 book_byline: "罗伯特·哈利著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/harley/"]
 ---
 
@@ -33,9 +18,4 @@ aliases: ["/translation/harley/"]
 
 [第五章](examples/#trees)可以亲手推这两块滑片。若想知道伯爵为什么把这叫作逻辑，得从他和一位牧师的通信读起。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　迟了六十年的发明](invention/)
-- [版权与声明](copyright/)
+{{% book-start %}}

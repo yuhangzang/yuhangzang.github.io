@@ -1,0 +1,17 @@
+{{- $lang := .Page.Site.Language.Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $meta := hugo.Data.translation_meta -}}
+{{- $url := (.Page.OutputFormats.Get "html").RelPermalink -}}
+{{- $series := index (where (index $meta.research.series $lang) "url" $url) 0 -}}
+<img class="ac-book-cover" src="{{ $series.cover }}" alt="{{ if $zh }}《{{ $series.title }}》封面{{ else }}{{ $series.title }} cover{{ end }}" width="1280" height="720">
+
+- **{{ if $zh }}作者{{ else }}Author{{ end }}**{{ if $zh }}：{{ else }}: {{ end }}[{{ index $meta $lang }}]({{ $meta.orcid }})
+{{ range $series.repos -}}
+- **{{ if $zh }}开源仓库{{ else }}Repository{{ end }}**{{ if $zh }}：{{ else }}: {{ end }}[{{ strings.TrimPrefix "https://github.com/" . }}]({{ . }})
+{{ end }}
+## {{ if $zh }}篇目（按时间倒序）{{ else if eq $series.id "notes" }}Notes (Newest First){{ else }}Entries (Newest First){{ end }}
+
+{{ range $series.items -}}
+{{- $entry := index $meta.pages . -}}
+- [{{ $entry.code }} · {{ $entry.title | htmlEscape | safeHTML }}]({{ . }}){{ if $zh }}（{{ $entry.date }}）{{ else }} ({{ $entry.date }}){{ end }}
+{{ end -}}

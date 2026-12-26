@@ -1,22 +1,7 @@
 ---
 title: "双眼视觉生理研究"
-linkTitle: "双眼视觉生理研究"
 description: "彼得·卢兹维·帕努姆《双眼视觉生理研究》（1858）核心章节选译。两只眼睛的像差了一点，为什么还能看成一个？帕努姆量出了“一点”是多少，今天叫作帕努姆融合区。"
 book_byline: "彼得·卢兹维·帕努姆著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/panum/"]
 ---
 
@@ -41,13 +26,4 @@ aliases: ["/translation/panum/"]
 
 原书的图是印给读者放立体镜看的。本书重画的几对图，也可以不用仪器，用两眼直接看。[方法在这里](preface/#free-fusion)。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　先别急着请出心灵](introduction/)
-- [版权与声明](copyright/)
-
-## 译本之外
-
-- [译丛校勘记 · N002　帕努姆《双眼视觉生理研究》（1858）双目融合阈值的仪器条件、句读界限与视网膜尺度换算](/zh/translations/notes/panum-four-millimetres/)
+{{% book-start %}}

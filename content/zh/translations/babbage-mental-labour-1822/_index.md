@@ -1,22 +1,7 @@
 ---
 title: "脑力劳动的分工"
-linkTitle: "脑力劳动的分工"
 description: "巴贝奇《脑力劳动的分工》中文选译，收入 1822 年致汉弗莱·戴维爵士的公开信全文，以及《机器与制造业经济论》论分工的两章。从做别针到算对数，机器怎样接过最机械的那一部分脑力。"
 book_byline: "查尔斯·巴贝奇著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/mental-labour/"]
 ---
 
@@ -33,9 +18,4 @@ aliases: ["/translation/mental-labour/"]
 
 写给戴维的这封公开信，就是他第一次向世人说出这个主意。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　替下智力最低级的劳作](davy-letter/)
-- [版权与声明](copyright/)
+{{% book-start %}}

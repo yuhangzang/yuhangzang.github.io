@@ -10,6 +10,7 @@ root = Path(__file__).resolve().parents[1]
 site = root / "public"
 meta = json.loads((root / "data/translation_meta.json").read_text())
 edition = meta["research"]
+origin = meta["siteURL"]
 output = Path(sys.argv[1]) / f"translations-{edition['version']}.zip"
 files = {}
 
@@ -27,9 +28,9 @@ for url, page in meta["pages"].items():
             text = (site / name).read_text()
             prefix = "../" * (name.count("/"))
             # Covers use HTML img tags, while chapter illustrations use Markdown.
-            text = re.sub(r"""(\]\(|\bsrc=["'])(?:https://yuhangzang\.github\.io)?/imgs/translation/""",
+            text = re.sub(rf"""(\]\(|\bsrc=["'])(?:{re.escape(origin)})?/imgs/translation/""",
                           r'\1' + prefix + "imgs/translation/", text)
-            text = re.sub(r'(\]\(|(?:src|href)=")/(?!/)', r'\1https://yuhangzang.github.io/', text)
+            text = re.sub(r'(\]\(|(?:src|href)=")/(?!/)', r'\1' + origin + '/', text)
             collect(name, text)
 
 for folder in ["data/translations", "imgs/translation"]:

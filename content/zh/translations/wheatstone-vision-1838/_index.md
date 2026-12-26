@@ -3,20 +3,6 @@ title: "视觉生理学贡献"
 linkTitle: "惠斯通论视觉"
 description: "查尔斯·惠斯通两篇论文 Contributions to the Physiology of Vision（1838、1852）中文翻译。"
 book_byline: "惠斯通著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/wheatstone/"]
 ---
 
@@ -32,9 +18,4 @@ aliases: ["/translation/wheatstone/"]
 
 各章的划分和标题由译者所加，原文只有 § 1 至 § 24 的节号，仅 § 13、§ 14 另有标题。
 
-## 开始阅读
-
-- [目录](toc/)
-- [看图说明](preface/)
-- [第一章　两只眼睛看到的不一样](binocular-images/)
-- [版权与声明](copyright/)
+{{% book-start %}}

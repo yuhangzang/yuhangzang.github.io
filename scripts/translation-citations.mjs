@@ -3,7 +3,7 @@ import path from 'node:path';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { biblatex, ris } from '../assets/js/translation-formats.js';
 import { siteURL, personID, structuredJSON } from './render-paper.mjs';
-import { addResearch } from './translation-research.mjs';
+import { addResearch, researchSeries } from './translation-research.mjs';
 
 const root = '/zh/translations/';
 const date = year => ({'date-parts':[[year]]});
@@ -18,14 +18,15 @@ const original = (w, people) => ({
     author:w.authors.map(k => person(people[k]))
 });
 
-export function translationLibrary({books, contributors}, profile) {
+export function translationLibrary({books, contributors}, profile, zh) {
+    assert(profile.alternateName.includes(zh), `Missing Chinese author name: ${zh}`);
     const pages = {}, works = [], volumes = [];
-    const owner = {family:profile.alternateName[0][0], given:profile.alternateName[0].slice(1)};
-    const zh = profile.alternateName[0];
+    const owner = {family:zh[0], given:zh.slice(1)};
+    const enOwner = {family:profile.familyName, given:profile.givenName};
     const orcid = `https://orcid.org/${profile.identifiers.orcid}`;
     const translator = {...person({...owner,zh:profile.name}), '@id':personID, name:zh, sameAs:orcid};
     const cslName = ({given,family}) => ({family,given});
-    const sourceIds = new Set(['all','notes', ...books.map(b => b.thread)]);
+    const sourceIds = new Set(['all', ...researchSeries.map(s => s.id), ...books.map(b => b.thread)]);
     for (const b of books) {
         const {year, works:sources, primary} = b.edition;
         const main = sources.find(w => w.id === primary);
@@ -144,8 +145,6 @@ export function translationLibrary({books, contributors}, profile) {
         if (b.enUrl) {
             const enRoot = '/translations/';
             assert(b.enUrl === enRoot + base + '/' && (b.enTocUrl ?? b.enUrl + 'toc/') === b.enUrl + 'toc/', b.id + ' enUrl');
-            const [enGiven, ...enRest] = profile.name.split(' ');
-            const enOwner = {family: enRest.join(' '), given: enGiven};
             const enTranslator = {'@type':'Person', '@id':personID, name:profile.name, alternateName:zh, familyName:enOwner.family, givenName:enOwner.given, sameAs:orcid};
             const enVolumeTitle = b.en.title;
             const addEn = (url, kind, title, items, section) => {
@@ -214,13 +213,13 @@ export function translationLibrary({books, contributors}, profile) {
             }
         }
     }
-    return {orcid, zh, en:profile.name, pages, works, volumes};
+    return {orcid, zh, en:profile.name, pages, works, volumes, owners: {zh:owner, en:enOwner}};
 }
 
-export async function generateTranslations(directory, translations, profile) {
-    const library = translationLibrary(translations,profile);
-    const research = await addResearch(directory,translations.books,library);
-    const {pages,works,volumes,...credit} = library;
+export async function generateTranslations(directory, translations, profile, nameZh) {
+    const library = translationLibrary(translations, profile, nameZh);
+    const {pages, works, orcid, zh, en} = library;
+    const research = await addResearch(directory, translations.books, library);
     const out = path.join(directory,'static/data/translations');
     const ids = new Set();
     for (const record of Object.values(pages)) {
@@ -242,6 +241,7 @@ export async function generateTranslations(directory, translations, profile) {
     await rm(out,{recursive:true,force:true});
     await mkdir(out,{recursive:true});
     for (const {csl,exportBase} of Object.values(pages)) await save(path.basename(exportBase),[csl]);
-    const metadata = {...credit,pages,works:works.map(r=>r.url),research};
+    const metadata = {siteURL, orcid, zh, en, pages, works:works.map(r=>r.url), research};
     await writeFile(path.join(directory,'data/translation_meta.json'),JSON.stringify(metadata)+'\n');
+    return research.series;
 }

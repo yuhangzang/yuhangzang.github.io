@@ -2,9 +2,8 @@
 {{- $isZh := eq $lang "zh" -}}
 {{- $books := hugo.Data.translations.books -}}
 {{- $catalog := relLangURL "translations/all/" -}}
-{{- $notes := hugo.Data.translation_meta.research.notes -}}
-{{- $formalizations := hugo.Data.translation_meta.research.formalizations -}}
-{{- $simulations := hugo.Data.translation_meta.research.simulations -}}
+{{- $meta := hugo.Data.translation_meta -}}
+{{- $series := where (index $meta.research.series $lang) "size" "gt" 0 -}}
 <div class="ac-canvas">
   <div class="ac-canvas__glow" aria-hidden="true"></div>
   <div class="ac-shell">
@@ -28,7 +27,6 @@
       </form>
     </header>
 
-    {{- /* One row of three featured books per thread; the thread page has the rest. */}}
     {{- range hugo.Data.translations.threads }}
     {{- $thread := index . $lang }}
     {{- $url := relLangURL (printf "translations/%s/" .id) }}
@@ -48,42 +46,20 @@
     </section>
     {{- end }}
 
-    {{- if or $notes $formalizations $simulations }}
+    {{- with $series }}
     <section class="ac-notes-shelf" aria-labelledby="translation-notes-heading">
       <div class="ac-shelf-head">
         <h2 id="translation-notes-heading" class="ac-section-title">{{ if $isZh }}译本之外{{ else }}Beyond the Text{{ end }}</h2>
       </div>
       <div class="ac-blog-grid ac-shelf">
-        {{- with $notes }}
-        <article class="ac-blog-card" id="notes">
+        {{- range . }}
+        <article class="ac-blog-card" id="{{ .id }}">
           <div class="ac-blog-card__media">
-            <img class="ac-blog-card__image" src="/imgs/translation/notes/{{ if $isZh }}cover.svg{{ else }}cover-en.svg{{ end }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            <img class="ac-blog-card__image" src="{{ .cover }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
           </div>
           <div class="ac-blog-card__body">
-            <h3 class="ac-blog-card-title"><a class="ac-blog-card__link" href="{{ relLangURL "translations/notes/" }}">{{ if $isZh }}译丛校勘记{{ else }}Textual Notes{{ end }}</a></h3>
-            <p class="ac-blog-card__meta"><span>{{ if $isZh }}臧宇航{{ else }}Yuhang Zang{{ end }}</span><span class="ac-blog-card__sep" aria-hidden="true">·</span><span>{{ if $isZh }}{{ len . }} 篇{{ else }}{{ len . }} notes{{ end }}</span></p>
-          </div>
-        </article>
-        {{- end }}
-        {{- with $formalizations }}
-        <article class="ac-blog-card" id="formalization">
-          <div class="ac-blog-card__media">
-            <img class="ac-blog-card__image" src="/imgs/translation/formalization/{{ if $isZh }}cover.svg{{ else }}cover-en.svg{{ end }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
-          </div>
-          <div class="ac-blog-card__body">
-            <h3 class="ac-blog-card-title"><a class="ac-blog-card__link" href="{{ relLangURL "translations/formalization/" }}">{{ if $isZh }}定理形式化{{ else }}Formalized Theorems{{ end }}</a></h3>
-            <p class="ac-blog-card__meta"><span>{{ if $isZh }}臧宇航{{ else }}Yuhang Zang{{ end }}</span><span class="ac-blog-card__sep" aria-hidden="true">·</span><span>{{ if $isZh }}{{ len . }} 篇{{ else }}{{ len . }} {{ if eq (len .) 1 }}entry{{ else }}entries{{ end }}{{ end }}</span></p>
-          </div>
-        </article>
-        {{- end }}
-        {{- with $simulations }}
-        <article class="ac-blog-card" id="simulations">
-          <div class="ac-blog-card__media">
-            <img class="ac-blog-card__image" src="/imgs/translation/simulations/{{ if $isZh }}cover.svg{{ else }}cover-en.svg{{ end }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
-          </div>
-          <div class="ac-blog-card__body">
-            <h3 class="ac-blog-card-title"><a class="ac-blog-card__link" href="{{ relLangURL "translations/simulations/" }}">{{ if $isZh }}经典算法与仿真{{ else }}Executable Classics{{ end }}</a></h3>
-            <p class="ac-blog-card__meta"><span>{{ if $isZh }}臧宇航{{ else }}Yuhang Zang{{ end }}</span><span class="ac-blog-card__sep" aria-hidden="true">·</span><span>{{ if $isZh }}{{ len . }} 篇{{ else }}{{ len . }} {{ if eq (len .) 1 }}entry{{ else }}entries{{ end }}{{ end }}</span></p>
+            <h3 class="ac-blog-card-title"><a class="ac-blog-card__link" href="{{ .url }}">{{ .title }}</a></h3>
+            <p class="ac-blog-card__meta"><span>{{ index $meta $lang }}</span><span class="ac-blog-card__sep" aria-hidden="true">·</span><span>{{ .count }}</span></p>
           </div>
         </article>
         {{- end }}

@@ -1,22 +1,7 @@
 ---
 title: "论一种拟议中的分析机"
-linkTitle: "论一种拟议中的分析机"
 description: "珀西·E. 卢德盖特《论一种拟议中的分析机》（1909）中文翻译。都柏林的一位审计员用六年业余时间，独自设计出第二台分析机。它把数存在梭子里，靠一套自编的指数做乘法。"
 book_byline: "珀西·E. 卢德盖特著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/ludgate/"]
 ---
 
@@ -33,9 +18,4 @@ aliases: ["/translation/ludgate/"]
 
 机器没有造，图纸也不知下落。[留下来的主要就是这篇短文](https://en.wikipedia.org/wiki/Percy_Ludgate "英文维基百科")。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　六年，独自一人](invention/)
-- [版权与声明](copyright/)
+{{% book-start %}}

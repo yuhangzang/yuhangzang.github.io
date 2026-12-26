@@ -43,7 +43,7 @@
       {{- $platform := $loc.platform | default .platform -}}
       {{- $cover := $loc.cover | default .cover -}}
       {{- $tags := $loc.tags | default .tags -}}
-      {{- $author := $loc.author | default (cond $isZh "臧宇航" "Yuhang Zang") -}}
+      {{- $author := $loc.author | default (index $profile $lang).name -}}
       <article class="ac-blog-card" id="{{ .id }}">
         {{- with $cover }}
         <div class="ac-blog-card__media">

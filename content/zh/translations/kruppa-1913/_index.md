@@ -1,22 +1,7 @@
 ---
 title: "从两幅已知内参的透视图测定三维物体"
-linkTitle: "从两幅已知内参的透视图测定三维物体"
 description: "埃尔温·克鲁帕《从两幅已知内参的透视图测定三维物体》（1913）全译，附豪克（1883）和芬斯特瓦尔德（1899）的两篇前驱选译。知道相机的内参，凭两张照片里的五对点，能把立体的形状找回来吗？"
 book_byline: "埃尔温·克鲁帕著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/kruppa/"]
 ---
 
@@ -37,13 +22,4 @@ aliases: ["/translation/kruppa/"]
 
 他站在两个人的肩上。豪克 1883 年发现了“核点”，芬斯特瓦尔德 1899 年算清了几张照片才够用。本书把三个人的文字放在一起，从头读到尾，正好是一门学科的童年。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　两幅图里藏着第三幅](third-view/)
-- [版权与声明](copyright/)
-
-## 译本之外
-
-- [经典算法与仿真 · S001　克鲁帕（1913）五点相对定向六次曲线的精确符号复现与 36 = 26 + 10 消元验证](/zh/translations/simulations/kruppa-1913/)
+{{% book-start %}}

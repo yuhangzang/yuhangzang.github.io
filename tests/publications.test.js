@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { access, readFile } from 'node:fs/promises';
-import { validatePublications } from '../scripts/render-publications.mjs';
+import { validatePublications } from '../scripts/validate-publications.mjs';
 import { bibtexPath, paperPath } from '../scripts/render-paper.mjs';
 
 const readJSON = file => readFile(file, 'utf8').then(JSON.parse);

@@ -1,22 +1,7 @@
 ---
 title: "一种新逻辑机与逻辑机器"
-linkTitle: "一种新逻辑机与逻辑机器"
 description: "艾伦·马昆德《一种新逻辑机》（1885）与查尔斯·桑德斯·皮尔士《逻辑机器》（1887）中文合译。十六根指针排成四行四列，按十个键就能推理。皮尔士接着追问，思想里有多少可以交给机器。"
 book_byline: "艾伦·马昆德、查尔斯·桑德斯·皮尔士著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/marquand-peirce/"]
 ---
 
@@ -33,9 +18,4 @@ aliases: ["/translation/marquand-peirce/"]
 
 两年后，皮尔士写了一篇短评。他夸学生的机器头脑清楚，又提出一个更大的问题。机器离了人，还缺什么？
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　一根红柏木柱](logical-machine/)
-- [版权与声明](copyright/)
+{{% book-start %}}

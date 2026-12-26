@@ -1,22 +1,7 @@
 ---
 title: "一种新的光学错觉"
-linkTitle: "一种新的光学错觉"
 description: "约瑟夫·普拉托《一种新的光学错觉》（1833）与《论几种视觉现象》（1832）中文全译。一张开了十六道缝的硬纸板，一面镜子，画上的小舞者就转起圈来。"
 book_byline: "约瑟夫·普拉托著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/plateau/"]
 ---
 
@@ -38,9 +23,4 @@ aliases: ["/translation/plateau/"]
 
 十年后，他双目失明。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　十六个小舞者](dancers/)
-- [版权与声明](copyright/)
+{{% book-start %}}

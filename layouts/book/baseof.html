@@ -4,18 +4,17 @@
 {{- .Store.Set "tdBreadcrumbs" $crumbs -}}
 <!doctype html>
 <html{{ partial "shell/document-attrs.html" (dict "page" .) }}>
-  {{- /* Copy of the theme's book/baseof.html. Two changes: the tab title names the book
-         instead of the site, and the sidebar credits the site owner as translator. */ -}}
-  {{ $root := .FirstSection -}}
-  {{ range .Ancestors }}{{ if .Params.book_byline }}{{ $root = . }}{{ end }}{{ end -}}
-  {{ if .Params.book_byline }}{{ $root = . }}{{ end -}}
-  {{ $tab := printf "%s | %s" .Title (cond (eq . $root) (string $root.Params.book_byline) $root.Title) -}}
+  {{- $root := .CurrentSection -}}
+  {{ $lang := .Site.Language.Lang -}}
+  {{ $owner := index hugo.Data.translation_meta $lang -}}
+  {{ $sidebarBrand := $owner -}}
+  {{ if and (eq $lang "zh") $root.Params.book_byline }}{{ $sidebarBrand = printf "%s 译" $owner }}{{ end -}}
+  {{ $byline := $root.Params.book_byline | default $owner -}}
+  {{ $tab := printf "%s | %s" .Title (cond (eq . $root) $byline $root.Title) -}}
   {{ $head := partial "head.html" . -}}
   {{/* The theme represents book chapters as TechArticle. Keep its breadcrumb
        graph, with the WebPage carrying our separately identified Chapter. */}}
   {{ $head = replace $head "\"TechArticle\"" "\"WebPage\"" }}
-  {{ $sidebarBrand := "" -}}
-  {{ with $root.Params.book_brand }}{{ $sidebarBrand = . }}{{ end -}}
   <head>{{ replaceRE `(?s)<title>.*?</title>` (printf "<title>%s</title>" (htmlEscape $tab)) $head 1 | safeHTML }}</head>
   {{ $toc := "" -}}
   {{ if not .Params.notoc }}{{ $toc = .TableOfContents }}{{ end -}}

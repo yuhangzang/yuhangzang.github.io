@@ -1,4 +1,3 @@
-{{- /* A book card. Shelves on the landing page pass "brief" and get only the cover, title and author. */ -}}
 {{- $book := .book -}}{{- $lang := .lang -}}{{- $isZh := eq $lang "zh" -}}
 {{- $loc := index $book $lang -}}
 {{- $hasEn := and (not $isZh) $book.enUrl -}}

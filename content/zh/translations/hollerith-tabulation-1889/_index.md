@@ -1,22 +1,7 @@
 ---
 title: "一种电动制表系统"
-linkTitle: "一种电动制表系统"
 description: "赫尔曼·霍勒里斯《一种电动制表系统》（1889）中文翻译。在卡片上打孔，让针穿过孔去接通电路，计数器便走一格。六千万人的普查，从此可以由机器来数。"
 book_byline: "赫尔曼·霍勒里斯著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/hollerith/"]
 ---
 
@@ -33,9 +18,4 @@ aliases: ["/translation/hollerith/"]
 
 这篇文章发表一年多以后，他的机器就数完了 1890 年的普查。他办的公司，后来成了 IBM 的一部分。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　五千万人，一道一道地画](census/)
-- [版权与声明](copyright/)
+{{% book-start %}}

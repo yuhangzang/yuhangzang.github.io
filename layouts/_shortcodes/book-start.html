@@ -1,0 +1,20 @@
+{{- $lang := .Page.Site.Language.Lang -}}
+{{- $zh := eq $lang "zh" -}}
+{{- $url := (.Page.OutputFormats.Get "html").RelPermalink -}}
+{{- $book := index (where hugo.Data.translations.books (cond $zh "url" "enUrl") $url) 0 -}}
+{{- $first := index (index $book.groups 0).chapters 0 -}}
+{{- $pages := hugo.Data.translation_meta.pages -}}
+## {{ if $zh }}开始阅读{{ else }}Start reading{{ end }}
+
+{{ range slice "toc" "preface" $first.slug "copyright" -}}
+{{- $page := $.Page.GetPage . -}}
+- [{{ if eq . $first.slug }}{{ if $zh }}第一章　{{ else }}Chapter 1 · {{ end }}{{ end }}{{ $page.Title | htmlEscape | safeHTML }}]({{ $page.RelPermalink }})
+{{ end -}}
+{{ with (index $pages $url).related }}
+## {{ if $zh }}译本之外{{ else }}Beyond the Text{{ end }}
+
+{{ range . -}}
+{{- $entry := index $pages .url -}}
+- [{{ .series }} · {{ $entry.code }}{{ if $zh }}　{{ else }} · {{ end }}{{ $entry.title | htmlEscape | safeHTML }}]({{ .url }})
+{{ end -}}
+{{ end -}}

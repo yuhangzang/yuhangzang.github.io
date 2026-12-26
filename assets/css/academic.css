@@ -1,7 +1,3 @@
-/* Academic extensions built exclusively on OINK / Bootstrap semantic tokens.
-   Adapts automatically to all 6 OINK presets (paper, slate, github, ink, news, terminal)
-   in both light and dark modes. */
-
 :root {
   --ac-container-max: 1160px;
   --ac-container-gutter: 28px;
@@ -11,9 +7,6 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* Remove Bootstrap .container-fluid horizontal padding on all landing pages so
-   Home, Publications, Open Source, Blog, Paper detail, and the footer share
-   the exact same outer geometry. */
 .td-default.td-outer {
   max-width: none;
   padding: 0;
@@ -23,7 +16,6 @@ html {
   padding: 0;
 }
 
-/* Align top navbar container to the exact same width and horizontal gutter as .ac-shell. */
 .td-site-header > .td-site-container {
   max-width: var(--ac-container-max);
   padding-inline: var(--ac-container-gutter);
@@ -44,7 +36,7 @@ html {
   padding: 2.25rem var(--ac-container-gutter) 4rem;
 }
 
-/* Rich Vonng-style navbar hover dropdown menus */
+/* Navbar */
 .td-site-header .td-nav-menu__panel:has(.ac-nav-item) {
   width: max-content;
   min-width: 270px;
@@ -163,7 +155,6 @@ html {
   }
 }
 
-/* OINK architectural canvas (subtle 44px blueprint grid + top ambient radial glow) */
 .ac-canvas {
   --ac-grid: rgba(47, 103, 147, 0.045);
   position: relative;
@@ -211,7 +202,6 @@ html {
   z-index: 1;
 }
 
-/* OINK signature eyebrow divider (hollow copper ring + mono label + fading rule) */
 .ac-eyebrow-rule {
   display: flex;
   align-items: center;
@@ -259,7 +249,7 @@ html {
   background: var(--bs-body-bg);
 }
 
-/* Open-Canvas Flagship Hero (no nested box-in-box) */
+/* Homepage */
 .ac-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) 256px;
@@ -346,7 +336,6 @@ html {
   margin-bottom: 0;
 }
 
-/* OINK copper-accent editorial callout (replaces heavy nested gray box) */
 .ac-focus-callout {
   margin-top: 1.15rem;
   padding: 0.65rem 1.05rem;
@@ -395,7 +384,6 @@ html {
   border: 1px solid var(--bs-border-color);
 }
 
-/* Clear Primary + Ghost CTA hierarchy */
 .ac-cta-row {
   display: flex;
   flex-wrap: wrap;
@@ -404,7 +392,6 @@ html {
   align-items: center;
 }
 
-/* Quiet borderless editorial social link strip */
 .ac-social-row {
   display: flex;
   flex-wrap: wrap;
@@ -621,7 +608,7 @@ html {
   margin-top: 0.1rem;
 }
 
-/* 3-Column Flagship Research & Open Source Visual Spotlight */
+/* Featured projects */
 .ac-spotlight-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -753,7 +740,6 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
-/* Section blocks */
 .ac-section {
   margin-top: 3.15rem;
 }
@@ -807,7 +793,6 @@ html {
   text-decoration: underline;
 }
 
-/* Cards & Highlights */
 .ac-card {
   background: var(--td-brand-elev, var(--bs-tertiary-bg));
   border: 1px solid var(--bs-border-color);
@@ -964,7 +949,6 @@ html {
   margin-left: 0.25rem;
 }
 
-/* Buttons */
 .ac-btn {
   display: inline-flex;
   align-items: center;
@@ -1165,7 +1149,6 @@ html {
   text-decoration: none;
 }
 
-/* Subpage headers (Publications, Blog) */
 .ac-page-header {
   display: flex;
   flex-wrap: wrap;
@@ -1286,7 +1269,7 @@ html {
   gap: 0.5rem;
 }
 
-/* Pre-JS zero-flash Selected scope visibility */
+/* Keep the selected list visible before JavaScript runs. */
 [data-pub-scope='selected'] .ac-pub-item[data-selected='false'],
 [data-pub-scope='selected'] .ac-year-group[data-has-selected='false'],
 [data-pub-scope='selected'] .ac-venue-pill[data-in-selected='false'] {
@@ -1685,7 +1668,7 @@ html {
   border-top: 1px solid var(--bs-border-color);
 }
 
-/* Blog external-link cards (OINK / Vonng editorial card style) */
+/* Blog */
 .ac-blog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2062,7 +2045,7 @@ html {
   .ac-export summary.ac-btn { padding-inline: 0.45rem; }
 }
 
-/* Translated books: shelves on the landing page, a page per thread, and the catalogue */
+/* Translations */
 .ac-thread + .ac-thread { margin-top: 2.75rem; }
 .ac-thread > .ac-section-title { margin-bottom: 1.1rem; }
 .ac-section-title { scroll-margin-top: 80px; }
@@ -2121,7 +2104,7 @@ a.ac-blog-tag:hover { color: var(--bs-link-color); }
 
 .ac-blog-card__image[src$='.svg'] { object-fit: cover; }
 
-/* Tables in the books: close rows, columns as wide as their contents, and no broken short words. */
+/* Book tables */
 .td-content .td-table-scroll { width: fit-content; }
 .td-content .td-table-scroll > table { width: auto; min-width: 0; font-size: 0.9rem; line-height: 1.5; }
 .td-content .td-table-scroll > table:not(.td-initial) > :not(caption) > * > :is(th, td) { padding: 0.32rem 0.8rem; overflow-wrap: break-word; }
@@ -2137,15 +2120,12 @@ a.ac-blog-tag:hover { color: var(--bs-link-color); }
   .td-content .td-table-scroll > table:not(.td-initial) > :not(caption) > * > :is(th, td) { padding: 0.3rem 0.55rem; }
 }
 
-/* Eight columns or more: smaller type and gaps, so that the table fits beside the contents list. */
 .td-content .td-table-scroll > table:has(th:nth-child(8)):not(:has(.katex)) { font-size: 0.82rem; }
 .td-content .td-table-scroll > table:not(.td-initial):has(th:nth-child(8)):not(:has(.katex)) > :not(caption) > * > :is(th, td) { padding-inline: 0.22rem; min-width: 2.2em; }
 
-/* Formulas stay on one line in table cells; the table scrolls instead. */
 .td-content table:has(.katex) :is(.katex, td:first-child, th),
 .td-content .ac-nowrap td { white-space: nowrap; }
 
-/* Keep the number of a numbered formula clear of a formula that has to scroll. */
 .td-content .katex-display > .katex > .katex-html:has(> .katex-tag, > .tag) {
   box-sizing: border-box;
   width: max-content;
@@ -2153,10 +2133,8 @@ a.ac-blog-tag:hover { color: var(--bs-link-color); }
   padding-inline: 2rem;
 }
 
-/* Drawings of very wide tables keep a readable size and scroll sideways. */
 .td-content .ac-wide { overflow-x: auto; }
 .td-content .ac-wide img { width: 1200px; max-width: none; }
-/* Drawn figures stay well within one screen; plates with much lettering get more room. */
 .td-book-figure--fig:not(.ac-wide) img { max-height: 26rem; }
 .td-book-figure--fig.ac-figure-detail img { max-height: 38rem; }
 .td-book-figure--fig.ac-figure-sheet img { max-height: 52rem; }
@@ -2186,7 +2164,6 @@ a.ac-blog-tag:hover { color: var(--bs-link-color); }
   accent-color: var(--bs-link-color);
 }
 
-/* Chapter numbers start on the same edge as the unnumbered sidebar entries. */
 body.td-book .td-shell-tree__link > .td-book-number {
   min-width: 1.25rem;
   text-align: start;
@@ -2239,7 +2216,7 @@ body.td-book .td-shell-tree__link > .td-book-number {
 
 .td-content table.ac-calc .is-sum td:last-child { border-top: 1px solid currentColor; }
 
-/* The 3D cabinet in the Willis translation. The stage stays paper-coloured in dark mode, like the drawn figures. */
+/* Willis cabinet */
 .ac-cabinet { container-type: inline-size; margin: 1.75rem 0; }
 .ac-cabinet__stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: #fbf8f1; }
 .ac-cabinet__stage > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; }
@@ -2262,7 +2239,6 @@ body.td-book .td-shell-tree__link > .td-book-number {
 .ac-cabinet__row--quiet label { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.25rem; font-size: .875rem; }
 .ac-cabinet__cut { display: flex; align-items: center; gap: .75rem; font-size: .875rem; }
 .ac-cabinet__cut[hidden] { display: none; }
-/* On a wide page the controls stand beside a smaller stage. */
 .ac-cabinet__stage { max-width: 32rem; }
 @container (min-width: 44rem) {
   .ac-cabinet__body { display: grid; grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); gap: 1.25rem; align-items: center; }
@@ -2272,7 +2248,7 @@ body.td-book .td-shell-tree__link > .td-book-number {
 .ac-cabinet__cut input { flex: 1; max-width: 24rem; accent-color: #1b5a8a; }
 .ac-cabinet figcaption { margin-top: .6rem; font-size: .875rem; opacity: .85; }
 
-/* Small working demonstrations in the translations. Drawings keep a paper ground in dark mode. */
+/* Interactive figures */
 .ac-lab { padding: 1rem; margin: 1.5rem 0; border: 1px solid var(--bs-border-color, #d7cbbb); border-radius: 10px; }
 .ac-lab > figcaption { margin: 0 0 .8rem; font-size: 1rem; }
 .ac-lab__row { display: flex; flex-wrap: wrap; gap: .5rem .7rem; align-items: center; margin: .7rem 0; }

@@ -1,22 +1,7 @@
 ---
 title: "第九篇布里奇沃特论文"
-linkTitle: "第九篇布里奇沃特论文"
 description: "巴贝奇《第九篇布里奇沃特论文》（1837）中文选译。一台机器老老实实数到一亿零一，下一个数忽然变了。规律没有被打破，它从一开始就包含着这个例外。"
 book_byline: "查尔斯·巴贝奇著，臧宇航译"
-book_brand: "臧宇航 译"
-type: book
-sidebar_root_for: self
-sidebar_root_menu: false
-simple_list: true
-no_list: true
-cascade:
-  type: book
-  # Adds "edit this page" and "report an error" to the page menu.
-  repo:
-    url: https://github.com/yuhangzang/yuhangzang.github.io
-    urls:
-      create_child: false
-      create_project_issue: false
 aliases: ["/translation/bridgewater/"]
 ---
 
@@ -34,9 +19,4 @@ aliases: ["/translation/bridgewater/"]
 
 用今天的话说，他演示的是一段程序。看了前一亿步，也未必知道下一步。
 
-## 开始阅读
-
-- [目录](toc/)
-- [阅读说明](preface/)
-- [第一章　数到一亿零一，规律变了](changing-laws/)
-- [版权与声明](copyright/)
+{{% book-start %}}
