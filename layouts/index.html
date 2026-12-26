@@ -7,8 +7,6 @@
 {{- $profile := hugo.Data.profile -}}
 {{- $loc := index $profile $lang -}}
 {{- $pubData := hugo.Data.publications -}}
-{{- $pubUrl := cond $isZh "/zh/publications/" "/publications/" -}}
-{{- $ossUrl := cond $isZh "/zh/open-source/" "/open-source/" -}}
 
 <div class="ac-canvas">
   <div class="ac-canvas__glow" aria-hidden="true"></div>
@@ -28,21 +26,20 @@
         <div class="ac-focus-callout">
           <div class="ac-focus-label">{{ $loc.researchFocusLabel }}</div>
           <p class="ac-focus-text">{{ $loc.researchFocus }}</p>
-        </div>
 
-        <div class="ac-cta-row">
-          <a href="{{ $pubUrl }}" class="ac-btn ac-btn-primary">
-            <span>{{ if $isZh }}论文{{ else }}Publications{{ end }}</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-          <a href="{{ $ossUrl }}" class="ac-btn ac-btn-ghost">
-            <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
-            <span>{{ if $isZh }}开源项目{{ else }}Open Source{{ end }}</span>
-          </a>
-          <a href="#email" class="ac-btn ac-btn-ghost ac-email-link" data-user="{{ $profile.email.user }}" data-domain="{{ $profile.email.domain }}" aria-label="{{ if $isZh }}给臧宇航发送邮件{{ else }}Email Yuhang Zang{{ end }}">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            <span>{{ if $isZh }}联系我{{ else }}Email{{ end }}</span>
-          </a>
+          <div id="translations">
+            <div class="ac-focus-label">{{ if $isZh }}公益翻译{{ else }}Volunteer translation{{ end }}</div>
+            {{- $library := relLangURL "translations/" }}
+            {{- $proofs := relLangURL "translations/formalization/" }}
+            {{- $code := relLangURL "translations/simulations/" }}
+            {{- if $isZh }}
+            <p>我喜欢做<a href="{{ $library }}">公益翻译</a>，也会为部分译作配上 <a href="{{ $proofs }}">Lean&nbsp;4 形式化证明</a>和<a href="{{ $code }}">算法复现代码</a>。</p>
+            <p>如果你在找译本，欢迎来信告诉我书名或篇名，以及希望译成的语言。</p>
+            {{- else }}
+            <p>I enjoy <a href="{{ $library }}">translating scientific classics</a> as a volunteer, sometimes adding <a href="{{ $proofs }}">Lean&nbsp;4 proofs</a> or <a href="{{ $code }}">runnable code</a>.</p>
+            <p>Looking for a translation? Email me the book or paper title and your preferred language.</p>
+            {{- end }}
+          </div>
         </div>
 
         {{- $work := index (where hugo.Data.paper_meta.catalog.code "repo" $profile.openSource.featuredRepo) 0 }}
@@ -59,7 +56,11 @@
           </div>
         </section>
 
-        <div class="ac-social-row" aria-label="{{ if $isZh }}社交媒体与主页{{ else }}Social links{{ end }}">
+        <div class="ac-social-row" aria-label="{{ if $isZh }}联系方式与社交媒体{{ else }}Contact and social links{{ end }}">
+          <a href="#email" class="ac-social-link ac-email-link" data-user="{{ $profile.email.user }}" data-domain="{{ $profile.email.domain }}">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <span>{{ if $isZh }}邮箱{{ else }}Email{{ end }}</span>
+          </a>
           <a href="https://github.com/{{ $pubData.author.identifiers.github }}" target="_blank" rel="me noopener noreferrer" class="ac-social-link">
             <i class="fa-brands fa-github" aria-hidden="true"></i>
             <span>GitHub</span>
@@ -68,28 +69,30 @@
             <img src="/imgs/huggingface.svg" alt="" class="ac-pill-logo" width="18" height="18" aria-hidden="true">
             <span>Hugging Face</span>
           </a>
-          <a href="https://x.com/{{ $pubData.author.identifiers.twitter }}" target="_blank" rel="me noopener noreferrer" class="ac-social-link">
-            <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-            <span>X / Twitter</span>
-          </a>
-          <a href="https://www.linkedin.com/in/{{ $pubData.author.identifiers.linkedin }}/" target="_blank" rel="me noopener noreferrer" class="ac-social-link">
-            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-            <span>LinkedIn</span>
-          </a>
-          {{- with $profile.xiaohongshu }}
-          <a href="{{ . }}" target="_blank" rel="me noopener noreferrer" class="ac-social-link">
-            <img src="/imgs/xiaohongshu.svg" alt="" class="ac-pill-logo" width="15" height="15" aria-hidden="true">
-            <span>{{ if $isZh }}小红书{{ else }}RedNote{{ end }}</span>
-          </a>
-          {{- end }}
-          <div class="ac-wechat-wrap">
-            <button type="button" class="ac-social-link ac-wechat-trigger" aria-expanded="false" aria-controls="ac-wechat-qr">
-              <i class="fa-brands fa-weixin" aria-hidden="true"></i>
-              <span>{{ if $isZh }}微信{{ else }}WeChat{{ end }}</span>
-            </button>
-            <div class="ac-qr-popover" id="ac-wechat-qr" role="dialog" aria-label="{{ if $isZh }}微信二维码{{ else }}WeChat QR code{{ end }}" hidden>
-              <img src="/imgs/wechat.svg" alt="{{ if $isZh }}微信二维码{{ else }}WeChat QR code{{ end }}" class="ac-qr-img" width="172" height="172" loading="lazy" decoding="async">
-              <div class="ac-qr-caption">{{ if $isZh }}扫码添加微信{{ else }}Scan to connect{{ end }}</div>
+          <div class="ac-networks">
+            <a href="https://x.com/{{ $pubData.author.identifiers.twitter }}" target="_blank" rel="me noopener noreferrer" class="ac-social-link ac-x" aria-label="X / Twitter">
+              <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+              <span>X / Twitter</span>
+            </a>
+            <a href="https://www.linkedin.com/in/{{ $pubData.author.identifiers.linkedin }}/" target="_blank" rel="me noopener noreferrer" class="ac-social-link">
+              <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+              <span>LinkedIn</span>
+            </a>
+            {{- with $profile.xiaohongshu }}
+            <a href="{{ . }}" target="_blank" rel="me noopener noreferrer" class="ac-social-link">
+              <img src="/imgs/xiaohongshu.svg" alt="" class="ac-pill-logo" width="15" height="15" aria-hidden="true">
+              <span>{{ if $isZh }}小红书{{ else }}RedNote{{ end }}</span>
+            </a>
+            {{- end }}
+            <div class="ac-wechat-wrap">
+              <button type="button" class="ac-social-link ac-wechat-trigger" aria-expanded="false" aria-controls="ac-wechat-qr">
+                <i class="fa-brands fa-weixin" aria-hidden="true"></i>
+                <span>{{ if $isZh }}微信{{ else }}WeChat{{ end }}</span>
+              </button>
+              <div class="ac-qr-popover" id="ac-wechat-qr" role="dialog" aria-label="{{ if $isZh }}微信二维码{{ else }}WeChat QR code{{ end }}" hidden>
+                <img src="/imgs/wechat.svg" alt="{{ if $isZh }}微信二维码{{ else }}WeChat QR code{{ end }}" class="ac-qr-img" width="172" height="172" loading="lazy" decoding="async">
+                <div class="ac-qr-caption">{{ if $isZh }}扫码添加微信{{ else }}Scan to connect{{ end }}</div>
+              </div>
             </div>
           </div>
         </div>

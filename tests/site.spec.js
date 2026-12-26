@@ -23,7 +23,12 @@ async function expectImageLoaded(locator) {
     await expect.poll(() => locator.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
 }
 
-async function expectFeatured(page) {
+async function expectHighlights(page, prefix) {
+    await expect(page.locator('.ac-social-row .ac-email-link')).toHaveAttribute('href', email);
+    for (const path of ['translations/', 'translations/formalization/', 'translations/simulations/']) {
+        await expect(page.locator(`#translations a[href="${prefix}${path}"]`)).toBeVisible();
+    }
+
     await expect(page.locator('#featured h2')).toHaveText(featured.label);
     for (const url of [featured.projectPage, featured.url, ...featured.resources.filter(r => r.section === 'models').map(r => r.url)]) {
         await expect(page.locator(`#featured a[href="${url}"]`).first()).toBeVisible();
@@ -75,8 +80,6 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     await expect(page.locator('h1.ac-hero-title')).toContainText(author.name);
     await expect(page.locator('.ac-focus-text')).toHaveText(profile.en.researchFocus);
 
-    // Email deobfuscation works; HF, X, and RedNote links with vector logos are present
-    await expect(page.locator('.ac-email-link')).toHaveAttribute('href', email);
     await expect(page.locator('.ac-social-row a[href="https://x.com/yuhangzang"]')).toBeVisible();
     const hfLink = page.locator('.ac-social-row a[href="https://huggingface.co/yuhangzang"]');
     await expect(hfLink.locator('img.ac-pill-logo')).toHaveAttribute('src', '/imgs/huggingface.svg');
@@ -89,8 +92,7 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     await expect(rednoteLink.locator('img.ac-pill-logo')).toHaveAttribute('src', '/imgs/xiaohongshu.svg');
     await expectImageLoaded(rednoteLink.locator('img.ac-pill-logo'));
 
-    // The homepage features a single project independent of the publication filters.
-    await expectFeatured(page);
+    await expectHighlights(page, '/');
     await expect(page.locator('#news')).toBeVisible();
     await expect(page.locator('#services')).toBeVisible();
 
@@ -112,7 +114,7 @@ test('EN and ZH homepages render cleanly with OINK paper preset, highlights, new
     await page.goto('/zh/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
     await expect(page.locator('h1.ac-hero-title')).toContainText(profile.zh.name);
-    await expectFeatured(page);
+    await expectHighlights(page, '/zh/');
     await expect(page.locator('header a[href="/zh/open-source/"]')).toBeVisible();
     await expect(page.locator('.ac-focus-text')).toHaveText(profile.zh.researchFocus);
     await expect(page.locator(`.ac-social-row a[href="${profile.xiaohongshu}"]`)).toContainText('小红书');
@@ -529,7 +531,7 @@ test('Mobile layout has no horizontal overflow', async ({ page }) => {
         await page.goto(route);
         if (route === '/' || route === '/zh/') {
             await expect(page.locator('#featured')).toBeInViewport({ ratio: 1 });
-            await expect(page.locator('.ac-cta-row')).toBeInViewport({ ratio: 1 });
+            await expect(page.locator('#translations')).toBeInViewport({ ratio: 1 });
         }
         if (route.endsWith('/publications/')) {
             await expect(page.locator('.ac-pub-title').first()).toBeInViewport({ ratio: 1 });
