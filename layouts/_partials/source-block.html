@@ -1,0 +1,9 @@
+{{- /* The theme's code block, with names declared elsewhere on the page linked to their block. */ -}}
+{{- $config := partial "code/normalize.html" (dict "page" .page "position" .position "code" .code "language" .language "attributes" dict "options" dict "key" .key) -}}
+{{- $html := printf "%s" (partial "code/highlight.html" $config) -}}
+{{- range complement .own (uniq .targets) -}}
+  {{- /* Point names such as O also occur as fields, so names under three letters stay unlinked. */ -}}
+  {{- if lt (len .) 3 }}{{ continue }}{{ end -}}
+  {{- $html = replaceRE (printf `(<span class="?[a-z0-9]+"?>)(%s)(</span>)` .) (printf `$1<a href="#code-%s">$2</a>$3` .) $html -}}
+{{- end -}}
+{{- partial "code/render.html" (dict "config" $config "highlighted" ($html | safeHTML)) -}}

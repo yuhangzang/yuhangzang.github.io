@@ -8,6 +8,7 @@
   "type": "module",
   "scripts": {
     "metrics": "node scripts/fetch-metrics.mjs",
+    "sync:code": "node scripts/sync-companion-code.mjs",
     "generate": "node scripts/generate-hugo.mjs",
     "build": "node scripts/generate-hugo.mjs && hugo --gc --minify",
     "postbuild": "node scripts/copy-translation-alternates.mjs",

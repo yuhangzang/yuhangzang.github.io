@@ -1,0 +1,46 @@
+{{- /* Shows declarations from a companion repository; data comes from scripts/sync-companion-code.mjs.
+       show: names in one open block. fold: names below it, each in a closed block. */ -}}
+{{- $page := .Page -}}
+{{- $position := .Position -}}
+{{- $ordinal := .Ordinal -}}
+{{- $zh := eq $page.Site.Language.Lang "zh" -}}
+{{- $set := index hugo.Data.companion_code $page.File.ContentBaseName -}}
+{{- $items := $set.items -}}
+{{- $markdown := eq (partial "content/markup-format.html" $page) "markdown" -}}
+{{- $show := slice -}}{{ with .Get "show" }}{{ $show = split . " " }}{{ end -}}
+{{- $fold := slice -}}{{ with .Get "fold" }}{{ $fold = split . " " }}{{ end -}}
+{{- $url := printf "https://github.com/%s/blob/%s/" $set.repo $set.commit -}}
+{{- range append $fold $show }}{{ if not (index $items .) }}{{ errorf "source-code: run npm run sync:code; %q is missing at %s" . $position }}{{ end }}{{ end -}}
+{{- $code := slice -}}{{ range $show }}{{ $code = $code | append (index $items .).code }}{{ end -}}
+{{- if $markdown -}}
+{{- with $show }}
+```{{ $set.language }}
+{{ delimit $code "\n\n" | safeHTML }}
+```
+{{ end }}
+{{- range append $fold $show }}{{ $item := index $items . }}
+- [`{{ . }}`]({{ $url }}{{ $item.path }}#L{{ $item.start }}-L{{ $item.end }})
+{{- end }}
+{{ else -}}
+{{- /* Every declaration shown open on this page links back to its block. */ -}}
+{{- $targets := slice -}}
+{{- range findRESubmatch `source-code show="([^"]*)"` $page.RawContent }}{{ $targets = $targets | append (split (index . 1) " ") }}{{ end -}}
+<div class="ac-source">
+{{- with $show }}
+  <div class="ac-source__head">
+    {{- range . }}{{ $item := index $items . }}
+    <a id="code-{{ . }}" href="{{ $url }}{{ $item.path }}#L{{ $item.start }}-L{{ $item.end }}" title="{{ $item.path }}"><code>{{ . }}</code></a>
+    {{- end }}
+    <span>{{ path.Base (index $items (index . 0)).path }}</span>
+  </div>
+  {{ partial "source-block.html" (dict "page" $page "position" $position "key" (printf "source-%d" $ordinal) "language" $set.language "code" (delimit $code "\n\n") "targets" $targets "own" $show) }}
+{{- end }}
+{{- range $i, $name := $fold }}{{ $item := index $items $name }}
+  <details class="ac-source__fold">
+    <summary>{{ if eq $set.language "lean4" }}{{ if $zh }}证明{{ else }}Proof{{ end }}{{ else if hasPrefix $name "test_" }}{{ if $zh }}测试{{ else }}Test{{ end }}{{ else }}{{ if $zh }}程序{{ else }}Program{{ end }}{{ end }} <code>{{ $name }}</code></summary>
+    <p><a href="{{ $url }}{{ $item.path }}#L{{ $item.start }}-L{{ $item.end }}">{{ $item.path }}</a></p>
+    {{ partial "source-block.html" (dict "page" $page "position" $position "key" (printf "source-%d-%d" $ordinal $i) "language" $set.language "code" $item.code "targets" $targets "own" (slice $name)) }}
+  </details>
+{{- end }}
+</div>
+{{ end -}}

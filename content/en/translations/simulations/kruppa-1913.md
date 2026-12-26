@@ -1,81 +1,173 @@
 ---
 title: "Exact Symbolic Reproduction of Kruppa’s Five-Point Sextics (1913) and the 36 = 26 + 10 Intersection Count"
 linkTitle: "Kruppa’s Five-Point Sextics (1913)"
-description: "We reconstruct Kruppa’s 1913 five-point sextics over the rationals, derive a first-order identity at c, check second-order contact and the projected degree count 36 = 26 + 10 in two examples, and numerically substitute ten epipoles from an independent modern solver."
+description: "Equations (1)–(9) of Kruppa’s 1913 paper as code. Each is set beside the function that computes it and the tests that check it. Kruppa counted the vertex c once and found 11 solutions. In two examples the count comes to 10."
 weight: 100
 book_number: "S001"
 ---
 
-## Introduction
+In 1913 Erwin Kruppa asked whether two calibrated views of the same five points determine the relative position of the cameras. He reduced the problem to the intersections of two curves of degree six and counted 11 solutions in general. Later work showed that there are 10. This page turns his equations (1)–(9) into code, one at a time, and traces where the extra solution came from.
 
-In December 1913, Erwin Kruppa published *Zur Ermittlung eines Objektes aus zwei Perspektiven mit innerer Orientierung* (Chinese translation in this series: [《从两幅已知内参的透视图测定三维物体》](/zh/translations/kruppa-1913/)), reducing calibrated two-view relative orientation from five point correspondences to the intersections of two degree-6 curves \(A = 0\) and \(B = 0\).
+## How to read this page
 
-By Bézout’s theorem, two sextics meet in \(6 \times 6 = 36\) points. Kruppa discarded the vertices of the fundamental triangle \(a, b, c\) (counting \(3 + 3 + 1 = 7\)), the three base points \(\bar d, \bar e, \bar p\) of the quadratic transformation \(\Sigma\) (counting \(4 + 4 + 4 = 12\)), and six remaining points on the conic \(C\), subtracting 25 extraneous intersections to conclude that the problem admits 11 solutions in general.
+The numbering is Kruppa’s. For each item you will find his equation, what it means, the Python code, folded tests, and a note on any difference. Names with a dotted underline in the code link to their definitions. Chapter links go to the [Chinese translation](/zh/translations/kruppa-1913/).
 
-[yuhangzang/classics-sim](https://github.com/yuhangzang/classics-sim) reconstructs both sextics from Kruppa’s Equations (1)–(9). Why should \(c\) count twice when each curve is smooth there? Do the epipoles computed independently by a modern solver satisfy the original equations?
+All the formulas are in [equations.py](https://github.com/yuhangzang/classics-sim/blob/main/classics_sim/kruppa1913/equations.py), which refers to no particular example. To review the reconstruction, compare that file with the paper.
 
-## Related Work
-
-That calibrated five-point relative pose has generically **10** complex solutions rather than Kruppa’s 11 is a well-established result in algebraic and multi-view geometry:
-
-- **Demazure (1988)** proved on the essential-matrix variety that the cubic constraints have degree 10;
-- **Faugeras & Maybank (1990)** and **Maybank (1993)** revisited Kruppa’s projective derivation and identified the shared tangent of \(A\) and \(B\) at \(c = (0, 0, 1)\), raising its intersection multiplicity from 1 to 2 (\(7 \to 8\), \(25 \to 26\), \(11 \to 10\));
-- **Nistér (2004)** introduced the widely used practical ten-degree polynomial solver for the five-point essential matrix.
-
-The construction, local intersection tests and modular elimination use exact arithmetic. The independent modern solver uses floating-point arithmetic, with residuals and projective distances as accuracy checks.
-
-## Reproduction and Four-Layer Verification
-
-All code lives in [classics_sim/kruppa1913/](https://github.com/yuhangzang/classics-sim/tree/main/classics_sim/kruppa1913):
-
-| Module | Companion Reference | Role |
+| | Content | How it is checked |
 |:--|:--|:--|
-| [scene.py](https://github.com/yuhangzang/classics-sim/blob/main/classics_sim/kruppa1913/scene.py) | Calibrated two-view geometry | Builds exact rational rotations \(R \in SO(3,\mathbb{Q})\) via Cayley parameterization and rational image rays |
-| [sextics.py](https://github.com/yuhangzang/classics-sim/blob/main/classics_sim/kruppa1913/sextics.py) | Kruppa Eqs. (1)–(9) ([Ch. 9](/zh/translations/kruppa-1913/intersections/)) | Constructs \(\Phi_1, \Phi_2\), \(\Sigma\), and sextics \(A, B\) over \(\mathbb{Q}\); runs universal tangency proof and modular resultant factorization |
-| [essential.py](https://github.com/yuhangzang/classics-sim/blob/main/classics_sim/kruppa1913/essential.py) | Demazure (1988) / Nistér (2004) | Independently solves the essential-matrix cubics and maps all 10 complex epipoles into Kruppa coordinates |
+| [K1](#k1) | Eq. (1): tangents from the epipole | Symbolically |
+| [K2](#k2) | Eqs. (4)–(4b): four equations | Symbolically, and at a known answer |
+| [K3](#k3) | Eqs. (5)–(6b): new variables | Symbolically |
+| [K4](#k4) | Eq. (7): the quadratic map Σ | Symbolically |
+| [K5](#k5) | Eq. (8): Σ on one side | Symbolically |
+| [K6](#k6) | Eq. (9): the two sextics | Exactly, in two examples |
+| [K7](#k7) | How often c counts | **Corrects the paper.** Symbolically, and in two examples |
+| [K8](#k8) | What to subtract from 36 | **Corrects the paper.** Two examples, modulo a prime |
+| [K9](#k9) | The remaining points are solutions | Numerically, in two examples |
 
-The four steps below check the symbolic identity, a known pose, the projected degree count and the outputs of the modern solver.
+The symbolic checks prove polynomial identities, which hold for all values of the letters. Their geometric meaning needs some special cases to be excluded. Kruppa defines the general case as one where no side of any equation is zero, infinite or indeterminate. The notes below say where this matters.
 
-### Layer 1 · A First-Order Identity at c
+## Four equations
 
-Keeping all 24 parameters (\(d_i, e_i, d'_i, e'_i, \delta_i, \delta'_i, \delta_{ij}, \delta'_{ij}\)) purely symbolic, `prove_universal_tangency_at_c()` expands Eqs. (6a), (6b), and (7) around \(c = (0,0,1)\) and proves identically:
+### K1 · Tangents from the epipole, Eq. (1) {#k1}
 
-$$A(c) \equiv 0,\qquad B(c) \equiv 0,\qquad \frac{\partial (A + B)}{\partial u_1}\Big|_c \equiv 0,\qquad \frac{\partial (A + B)}{\partial u_2}\Big|_c \equiv 0.$$
+$$\begin{aligned}
+A_{11} &= \delta_{12}x_2^2+\delta_{13}x_3^2+2\delta_1x_2x_3\\
+A_{12} &= \delta_3x_3^2-\delta_{12}x_1x_2-\delta_1x_1x_3-\delta_2x_2x_3\\
+A_{22} &= \delta_{12}x_1^2+\delta_{23}x_3^2+2\delta_2x_1x_3
+\end{aligned}\tag{1}$$
 
-These identities hold for the original equations. When both curves are smooth at \(c\) and their intersection is isolated, opposite nonzero gradients imply a shared tangent and intersection multiplicity **at least two**. The first derivatives alone cannot exclude higher-order contact.
+[Chapter 8](/zh/translations/kruppa-1913/four-equations/). Two tangents run from the epipole to the image of the absolute conic. Eq. (1) gives the points where they meet the line ab. Each δ is a second-order minor of the conic’s matrix, and `k` holds the six of them in the code.
 
-In the chart \(u_3=1\), clearing denominators separately may rescale the gradients. `has_simple_tangency_at_c()` checks that they are nonzero and proportional, then takes a linear combination of the equations that cancels their linear terms. The quadratic term along the common tangent is nonzero in both rational examples below. This establishes multiplicity **exactly two** at \(c\) in those examples.
+{{< source-code show="minors tangent_form" fold="test_eq1_tangents_from_the_epipole" >}}
 
-### Layer 2: Exact Rational Ground-Truth Injection (`0/1` Residual)
+**Difference from the paper.** None in the formula. It describes the two tangents only if the epipole is not itself on ab.
 
-Let \(S=[s]_\times\), so \(Sv=s\times v\). We use \(R=(I-S)^{-1}(I+S)\) and camera coordinates \(X_2=RX_1+t\), with \(s=(1/2,-1/5,1/3)\) in the default scene. Transforming the known epipoles by \(\Phi_1,\Phi_2\) and evaluating the equations over the rationals gives
+### K2 · Removing the scale factors, Eqs. (4)–(4b) {#k2}
 
-$$\begin{gathered}\deg(A) = \deg(B) = 6,\qquad \Sigma(\bar o_{\text{true}}) \times \bar o'_{\text{true}} = \mathbf{0},\\ A(\bar o_{\text{true}}) = 0,\qquad B(\bar o_{\text{true}}) = 0.\end{gathered}$$
+$$\frac{d_3x_1-d_1x_3}{d_3x_2-d_2x_3}\cdot\frac{x_2}{x_1} = \frac{d_3'x_1'-d_1'x_3'}{d_3'x_2'-d_2'x_3'}\cdot\frac{x_2'}{x_1'}\tag{4}$$
 
-### Layer 3: Exact Degree-36 Resultant Decomposition (`36 = 26 + 10`)
+$$\frac{A_{11}}{A_{12}}\cdot\frac{x_1}{x_2}=\frac{A_{11}'}{A_{12}'}\cdot\frac{x_1'}{x_2'}\tag{4a}$$
 
-For both rational scenes we apply the same projective coordinate change and factor the resultant over \(\mathbb{F}_p\) at \(p=1000003\). The table groups contributions to the projected degree using known projections and common factors. Distinct points can share a projection, so a local multiplicity needs a separate check.
+$$\frac{A_{22}}{A_{12}}\cdot\frac{x_2}{x_1}=\frac{A_{22}'}{A_{12}'}\cdot\frac{x_2'}{x_1'}\tag{4b}$$
 
-| Locus | Kruppa | Degree share | Explanation |
-|:--|:--:|:--:|:--|
-| Vertex \(a(1,0,0)\) | 3 | 3 | Triple point of \(A\), simple point of \(B\) |
-| Vertex \(b(0,1,0)\) | 3 | 3 | Simple point of \(A\), triple point of \(B\) |
-| Vertex \(c(0,0,1)\) | **1** | **2** | Local check in Layer 1 |
-| Base points \(\bar d, \bar e, \bar p\) of \(\Sigma\) | 12 | 12 | Double point on both sextics (\(4 + 4 + 4\)) |
-| Remaining points on conic \(C\) | 6 | 6 | \(C \cap C'\) minus \(a, b\) |
-| **Total Extraneous** | **25** | **26** | |
-| **Residual degree** | **11** | **10** | Includes the known projection |
+[Chapter 8](/zh/translations/kruppa-1913/four-equations/). Two pencils of seven rays correspond projectively. Removing the scale factors in Eqs. (2) and (3) leaves four equations. The second equation of (4) has e in place of d.
 
-### Layer 4 · Numerical Substitution of Ten Epipoles
+{{< source-code show="eq4 eq4a eq4b" fold="test_eq4_follows_from_eq3 test_eq4_holds_at_the_true_epipoles" >}}
 
-For the default scene, `solve_essential_matrix_10()` computes the four-dimensional nullspace of the five epipolar equations. In the affine chart \(E=xE_1+yE_2+zE_3+E_4\), it solves the cubic constraints by \(10\times20\) Macaulay elimination and a \(10\times10\) action matrix eigendecomposition. `cross_check_epipoles()` maps the right null vectors back through \(\Phi_1\) and checks two numerical conditions.
+**Difference from the paper.** The code cross-multiplies the fractions. The two forms agree only if no denominator is zero, which is Kruppa’s general case.
 
-- The ten complex epipoles have minimum pairwise projective separation above \(10^{-3}\) and relative residuals below \(10^{-10}\) on both sextics.
-- One lies within projective distance \(10^{-11}\) of the known epipole.
+### K3 · New variables, Eqs. (5)–(6b) {#k3}
 
-The test substitutes the modern solver’s outputs into Kruppa’s equations. It does not independently enumerate the remaining complex intersections or establish a bijection between the two solution sets.
+$$x_1:x_2:x_3 = u_2u_3:u_3u_1:u_1u_2\tag{5}$$
 
-## Reproduction
+$$(d_1u_1-d_3u_3)(d_2'u_2'-d_3'u_3') = (d_1'u_1'-d_3'u_3')(d_2u_2-d_3u_3)\tag{6}$$
+
+[Chapter 8](/zh/translations/kruppa-1913/four-equations/). The substitution Φ simplifies all four equations once a common factor is divided out. Eqs. (6a) and (6b) come from (4a) and (4b), and have the form of Eq. (9) in K6.
+
+{{< source-code show="phi eq6 eq6a eq6b" fold="test_eq5_turns_eq4_into_eq6 test_eq4_and_eq6_differ_when_a_coordinate_is_zero" >}}
+
+**Difference from the paper.** None. The common factors of (6a) and (6b) are hard to read in the original print, and the first test confirms the reading used in the translation. The second test gives a case where a coordinate of u is zero, (4) holds and (6) does not. Dividing out the factor is therefore valid only in the general case.
+
+## The two sextics
+
+### K4 · The quadratic map Σ, Eq. (7) {#k4}
+
+$$\begin{aligned}
+u_1':u_2':u_3' =\ &\{d_2'e_3'[du]_2[eu]_3-d_3'e_2'[du]_3[eu]_2\}\\
+:\ &\{d_3'e_1'[du]_3[eu]_1-d_1'e_3'[du]_1[eu]_3\}\\
+:\ &\{d_1'e_2'[du]_1[eu]_2-d_2'e_1'[du]_2[eu]_1\}
+\end{aligned}\tag{7}$$
+
+[Chapter 9](/zh/translations/kruppa-1913/intersections/). Both equations (6) are linear in u′. Their solution is Σ, which takes points of the first image to points of the second.
+
+{{< source-code show="bracket sigma" fold="test_eq7_solves_eq6 test_eq7_is_the_only_solution_unless_it_vanishes" >}}
+
+**Difference from the paper.** Slightly more is proved. When Σ(u) is not (0, 0, 0), it is the only solution of (6). At base points such as d̄ and ē it is (0, 0, 0), which is not a point.
+
+### K5 · Σ on the side u₃ = 0, Eq. (8) {#k5}
+
+$$\begin{aligned}
+u_1':u_2':u_3' =\ & u_1\,[e_1d_1(e'd')_1u_1+(e_2d_1e_3'd_2'-e_1d_2e_2'd_3')u_2]\\
+:\ & u_2\,[e_2d_2(e'd')_2u_2+(e_2d_1e_1'd_3'-e_1d_2e_3'd_1')u_1]\\
+:\ & u_1u_2\,[e_2d_1e_1'd_2'-e_1d_2e_2'd_1']
+\end{aligned}\tag{8}$$
+
+[Chapter 9](/zh/translations/kruppa-1913/intersections/). Kruppa uses this to find the multiplicities of the curves at the vertices a and b.
+
+{{< source-code show="eq8" fold="test_eq8_is_eq7_on_the_side_u3" >}}
+
+**Difference from the paper.** None in the formula. The condition of K4 applies.
+
+### K6 · The curves A and B, Eq. (9) {#k6}
+
+$$MC' = M'C \quad\text{and}\quad NC' = N'C \tag{9}$$
+
+[Chapter 9](/zh/translations/kruppa-1913/intersections/). Substituting Σ into (6a) and (6b) gives two curves of degree six, A and B. The point we want is one of their intersections. A has a triple point at a and a simple point at b, and B has the reverse. Both have a simple point at c and double points at d̄, ē and p̄.
+
+{{< source-code show="conics" fold="build_kruppa_system test_orders_of_the_sextics_at_the_excluded_points" >}}
+
+**Difference from the paper.** Computed exactly in two examples, not proved in general. The multiplicity at p̄ is not computed separately. Only its share of four in the count of K8 is checked.
+
+## Counting the intersections
+
+### K7 · The vertex c counts twice {#k7}
+
+[Chapter 9](/zh/translations/kruppa-1913/intersections/). Kruppa shows that c is a simple point of each curve and counts one intersection. The first half is right. The second overlooks that the curves can be **tangent** at c.
+
+Expanding both curves at c shows that their linear terms are opposite:
+
+$$A(c)=B(c)=0,\qquad \frac{\partial(A+B)}{\partial u_1}\Big|_c=\frac{\partial(A+B)}{\partial u_2}\Big|_c=0.$$
+
+Opposite linear terms give the same tangent, so the intersection counts at least twice. This step holds for all values of the letters. Whether it counts exactly twice depends on the quadratic terms.
+
+{{< source-code show="prove_universal_tangency_at_c has_simple_tangency_at_c" fold="test_kruppas_argument_at_c_stops_at_one_curve test_layer1_universal_tangency_at_c test_tangency_requires_a_nonzero_quadratic_difference" >}}
+
+**Difference from the paper.** Corrects it. If c is an isolated intersection and both curves are smooth there, the multiplicity is at least two. In both examples it is exactly two. Faugeras and Maybank (1990) identified the missing count.
+
+### K8 · 36 − 26 = 10 {#k8}
+
+[Chapter 9](/zh/translations/kruppa-1913/intersections/). Two curves of degree six meet in 36 points. Kruppa removes 25 and is left with 11. The program reaches the same account by elimination, except in the row for c.
+
+| Intersections | Kruppa | Program |
+|:--|:--:|:--:|
+| Vertex a | 3 | 3 |
+| Vertex b | 3 | 3 |
+| Vertex c | **1** | **2** |
+| Base points d̄, ē, p̄ | 12 | 12 |
+| Other points on the conic C | 6 | 6 |
+| Removed | **25** | **26** |
+| Left | **11** | **10** |
+
+{{< source-code fold="verify_resultant_decomposition_mod_p test_layer3_exact_bezout_36_equals_26_plus_10" >}}
+
+**Difference from the paper.** Corrects it. The program computes degrees of a resultant, for two examples, modulo the prime 1000003. For a proof that there are ten solutions in general, see Demazure (1988).
+
+### K9 · The ten remaining points are solutions {#k9}
+
+[Chapter 9](/zh/translations/kruppa-1913/intersections/). To avoid testing Kruppa’s equations against themselves, a separate modern five-point solver uses none of the formulas above. Its ten epipoles are distinct, lie on both curves, and are not among the removed points. One of them is the true answer known in advance.
+
+{{< source-code fold="solve_essential_matrix_10 test_ten_modern_epipoles_are_not_excluded_points test_layer4_numerical_epipole_substitution test_layer2_exact_rational_ground_truth" >}}
+
+**Difference from the paper.** This is a floating-point computation, not a proof.
+
+## Examples and deliberate mistakes
+
+Both examples use rational numbers. The cameras and the five points are given in advance, so the true answer is known and must satisfy the equations exactly. See [scene.py](https://github.com/yuhangzang/classics-sim/blob/main/classics_sim/kruppa1913/scene.py).
+
+The tests below introduce one mistake each and confirm that the result goes wrong.
+
+{{< source-code fold="test_a_wrong_match_moves_the_curves_off_the_true_epipole test_a_sign_error_in_any_minor_is_caught test_default_cayley_direction" >}}
+
+## Not reproduced
+
+- A general proof that there are ten solutions.
+- The step from epipoles to camera positions. Each pair of epipoles allows two orientations, which is where Kruppa’s 22 in Theorem 1 comes from. Ten pairs give 20.
+- Theorem 2 and its 24 solutions.
+- The six-point problem that Kruppa left open.
+
+## Run it yourself
 
 ```bash
 git clone https://github.com/yuhangzang/classics-sim.git
@@ -84,9 +176,7 @@ pip install -e ".[dev]"
 pytest -v
 ```
 
-## Conclusion
-
-Both examples reproduce the correction from \(36-25=11\) to \(36-26=10\). The local quadratic test explains why \(c\) counts twice, and the modular resultant accounts for the projected degree. In the default scene all ten epipoles from the independent solver also pass numerical substitution.
+`tests/test_correspondence.py` checks that the formulas, the tests and the [comparison table](https://github.com/yuhangzang/classics-sim/blob/main/classics_sim/kruppa1913/README.md) correspond.
 
 ## References
 
@@ -95,4 +185,4 @@ Both examples reproduce the correction from \(36-25=11\) to \(36-26=10\). The lo
 3. Faugeras, O. D., & Maybank, S. J. (1990). Motion from point matches: Multiplicity of solutions. *International Journal of Computer Vision*, 4(3), 225–246.
 4. Maybank, S. J. (1993). *Theory of Reconstruction from Image Motion*. Springer.
 5. Nistér, D. (2004). An efficient solution to the five-point relative pose problem. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 26(6), 756–770.
-6. Zang, Y. (2026). *Executable Classics* (`classics-sim`). GitHub repository: https://github.com/yuhangzang/classics-sim
+6. The layout follows Terence Tao’s [Lean companion to *Analysis I*](https://teorth.github.io/analysis/).

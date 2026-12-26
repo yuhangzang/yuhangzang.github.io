@@ -1,75 +1,199 @@
 ---
 title: "肯普《怎样画一条直线》（1877）连杆定理群的 Lean 4 形式化：波塞利耶连杆、哈特反演器与三等分角"
 linkTitle: "肯普（1877）连杆定理群"
-description: "在 Lean 4 与 Mathlib4 中形式化 A. B. 肯普 1877 年《怎样画一条直线》三大核心机构定理：波塞利耶–利普金七杆直线连杆（正负双单元）、仅由四根杆长与非平行四边形条件导出的哈特反演器五杆直线定理，以及复平面上交叉反平行四边形嵌套实现的肯普倍角器与三等分角定理。"
+description: "把肯普 1877 年《怎样画一条直线》里的九条结论逐条写成 Lean 4 命题：波塞利耶和哈特的直线机构、反向机构与三等分角器。每条先列原话，再列形式命题和证明，并写明同原书的差别。"
 weight: 100
 book_number: "F001"
 ---
 
-## 引言
+肯普（A. B. Kempe）在 1877 年的讲演里说明，怎样用铰接的直杆画出准确的直线，又怎样用连杆把一个角三等分。他面对的是听众，不少前提只画在图上，没有说出口。这一页把其中九条结论逐条写成 [Lean 4](https://lean-lang.org/) 命题，并给出机器检查过的证明。
 
-1877 年，英国数学家 A. B. 肯普（Alfred Bray Kempe）出版科普名著《怎样画一条直线：关于连杆的讲演》（*How to Draw a Straight Line: A Lecture on Linkages*，本站中译本见[《怎样画一条直线》](/zh/translations/kempe-straight-line-1877/)），系统阐述了如何仅用绕定轴转动的铰接直杆（不预先借助任何直尺）精确画出严格直线，并进一步用嵌套连杆实现了尺规作图办不到的任意角三等分。
+## 怎样读这一页
 
-原著面向听众，证明以图示对称与相似三角形口述为主，省略了多处退化与构型分叉条件（例如菱形坍缩、交叉反平行四边形与普通平行四边形的双解分支）。本工作在 **Lean 4 / Mathlib4** 中对原书三组最核心的定理进行了完整的机器形式化，并托管于独立开源仓库 [yuhangzang/classics-lean4](https://github.com/yuhangzang/classics-lean4)。
+顺序和图号都沿用原书，中文引自本站的[《怎样画一条直线》](/zh/translations/kempe-straight-line-1877/)。每条依次是肯普的话、它的意思、Lean 命题和折叠起来的证明，最后说明同原书的差别。代码里带点线的名字，点一下就跳到它的定义。
 
-## 相关工作
+Lean 能保证证明没有错，却不能保证命题就是肯普的意思，这要靠人来核对。所以全部定义和命题都集中在一个不含证明的文件 [Statements.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Statements.lean) 里。
 
-Mathlib4 已经在 `Mathlib.Geometry.Euclidean.Inversion.Basic` 与 `ImageHyperplane` 中建立了欧氏仿射空间上的球/圆反演（`EuclideanGeometry.inversion`）及过反演中心球面映为超平面（`AffineSubspace.perpBisector`）的基础理论。不过，在公开的 Lean 4 / Mathlib4、Coq / GeoCoq 与 Isabelle AFP 库中，尚未有针对波塞利耶–利普金连杆、哈特四杆反演器或肯普三等分角连杆的独立形式化库（动态几何自动推理领域虽曾将波塞利耶连杆用作自动证明算例，但未形成交互式定理证明器中可复用的欧氏几何定理群）。
-
-本工作直接将波塞利耶连杆与哈特反演器对接至 Mathlib4 的 `EuclideanGeometry.inversion` 与 `perpBisector`，同时补齐了反平行四边形构型判别与复平面闭式刻画的完整形式证明。
-
-## 形式化内容与核心定理
-
-全部源码位于 [ClassicsLean4/Kempe1877/](https://github.com/yuhangzang/classics-lean4/tree/main/ClassicsLean4/Kempe1877)，分三个模块对应原书第三、四、六章：
-
-| 模块与源码 | 对应译本章节 | 核心形式化定理 |
+| | 结论 | 同原书相比 |
 |:--|:--|:--|
-| [Peaucellier.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Peaucellier.lean) | [第 3 章〈一位军官的七根杆〉](/zh/translations/kempe-straight-line-1877/peaucellier/) | `midpoint_eq`、`inner_eq`、`mul_dist_eq`、`eq_inversion`、`mem_perpBisector`、`inner_tracer_eq` |
-| [Hart.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Hart.lean) | [第 4 章〈四根杆就够，还能转弯〉](/zh/translations/kempe-straight-line-1877/four-bars/) | `C_sub_A_eq_smul_u`、`hart_inner_eq`、`hart_eq_inversion`、`hart_mem_perpBisector`、`hart_straight_line` |
-| [Trisector.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Trisector.lean) | [第 6 章〈把一个角分成三份〉](/zh/translations/kempe-straight-line-1877/trisection/) | `E_eq`、`pinned_point_eq_mul`、`kempe_angle_doubler`、`kempe_angle_trisector`、`kempe_internal_trisection` |
+| [K1](#k1) | 波塞利耶单元的 O、C、P 共线 | 写明了两个前提 |
+| [K2](#k2) | OC·OP 不变 | 相同，也包括图九 |
+| [K3](#k3) | P 走直线 | 较弱，没有证明能走多长 |
+| [K4](#k4) | 哈特单元的四点共线 | 写明了一个前提 |
+| [K5](#k5) | 哈特单元的四个乘积不变 | 较强，算出了常数 |
+| [K6](#k6) | 五杆也能画直线 | 较弱，同 K3 |
+| [K7](#k7) | 两根尖头杆反向转过相等的角 | 比较位置，不比较速度 |
+| [K8](#k8) | 四根尖头杆依次夹角相等 | 比较位置，不比较速度 |
+| [K9](#k9) | 中间两根杆三等分外侧两杆的夹角 | 写明了转角的范围 |
 
-### 波塞利耶–利普金七杆连杆 {#peaucellier}
+## 波塞利耶单元 {#peaucellier}
 
-在欧氏平面 `Plane := EuclideanSpace ℝ (Fin 2)` 中定义非退化波塞利耶单元（`OA = OB = L`，菱形 `ACBP` 边长 `r`，非退化条件 `A ≠ B` 且 `C ≠ P`）。不引入任何坐标系假设，仅凭垂直平分线正交性证得：
+{{< fig num="7" src="/imgs/translation/kempe/fig-07.svg" caption="波塞利耶单元的骨架。（译者重绘）" alt="图七　O 点引出两条长杆到 A、B，A、B 同 C、P 组成菱形，An 垂直于 CP。" />}}
 
-1. 菱形两对角线共中点（`C + P = A + B`），且对任意构型恒有**有向反演不变量**
-   $$\langle C - O,\ P - O\rangle = L^2 - r^2,\qquad |OC|\cdot|OP| = |L^2 - r^2|.$$
-2. 当 \(L > r\) 且 \(C \ne O\) 时，描点 \(P\) 严格等于 Mathlib 的 `EuclideanGeometry.inversion O √(L² - r²) C`；当输入点 \(C\) 被附加杆约束在过 \(O\) 的圆上（\(\operatorname{dist}(C, Q) = \operatorname{dist}(Q, O)\)）时，直接调用 Mathlib 的 `inversion_mem_perpBisector_inversion_iff` 证得 \(P\) 严格落在固定直线 `perpBisector O (inversion O √(L² - r²) Q)` 上。
-3. 统一直线方程 `inner_tracer_eq` 给出了无坐标形式 \(\langle P - O, Q - O\rangle = (L^2 - r^2)/2\)，同时覆盖常规正单元（\(L > r\)，原书图 5–7）与肯普图 9 的紧凑负单元（\(L < r\)）。
+两根长杆 OA、OB 长为 L，菱形 ACBP 的边长为 r。平面取作二维欧氏空间，不必另选坐标系。
 
-### 哈特四杆反演器与五杆直线机构 {#hart}
+{{< source-code show="Plane PeaucellierCell" >}}
 
-仅从四根杆长（\(AB = CD = a\)、\(AD = CB = b\)）、非退化对角线 \(B \ne D\) 与排除普通平行四边形分支的条件 \(A + C \ne B + D\) 出发，完全用无坐标内积代数证明：
+最后两行是肯普没有说的。同样的杆也可以压扁，使 C 与 P 重合，或者 A 与 B 重合，这两种情形要排除。
 
-1. 对角线 \(AC\) 必与 \(BD\) 严格平行，且有精确向量公式（`C_sub_A_eq_smul_u`）：
-   $$C - A = -\frac{a^2 - b^2}{2\|u\|^2}\,u,\qquad u = \tfrac{1}{2}(D - B).$$
-2. 在四根杆上按同一比例 \(t \in \mathbb{R}\) 取点 \(O(t), P(t), C'(t), O'(t)\)，四点恒共线且满足**哈特反演恒等式**（`hart_inner_eq`）：
-   $$\langle C'(t) - O(t),\ P(t) - O(t)\rangle = t(1 - t)(b^2 - a^2).$$
-3. 当 \(0 < t < 1\)、\(a^2 < b^2\) 时，\(P(t)\) 严格等于以 \(O(t)\) 为中心、半径 \(\sqrt{t(1-t)(b^2 - a^2)}\) 的 Mathlib 圆反演；补上一根驱动杆后，五杆机构即可严格画出直线（`hart_mem_perpBisector` 与 `hart_straight_line`）。
+### K1　O、C、P 在一条直线上 {#k1}
 
-### 肯普倍角器与三等分角连杆 {#trisector}
+> 从构造的对称可知，O、C、P 都在同一直线上。
 
-将公共定轴置于复平面原点 \(0 \in \mathbb{C}\)，证明任一交叉反平行四边形 \((0, A, E, B)\)（\(\|A\| = \|E - B\| = a\)、\(\|B\| = \|E - A\| = b\)、\(A \ne B\)、\(E \ne A + B\)）的第四顶点满足精确闭式恒等式（`E_eq`）：
+[第三章](/zh/translations/kempe-straight-line-1877/peaucellier/)，原书第 [14](https://www.gutenberg.org/files/25155/25155-page-images/p0014.png) 页。
 
-$$E = \frac{a^2 - b^2}{\overline{A} - \overline{B}}.$$
+{{< source-code show="PeaucellierCollinear" fold="peaucellier_collinear" >}}
 
-由此在杆 \(BE\) 上按相似比 \(b^2 / a^2\) 铰接点 \(F\) 时，必有 \(F = (B / A)E\)（`pinned_point_eq_mul`）；进而嵌套第二个相似反平行四边形 \((0, B, F, C)\)（\(ac = b^2\)）强制推出 \(C / B = B / A\)（**肯普倍角器定理** `kempe_angle_doubler`），再嵌套第三个相似单元（\(bd = c^2\)）即得 \(D / C = C / B = B / A\) 且 \(D / A = (B / A)^3\)（`kempe_angle_trisector`）。
+**同原书的差别**　肯普直接从图上看出。这里假定 A ≠ B、C ≠ P，然后给出证明。
 
-复数的辐角相差一整圈就表示同一方向。若每步转 \(90^\circ\)，三步共转 \(270^\circ\)，首尾两杆的较小夹角却只有 \(90^\circ\)。要判断中间两杆是否落在这个角内，还需限定转角范围。
+### K2　乘积 OC·OP 不变 {#k2}
 
-令 \(\theta=\arg(B/A)\) 为相邻两杆的有向转角（取主值）。在 \(0<|\theta|<\pi/3\) 时，顺时针或逆时针转三步都未到半圈。`kempe_internal_trisection` 由上述比例关系证明，若 \(\alpha=\arg(D/A)\)，则 \(\arg(B/A)=\alpha/3\)，\(\arg(C/A)=2\alpha/3\)。这时 \(OB\) 和 \(OC\) 正好三等分 \(OA\) 与 \(OD\) 的较小夹角。
+> 由于 OA 和 AP 都不变，所以不论 C 和 P 离 O 多远多近，OC·OP 总是不变。
 
-## 复现方式
+[第三章](/zh/translations/kempe-straight-line-1877/peaucellier/)，原书第 [15](https://www.gutenberg.org/files/25155/25155-page-images/p0015.png) 页。写成公式，就是
 
-克隆仓库后运行 `lake exe cache get && lake build` 即可本地复现全部证明；对七个主定理执行 `#print axioms` 仅依赖 Lean 4 标准公理 `[propext, Classical.choice, Quot.sound]`。
+$$\langle C-O,\ P-O\rangle = L^2-r^2,\qquad |OC|\cdot|OP| = |L^2-r^2|.$$
 
-## 结论
+{{< source-code show="PeaucellierProduct" fold="peaucellier_product" >}}
 
-本工作将肯普 1877 年《怎样画一条直线》中从七杆到五杆再到三等分角的三组代表性连杆定理全部转化为机器可验证的 Lean 4 / Mathlib4 证明，并与本站译本及网页交互演示形成「原典译本 ↔ 在线仿真 ↔ 机器证明」的闭环。
+**同原书的差别**　没有实质差别。内积带正负号，所以也包括图九。那里长杆和短杆互换，O 位于 C、P 之间，内积为负。
+
+### K3　P 走直线 {#k3}
+
+> 那么 P 就会画出垂直于直线 OQ 的直线 PM。
+
+[第三章](/zh/translations/kempe-straight-line-1877/peaucellier/)，原书第 [14](https://www.gutenberg.org/files/25155/25155-page-images/p0014.png) 页，图六、图七。附加杆 QC 与 OQ 等长，所以 C 在过 O 的圆上。这时
+
+$$\langle P-O,\ Q-O\rangle = \frac{L^2-r^2}{2}.$$
+
+等号右边是常数，P 就始终落在一条垂直于 OQ 的直线上。
+
+{{< source-code show="PeaucellierStraightLine" fold="peaucellier_straight_line" >}}
+
+**同原书的差别**　比原书弱。这里证明 P 不会离开直线，没有证明它能走过多长一段。
+
+**原书的一处误印**　第 [15](https://www.gutenberg.org/files/25155/25155-page-images/p0015.png) 页说直线的距离取决于 OA² − OP²，应为 OA² − AP²。同一页上方刚推出 OA² − AP² = OC·OP，而 OP 会随连杆移动而变。[扫描页](https://www.gutenberg.org/files/25155/25155-page-images/p0015.png)上印的就是 OP，中译本已经改正。
+
+## 哈特单元 {#hart}
+
+{{< fig num="12" src="/imgs/translation/kempe/fig-12.svg" caption="哈特的反平行四边形。O、C、P、O′ 始终在一条直线上。（译者重绘）" alt="图十二　a、b、c、d 四个铰链由四根杆交叉连接，各杆上的 O、C、P、O′ 四点共线。" />}}
+
+原书的铰链 a、b、c、d 在代码里写作 A、B、C、D，杆长 AB = CD = a，AD = CB = b。四根杆上各取一点，都按 t : (1 − t) 分割。原书的 C 点在代码里写作 `C'`，以免同铰链 C 相混。
+
+{{< source-code show="Antiparallelogram O P C' O'" >}}
+
+同样四根杆，不交叉时就是普通的平行四边形。`not_parallelogram` 排除的正是这种情形。
+
+### K4　O、C、P、O′ 在一条直线上 {#k4}
+
+> O、C、P、O′ 就在同一直线上。
+
+[第四章](/zh/translations/kempe-straight-line-1877/four-bars/)，原书第 [19](https://www.gutenberg.org/files/25155/25155-page-images/p0019.png) 页。
+
+{{< source-code show="HartCollinear" fold="hart_collinear" >}}
+
+**同原书的差别**　写明了单元必须是交叉的。比例 t 可以任取，分点落在铰链以外也成立。
+
+### K5　四个乘积都不变 {#k5}
+
+> 乘积 OC·OP 不变。同样可以证明 O′P·O′C 不变，OC·CO′ 和 OP·PO′ 也不变。
+
+[第四章](/zh/translations/kempe-straight-line-1877/four-bars/)，原书第 [19](https://www.gutenberg.org/files/25155/25155-page-images/p0019.png)–[20](https://www.gutenberg.org/files/25155/25155-page-images/p0020.png) 页。四个乘积都等于
+
+$$\bigl|\,t(1-t)(b^2-a^2)\,\bigr|.$$
+
+{{< source-code show="HartProducts" fold="hart_products" >}}
+
+**同原书的差别**　比原书强。这里算出了常数，还证明四个乘积彼此相等。
+
+### K6　五杆也能画直线 {#k6}
+
+> 我们就得到五杆的直线机构。
+
+[第四章](/zh/translations/kempe-straight-line-1877/four-bars/)，原书第 [20](https://www.gutenberg.org/files/25155/25155-page-images/p0020.png) 页。附加杆的装法同 K3 一样。
+
+{{< source-code show="HartStraightLine" fold="hart_straight_line" >}}
+
+**同原书的差别**　较弱之处同 K3。
+
+## 反向机构与三等分角器 {#trisector}
+
+{{< fig num="32" src="/imgs/translation/kempe/fig-32.svg" caption="三等分角器。张开最外面两根杆，中间两根自动把角分成三等份。（译者重绘）" alt="图三十二　四根尖头杆从左侧一个中心附近散开，彼此夹角相等，由小杆相连。" />}}
+
+这里改用复数，把公共销轴放在原点。两根杆的夹角就是两个复数之比的辐角。
+
+{{< source-code show="ComplexAntiparallelogram Reversor Trisector" >}}
+
+`Reversor` 是六杆的反向机构。两个反平行四边形大小相似，共用一根杆（`shared`），小单元还要按图铰接在大单元的杆上（`pinned`）。`Trisector` 照样再接上第三个单元。
+
+### K7　两根尖头杆反向转过相等的角 {#k7}
+
+> 尖头的杆以相等的速度朝相反方向转动。
+
+[第六章](/zh/translations/kempe-straight-line-1877/trisection/)，原书第 [40](https://www.gutenberg.org/files/25155/25155-page-images/p0040.png) 页，图三十、图三十一。
+
+{{< source-code show="ReversorEqualTurns" fold="reversor_equal_turns" >}}
+
+**同原书的差别**　比较的是每个位置上的夹角，不是速度。
+
+### K8　四根尖头杆依次夹角相等 {#k8}
+
+> 它有四根尖头杆从一个中心散开，相邻各杆夹角相等。
+
+[第六章](/zh/translations/kempe-straight-line-1877/trisection/)，原书第 [41](https://www.gutenberg.org/files/25155/25155-page-images/p0041.png) 页，图三十二。
+
+{{< source-code show="TrisectorEqualTurns" fold="trisector_equal_turns" >}}
+
+**同原书的差别**　夹角带方向，三步朝同一边转。
+
+### K9　三等分角 {#k9}
+
+> 如果我把最外面两根张开到任何所需的角度，你们会看到，中间两根恰好把这个角三等分。
+
+[第六章](/zh/translations/kempe-straight-line-1877/trisection/)，原书第 [41](https://www.gutenberg.org/files/25155/25155-page-images/p0041.png)–[42](https://www.gutenberg.org/files/25155/25155-page-images/p0042.png) 页。
+
+{{< source-code show="TrisectorTrisects" fold="trisector_trisects" >}}
+
+**同原书的差别**　写明了条件，每步转角 θ 要满足 |θ| < 60°。只看外侧两根杆，定不出中间两根在哪里。杆长不变，外侧两杆同样相距 90° 时，至少有两种位置：
+
+| 每步转角 | 四根杆的方向 | 中间两杆是否三等分这个 90° 角 |
+|:--|:--|:--|
+| −30° | 0°、−30°、−60°、−90° | 是 |
+| +90° | 0°、90°、180°、270° | 否 |
+
+这不是说肯普错了，他只是没有说明指的是哪一种位置。
+
+## 去掉前提会怎样
+
+下面的例子都在 [Examples.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Examples.lean) 里证明了。同一文件还给出了满足全部前提的具体杆长，说明这些前提能够同时成立。
+
+| 去掉的前提 | 会出现什么情形 |
+|:--|:--|
+| 菱形没有压扁（C ≠ P） | 杆长取 17 和 10，OC·OP 可以是 81，而不是 189。 |
+| 哈特单元是交叉的 | 杆长 3、4、3、4 也能围成矩形，这时乘积是 25/4，而不是 7/4。 |
+| 小单元铰接在大单元的杆上 | 把小单元沿共用杆翻转，两步转角就方向相反，不再相等。 |
+| 每步转角小于 60° | 见 K9 的表。 |
+
+## 没有形式化的内容
+
+- 运动过程。每条命题只讲连杆的一个位置，没有证明各杆能从一个位置连续地动到另一个位置。
+- 外侧两杆的任意夹角，是否都能用小于 60° 的转角达到。
+- 图十的单元，以及画大半径圆的方法（图十七）。
+- 西尔维斯特的斜缩放仪、四板机构和等分角器，以及双风筝一类的连杆。
+
+## 自己运行
+
+```bash
+git clone https://github.com/yuhangzang/classics-lean4.git
+cd classics-lean4
+lake exe cache get && lake build
+python3 scripts/check_statements.py
+```
+
+最后一条命令核对九条命题、对照表和证明是否一一对应，并确认证明只用了 Lean 的三条标准公理。
 
 ## 参考文献
 
-1. Kempe, A. B. (1877). *How to Draw a Straight Line: A Lecture on Linkages*. London: Macmillan and Co.（本站中译本见[《怎样画一条直线》](/zh/translations/kempe-straight-line-1877/)）。
+1. Kempe, A. B. (1877). *How to Draw a Straight Line: A Lecture on Linkages*. London: Macmillan and Co. [古腾堡计划录文](https://www.gutenberg.org/ebooks/25155)，[扫描页](https://www.gutenberg.org/files/25155/25155-page-images/)。
 2. Hart, H. (1875). On certain conversions of motion. *Messenger of Mathematics*, 4, 82–88, 116–120.
-3. Kudryashov, Y. (2022–2023). `Mathlib.Geometry.Euclidean.Inversion.Basic` & `ImageHyperplane`, in *Mathlib4*.
-4. Zang, Y. (2026). *Classics in Lean 4* (`classics-lean4`). GitHub repository: https://github.com/yuhangzang/classics-lean4
+3. 版式参考 Terence Tao, [*Analysis I* 的 Lean 对照本](https://teorth.github.io/analysis/)。

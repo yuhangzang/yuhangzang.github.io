@@ -894,3 +894,24 @@ test('Old translation addresses keep their query and section when they redirect'
     await page.goto('/translation/all/?q=boole');
     await expect(page).toHaveURL('/translations/all/?q=boole');
 });
+
+test('Formalization and simulation pages show quoted code with working links between declarations', async ({ page }) => {
+    for (const path of ['formalization/kempe-1877/', 'simulations/kruppa-1913/']) {
+        for (const prefix of ['/zh/translations/', '/translations/']) {
+            await page.goto(prefix + path);
+            await expect(page.locator('h3[id^="k"]')).toHaveCount(9);
+            expect(await page.locator('.ac-source .td-code').count()).toBeGreaterThan(20);
+            const broken = await page.locator('.td-content a[href^="#"]').evaluateAll(links =>
+                links.map(a => a.hash.slice(1)).filter(id => id && !document.getElementById(decodeURIComponent(id))));
+            expect(broken).toEqual([]);
+            expect(await page.locator('.ac-source pre a').count()).toBeGreaterThan(20);
+        }
+    }
+    const fold = page.locator('.ac-source__fold').first();
+    await expect(fold.locator('.td-code')).toBeHidden();
+    await fold.locator('summary').click();
+    await expect(fold.locator('.td-code')).toBeVisible();
+
+    await page.setViewportSize({ width: 375, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

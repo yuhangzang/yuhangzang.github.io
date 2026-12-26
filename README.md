@@ -16,3 +16,4 @@ Run `npm run generate` after changing source data during development. For a full
 - Use stable book IDs and chapter slugs. Preserve old paths in `aliases` without the language prefix. Register original works and edition years separately in [translations](data/translations.json).
 - Translate only public-domain or licensed texts. Record sources and changes on the copyright page. Use `{{< t-note "stable-id" >}}` for translator notes and leave the author’s notes intact.
 - Use `npm run metrics` only when you want to refresh the local snapshot from external providers.
+- Run `npm run sync:code` after classics-lean4 or classics-sim changes. It refreshes the code quoted on the formalization and simulation pages.
