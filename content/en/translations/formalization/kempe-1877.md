@@ -196,4 +196,3 @@ The last command checks that the nine claims, the comparison tables and the proo
 
 1. Kempe, A. B. (1877). *How to Draw a Straight Line: A Lecture on Linkages*. London: Macmillan and Co. [Project Gutenberg transcription](https://www.gutenberg.org/ebooks/25155), [page scans](https://www.gutenberg.org/files/25155/25155-page-images/). Chinese translation in this series: [《怎样画一条直线》](/zh/translations/kempe-straight-line-1877/).
 2. Hart, H. (1875). On certain conversions of motion. *Messenger of Mathematics*, 4, 82–88, 116–120.
-3. The layout follows Terence Tao’s [Lean companion to *Analysis I*](https://teorth.github.io/analysis/).

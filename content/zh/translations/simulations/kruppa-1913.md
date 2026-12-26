@@ -187,4 +187,3 @@ pytest -v
 3. Faugeras, O. D., & Maybank, S. J. (1990). Motion from point matches: Multiplicity of solutions. *International Journal of Computer Vision*, 4(3), 225–246.
 4. Maybank, S. J. (1993). *Theory of Reconstruction from Image Motion*. Springer.
 5. Nistér, D. (2004). An efficient solution to the five-point relative pose problem. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 26(6), 756–770.
-6. 版式参考 Terence Tao, [*Analysis I* 的 Lean 对照本](https://teorth.github.io/analysis/)。

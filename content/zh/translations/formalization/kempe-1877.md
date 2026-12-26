@@ -196,4 +196,3 @@ python3 scripts/check_statements.py
 
 1. Kempe, A. B. (1877). *How to Draw a Straight Line: A Lecture on Linkages*. London: Macmillan and Co. [古腾堡计划录文](https://www.gutenberg.org/ebooks/25155)，[扫描页](https://www.gutenberg.org/files/25155/25155-page-images/)。
 2. Hart, H. (1875). On certain conversions of motion. *Messenger of Mathematics*, 4, 82–88, 116–120.
-3. 版式参考 Terence Tao, [*Analysis I* 的 Lean 对照本](https://teorth.github.io/analysis/)。
