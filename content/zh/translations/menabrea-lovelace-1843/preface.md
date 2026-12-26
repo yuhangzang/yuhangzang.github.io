@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "译者写的简短说明：这篇文章的来历、符号怎样读、几个主要名词。"
 weight: 20
+aliases: ["/translation/analytical-engine/preface/"]
 ---
 
 这一页是译者写的，不属于原著。

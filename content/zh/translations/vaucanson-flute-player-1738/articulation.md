@@ -3,6 +3,7 @@ title: "强弱、回声与吐音"
 description: "把笛子向外转，声音就响；向里转，声音就轻。舌尖一挡，音与音才分得开。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/vaucanson/ch03/"]
 ---
 
 ## 吹口不固定的好处 {#advantages}

@@ -3,6 +3,7 @@ title: "给旅行者的建议"
 description: "马车、洗胃器和虹彩金纽扣，怎样在玻璃上打孔而不裂，洞穴里的盲螈，以及旅馆客人对哲学家职业的猜测。"
 weight: 128
 book_number: "28"
+aliases: ["/translation/babbage/ch28/"]
 ---
 
 本章打算收集几点建议，也许有助于使旅行达到目的，并留下愉快的回忆。

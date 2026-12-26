@@ -3,6 +3,7 @@ title: "注释 A　分析机不是计算器"
 description: "差分机只会做加法，分析机却能编织代数的图案。它也许能处理数以外的东西，甚至谱写乐曲。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/analytical-engine/ch06/"]
 ---
 
 *这条注释对应[第二章](../origins/)末尾，论文把差分机称为“一个特殊定理的表现”之处。*

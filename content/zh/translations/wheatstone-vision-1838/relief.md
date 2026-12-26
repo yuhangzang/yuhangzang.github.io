@@ -3,6 +3,7 @@ title: "凹凸反转的规律"
 description: "对调、反射、倒置，都能使凸变凹。八种摆法的总表，以及照镜子时凹凸为什么不反转。"
 weight: 111
 book_number: "11"
+aliases: ["/translation/wheatstone/ch11/"]
 ---
 
 ## § 22　什么是凹凸反转 {#s22}

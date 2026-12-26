@@ -3,6 +3,7 @@ title: "逻辑，或诡辩的艺术"
 description: "逐一拆解双关、限定名词、单复数、偷换概念、标点变动、循环论证等二十余种诡辩手法，并以诚实之问作结。"
 weight: 109
 book_number: "9"
+aliases: ["/translation/smee/ch09/"]
 ---
 
 > 原书第十一章《论逻辑，或诡辩的艺术》（*On Logic or the Art of Quibbling*）

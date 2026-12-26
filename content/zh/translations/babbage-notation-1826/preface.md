@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "译者写的简短说明：论文的来历、几个钟表名词、怎样看图。"
 weight: 20
+aliases: ["/translation/mechanical-notation/preface/"]
 ---
 
 这一页是译者写的，不属于原著。

@@ -3,6 +3,7 @@ title: "墙纸浮到了半空中"
 description: "盯着满墙小花，忽然整面墙走到了眼前，手能伸到它背后去。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/brewster/ch06/"]
 ---
 
 〔选自原书第六章。〕

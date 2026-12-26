@@ -3,6 +3,7 @@ title: "童年"
 description: "拆开玩具看个究竟，在伦敦桥上走失，独自上阁楼召唤魔鬼，以及与亡友的约定。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/babbage/ch02/"]
 ---
 
 > “黑暗之君是位绅士。”

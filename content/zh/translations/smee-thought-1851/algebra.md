@@ -3,6 +3,7 @@ title: "代数公式与代词“我”的价值"
 description: "把电生物学思维过程改写为代数公式以批评传统三段论的歧义，并剖析代词“我”如何标志个人判断、反对匿名的“我们”。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/smee/ch07/"]
 ---
 
 ## 第八章 将思维过程适配于代数公式 {#algebraic-formulae}

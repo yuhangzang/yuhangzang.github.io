@@ -3,6 +3,7 @@ title: "维恩先生的圈外还有一片荒野"
 description: "欧拉画圆，维恩涂影，卡罗尔砌墙。从两个字母一直画到十个。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/carroll/ch06/"]
 ---
 
 〔选自附录《致教师》第五、六、七节。〕

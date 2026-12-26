@@ -3,6 +3,7 @@ title: "超越恒定差分：会改换规律的机器"
 description: "差分机不仅能算恒定差分表，还能把结果反馈回差分柱，在一亿之后突然改换数学规律——巴贝奇由此提出关于自然律与奇迹的著名思想实验。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/lardner/ch07/"]
 ---
 
 ## 超出原初设想的威力 {#beyond-constant-differences}

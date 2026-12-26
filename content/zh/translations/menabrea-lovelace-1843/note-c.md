@@ -3,6 +3,7 @@ title: "注释 C　让卡片倒退"
 description: "提花机的卡片只会一路向前。只要棱柱也能倒转，同一组卡片就能反复使用任意多次。"
 weight: 108
 book_number: "8"
+aliases: ["/translation/analytical-engine/ch08/"]
 ---
 
 *这条注释对应[第三章](../operations/#jacquard)，论文介绍提花机之处。*

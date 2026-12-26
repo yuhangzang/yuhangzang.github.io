@@ -3,6 +3,7 @@ title: "注释 D　变量的三种身份"
 description: "数据柱、工作柱、结果柱；用过的数留下还是归零；左上角的小数字有什么用。"
 weight: 109
 book_number: "9"
+aliases: ["/translation/analytical-engine/ch09/"]
 ---
 
 *这条注释对应[第三章](../operations/#two-equations)，论文求解两个一次方程之处。*

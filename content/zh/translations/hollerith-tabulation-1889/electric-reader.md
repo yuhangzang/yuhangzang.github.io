@@ -3,6 +3,7 @@ title: "针穿过孔，落进水银"
 description: "没有孔的地方，针被纸挡住。有孔的地方，针碰到水银，电路通了。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/hollerith/ch04/"]
 ---
 
 卡片打好以后，下一步就是从中编制所需的统计。为此使用图二到图八所示的装置。

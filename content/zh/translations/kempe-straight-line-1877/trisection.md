@@ -3,6 +3,7 @@ title: "把一个角分成三份"
 description: "欧几里得的工具办不到的事，几根杆子一张开就办到了。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/kempe/ch06/"]
 ---
 
 现在来讲我答应给你们看的第二种平行运动机构。

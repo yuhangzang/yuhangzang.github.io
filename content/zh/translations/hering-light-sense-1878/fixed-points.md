@@ -3,6 +3,7 @@ title: "知道三种光的变化以后"
 description: "要是两条律都成立，知道三种光的变化，其余的就能算出来。还有几个点，怎样改调也不动。"
 weight: 111
 book_number: "11"
+aliases: ["/translation/hering-kries/ch11/"]
 ---
 
 *冯·克里斯《视觉器官改调的理论研究》（1902），第 151–155 页选译。*

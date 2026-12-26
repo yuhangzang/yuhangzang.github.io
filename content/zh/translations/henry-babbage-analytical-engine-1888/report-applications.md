@@ -3,6 +3,7 @@ title: "附录　分析机可能的用途"
 description: "委员会借对数表的历史，估量一架通用计算机能给数学家带来什么。"
 weight: 109
 book_number: "9"
+aliases: ["/translation/henry-babbage/ch09/"]
 ---
 
 ## 七　分析机可能的用途

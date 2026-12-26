@@ -3,6 +3,7 @@ title: "宗教"
 description: "认识上帝存在的三种来源，“俄国流言”游戏对证言的检验，对亚他那修信经的质疑，以及关于来世与记忆的思考。"
 weight: 130
 book_number: "30"
+aliases: ["/translation/babbage/ch30/"]
 ---
 
 > 神圣的真理啊，在你圣坛之前，\

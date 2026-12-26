@@ -3,6 +3,7 @@ title: "布尔的一道难题"
 description: "原来要演算两三页的题，按几下键就完了。哪些思想，机器仍旧替不了？"
 weight: 108
 book_number: "8"
+aliases: ["/translation/jevons/ch08/"]
 ---
 
 ## 弹出布尔的例题 {#boole-problem}

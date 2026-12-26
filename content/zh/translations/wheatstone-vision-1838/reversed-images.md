@@ -3,6 +3,7 @@ title: "左右对调之后"
 description: "两幅图对调，近处变远，远处变近。还有铁丝立方体、一张卡片变成立体、车床纹路里的光线。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/wheatstone/ch04/"]
 ---
 
 ## § 5　逆形 {#converse}

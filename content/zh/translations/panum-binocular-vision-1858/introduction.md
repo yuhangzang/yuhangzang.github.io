@@ -3,6 +3,7 @@ title: "先别急着请出心灵"
 description: "看不见重影，是因为没注意？那就用尽全力注意一次，看看它在不在。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/panum/ch01/"]
 ---
 
 *选自原书引言和第一部分第二章。*

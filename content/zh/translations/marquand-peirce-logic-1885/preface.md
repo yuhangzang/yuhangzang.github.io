@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "马昆德把推理机改成一块四行四列的指针盘，只用十个键。他的老师皮尔士看过以后追问，思想里有多少可以交给机器，又有哪一段永远得由人自己来。两篇短文合为一册。"
 weight: 20
+aliases: ["/translation/marquand-peirce/preface/"]
 ---
 
 本页由译者撰写。

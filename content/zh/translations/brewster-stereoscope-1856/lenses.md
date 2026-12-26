@@ -3,6 +3,7 @@ title: "把一片透镜切成两半"
 description: "镜片的边缘能把图推开，两个半片各推一半，两幅肖像就在中间碰了头。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/brewster/ch04/"]
 ---
 
 〔选自原书第四章。惠斯通式的描述引自他本人的论文，从略，见[《视觉生理学贡献》第三章](../../wheatstone-vision-1838/stereoscope/#s3)。〕

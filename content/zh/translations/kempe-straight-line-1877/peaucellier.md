@@ -3,6 +3,7 @@ title: "一位军官的七根杆"
 description: "八十年后，真正的直线终于画出来了，秘密是一个永远不变的乘积。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/kempe/ch03/"]
 ---
 
 ## 被遗忘的发现 {#peaucellier}

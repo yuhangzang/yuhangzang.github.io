@@ -3,6 +3,7 @@ title: "一张底片，许多个自己"
 description: "白球飞过黑幕，留下一串珠子。人穿上黑丝绒，只剩几条发光的线在奔跑。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/marey/ch03/"]
 ---
 
 〔原书第四章，略去立体连续摄影一节和转动相机的若干细节。〕

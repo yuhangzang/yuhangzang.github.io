@@ -3,6 +3,7 @@ title: "拟视镜里的颠倒世界"
 description: "一件把远近颠倒的仪器：茶杯里面鼓了出来，胸像成了空心面具，窗外的树长进了屋里。"
 weight: 112
 book_number: "12"
+aliases: ["/translation/wheatstone/ch12/"]
 ---
 
 ## § 23　拟视镜 {#pseudoscope}

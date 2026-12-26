@@ -3,6 +3,7 @@ title: "三个核点对"
 description: "两把直尺，两条线，一个交点。在摊平的作业图上标出六个核点，第三幅图就自己长出来。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/kruppa/ch03/"]
 ---
 
 **第三节　平面系统三线性射影关系的基本作图**

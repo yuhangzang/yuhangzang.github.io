@@ -3,6 +3,7 @@ title: "不标定，要几张"
 description: "两张要量五个尺寸，三张要量三个，四张一个也不用量。这笔账，一百年后又重新算了一遍。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/kruppa/ch05/"]
 ---
 
 **由几幅图像重建整个物体**

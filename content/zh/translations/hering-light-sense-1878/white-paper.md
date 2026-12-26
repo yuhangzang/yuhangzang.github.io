@@ -3,6 +3,7 @@ title: "灯下的白纸为什么还是白的"
 description: "颜色盯久了会消失，满屋子的灯光也会。眼睛把常见的颜色当成零。"
 weight: 108
 book_number: "8"
+aliases: ["/translation/hering-kries/ch08/"]
 ---
 
 *赫林《论光觉》，第 24、46 节选译。*

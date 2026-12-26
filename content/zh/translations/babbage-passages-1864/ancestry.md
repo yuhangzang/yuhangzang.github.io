@@ -3,6 +3,7 @@ title: "我的祖先"
 description: "名门之后的得失、打制燧石的远祖，以及一位跟着乞丐王去了美洲的浪荡先人。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/babbage/ch01/"]
 ---
 
 > “追溯他的世系，穿过幽暗的年代，\

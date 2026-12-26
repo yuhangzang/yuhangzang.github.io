@@ -3,6 +3,7 @@ title: "火中历险"
 description: "走进烘炉，夜登维苏威，下到沸腾的熔岩湖边，用鼓模仿烟圈，以及在煤矿里会见“火王”。"
 weight: 116
 book_number: "16"
+aliases: ["/translation/babbage/ch16/"]
 ---
 
 ## 烘炉里 {#baked-in-an-oven}

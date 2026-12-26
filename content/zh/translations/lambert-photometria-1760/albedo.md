@@ -3,6 +3,7 @@ title: "白有多白"
 description: "最白的纸也吃掉一多半的光。朗伯给“白的程度”起了个名字，然后去量它。"
 weight: 110
 book_number: "10"
+aliases: ["/translation/lambert/ch10/"]
 ---
 
 **第三部分　第二章**

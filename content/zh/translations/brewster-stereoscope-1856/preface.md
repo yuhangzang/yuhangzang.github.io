@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "惠斯通用两面镜子造出第一台立体镜，布儒斯特把一片透镜切成两半装进小木匣，卖了五十万台。这本书讲它的来历和用法，讲浮在空中的墙纸，也不忘处处同惠斯通争功。"
 weight: 20
+aliases: ["/translation/brewster/preface/"]
 ---
 
 本页由译者撰写。

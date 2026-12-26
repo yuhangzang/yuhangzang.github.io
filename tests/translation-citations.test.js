@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { translationLibrary } from '../scripts/translation-citations.mjs';
-import { biblatex, noteCitation, ris } from '../assets/js/translation-formats.js';
+import { biblatex, ris } from '../assets/js/translation-formats.js';
 
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const sources = read('data/translations.json');
@@ -57,11 +57,28 @@ test('Collected translations attribute individual texts to their original author
     }
     assert.deepEqual(pages[chapter('lambert',1).bookURL].csl.author.map(a=>a.family),['Lambert']);
     assert.equal(pages[chapter('babbage',1).bookURL+'preface/'].csl.author[0].family,'Babbage');
-    const a=noteCitation(chapter('lambert',10),'note-distance','5','实验表');
-    const b=noteCitation(chapter('lambert',10),'note-distance','6','实验表');
-    assert.deepEqual(a,b);
-    assert.equal(a.csl.author[0].family,'臧');
-    assert.equal(new URL(a.csl.URL).hash,'#note-distance');
+});
+
+test('Every exported citation has a known type and the language of its page', () => {
+    const { pages: all } = read('data/translation_meta.json');
+    assert(Object.values(all).some(p => p.kind === 'study'));
+    for (const [url, page] of Object.entries(all)) {
+        const bib = readFileSync(`public${page.exportBase}.bib`, 'utf8');
+        assert.match(bib, /^@(book|incollection|online)\{/, url);
+        assert(bib.includes(`langid = {${url.startsWith('/zh/') ? 'chinese' : 'english'}}`), url);
+        assert.match(readFileSync(`public${page.exportBase}.ris`, 'utf8'), /^TY  - (BOOK|CHAP|ELEC)\r\n/, url);
+    }
+});
+
+test('Addresses published under /translation/ redirect to the current pages', () => {
+    const target = old => readFileSync(`public${old}index.html`, 'utf8').match(/rel="?canonical"? href="?https:\/\/[^/]+([^"> ]+)/)[1];
+    for (const lang of ['', '/zh']) for (const page of ['', 'all/', ...sources.threads.map(t => t.id + '/')]) {
+        assert.equal(target(`${lang}/translation/${page}`), `${lang}/translations/${page}`);
+    }
+    for (const [old, now] of [
+        ['willis/ch04/', 'willis-chess-player-1821/cabinet/'], ['babbage/', 'babbage-passages-1864/'],
+        ['lambert/ch10/', 'lambert-photometria-1760/albedo/'], ['panum/toc/', 'panum-binocular-vision-1858/toc/']
+    ]) assert.equal(target('/zh/translation/' + old), '/zh/translations/' + now);
 });
 
 test('Reject an ambiguous chapter, duplicate chapter path or missing author', () => {

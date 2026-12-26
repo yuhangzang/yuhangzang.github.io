@@ -3,6 +3,7 @@ title: "奇迹"
 description: "让差分机数到一百万之后突然改换规律，由此说明奇迹并非违反规律；还有都柏林的一件绿背心，和基拉尼湖边的一次布道。"
 weight: 129
 book_number: "29"
+aliases: ["/translation/babbage/ch29/"]
 ---
 
 ## 差分机的演示 {#difference-engine}

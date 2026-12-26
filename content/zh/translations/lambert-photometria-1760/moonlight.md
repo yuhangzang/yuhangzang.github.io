@@ -3,6 +3,7 @@ title: "给月亮算账"
 description: "把月亮当成一个粉笔做的球，它该有多亮？算出来的数，同布格的蜡烛差不多。"
 weight: 111
 book_number: "11"
+aliases: ["/translation/lambert/ch11/"]
 ---
 
 **第六部分　论行星的照度**

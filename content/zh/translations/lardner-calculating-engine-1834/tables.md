@@ -3,6 +3,7 @@ title: "人类为何需要数表"
 description: "从乘法表、三角函数表、对数表到天文历表与《航海历》，说明精确数表对航海、科学与国计民生的巨大价值。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/lardner/ch02/"]
 ---
 
 ## 算术、几何与对数表 {#arithmetic-and-logarithmic-tables}

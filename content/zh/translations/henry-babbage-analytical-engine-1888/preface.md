@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "十年前，委员会不肯建议出资造分析机。十年后，发明人的儿子拿同一道算式，把卡片逐张排给听众看。附委员会 1878 年报告全文。"
 weight: 20
+aliases: ["/translation/henry-babbage/preface/"]
 ---
 
 本页由译者撰写。

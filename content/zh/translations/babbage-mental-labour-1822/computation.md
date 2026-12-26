@@ -3,6 +3,7 @@ title: "九十六个人，减到十二个"
 description: "十七大本数表，靠三组人算成。最后一组，可以换成机器。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/mental-labour/ch02/"]
 ---
 
 用差分法计算数表的机器，是唯一已经完成的，所以谈到这类工具的用处时，我只说这种方法所具有的能力。

@@ -3,6 +3,7 @@ title: "给每个零件一条线"
 description: "先列出全部活动零件，各取一个名字，各画一条竖线；再写上字母、齿数和速度。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/mechanical-notation/ch02/"]
 ---
 
 ## 名字与指示线 {#indicating-lines}

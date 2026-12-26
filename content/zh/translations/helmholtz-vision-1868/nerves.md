@@ -3,6 +3,7 @@ title: "电报线和神经"
 description: "同样的铜线，能敲钟，能写字，也能引爆地雷。神经也是如此。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/helmholtz-vision/ch03/"]
 ---
 
 〔原书第二部分“视觉感觉”由此开始。〕

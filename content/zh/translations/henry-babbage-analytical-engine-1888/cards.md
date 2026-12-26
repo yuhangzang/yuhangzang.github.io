@@ -3,6 +3,7 @@ title: "一道算式，三串卡片"
 description: "十四张指挥卡、三张运算卡怎样配合四张数卡，算完一次乘加再乘一次。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/henry-babbage/ch02/"]
 ---
 
 ## 逐张排给诸位看

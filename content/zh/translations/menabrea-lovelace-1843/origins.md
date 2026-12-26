@@ -3,6 +3,7 @@ title: "从差分机到分析机"
 description: "哪些脑力劳动可以交给机器？从法国的巨型数表，到三只钟盘算出的平方数。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/analytical-engine/ch02/"]
 ---
 
 ## 可以交给机器的劳动 {#mechanical-labour}

@@ -17,6 +17,7 @@ cascade:
     urls:
       create_child: false
       create_project_issue: false
+aliases: ["/translation/ludgate/"]
 ---
 
 <img class="ac-book-cover" src="/imgs/translation/ludgate/cover.svg" alt="" width="1280" height="720">

@@ -3,6 +3,7 @@ title: "两幅图里藏着第三幅"
 description: "平面图加立面图，等于透视图。两张照片，等于平面图。这两件事原来是同一件事。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/kruppa/ch01/"]
 ---
 
 **透视与摄影测量的新作图法**

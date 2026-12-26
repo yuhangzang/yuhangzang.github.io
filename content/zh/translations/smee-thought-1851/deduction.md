@@ -3,6 +3,7 @@ title: "演绎与思维定律"
 description: "阐述完全演绎与不完全演绎的机制，并总结符号的性质、符号定律、判断定律与理性的本质。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/smee/ch05/"]
 ---
 
 **第五章　论演绎**（*Chapter V. On Deduction.*）

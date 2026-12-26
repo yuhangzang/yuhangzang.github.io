@@ -3,6 +3,7 @@ title: "已故的亲王"
 description: "阿尔伯特亲王陪同姑父来看差分机，以及一幅骗过两位皇家美术院成员的丝织肖像。"
 weight: 111
 book_number: "11"
+aliases: ["/translation/babbage/ch11/"]
 ---
 
 > 各得其所。[^suum]

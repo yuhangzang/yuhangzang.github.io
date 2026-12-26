@@ -3,6 +3,7 @@ title: "一处受光，四邻变暗"
 description: "星星为什么那么亮？因为它小。邻居之间互相压低，才有清楚的轮廓。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/hering-kries/ch05/"]
 ---
 
 *赫林《论光觉》，第 32 节选译。*

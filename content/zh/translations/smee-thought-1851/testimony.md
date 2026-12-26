@@ -3,6 +3,7 @@ title: "证据与证词"
 description: "用这套思维分析框架检视法庭审判、陪审团制度、民事诉讼与矛盾证词，说明判决何以大多只是盖然结论。"
 weight: 108
 book_number: "8"
+aliases: ["/translation/smee/ch08/"]
 ---
 
 > 原书第十章《论证据与证词》（*On Evidence and Testimony*）

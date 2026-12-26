@@ -3,6 +3,7 @@ title: "怎样把题交给机器"
 description: "亨利·巴贝奇从父亲的差分机讲起。要把一道题交给分析机，得先把它写进卡片。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/henry-babbage/ch01/"]
 ---
 
 **分析机**  

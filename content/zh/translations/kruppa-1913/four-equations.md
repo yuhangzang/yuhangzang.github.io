@@ -3,6 +3,7 @@ title: "四个方程"
 description: "把“射影对应”四个字翻成代数，得到四个方程，四个未知数。"
 weight: 108
 book_number: "8"
+aliases: ["/translation/kruppa/ch08/"]
 ---
 
 ## 选一个方便的坐标系

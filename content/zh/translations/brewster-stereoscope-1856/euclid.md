@@ -3,6 +3,7 @@ title: "欧几里得早就知道？"
 description: "一根柱子，一本薄书，自己的鼻子。两眼所见不同，人人都碰到过。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/brewster/ch02/"]
 ---
 
 〔选自原书第一章前半。作者的用意在于证明，两眼所见的像不同，并不是惠斯通的发现。〕

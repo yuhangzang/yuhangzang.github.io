@@ -3,6 +3,7 @@ title: "九只风箱"
 description: "三组风箱，压着三种重量，送出三种强弱不同的气，汇到木像的嘴里。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/vaucanson/ch04/"]
 ---
 
 ## 木像与基座 {#figure-and-pedestal}

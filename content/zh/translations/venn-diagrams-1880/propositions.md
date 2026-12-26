@@ -3,6 +3,7 @@ title: "涂掉哪一格"
 description: "命题说不存在的，才用阴影涂掉。留下空白的一格，里面也许有东西，也许没有。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/venn/ch03/"]
 ---
 
 讲到这里，这套图解只用来表示词项或类。现在来看看怎样用它表示命题。

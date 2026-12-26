@@ -879,3 +879,10 @@ test('Translations keep the reading surface and page actions clean while preserv
     await expect(page.locator('meta[name="citation_title"]')).toHaveAttribute('content', /朗伯《光度学》/);
     expect(errors).toEqual([]);
 });
+
+test('Old translation addresses keep their query and section when they redirect', async ({ page }) => {
+    await page.goto('/zh/translation/willis/ch04/#print-kit');
+    await expect(page).toHaveURL('/zh/translations/willis-chess-player-1821/cabinet/#print-kit');
+    await page.goto('/translation/all/?q=boole');
+    await expect(page).toHaveURL('/translations/all/?q=boole');
+});

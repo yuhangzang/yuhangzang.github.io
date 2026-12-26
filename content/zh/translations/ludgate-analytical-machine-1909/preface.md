@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "巴贝奇去世三十八年后，都柏林一位审计员独自设计出第二台分析机。数存在梭子里，算式写在穿孔纸上，乘法靠一套自编的指数，一次加法就查出积来。"
 weight: 20
+aliases: ["/translation/ludgate/preface/"]
 ---
 
 本页由译者撰写。

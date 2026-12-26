@@ -3,6 +3,7 @@ title: "伦敦没人肯做，巴黎排起长队"
 description: "一位数学老师的木箱，一场当面的争论，一台送给女王的仪器。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/brewster/ch03/"]
 ---
 
 〔选自原书第一章后半。同惠斯通论文逐段辩驳的部分，以及关于棱镜立体镜的书信往来，只译要点。〕

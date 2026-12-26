@@ -3,6 +3,7 @@ title: "颜色是记号，不是图像"
 description: "月光下的白纸比日光下的黑丝绒还暗，我们却从来不会认错。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/helmholtz-vision/ch05/"]
 ---
 
 面对这些事实，还能不能坚持我们天生就有的那个假定，以为感觉的性质，特别是视觉的性质，是外界事物相应性质的忠实写照？

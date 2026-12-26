@@ -3,6 +3,7 @@ title: "两只眼睛看到的不一样"
 description: "近处的物体在左右眼中投下两幅不同的透视图。达·芬奇险些发现了这一点。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/wheatstone/ch01/"]
 ---
 
 *论若干引人注目而前人未曾观察到的双眼视觉现象*

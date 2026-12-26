@@ -3,6 +3,7 @@ title: "例外，早就写在规律里"
 description: "一百万年都是平方数，偏偏有一次是立方数。这算奇迹，还是算规律？"
 weight: 103
 book_number: "3"
+aliases: ["/translation/bridgewater/ch03/"]
 ---
 
 *原书第八章　从间断的规律，论奇迹的性质*[^noted]

@@ -2,6 +2,7 @@
 title: "看图说明"
 description: "译者写的简短说明：怎样看书中的立体图对和动画。"
 weight: 20
+aliases: ["/translation/wheatstone/preface/"]
 ---
 
 这一页是译者写的，不属于原著。

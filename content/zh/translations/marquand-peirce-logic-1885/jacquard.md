@@ -3,6 +3,7 @@ title: "从手摇织机到提花机"
 description: "六个手柄、几块不同的盘面，能不能让机器学会“不提”某个词？"
 weight: 105
 book_number: "5"
+aliases: ["/translation/marquand-peirce/ch05/"]
 ---
 
 即使只有四个字母，马昆德先生的机器也便于处理字母更多的题，不过仍有不少事要心灵自己去做。很希望有人照同一原理造一架六个字母的机器。

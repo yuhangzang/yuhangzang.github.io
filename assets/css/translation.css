@@ -1,29 +1,8 @@
-/* Keep the reader's credits and citation controls legible in both theme modes. */
-.tr-cite {
-  --tr-accent: var(--bs-link-color);
-  --tr-wash: color-mix(in srgb, var(--tr-accent) 8%, var(--bs-body-bg));
-  --tr-rule: var(--bs-border-color);
-  font-family: var(--bs-font-sans-serif);
-}
-.tr-buttons, .tr-heading, .tr-formats, [data-cite-types]:not([hidden]) {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .45rem .85rem;
-}
-.tr-heading { justify-content: space-between; }
-.tr-cite { line-height: 1.65; }
-.tr-work-links button, .tr-cite button {
-  border: 0; background: none; color: inherit; line-height: 1.45; font-size: inherit; cursor: pointer;
-}
+/* Translation pages: source links, translator's notes and single-work pages. */
 .tr-work-links { display: flex; gap: 1.25rem; font-size: .88rem; }
-.tr-work-links button { padding: 0; color: var(--bs-link-color); }
-.tr-work-links button:hover { text-decoration: underline; }
 .tr-sources, .tr-work-author { font-size: .9rem; color: var(--bs-secondary-color); }
 .tr-note,.tr-anchor { scroll-margin-top: 7rem; }
 .tr-note:target, p:has(> .tr-anchor:target) { background: #edb73533; }
-.tr-dialog select { width: 100%; max-width: 100%; margin: 0 0 1.1rem; color: inherit; background: var(--bs-body-bg); border-radius: .4rem; border: 1px solid var(--tr-rule); padding: .45rem; font-size: .88rem; }
-.tr-import:not([hidden]) { display: block; margin-top: .6rem; color: var(--bs-secondary-color); }
 .tr-work { max-width: 52rem; }
 .tr-work .ac-page-title { margin-block: .9rem; }
 .tr-original { font-family: Georgia, serif; font-size: 1.1rem; }
@@ -31,41 +10,6 @@
 .tr-work-list a { display: flex; align-items: baseline; gap: 1.5rem; border-bottom: 1px solid var(--bs-border-color); padding: 1rem 0; text-decoration: none; }
 .tr-work-list span { flex-shrink: 0; color: var(--bs-secondary-color); font-size: .85em; }
 .tr-work-list span:last-child { margin-inline-start: auto; }
-.tr-dialog {
-  box-sizing: border-box; margin: auto; color: var(--bs-body-color); background: var(--bs-body-bg);
-  width: min(37rem, calc(100vw - 2rem)); max-height: 90dvh;
-  padding: 0; border: 1px solid var(--tr-rule); border-radius: 1rem;
-  box-shadow: 0 24px 80px #02112940; font-size: .94rem;
-}
-.tr-dialog::backdrop { background: #10192670; backdrop-filter: blur(3px); }
-html:has(.tr-dialog[open]) { overflow: hidden; }
-.tr-heading { padding: .9rem 1.4rem; border-bottom: 1px solid var(--tr-rule); font-weight: 650; font-size: 1.12rem; }
-.tr-heading button { color: var(--bs-secondary-color); font-size: 1.45rem; line-height: 1.4; padding-inline: .4rem; }
-.tr-body { padding: 1.25rem 1.4rem; }
-[data-cite-types]:not([hidden]) { gap: .25rem; margin-bottom: 1.2rem; }
-[data-cite-types] button { padding: .45rem .85rem; border-radius: .5rem; }
-[data-cite-types] button[aria-pressed=true] { font-weight: 650; background: var(--tr-wash); color: var(--tr-accent); }
-.tr-formats { gap: 1.15rem; margin-bottom: .7rem; }
-.tr-formats button { padding: 0 0 .28rem; font-size: .86rem; color: var(--bs-secondary-color); border-bottom: 2px solid transparent; }
-.tr-formats button[aria-pressed=true] { color: var(--tr-accent); border-color: currentColor; font-weight: 600; }
-.tr-dialog button:hover { filter: brightness(.86); }
-.tr-preview pre[data-preview] {
-  margin: 0; border: 1px solid var(--tr-rule); background: var(--bs-tertiary-bg); padding: 1rem;
-  color: var(--bs-body-color); font-size: .85rem; white-space: pre-wrap; overflow: auto; overflow-wrap: anywhere;
-  border-radius: .6rem; max-height: 36dvh; line-height: 1.65;
-}
-.tr-body:has([data-format=txt][aria-pressed=true]) .tr-preview pre { font: inherit; line-height: 1.9; }
-.tr-buttons { justify-content: flex-end; margin-top: 1rem; font-size: .88rem; }
-.tr-buttons [role=status] { margin-right: auto; color: var(--bs-secondary-color); }
-.tr-buttons [data-copy] { border-radius: .5rem; padding: .6rem 1rem; font-weight: 600; background: var(--tr-accent); color: var(--bs-body-bg); }
-@media (max-width: 580px) {
-  .tr-heading, .tr-body { padding: .85rem; }
-  .tr-formats { gap: .7rem; }
-  .tr-formats button { font-size: .79rem; }
-}
-@media print {
-  .tr-work-links button, .tr-dialog { display: none; }
-}
 
 /* Textual notes shelf spacing and inline citation in book chapters */
 .ac-notes-shelf {

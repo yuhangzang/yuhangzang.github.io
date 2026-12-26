@@ -3,6 +3,7 @@ title: "长笛的吹口"
 description: "直笛和管风琴的吹口是固定的，长笛的吹口却由嘴唇随时决定。难处在这里，好处也在这里。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/vaucanson/ch01/"]
 ---
 
 *自动长笛演奏者的机械装置。呈皇家科学院诸位先生。本机器的作者沃康松先生撰。*

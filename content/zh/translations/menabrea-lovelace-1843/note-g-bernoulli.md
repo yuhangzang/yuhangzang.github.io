@@ -3,6 +3,7 @@ title: "注释 G（下）　计算伯努利数"
 description: "常被称为“第一个计算机程序”的那张大表：二十五步运算，让一台没有造成的机器算出伯努利数。"
 weight: 113
 book_number: "13"
+aliases: ["/translation/analytical-engine/ch13/"]
 ---
 
 *本章接着[上一章](../note-g-limits/)，是注释 G 的后半部分。*

@@ -3,6 +3,7 @@ title: "机器怎样工作"
 description: "数字柱、磨坊与仓库，借自提花机的卡片，以及用十一步解出的一道二元一次方程组。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/analytical-engine/ch03/"]
 ---
 
 ## 两种能力 {#two-kinds-of-power}

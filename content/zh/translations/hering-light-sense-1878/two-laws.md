@@ -3,6 +3,7 @@ title: "两条律"
 description: "眼睛改了调，颜色都变了。可是有两样东西没变，抓住它们就能算。"
 weight: 110
 book_number: "10"
+aliases: ["/translation/hering-kries/ch10/"]
 ---
 
 *冯·克里斯《视觉器官改调的理论研究》（1902），第 145–151 页选译。*

@@ -3,6 +3,7 @@ title: "太阳为什么像个圆盘"
 description: "太阳是个球，看上去却像一张平平的圆饼。边缘的光斜着出来，居然一点也不更亮。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/lambert/ch07/"]
 ---
 
 **第二章　直接光的度量和强弱**

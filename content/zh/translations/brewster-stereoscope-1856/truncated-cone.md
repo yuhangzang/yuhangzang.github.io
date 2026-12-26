@@ -3,6 +3,7 @@ title: "两个圆圈变成一座圆台"
 description: "鼻子的间距大于耳朵的间距，立体的秘密就在这几毫米里。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/brewster/ch05/"]
 ---
 
 〔选自原书第五章。〕

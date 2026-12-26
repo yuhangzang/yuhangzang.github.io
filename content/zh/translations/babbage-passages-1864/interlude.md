@@ -3,6 +3,7 @@ title: "一出新余兴剧的一幕"
 description: "竞选讽刺剧《政治与诗》选场：退隐的哲学家怎样在议会里碰得头破血流。"
 weight: 122
 book_number: "22"
+aliases: ["/translation/babbage/ch22/"]
 ---
 
 **《政治与诗》，又名《科学的衰落》**

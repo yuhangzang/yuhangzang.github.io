@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "马跑起来四蹄怎样落地？蜜蜂一秒扇几次翅膀？一位生理学家不信自己的眼睛，让马蹄自己写字，又造了一支每秒拍十二张的枪。书出版的次年，电影就诞生了。"
 weight: 20
+aliases: ["/translation/marey/preface/"]
 ---
 
 本页由译者撰写。

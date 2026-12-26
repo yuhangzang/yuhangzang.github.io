@@ -3,6 +3,7 @@ title: "归纳"
 description: "探讨头脑如何从个别经验归纳出普遍规律，区分绝对归纳、盖然归纳、可能归纳、均值归纳、极限归纳与假说归纳。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/smee/ch04/"]
 ---
 
 **第四章　论归纳**（*Chapter IV. On Induction.*）

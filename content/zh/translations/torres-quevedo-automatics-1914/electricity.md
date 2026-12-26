@@ -3,6 +3,7 @@ title: "为什么我改用电"
 description: "从巴贝奇工场到无线遥控试验，托雷斯怎样改变了自己的看法。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/torres-quevedo/ch07/"]
 ---
 
 **七**　我在研究和试验里一直尝试应用机电系统。[^peirce-switches]它有什么好处，我只说几句。

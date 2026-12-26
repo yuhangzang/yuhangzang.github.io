@@ -3,6 +3,7 @@ title: "注释 B　变量柱"
 description: "一摞摞带数字的圆盘怎样表示数、符号和函数；运算卡与变量卡怎样分工。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/analytical-engine/ch07/"]
 ---
 
 *这条注释对应[第三章](../operations/#columns-and-mill)，论文讲到由圆盘组成的柱之处。*

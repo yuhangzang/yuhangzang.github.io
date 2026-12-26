@@ -3,6 +3,7 @@ title: "选择函数的性质"
 description: "借助泰勒展开与幂等律，证明任意选择函数都可展开为 f(x) = f(1)x + f(0)(1 − x) 及其多变量形式——著名的布尔展开定理。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/boole/ch07/"]
 ---
 
 ## 一元选择函数的展开与模 {#single-variable-expansion}

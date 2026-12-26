@@ -3,6 +3,7 @@ title: "做针的人，不必样样都会"
 description: "省时、熟练、少糟蹋材料。每道工序简化到只用一件工具，把工具合起来，便是一台机器。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/mental-labour/ch03/"]
 ---
 
 *以下四章选自《机器与制造业经济论》*

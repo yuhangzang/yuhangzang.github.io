@@ -3,6 +3,7 @@ title: "盯过白光，为什么还得多加色光"
 description: "盯过白纸的地方，看红、看蓝也一起迟钝。赫林的“各走各的”遇到了麻烦。"
 weight: 112
 book_number: "12"
+aliases: ["/translation/hering-kries/ch12/"]
 ---
 
 *冯·克里斯《视觉器官改调的理论研究》（1902），第 155–158 页选译。*

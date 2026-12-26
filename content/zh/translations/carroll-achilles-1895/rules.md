@@ -3,6 +3,7 @@ title: "四条规则"
 description: "别乱翻，别跳过，看不懂就再看，没人可说就说给自己听。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/carroll/ch02/"]
 ---
 
 〔本章是《符号逻辑》的引言《致初学者》全文。写给教师的话在附录里，本书第六章选译了其中几节。〕

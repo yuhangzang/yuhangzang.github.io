@@ -3,6 +3,7 @@ title: "附录　分析机的特点和能力"
 description: "委员会怎样理解变量卡、运算卡和试探的一个自由度。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/henry-babbage/ch07/"]
 ---
 
 ## 二　巴贝奇先生分析机的特点

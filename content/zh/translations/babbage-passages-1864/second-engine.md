@@ -3,6 +3,7 @@ title: "差分机二号"
 description: "罗斯勋爵提出切实可行的方案，作者写信给德比勋爵，而财政大臣断言费用“根本无法计算”。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/babbage/ch07/"]
 ---
 
 ## 罗斯勋爵的建议 {#lord-rosse}

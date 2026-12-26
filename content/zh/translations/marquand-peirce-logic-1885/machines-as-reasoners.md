@@ -3,6 +3,7 @@ title: "一切机器都是推理机"
 description: "推理机的秘密十分简单。它的两样无能，也同样简单。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/marquand-peirce/ch04/"]
 ---
 
 ## 秘密 {#secret}

@@ -3,6 +3,7 @@ title: "是一粒沙还是两粒"
 description: "空间感是天生的，还是学来的？两派争了很久。戴上一副棱镜眼镜，抓一样东西试试。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/helmholtz-vision/ch06/"]
 ---
 
 〔原书第三部分“视觉知觉”由此开始。〕

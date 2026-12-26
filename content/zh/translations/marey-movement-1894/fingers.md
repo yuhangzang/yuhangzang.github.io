@@ -3,6 +3,7 @@ title: "十根手指和一根指针"
 description: "风琴师弹完一首曲子，纸上已经写好了谱。没法接管子的时候，就请一根发亮的指针来报时。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/marey/ch02/"]
 ---
 
 〔原书第一章后半。〕

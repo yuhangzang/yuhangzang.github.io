@@ -3,6 +3,7 @@ title: "难看，也许只是没见过"
 description: "希腊陶瓶上的人跑得歪歪倒倒，现代雕像站得稳稳当当。照相机判陶瓶赢。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/marey/ch05/"]
 ---
 
 〔原书第十章选译，略去布纹衣褶、照明和印刷各节。〕

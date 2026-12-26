@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "画圆只要一根针和一支笔，画直线却得先有一把直尺，那么第一把直尺怎么来？从瓦特到波塞利耶，人们用几根铰接的杆子找了八十年。三十四幅图全部重绘。"
 weight: 20
+aliases: ["/translation/kempe/preface/"]
 ---
 
 本页由译者撰写。

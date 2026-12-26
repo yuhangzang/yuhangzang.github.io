@@ -3,6 +3,7 @@ title: "句子的分解"
 description: "借鉴博物学家与化学家的命名法，将任意句子拆解为施动者、因果、受动者、结果与时间组成的代号串。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/smee/ch03/"]
 ---
 
 ## 第三章　句子的分解 {#chapter-3}

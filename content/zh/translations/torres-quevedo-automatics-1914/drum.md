@@ -3,6 +3,7 @@ title: "滚筒转一周"
 description: "十六拍里，机器比较两个数，决定怎样相减，也可以跳过余下的运算。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/torres-quevedo/ch05/"]
 ---
 
 ## 一条公式，两件记数器

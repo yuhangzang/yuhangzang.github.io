@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "画两个相交的圆，维恩说，这时还一句话也没说。等有了前提，才动笔涂掉不可能的部分。从两个圆到五项图，再到一架有十六块木塞的逻辑机。"
 weight: 20
+aliases: ["/translation/venn/preface/"]
 ---
 
 本页由译者撰写。

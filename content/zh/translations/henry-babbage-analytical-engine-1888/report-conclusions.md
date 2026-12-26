@@ -3,6 +3,7 @@ title: "附录　改造方案和十二条结论"
 description: "有用、造得成、值得由协会出面促成，委员会分别作答。"
 weight: 110
 book_number: "10"
+aliases: ["/translation/henry-babbage/ch10/"]
 ---
 
 ## 八　机器可能的改法 {#viii}

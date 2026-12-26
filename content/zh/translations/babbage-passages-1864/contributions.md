@@ -3,6 +3,7 @@ title: "作者对人类知识的贡献"
 description: "天文学会、英国科学促进会与统计学会的由来，劳动分工真正省钱的原因，核验成本，以及两台水泵的故事。"
 weight: 133
 book_number: "33"
+aliases: ["/translation/babbage/ch33/"]
 ---
 
 ## 参与创立科学团体 {#scientific-societies}

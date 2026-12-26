@@ -3,6 +3,7 @@ title: "普罗尼的分工与数表里的错误"
 description: "法国大制表工程如何用分工编制十七卷对数表，以及人工计算、抄录和排印为何防不胜防——甚至连勘误表的勘误表也会出错。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/lardner/ch03/"]
 ---
 
 ## 普罗尼的分工制表与巴贝奇的校勘 {#prony-and-babbage}

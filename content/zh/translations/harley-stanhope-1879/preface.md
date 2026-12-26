@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "一片红玻璃，一片灰木板，推进去多远，就能从两个前提推出多少。哈利从伯爵的遗稿和实物中复原了这套方法，还教人用两张卡片照做。"
 weight: 20
+aliases: ["/translation/harley/preface/"]
 ---
 
 本页由译者撰写。

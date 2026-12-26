@@ -3,6 +3,7 @@ title: "乌龟对阿基里斯说了什么"
 description: "追上了乌龟，才发现真正的赛跑还没开始。全文。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/carroll/ch01/"]
 ---
 
 阿基里斯已经追上了乌龟，舒舒服服地坐在它的背上。[^zeno]

@@ -3,6 +3,7 @@ title: "假言命题"
 description: "将“假定某命题为真的一切情形”视为新的论域，从而用同一套代数处理假言命题、选言命题与假言三段论——现代命题逻辑由此发端。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/boole/ch06/"]
 ---
 
 ## 传统逻辑提要 {#abstract}

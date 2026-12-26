@@ -3,6 +3,7 @@ title: "知道内参，两张就够"
 description: "相机标定过，两张照片就够。东西左右对称，一张就够。不对称，给它一面镜子。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/kruppa/ch06/"]
 ---
 
 ## 15　内参的价值 {#pose}

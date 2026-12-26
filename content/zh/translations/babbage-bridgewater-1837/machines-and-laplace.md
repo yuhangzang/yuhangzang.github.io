@@ -3,6 +3,7 @@ title: "两篇附录，机器与拉普拉斯"
 description: "他想造能算四千位数字的新机器。拉普拉斯说，知道一切力和位置的智慧，就能看见未来。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/bridgewater/ch05/"]
 ---
 
 ## 附录 B　关于计算机器

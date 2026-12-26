@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "译者写的简短说明：文章的来历、乐器与零件的名称、旧制单位的换算。"
 weight: 20
+aliases: ["/translation/vaucanson/preface/"]
 ---
 
 这一页是译者写的，不属于原著。

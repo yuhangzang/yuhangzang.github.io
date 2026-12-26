@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "译者写的简短说明：本书的写作背景、为什么把 elective symbol 译作“选择符号”、数学记号提示。"
 weight: 20
+aliases: ["/translation/boole/preface/"]
 ---
 
 这一页是译者写的，不属于原著。

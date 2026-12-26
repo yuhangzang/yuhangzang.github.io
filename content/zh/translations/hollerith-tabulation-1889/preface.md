@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "六千多万人的普查，怎样在几年里数清？霍勒里斯把每个人的情况打成卡片上的孔，针穿过孔，接通电路，计数器走一格，分类箱的盖子同时弹开。"
 weight: 20
+aliases: ["/translation/hollerith/preface/"]
 ---
 
 本页由译者撰写。

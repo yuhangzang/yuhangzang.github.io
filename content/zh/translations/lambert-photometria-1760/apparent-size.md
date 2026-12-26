@@ -3,6 +3,7 @@ title: "只看它有多大"
 description: "一个光源离多远、朝哪边、什么形状，统统可以不管。只问一件事：从这里望去，它占了多大一块天。"
 weight: 108
 book_number: "8"
+aliases: ["/translation/lambert/ch08/"]
 ---
 
 ## 四条定理 {#theorems}

@@ -3,6 +3,7 @@ title: "滚筒与十五根杠杆"
 description: "三根管气，七根管手指，四根管嘴唇，一根管舌头。滚筒上的铜片决定它们何时抬起、抬起多久。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/vaucanson/ch05/"]
 ---
 
 气流怎样送到长笛，前面已经说过。下面说怎样改变它。

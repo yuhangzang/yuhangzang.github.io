@@ -3,6 +3,7 @@ title: "画出每一刻的动作"
 description: "十条规则：实线是动，虚线是停，左右是方向，弯曲是快慢。一眼看下去，就是机器的全部历史。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/mechanical-notation/ch05/"]
 ---
 
 ## 动作的循环 {#the-cycle}

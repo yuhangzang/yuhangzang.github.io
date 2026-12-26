@@ -3,6 +3,7 @@ title: "关系机与差异机"
 description: "全书核心：详述用铰链叶板体现概念层级的关系机，以及用对置滑块比对两项陈述异同、输出“是、很可能、或许、否”的差异机。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/smee/ch06/"]
 ---
 
 **第七章　论关系机与差异机**（*Chapter VII. On the Relational and Differential Machines.*）

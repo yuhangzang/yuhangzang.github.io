@@ -3,6 +3,7 @@ title: "再让它活过来"
 description: "一条纸带剪成两半，往前推一点，溜蹄就变成了快步。拆开的动作要重新合起来，只差最后一架机器。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/marey/ch07/"]
 ---
 
 〔原书第十八章，略去少数重复的说明。〕

@@ -3,6 +3,7 @@ title: "底片曝光了，却没有冲洗"
 description: "问遍了五千万人结没结婚，却答不出全国有多少人结了婚。缺的不是资料，是把它数出来的办法。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/hollerith/ch02/"]
 ---
 
 第十次普查的人口调查表包括下列问题，它们的回答都可以作统计处理。

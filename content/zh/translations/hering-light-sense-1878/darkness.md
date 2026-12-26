@@ -3,6 +3,7 @@ title: "没有光的地方，反而不黑"
 description: "在漆黑的房间里坐久了，你看见的不是黑。最深的黑，要在亮处才看得到。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/hering-kries/ch02/"]
 ---
 
 *赫林《论光觉》，第 21、23 节选译。*

@@ -3,6 +3,7 @@ title: "水锤泵"
 description: "不用外加动力，靠水流自己的冲力把一部分水送上高处。阀门一开一合，都写在十条线上。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/mechanical-notation/ch07/"]
 ---
 
 ## 各部分 {#parts}

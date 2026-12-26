@@ -3,6 +3,7 @@ title: "论分析机"
 description: "先行进位、仓库与磨坊、提花机卡片、无限的计算，以及都灵的讨论与洛夫莱斯伯爵夫人的注释。"
 weight: 108
 book_number: "8"
+aliases: ["/translation/babbage/ch08/"]
 ---
 
 > 人行不义，时光复仇。[^byron]

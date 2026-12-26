@@ -3,6 +3,7 @@ title: "注释 E　循环，以及循环的循环"
 description: "机器怎样计算一个三角级数的系数；什么是“循环”，什么是“循环的循环”，怎样把它们写成公式。"
 weight: 110
 book_number: "10"
+aliases: ["/translation/analytical-engine/ch10/"]
 ---
 
 *这条注释对应[第四章](../variables/#variables)，论文把两个含变量的式子相乘之处。*

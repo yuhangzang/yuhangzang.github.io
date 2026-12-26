@@ -3,6 +3,7 @@ title: "左手吹笛，右手打鼓"
 description: "一支只有三个孔的小笛，最高音却要五十六磅的力气。同一个音，前面的音不同，用的气也不同。"
 weight: 109
 book_number: "9"
+aliases: ["/translation/vaucanson/ch09/"]
 ---
 
 *沃康松先生致 D. F. 神父先生的信（续）*

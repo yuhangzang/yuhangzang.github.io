@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "译者写的简短说明：这台机器的来历、作者说对了什么、图中字母的含义。"
 weight: 20
+aliases: ["/translation/willis/preface/"]
 ---
 
 这一页是译者写的，不属于原著。它会提前说出谜底，想自己推理的读者，可以先从[第一章](../automaton/)读起。

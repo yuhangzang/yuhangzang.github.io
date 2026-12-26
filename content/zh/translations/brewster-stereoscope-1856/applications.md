@@ -3,6 +3,7 @@ title: "教室、鬼魂和沙滩上的脚印"
 description: "让孩子看见火山，让美人穿墙而过，让脚印从沙子里鼓出来。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/brewster/ch07/"]
 ---
 
 〔选自原书第十三章《在教育上的应用》、第十四章《在娱乐上的应用》和第十六章《观看立体时的某些错觉》。〕

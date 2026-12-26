@@ -3,6 +3,7 @@ title: "关于差分机的陈述"
 description: "已故的哈里斯·尼古拉斯爵士根据作者的文件写成，记述差分机与历届政府打了二十年的交道。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/babbage/ch06/"]
 ---
 
 下面这份陈述，由已故的[哈里斯·尼古拉斯](https://en.wikipedia.org/wiki/Nicholas_Harris_Nicolas "英文维基百科")爵士（圣米迦勒及圣乔治大十字勋章获得者）根据我手中有关[差分机](https://zh.wikipedia.org/wiki/差分機)的文件写成。我相信，我所拥有的一切与此事有关的文件，都曾在他手里放了好几个月。

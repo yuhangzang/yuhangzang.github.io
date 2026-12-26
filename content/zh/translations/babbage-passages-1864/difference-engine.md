@@ -3,6 +3,7 @@ title: "差分机一号"
 description: "1812 年在剑桥萌生的念头、用差分计算数表的机器设想，以及用成堆炮弹所作的说明。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/babbage/ch05/"]
 ---
 
 > “啊，不！我们从不提起它，\

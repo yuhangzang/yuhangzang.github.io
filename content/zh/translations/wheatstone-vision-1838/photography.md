@@ -3,6 +3,7 @@ title: "新的立体镜，新的照相术"
 description: "折叠式和棱镜式立体镜；照相术问世之后，怎样拍出立体照片。"
 weight: 109
 book_number: "9"
+aliases: ["/translation/wheatstone/ch09/"]
 ---
 
 ## § 18　几种立体镜 {#s18}

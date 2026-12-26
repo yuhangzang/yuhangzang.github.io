@@ -3,6 +3,7 @@ title: "一个点，对着一个圈"
 description: "旧学说有两句话。前一句对，后一句错。改掉一个字，单视界便有了厚度。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/panum/ch05/"]
 ---
 
 *选自原书第二部分第二章。*

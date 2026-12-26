@@ -3,6 +3,7 @@ title: "命题的换位"
 description: "将亚里士多德逻辑中的单纯换位、限量换位与否定换位转化为纯粹的代数变换。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/boole/ch04/"]
 ---
 
 ## 传统逻辑中的三种换位 {#traditional-conversion}

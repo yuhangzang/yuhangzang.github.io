@@ -3,6 +3,7 @@ title: "机械记号与精密制造"
 description: "面对空前复杂的图纸，巴贝奇发明了机械记号；建造差分机的过程，也意外催生了新一代精密机床与技艺高超的工匠。"
 weight: 108
 book_number: "8"
+aliases: ["/translation/lardner/ch08/"]
 ---
 
 ## 工程图纸与机械记号的诞生 {#drawings-and-notation}

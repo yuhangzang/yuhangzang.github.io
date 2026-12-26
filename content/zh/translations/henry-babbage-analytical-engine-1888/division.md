@@ -3,6 +3,7 @@ title: "除法非试不可吗"
 description: "磨坊怎样移位、做乘除，又怎样根据计算中途才知道的结果换一串卡。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/henry-babbage/ch04/"]
 ---
 
 ## 把运动倒过来

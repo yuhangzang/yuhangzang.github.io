@@ -3,6 +3,7 @@ title: "回忆沃拉斯顿、戴维与罗杰斯"
 description: "皇家学会的一笔糊涂账、幻影转盘的发明、诗人教我长生不老，以及一部没有写成的小说。"
 weight: 113
 book_number: "13"
+aliases: ["/translation/babbage/ch13/"]
 ---
 
 ## 皇家学会秘书的空缺 {#secretaryship}

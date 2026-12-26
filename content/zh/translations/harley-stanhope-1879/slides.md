@@ -3,6 +3,7 @@ title: "两块滑片，一扇方窗"
 description: "原器正面的说明和一份纸制演示器的做法。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/harley/ch04/"]
 ---
 
 演示器是把这条规则交给机械去做的一件简单装置。[^versions]一块黄铜板，长四英寸半，宽四英寸，安在一块四分之三英寸厚的桃花心木上。中央凹下去一个“方口”，约一英寸半见方，深半英寸。斯坦诺普管它叫 holon，以下叫作全窗。[^holon]

@@ -3,6 +3,7 @@ title: "八日钟"
 description: "一座会报时的钟，四十七条指示线，四点钟前后的五十秒。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/mechanical-notation/ch06/"]
 ---
 
 ## 两幅图与一张表 {#plates}

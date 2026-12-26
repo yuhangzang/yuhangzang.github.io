@@ -3,6 +3,7 @@ title: "像没有变大，为什么看上去大了"
 description: "十四年后的续篇。转动立体镜的两臂，视网膜上的像不变，看到的东西却忽大忽小。"
 weight: 108
 book_number: "8"
+aliases: ["/translation/wheatstone/ch08/"]
 ---
 
 *论若干引人注目而前人未曾观察到的双眼视觉现象（续）*

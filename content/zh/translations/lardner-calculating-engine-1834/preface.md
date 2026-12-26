@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "译者写的简短说明：这篇文章的来历、在译丛里的位置、数字盘的看图方法。"
 weight: 20
+aliases: ["/translation/lardner/preface/"]
 ---
 
 这一页是译者写的，不属于原著。

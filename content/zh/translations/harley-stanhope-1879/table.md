@@ -3,6 +3,7 @@ title: "附表　三十六式"
 description: "从横行和直列找出两个前提，再看哪一块滑片给出结论的量。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/harley/ch06/"]
 ---
 
 我把斯坦诺普的三段论表附在文后，连同他本人的按语，再添几点有助于读表的说明。

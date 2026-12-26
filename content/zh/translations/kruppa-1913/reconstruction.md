@@ -3,6 +3,7 @@ title: "摆回原位"
 description: "核点找到了，两台相机怎样面对面摆好？还有两种摆法，一种是真的，一种是翻过去的。"
 weight: 110
 book_number: "10"
+aliases: ["/translation/kruppa/ch10/"]
 ---
 
 ## 由核点到相机

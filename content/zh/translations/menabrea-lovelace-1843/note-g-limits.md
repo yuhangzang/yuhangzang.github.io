@@ -3,6 +3,7 @@ title: "注释 G（上）　分析机不能做什么"
 description: "“分析机绝不自命能够创造任何东西。”这句话在一百多年后引起了图灵的反驳。"
 weight: 112
 book_number: "12"
+aliases: ["/translation/analytical-engine/ch12/"]
 ---
 
 *这条注释对应[第五章](../principles/#two-principles)，论文说机器虽不思考，却能执行智力的构想之处。原文的注释 G 是连贯的一篇，译文分为上下两章。*

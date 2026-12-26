@@ -3,6 +3,7 @@ title: "把天空加起来"
 description: "一圈一圈的天空，加起来等于一个三角形。连太阳有多远，也能藏进一个正弦里。"
 weight: 109
 book_number: "9"
+aliases: ["/translation/lambert/ch09/"]
 ---
 
 〔第 102 至 106 节把光源按轮廓分成圆形、直边形和其他三类，并区分发散的光锥与会聚的光锥，从略。〕

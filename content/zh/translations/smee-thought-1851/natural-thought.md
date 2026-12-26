@@ -3,6 +3,7 @@ title: "序言与思维的自然过程"
 description: "史密回顾电生物学研究的缘起，阐述外部刺激如何在神经纤维上形成观念、联想与思维的自然过程。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/smee/ch01/"]
 ---
 
 **《思维的过程：适用于词语与语言，兼述关系机与差异机》**（*The Process of Thought Adapted to Words and Language, Together with a Description of the Relational and Differential Machines*）

@@ -3,6 +3,7 @@ title: "往事杂忆"
 description: "为英格兰银行防伪出谋划策，在摩德纳兑现一张二十英镑支票，银夫人与差分机同台的一晚，以及“发明的哲学”。"
 weight: 132
 book_number: "32"
+aliases: ["/translation/babbage/ch32/"]
 ---
 
 ## 防止伪造钞票 {#bank-notes}

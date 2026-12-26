@@ -3,6 +3,7 @@ title: "每一层，减去同样的一份"
 description: "两块玻璃吃掉一半的光。再加两块，会吃掉另一半吗？"
 weight: 103
 book_number: "3"
+aliases: ["/translation/lambert/ch03/"]
 ---
 
 *布格《论光的渐弱》，第二节和第三节选译。*

@@ -3,6 +3,7 @@ title: "杨对在哪里，错在哪里"
 description: "三种光能配出所有色调，不等于眼睛只有三种感觉。赫林总结他的理论。"
 weight: 109
 book_number: "9"
+aliases: ["/translation/hering-kries/ch09/"]
 ---
 
 *赫林《论光觉》，第 47–48 节选译。*

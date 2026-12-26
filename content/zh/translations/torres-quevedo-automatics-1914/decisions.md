@@ -3,6 +3,7 @@ title: "机器怎样看情形行事"
 description: "鱼雷调深、机器分拣钱币、钟里的人偶活动。哪些问题值得另立一门学问？"
 weight: 101
 book_number: "1"
+aliases: ["/translation/torres-quevedo/ch01/"]
 ---
 
 **自动学论集**  

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="{{ .Page.Site.Language.Lang | default "en" }}">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ .Permalink }}</title>
+    <link rel="canonical" href="{{ .Permalink }}">
+    {{- /* Keep ?query and #section when an old address moves; the refresh covers readers without JavaScript. */}}
+    <script>location.replace({{ .Permalink }}.replace(/^https?:\/\/[^/]+/, '') + location.search + location.hash);</script>
+    <noscript><meta http-equiv="refresh" content="0; url={{ .Permalink }}"></noscript>
+  </head>
+  <body><a href="{{ .Permalink }}">{{ .Permalink }}</a></body>
+</html>

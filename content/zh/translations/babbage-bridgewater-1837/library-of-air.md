@@ -3,6 +3,7 @@ title: "空气是一座图书馆"
 description: "说出口的话听不见了，却没有消失。每个空气原子都替它记着。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/bridgewater/ch04/"]
 ---
 
 *原书第九章　论我们的言语和行动在所居地球上留下的永久印记*

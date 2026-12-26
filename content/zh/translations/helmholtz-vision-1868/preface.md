@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "要是眼镜商卖给我这样一台仪器，我一定退货。亥姆霍兹先数落眼睛的种种毛病，再问一个更大的问题：凭着这样粗糙的零件，我们怎么把世界看得又准又稳？他的回答是，看是学会的。"
 weight: 20
+aliases: ["/translation/helmholtz-vision/preface/"]
 ---
 
 本页由译者撰写。

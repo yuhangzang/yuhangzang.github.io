@@ -3,6 +3,7 @@ title: "一张桌子，四堆书"
 description: "竖一刀，横一刀，天下的书就都有了位置。红子说有，灰子说没有。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/carroll/ch03/"]
 ---
 
 〔选自第三卷《两字图》第一、二、三章。〕

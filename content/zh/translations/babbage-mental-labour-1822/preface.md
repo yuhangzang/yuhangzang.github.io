@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "1822 年，巴贝奇写信告诉皇家学会会长，机器可以接过人类智力最低级的劳作。十年后他又从别针厂讲到普罗尼的对数工场，说明一桩脑力活怎样拆开，拆到最后怎样交给机器。"
 weight: 20
+aliases: ["/translation/mental-labour/preface/"]
 ---
 
 本页由译者撰写。

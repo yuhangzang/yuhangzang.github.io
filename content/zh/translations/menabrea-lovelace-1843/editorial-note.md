@@ -3,6 +3,7 @@ title: "编者按：巴贝奇机器的来历"
 description: "伦敦《科学论文集》编者开列的文献、差分机的现状，以及巴贝奇写给布鲁塞尔的一封信。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/analytical-engine/ch01/"]
 ---
 
 > *分析机概论，查尔斯·巴贝奇先生发明*

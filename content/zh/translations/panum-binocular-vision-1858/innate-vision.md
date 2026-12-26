@@ -3,6 +3,7 @@ title: "小鸡没有学过"
 description: "明知道画的是一张纸，深度还是赶不走。一只孵出不到一天的小鸡，也知道世界在外面。"
 weight: 108
 book_number: "8"
+aliases: ["/translation/panum/ch08/"]
 ---
 
 *选自原书第二部分第三章、结束语和全书摘要。*

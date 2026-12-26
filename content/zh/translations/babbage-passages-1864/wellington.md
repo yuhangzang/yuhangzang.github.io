@@ -3,6 +3,7 @@ title: "回忆惠灵顿公爵"
 description: "“伯肯黑德”号的阵亡者、水晶宫里逗孩子的公爵、差分机前的一次心理实验，以及他为何总能打败法国元帅。"
 weight: 112
 book_number: "12"
+aliases: ["/translation/babbage/ch12/"]
 ---
 
 我与已故[惠灵顿公爵](https://zh.wikipedia.org/wiki/第一代威靈頓公爵阿瑟·韋爾斯利)的相识，始于他和财政大臣[古尔本](https://en.wikipedia.org/wiki/Henry_Goulburn "英文维基百科")先生的一次正式来访，他们来察看[差分机](https://zh.wikipedia.org/wiki/差分機)一号的图纸和制造情况。那是在 1829 年 11 月。后来，我在他一两位密友家中的私人聚会上遇见公爵，再往后，我也不时有幸在自己家里接待他。[1851 年博览会](https://zh.wikipedia.org/wiki/萬國工業博覽會)期间，我经常陪他参观展览馆的陈列。这些场合的谈话，有些极其有趣，但我都没有记录下来，因为我觉得，私下记录与熟人的谈话，这种习惯是对个人的失信，也会毁掉社交中的一切信任。

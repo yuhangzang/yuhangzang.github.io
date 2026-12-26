@@ -3,6 +3,7 @@ title: "谁会出钱造它"
 description: "两万张卡片、两百张图和四百份记号表，仍未回答出资人最关心的问题。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/henry-babbage/ch05/"]
 ---
 
 ## 只有一个结果吗

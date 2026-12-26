@@ -3,6 +3,7 @@ title: "两种说法，同一些东西"
 description: "“雪是雪”和“雪是白的”同是断言两者为一，为什么后一句才长见识？"
 weight: 102
 book_number: "2"
+aliases: ["/translation/harley/ch02/"]
 ---
 
 这里先把斯坦诺普给几个名词下的定义引来，往下就好讲了。

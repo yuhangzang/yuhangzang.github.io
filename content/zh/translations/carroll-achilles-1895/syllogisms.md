@@ -3,6 +3,7 @@ title: "有些小鸡懂法语"
 description: "中间再画一个方框，就能让两句话碰头，生出第三句。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/carroll/ch04/"]
 ---
 
 〔选自第四卷《三字图》第一章，第五卷《三段论》第一、二章。〕

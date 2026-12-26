@@ -3,6 +3,7 @@ title: "图纸说不清的事"
 description: "图纸只能画出机器的一个瞬间。要一眼看出每个零件此刻是动是停，得另造一种语言。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/mechanical-notation/ch01/"]
 ---
 
 本文由[皇家学会](https://zh.wikipedia.org/wiki/皇家学会)会员[查尔斯·巴贝奇](https://zh.wikipedia.org/wiki/查尔斯·巴贝奇)先生撰写，1826 年 1 月 17 日送交，1826 年 3 月 16 日宣读。

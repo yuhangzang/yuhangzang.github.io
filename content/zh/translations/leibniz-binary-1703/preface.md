@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "莱布尼茨的两篇短文。一篇只用 0 和 1 写出所有的数，又在八卦里认出同样的次序。另一篇讲他年轻时造的机器，转几圈大轮就能乘除，连小孩也会用。"
 weight: 20
+aliases: ["/translation/leibniz/preface/"]
 ---
 
 本页由译者撰写。

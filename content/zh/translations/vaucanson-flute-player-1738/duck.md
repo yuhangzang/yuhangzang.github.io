@@ -3,6 +3,7 @@ title: "会消化的鸭子"
 description: "它伸长脖子从人手里取谷粒，吞下，“消化”，排出。沃康松把内部全部敞开给人看。"
 weight: 108
 book_number: "8"
+aliases: ["/translation/vaucanson/ch08/"]
 ---
 
 *沃康松先生致 D. F. 神父先生的信*[^abbe]

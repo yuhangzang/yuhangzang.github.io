@@ -3,6 +3,7 @@ title: "让它吹出第一个音"
 description: "四枚铜片，一个低音 ré；多加一枚，就是 mi。再换一种气，便高出八度。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/vaucanson/ch06/"]
 ---
 
 剩下要说明的，是这种种动作怎样产生我想在这台自动机里得到的效果。我把它们与活人的动作对照着讲。

@@ -3,6 +3,7 @@ title: "没有发红的绿"
 description: "红、黄、绿、蓝，两两成对。每一对里，有你就没有我。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/hering-kries/ch06/"]
 ---
 
 *赫林《论光觉》，第 38–39 节选译。*

@@ -3,6 +3,7 @@ title: "注释 F　三张卡片顶三百三十张"
 description: "循环和回退能省下多少卡片？从十元方程组，到人脑算不准的月球运动。"
 weight: 111
 book_number: "11"
+aliases: ["/translation/analytical-engine/ch11/"]
 ---
 
 *这条注释对应[第四章](../variables/#number-cards)末尾，论文谈到卡片数量之处。*

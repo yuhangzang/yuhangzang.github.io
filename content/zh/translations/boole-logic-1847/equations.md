@@ -3,6 +3,7 @@ title: "选择方程的解法"
 description: "给出一般选择方程的完整代数解法与解释规则，并严格证明待定乘数法在逻辑消元中的有效性。"
 weight: 108
 book_number: "8"
+aliases: ["/translation/boole/ch08/"]
 ---
 
 ## 特例与线性微分方程的类比 {#particular-examples}

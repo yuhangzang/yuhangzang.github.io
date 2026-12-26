@@ -3,6 +3,7 @@ title: "表达与解释"
 description: "用选择符号写下全称肯定、全称否定、特称肯定、特称否定四类直言命题的代数方程，并引入不定选择符号 v。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/boole/ch03/"]
 ---
 
 ## 直言命题的传统分类 {#traditional-classification}

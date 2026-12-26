@@ -3,6 +3,7 @@ title: "一只眼睛怎样看出立体"
 description: "独眼人为什么不会把实物当成画？内克尔的菱面体为什么会自己翻转？浮雕为什么会变成凹雕？"
 weight: 105
 book_number: "5"
+aliases: ["/translation/wheatstone/ch05/"]
 ---
 
 ## § 9　一只眼睛的办法 {#s9}

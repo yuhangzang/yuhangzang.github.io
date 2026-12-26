@@ -3,6 +3,7 @@ title: "一支照相的枪"
 description: "金星走过太阳，马踢断一排电线，海鸥飞过枪口。底片终于自己走了起来。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/marey/ch04/"]
 ---
 
 〔原书第七章，略去装片、冲印和画面尺寸的技术说明。〕

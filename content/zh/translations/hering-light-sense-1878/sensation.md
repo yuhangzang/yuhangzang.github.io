@@ -3,6 +3,7 @@ title: "看见，就是感到自己在变"
 description: "白是分解，黑是合成。赫林大胆假设：颜色是身体的新陈代谢传到意识里的样子。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/hering-kries/ch04/"]
 ---
 
 *赫林《论光觉》，第 27、28 节选译。*

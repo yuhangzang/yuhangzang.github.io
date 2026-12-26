@@ -2,6 +2,7 @@
 title: "献词与序言"
 description: "扉页上的两段题词，巴贝奇致意大利国王的献词，以及他为什么写这本书。"
 weight: 20
+aliases: ["/translation/babbage/preface/"]
 ---
 
 ## 扉页

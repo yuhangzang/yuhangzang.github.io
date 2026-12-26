@@ -3,6 +3,7 @@ title: "水中历险"
 description: "圣诞节下海捡猎物，踩着书皮在水上行走，泰晤士隧道险遭淹没，以及潜水钟与潜艇的设想。"
 weight: 115
 book_number: "15"
+aliases: ["/translation/babbage/ch15/"]
 ---
 
 ## 打海鸟 {#sea-birds}

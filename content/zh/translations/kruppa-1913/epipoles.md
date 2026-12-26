@@ -3,6 +3,7 @@ title: "核点"
 description: "每张照片里，都有一个点是另一台相机的像。所有的秘密都从它放射出来。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/kruppa/ch02/"]
 ---
 
 **第二节　同一空间形体的两个投影之间的基本定理**

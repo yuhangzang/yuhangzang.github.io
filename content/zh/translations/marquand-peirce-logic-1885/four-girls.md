@@ -3,6 +3,7 @@ title: "四个女孩，谁在家"
 description: "前提先改写成“没有这样的东西”，按下去，指针就倒。剩下的指针替你说出结论。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/marquand-peirce/ch02/"]
 ---
 
 ## 把话改成否定的说法

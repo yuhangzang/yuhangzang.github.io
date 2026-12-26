@@ -3,6 +3,7 @@ title: "三条定律，互相作证"
 description: "多一支蜡烛，近一步，斜一点。三条定律单独都证不了，合在一起，谁也推不翻。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/lambert/ch06/"]
 ---
 
 {{< section-link "sec-46" >}}**46.** 光度学的基本概念讲得够多了，现在回到前面简单提过的经验。有三条是人人都知道的：

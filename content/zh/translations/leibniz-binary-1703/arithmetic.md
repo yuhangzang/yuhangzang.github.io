@@ -3,6 +3,7 @@ title: "什么都不用背"
 description: "加减乘除都不必试，不必猜，也不必背九九表。只是写起来长了些。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/leibniz/ch02/"]
 ---
 
 数的这种写法既已确立，一切运算做起来就十分容易。

@@ -3,6 +3,7 @@ title: "照片能告诉我们什么"
 description: "一百年前，朗伯就会从画反推画家站在哪里。后来照相机有了，方法却被忘了。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/kruppa/ch04/"]
 ---
 
 **摄影测量学的几何基础**

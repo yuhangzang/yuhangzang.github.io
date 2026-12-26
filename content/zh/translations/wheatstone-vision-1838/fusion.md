@@ -3,6 +3,7 @@ title: "把两幅图合成一个物体"
 description: "如果不看物体，而让两眼各看一幅它的投影图，会看到什么？"
 weight: 102
 book_number: "2"
+aliases: ["/translation/wheatstone/ch02/"]
 ---
 
 ## § 2　两个物体看成一个 {#s2}

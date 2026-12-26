@@ -3,6 +3,7 @@ title: "附录　图纸、造价和寿命"
 description: "一千柱，每柱五十轮。能照图造出来吗？哪根轴最吃力？"
 weight: 108
 book_number: "8"
+aliases: ["/translation/henry-babbage/ch08/"]
 ---
 
 ## 四　设计的现状

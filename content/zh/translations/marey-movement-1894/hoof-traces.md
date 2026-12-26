@@ -3,6 +3,7 @@ title: "让马蹄自己写字"
 description: "鞋底塞一个气囊，手里拿一卷纸。人走路、上楼、奔跑，马溜蹄、慢步、快步，都成了几行长短线。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/marey/ch01/"]
 ---
 
 〔原书第一章前半，略去个别技术脚注。〕

@@ -3,6 +3,7 @@ title: "一条线，配两条线"
 description: "左眼两条，右眼一条。第二条线没有伙伴，深度却还在。这个小实验至今还没有争完。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/panum/ch07/"]
 ---
 
 *选自原书第二部分第三章。*

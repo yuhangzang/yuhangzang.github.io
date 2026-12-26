@@ -3,6 +3,7 @@ title: "附录　计算机的一般原理"
 description: "委员会从钟表为什么不能直接印数讲起，说明计数、进位和试探。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/henry-babbage/ch06/"]
 ---
 
 **受命审议建造巴贝奇先生的分析机并用它印制数表是否适宜、估计所需费用的委员会报告**

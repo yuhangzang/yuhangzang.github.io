@@ -48,7 +48,7 @@ $$A(c) \equiv 0,\qquad B(c) \equiv 0,\qquad \frac{\partial (A + B)}{\partial u_1
 
 使用凯莱有理旋转矩阵 \(R = (I - [s]_\times)(I + [s]_\times)^{-1} \in SO(3,\mathbb{Q})\) 构造已知真值位姿 \((R, t)\) 与五个三维点，经二次反演变换 \(\Phi_1, \Phi_2\) 计算两视图真实极点 \(\bar o_{\text{true}}, \bar o'_{\text{true}}\)。在有理数域 \(\mathbb{Q}\) 上直接求值，得到严格精确的
 
-$$\deg(A) = \deg(B) = 6,\qquad \Sigma(\bar o_{\text{true}}) \times \bar o'_{\text{true}} = \mathbf{0},\qquad A(\bar o_{\text{true}}) = 0,\qquad B(\bar o_{\text{true}}) = 0.$$
+$$\begin{gathered}\deg(A) = \deg(B) = 6,\qquad \Sigma(\bar o_{\text{true}}) \times \bar o'_{\text{true}} = \mathbf{0},\\ A(\bar o_{\text{true}}) = 0,\qquad B(\bar o_{\text{true}}) = 0.\end{gathered}$$
 
 ### 第三层：有限域上 36 次结式的精确分解（`36 = 26 + 10`）
 
@@ -56,9 +56,9 @@ $$\deg(A) = \deg(B) = 6,\qquad \Sigma(\bar o_{\text{true}}) \times \bar o'_{\tex
 
 | 交点类别 | 克鲁帕（1913）计数 | 结式精确重数 | 说明 |
 |:--|:--:|:--:|:--|
-| 基本三角形顶点 \(a(1,0,0)\) | 3 | 3 | \(A\) 三重点、\(B\) 单点 |
-| 基本三角形顶点 \(b(0,1,0)\) | 3 | 3 | \(A\) 单点、\(B\) 三重点 |
-| 基本三角形顶点 \(c(0,0,1)\) | **1** | **2** | 双方均为单点但必共切线（\(\nabla A(c) + \nabla B(c) \equiv 0\)） |
+| 顶点 \(a(1,0,0)\) | 3 | 3 | \(A\) 三重点、\(B\) 单点 |
+| 顶点 \(b(0,1,0)\) | 3 | 3 | \(A\) 单点、\(B\) 三重点 |
+| 顶点 \(c(0,0,1)\) | **1** | **2** | 双方均为单点但必共切线（见第一层） |
 | 变换 \(\Sigma\) 基本点 \(\bar d, \bar e, \bar p\) | 12 | 12 | 三点各为二重点对二重点（\(4 + 4 + 4\)） |
 | 圆锥曲线 \(C\) 上其余点 | 6 | 6 | \(C \cap C'\) 除去 \(a, b\) 后的 6 点 |
 | **剔除伪解合计** | **25** | **26** | |

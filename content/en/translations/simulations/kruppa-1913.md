@@ -48,7 +48,7 @@ Thus \(\nabla A(c) = -\nabla B(c)\) for every generic five-point configuration: 
 
 Generating calibrated stereo pairs with rational Cayley rotations \(R = (I - [s]_\times)(I + [s]_\times)^{-1} \in SO(3,\mathbb{Q})\) and five rational 3D points, direct evaluation over \(\mathbb{Q}\) yields exact zeros:
 
-$$\deg(A) = \deg(B) = 6,\qquad \Sigma(\bar o_{\text{true}}) \times \bar o'_{\text{true}} = \mathbf{0},\qquad A(\bar o_{\text{true}}) = 0,\qquad B(\bar o_{\text{true}}) = 0.$$
+$$\begin{gathered}\deg(A) = \deg(B) = 6,\qquad \Sigma(\bar o_{\text{true}}) \times \bar o'_{\text{true}} = \mathbf{0},\\ A(\bar o_{\text{true}}) = 0,\qquad B(\bar o_{\text{true}}) = 0.\end{gathered}$$
 
 ### Layer 3: Exact Degree-36 Resultant Decomposition (`36 = 26 + 10`)
 
@@ -56,13 +56,13 @@ Under a generic projective coordinate change, factoring the resultant of \(A\) a
 
 | Intersection Locus | Kruppa (1913) | Exact Resultant | Geometric Reason |
 |:--|:--:|:--:|:--|
-| Triangle vertex \(a(1,0,0)\) | 3 | 3 | Triple point of \(A\), simple point of \(B\) |
-| Triangle vertex \(b(0,1,0)\) | 3 | 3 | Simple point of \(A\), triple point of \(B\) |
-| Triangle vertex \(c(0,0,1)\) | **1** | **2** | Simple on both, universally tangent (\(\nabla A(c) + \nabla B(c) \equiv 0\)) |
+| Vertex \(a(1,0,0)\) | 3 | 3 | Triple point of \(A\), simple point of \(B\) |
+| Vertex \(b(0,1,0)\) | 3 | 3 | Simple point of \(A\), triple point of \(B\) |
+| Vertex \(c(0,0,1)\) | **1** | **2** | Simple on both, always tangent (Layer 1) |
 | Base points \(\bar d, \bar e, \bar p\) of \(\Sigma\) | 12 | 12 | Double point on both sextics (\(4 + 4 + 4\)) |
 | Remaining points on conic \(C\) | 6 | 6 | \(C \cap C'\) minus \(a, b\) |
 | **Total Extraneous** | **25** | **26** | |
-| **Genuine Solutions** | **11** | **10** | Includes exact injected ground truth \(\bar o_{\text{true}}\) |
+| **Genuine Solutions** | **11** | **10** | Includes the injected \(\bar o_{\text{true}}\) |
 
 ### Layer 4: 1-to-1 Bijection with the Modern Ten-Solution Essential-Matrix Solver
 

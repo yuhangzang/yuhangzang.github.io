@@ -3,6 +3,7 @@ title: "前人的计算器与工程的现状"
 description: "回顾帕斯卡、莫兰、格里耶与莱布尼茨的计算器，详述 1829 年皇家学会委员会报告、政府拨款与工程陷入停顿的缘由。"
 weight: 109
 book_number: "9"
+aliases: ["/translation/lardner/ch09/"]
 ---
 
 ## 从算盘到帕斯卡与莱布尼茨 {#predecessors}

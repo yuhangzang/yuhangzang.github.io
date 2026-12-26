@@ -3,6 +3,7 @@ title: "三种物质，六种感觉"
 description: "同一条光谱，三种物质各自看见什么？纯绿在蓝黄物质那里，就像没有光。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/hering-kries/ch07/"]
 ---
 
 *赫林《论光觉》，第 42–43 节选译。*

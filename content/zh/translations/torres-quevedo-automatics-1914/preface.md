@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "自动机能不能看情形挑一条路走？从答话的留声机到一只转过十六拍的滚筒，托雷斯用电刷和触点说明一台机器怎样比较、取舍、记数和停机。"
 weight: 20
+aliases: ["/translation/torres-quevedo/preface/"]
 ---
 
 本页由译者撰写。

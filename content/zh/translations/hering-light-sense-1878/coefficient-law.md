@@ -3,6 +3,7 @@ title: "系数定律"
 description: "眼睛对光的兴奋性，能不能用一个系数来写？两派各有各的难处。"
 weight: 113
 book_number: "13"
+aliases: ["/translation/hering-kries/ch13/"]
 ---
 
 *纳格尔主编《人体生理学手册》第三卷（1905），冯·克里斯《视觉》，第 208–219 页选译。*

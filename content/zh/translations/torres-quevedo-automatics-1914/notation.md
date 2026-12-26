@@ -3,6 +3,7 @@ title: "怎样试探，怎样写大数"
 description: "从分岔处的选择到六位有效数字和两位指数，自动机的难处在哪里？"
 weight: 106
 book_number: "6"
+aliases: ["/translation/torres-quevedo/ch06/"]
 ---
 
 ## 五　走到岔路口

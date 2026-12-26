@@ -17,6 +17,7 @@ cascade:
     urls:
       create_child: false
       create_project_issue: false
+aliases: ["/translation/panum/"]
 ---
 
 <img class="ac-book-cover" src="/imgs/translation/panum/cover.svg" alt="" width="1280" height="720">

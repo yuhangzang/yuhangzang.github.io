@@ -3,6 +3,7 @@ title: "1862 年博览会"
 description: "差分机被塞进暗角里的小洞，每天六先令的讲解费遭到拒绝，而儿童玩具却占据了显要位置。"
 weight: 110
 book_number: "10"
+aliases: ["/translation/babbage/ch10/"]
 ---
 
 > “在行政管理中，一切蠢事都是母亲。”[^levis]

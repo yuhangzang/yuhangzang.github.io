@@ -3,6 +3,7 @@ title: "一台会下棋的机器"
 description: "展出者依次打开柜门，举起蜡烛，让人看里面的齿轮；然后上紧发条，木像便开始下棋。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/willis/ch01/"]
 ---
 
 > 我的眼睛被别的感官愚弄了。

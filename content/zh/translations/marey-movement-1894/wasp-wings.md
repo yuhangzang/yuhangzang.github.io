@@ -3,6 +3,7 @@ title: "给黄蜂的翅膀贴金"
 description: "苍蝇一秒扇三百三十次翅膀。它不用自己转翅膀，空气会替它转。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/marey/ch06/"]
 ---
 
 〔原书第十四章，略去若干仪器细节和图例说明。〕

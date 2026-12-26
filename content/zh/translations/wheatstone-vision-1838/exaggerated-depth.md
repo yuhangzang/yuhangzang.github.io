@@ -3,6 +3,7 @@ title: "立体感太强或太弱"
 description: "用拍摄角度与会聚角度不相配的照片，可以把胸像拉长，也可以压成浅浮雕。"
 weight: 110
 book_number: "10"
+aliases: ["/translation/wheatstone/ch10/"]
 ---
 
 ## § 20　故意配错 {#s20}

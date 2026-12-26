@@ -3,6 +3,7 @@ title: "两条原理与它的用处"
 description: "机器不解释结果，只执行智力的构想；它带来准确，省下时间，也省下人的脑力。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/analytical-engine/ch05/"]
 ---
 
 ## 两条原理 {#two-principles}

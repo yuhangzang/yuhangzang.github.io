@@ -3,6 +3,7 @@ title: "十句话推出一只袋鼠"
 description: "三段论一环扣一环，挂成长链。从警察、诗人和冷羊肉，一直推到月亮。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/carroll/ch05/"]
 ---
 
 〔选自第七卷《连锁推理》第一、二章，第八卷习题第九节和答案。〕

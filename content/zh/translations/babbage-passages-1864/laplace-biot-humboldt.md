@@ -3,6 +3,7 @@ title: "回忆拉普拉斯、毕奥与洪堡"
 description: "五十二个煮鸡蛋的笑话、巴黎的老朋友们、柏林的学者大会，以及波拿巴家族的几位成员。"
 weight: 114
 book_number: "14"
+aliases: ["/translation/babbage/ch14/"]
 ---
 
 ## 五十二个鸡蛋 {#fifty-two-eggs}

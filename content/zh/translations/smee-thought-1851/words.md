@@ -3,6 +3,7 @@ title: "词语与语言"
 description: "将名词、形容词、动词、时间观念与介词分解为神经单元的组合，并引入几何级数代号体系。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/smee/ch02/"]
 ---
 
 ## 第二章　论词语与语言 {#chapter-2}

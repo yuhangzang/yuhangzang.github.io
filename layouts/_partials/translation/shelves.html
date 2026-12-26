@@ -16,7 +16,7 @@
       <div class="ac-page-header-main">
         <h1 class="ac-page-title">{{ .Title }}</h1>
         <p class="ac-page-lead">
-          {{ if $isZh }}计算机史早期文献、视觉科学奠基论文与科学技术经典。{{ partial "translation/credit.html" . }}译注。{{ else }}Classics of computing, vision and the history of science. Translated and annotated by {{ partial "translation/credit.html" . }}.{{ end }}
+          {{ if $isZh }}计算机史早期文献、视觉科学奠基论文与科学技术经典。{{ partial "translation/credit.html" . }}译注。{{ else }}Classics of computing, vision and the history of science, translated into Chinese and annotated by {{ partial "translation/credit.html" . }}.{{ with where $books "enUrl" "!=" nil }} Also in English:{{ range $i, $book := . }}{{ if $i }},{{ end }} <a href="{{ $book.enUrl }}">{{ $book.en.title }}</a>{{ end }}.{{ end }}{{ end }}
         </p>
       </div>
       <form class="ac-book-search" action="{{ $catalog }}" role="search">

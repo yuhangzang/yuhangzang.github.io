@@ -3,6 +3,7 @@ title: "把一个数记在滑尺上"
 description: "一根尺怎样自己停在第五格？两根尺和一块触点板又怎样给出四乘三？"
 weight: 103
 book_number: "3"
+aliases: ["/translation/torres-quevedo/ch03/"]
 ---
 
 ## 有目的的一连串动作

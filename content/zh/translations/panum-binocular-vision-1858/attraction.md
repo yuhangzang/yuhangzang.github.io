@@ -3,6 +3,7 @@ title: "线条会互相吸引"
 description: "左眼一条竖线，右眼一条竖线，移动其中一条，两只眼睛就身不由己地跟着走。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/panum/ch02/"]
 ---
 
 *选自原书第二部分第一章。*

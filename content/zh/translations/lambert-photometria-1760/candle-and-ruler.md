@@ -3,6 +3,7 @@ title: "一支蜡烛，一把尺子"
 description: "眼睛说不出一盏灯比另一盏亮几倍。那就把其中一盏挪远，挪到它们一样亮为止。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/lambert/ch01/"]
 ---
 
 *布格《论光的渐弱》，第一节第一、二小节选译。*

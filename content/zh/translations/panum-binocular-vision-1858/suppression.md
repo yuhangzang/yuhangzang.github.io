@@ -3,6 +3,7 @@ title: "是合成了，还是抹掉了"
 description: "四条线只看到两条。另外两条是并进去了，还是被擦掉了？在线上做个记号就知道。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/panum/ch04/"]
 ---
 
 *选自原书第二部分第二章。*

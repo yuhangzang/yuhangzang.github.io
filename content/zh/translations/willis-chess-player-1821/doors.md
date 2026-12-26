@@ -3,6 +3,7 @@ title: "每扇门为什么那样开"
 description: "蜡烛从小柜背后照过时，人弯进大柜；大柜打开时，人又缩回齿轮后面。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/willis/ch05/"]
 ---
 
 ## 第一个位置 {#first-position}

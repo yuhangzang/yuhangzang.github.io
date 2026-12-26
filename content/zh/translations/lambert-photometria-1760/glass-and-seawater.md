@@ -3,6 +3,7 @@ title: "玻璃、海水、月亮、太阳"
 description: "十六块窗玻璃，三米海水，一轮满月，最后轮到太阳。量它们的都是蜡烛。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/lambert/ch02/"]
 ---
 
 *布格《论光的渐弱》，第一节第三至七小节选译。*

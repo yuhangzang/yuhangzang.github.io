@@ -17,6 +17,7 @@ cascade:
     urls:
       create_child: false
       create_project_issue: false
+aliases: ["/translation/marquand-peirce/"]
 ---
 
 <img class="ac-book-cover" src="/imgs/translation/marquand-peirce/cover.svg" alt="" width="1280" height="720">

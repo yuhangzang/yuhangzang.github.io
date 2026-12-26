@@ -33,7 +33,7 @@ The search template reads both language indexes from `data/paper_meta.json`. Pap
 
 ### Translation addresses and citations
 
-Published links use `/zh/translations/<author>-<work>-<year>/<chapter-slug>/`. Keep these slugs independent of the chapter number and display title. The shorter author-year form also works. The English index at `/translations/` links to the Chinese texts. Book IDs remain stable keys for illustrations and catalogue filters.
+Published links use `/zh/translations/<author>-<work>-<year>/<chapter-slug>/`. Keep these slugs independent of the chapter number and display title. The shorter author-year form also works. The English index at `/translations/` links to the Chinese texts. Book IDs remain stable keys for illustrations and catalogue filters. When a published page moves, list its old address under `aliases` in the front matter, without the `/zh` prefix; `layouts/alias.html` redirects it and keeps the query and section.
 
 - Set `edition.year` to the Chinese edition year. Register the historical texts in `edition.works` with their own years and contributor IDs. For a collection, put the source ID on each chapter. Use `edition.primary` when the book has a main work and supplements. Distinct work IDs get reading pages at `/zh/translations/<work-id>/`.
 - Use `{{< translator >}}` on the book's existing translator line. Set each preface or appendix in `edition.supplements` to `essay` for a translator's own text or `chapter` for a translation.

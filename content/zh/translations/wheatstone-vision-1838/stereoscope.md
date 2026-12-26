@@ -3,6 +3,7 @@ title: "立体镜"
 description: "两面镜子、两幅图：反射式立体镜的构造、用法，以及十一组可以亲自试看的图形。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/wheatstone/ch03/"]
 ---
 
 ## § 3　构造与用法 {#s3}

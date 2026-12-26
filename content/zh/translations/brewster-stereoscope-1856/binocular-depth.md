@@ -3,6 +3,7 @@ title: "第三种深浅"
 description: "画家用尽了明暗和透视，仍旧骗不过两只眼睛。立体镜不用明暗，只用两根线。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/brewster/ch01/"]
 ---
 
 〔引言全文。〕

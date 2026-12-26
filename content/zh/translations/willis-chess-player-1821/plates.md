@@ -3,6 +3,7 @@ title: "图版说明"
 description: "原书图 1 至图 11 画的是什么，图中的字母各指哪里。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/willis/ch06/"]
 ---
 
 ## 五幅图版 {#plates}

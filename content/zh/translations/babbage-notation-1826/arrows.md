@@ -3,6 +3,7 @@ title: "五种箭头"
 description: "动力怎样从一个零件传到另一个零件？用箭头连起来，箭头的样子说明传动的方式。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/mechanical-notation/ch03/"]
 ---
 
 ## 箭头 {#the-arrow}

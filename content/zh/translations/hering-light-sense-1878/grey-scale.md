@@ -3,6 +3,7 @@ title: "给灰色一个分数"
 description: "白占几成，黑占几成。一条直线，两把尺子，把所有的灰都排好。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/hering-kries/ch03/"]
 ---
 
 *赫林《论光觉》，第 22 节选译。*

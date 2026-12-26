@@ -3,6 +3,7 @@ title: "迟了六十年的发明"
 description: "伯爵只让两位朋友知道他在做什么。遗稿到了哈利手里，一段失传的逻辑学史才重见天日。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/harley/ch01/"]
 ---
 
 **斯坦诺普演示器——一架做逻辑运算的仪器**[^meeting]

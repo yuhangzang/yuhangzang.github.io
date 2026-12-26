@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "剪一张圆纸板，开十六道缝，画十六个略有不同的小人，对着镜子一转，小人自己跳起舞来。四页短文写出了动画的原理。另一篇讲眼睛为什么会看见不存在的颜色。"
 weight: 20
+aliases: ["/translation/plateau/preface/"]
 ---
 
 本页由译者撰写。

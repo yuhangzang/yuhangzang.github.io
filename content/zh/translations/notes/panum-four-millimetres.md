@@ -1,14 +1,14 @@
 ---
 title: "帕努姆《双眼视觉生理研究》（1858）双目融合阈值的仪器条件、句读界限与视网膜尺度换算"
 linkTitle: "帕努姆双目融合阈值考"
-description: "校读彼得·路德维希·帕努姆 1858 年基尔初版第 54–55 页测量双目单像融合阈值的两组实验，分清透镜立体镜与双黑筒的记录边界、德文原句在 4 毫米处的句读界限，复算简化眼参数变化对视网膜像差与视角的影响，并指出原书正文与摘要关于视锥细胞数的内文出入。"
+description: "校读彼得·卢兹维·帕努姆 1858 年基尔初版第 54–55 页测量双目单像融合阈值的两组实验，分清透镜立体镜与双黑筒的记录边界、德文原句在 4 毫米处的句读界限，复算简化眼参数变化对视网膜像差与视角的影响，并指出原书正文与摘要关于视锥细胞数的内文出入。"
 weight: 100
 book_number: "N002"
 ---
 
 ## 引言
 
-丹麦生理学家彼得·路德维希·帕努姆（Peter Ludvig Panum，1820–1885）于 1858 年在基尔出版德文专著《双眼视觉生理研究》（*Physiologische Untersuchungen über das Sehen mit zwei Augen*），通过实验反驳了「唯有严格落在两眼几何对应点上的像方能合为单一像」的传统学说，提出视网膜上存在有限大小的「对应感知圈」——后世通称**帕努姆融合区**（Panum's fusional area）。
+丹麦生理学家彼得·卢兹维·帕努姆（Peter Ludvig Panum，1820–1885）于 1858 年在基尔出版德文专著《双眼视觉生理研究》（*Physiologische Untersuchungen über das Sehen mit zwei Augen*），通过实验反驳了「唯有严格落在两眼几何对应点上的像方能合为单一像」的传统学说，提出视网膜上存在有限大小的「对应感知圈」——后世通称**帕努姆融合区**（Panum's fusional area）。
 
 原书第二部分第二章第 54–55 页（本站中译本见[《第四毫米》](/zh/translations/panum-binocular-vision-1858/fusion-threshold/)）篇幅紧凑，却在同一节内先后切换了两套仪器（透镜立体镜与无透镜双黑筒）、记录了两位观察者（帕努姆本人与卡斯滕教授），并给出了由纸面尺寸折算视网膜像差与视锥细胞宽度的换算。本文对这两页德文初版做逐句校读与定量复算，以厘清翻译与转述中极易混淆的实验边界和尺度换算问题。
 
@@ -52,9 +52,9 @@ $$\Delta d = |d_L - d_R|.$$
 
 $$\Delta r = \Delta d \cdot \frac{f}{D} = \Delta d \cdot \frac{12}{460},\qquad \theta = \arctan\!\left(\frac{\Delta d}{D}\right) \approx \frac{\Delta d}{460}\ \text{rad}.$$
 
-将双黑筒实验记录与复算结果汇总于下表（视角保留至整数角分）：
+将双黑筒实验记录与复算结果汇总于下表（视网膜像差按原书取 \(f=12\ \text{mm}\)；视角与 \(f\) 无关，保留至整数角分）：
 
-| 纸面间距差 \(\Delta d\) | 视网膜像差 \(\Delta r\)（原书取 \(f=12\ \text{mm}\)） | 对应视角 \(\theta\)（与 \(f\) 无关） | 帕努姆本人双黑筒记录 |
+| 纸面间距差 \(\Delta d\) | 视网膜像差 \(\Delta r\) | 视角 \(\theta\) | 帕努姆本人双黑筒记录 |
 |---:|---:|---:|:---|
 | \(2\ \text{mm}\) | \(0.052\ \text{mm}\) | 约 \(15'\) | 容易干净合拢，虚影消失 |
 | \(3\ \text{mm}\) | \(0.078\ \text{mm}\) | 约 \(22'\) | 只能瞬时合拢，虚影随即重现 |
@@ -76,4 +76,4 @@ $$\Delta r = \Delta d \cdot \frac{f}{D} = \Delta d \cdot \frac{12}{460},\qquad \
 2. Panum, P. L. (1940). *Physiological Investigations Concerning Vision with Two Eyes* (C. Hübscher, Trans.). Hanover, NH: Dartmouth Eye Institute.
 3. Howard, I. P., & Rogers, B. J. (1995). *Binocular Vision and Stereopsis*. Oxford: Oxford University Press（修订扩充版见 Howard, I. P., & Rogers, B. J., *Perceiving in Depth*, 2012）。
 4. Wade, N. J. (1998). *A Natural History of Vision*. Cambridge, MA: MIT Press.
-5. 彼得·路德维希·帕努姆著，臧宇航译（2026）。第 3 章〈第四毫米〉，载[《双眼视觉生理研究》](/zh/translations/panum-binocular-vision-1858/fusion-threshold/#limit)。
+5. 彼得·卢兹维·帕努姆著，臧宇航译（2026）。第 3 章〈第四毫米〉，载[《双眼视觉生理研究》](/zh/translations/panum-binocular-vision-1858/fusion-threshold/#limit)。

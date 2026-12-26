@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "二十一个琴键，十六对木杆。把一句话按进琴键，凡与它矛盾的组合就从格窗里消失，剩下的便是结论。杰文斯在这篇论文里讲清了“逻辑钢琴”的道理和构造。"
 weight: 20
+aliases: ["/translation/jevons/preface/"]
 ---
 
 本页由译者撰写。

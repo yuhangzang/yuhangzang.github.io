@@ -3,6 +3,7 @@ title: "作者对人类知识的更多贡献"
 description: "冰川、统一邮资与绳上邮路、灯塔的明灭数字信号、等温面理论、会下棋的自动机，以及三个磁体的问题。"
 weight: 134
 book_number: "34"
+aliases: ["/translation/babbage/ch34/"]
 ---
 
 ## 论冰川 {#glaciers}

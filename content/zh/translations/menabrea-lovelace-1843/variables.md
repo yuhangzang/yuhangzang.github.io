@@ -3,6 +3,7 @@ title: "符号、变量、循环与条件"
 description: "正负号怎样用奇偶表示，函数怎样变成一排系数，机器怎样数着次数重复，又怎样根据结果选择下一步。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/analytical-engine/ch04/"]
 ---
 
 ## 正号与负号 {#signs}

@@ -3,6 +3,7 @@ title: "余像边上的光"
 description: "盯住一个白圆，再闭上眼。你会看到一个黑圆，还有一圈没人解释过的光。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/hering-kries/ch01/"]
 ---
 
 *赫林《论光觉》，第 1–5 节选译。*

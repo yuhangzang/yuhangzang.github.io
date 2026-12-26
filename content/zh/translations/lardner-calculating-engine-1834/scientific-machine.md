@@ -3,6 +3,7 @@ title: "一台为科学而造的机器"
 description: "评介巴贝奇差分机的七篇文献，将这项发明与瓦特改良蒸汽机并提，并说明本文的三重目的。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/lardner/ch01/"]
 ---
 
 > 《[爱丁堡评论](https://en.wikipedia.org/wiki/Edinburgh_Review "英文维基百科")》

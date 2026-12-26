@@ -3,6 +3,7 @@ title: "第四毫米"
 description: "两对线，间隔差一毫米，合得干干净净。差到三毫米，帕努姆和卡斯滕看见的就不一样了。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/panum/ch03/"]
 ---
 
 *选自原书第二部分第二章。*

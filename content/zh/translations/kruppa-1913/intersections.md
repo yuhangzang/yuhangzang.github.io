@@ -3,6 +3,7 @@ title: "三十六减二十五"
 description: "两条六次曲线有三十六个交点。一个一个查过去，大多数是冒牌的。"
 weight: 109
 book_number: "9"
+aliases: ["/translation/kruppa/ch09/"]
 ---
 
 ## 两条六次曲线

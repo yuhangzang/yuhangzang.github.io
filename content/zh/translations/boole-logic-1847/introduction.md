@@ -3,6 +3,7 @@ title: "序言与导论"
 description: "布尔说明本书写作缘起于汉密顿与德·摩根之争，并阐明为何逻辑学属于数学的符号演算领域。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/boole/ch01/"]
 ---
 
 **《逻辑的数学分析：演绎推理演算试论》**（*The Mathematical Analysis of Logic, Being an Essay towards a Calculus of Deductive Reasoning*）

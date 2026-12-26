@@ -3,6 +3,7 @@ title: "五个点"
 description: "七对点求核点，人人都这么做。克鲁帕数了一数，发现多要了两对。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/kruppa/ch07/"]
 ---
 
 **从两幅已知内参的透视图测定三维物体**

@@ -3,6 +3,7 @@ title: "十六个小舞者"
 description: "一张硬纸板，一根粗针，一面镜子，一支蜡烛。画在纸上的人，第一次动了起来。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/plateau/ch01/"]
 ---
 
 〔《论一种新的光学错觉》全文，1833 年 1 月 20 日。〕

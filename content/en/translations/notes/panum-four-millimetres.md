@@ -52,9 +52,9 @@ By similar triangles, the retinal horizontal disparity \(\Delta r\) and visual a
 
 $$\Delta r = \Delta d \cdot \frac{f}{D} = \Delta d \cdot \frac{12}{460},\qquad \theta = \arctan\!\left(\frac{\Delta d}{D}\right) \approx \frac{\Delta d}{460}\ \text{rad}.$$
 
-Summarizing Panum’s lensless-tube observations and conversions (visual angle rounded to nearest arcminute):
+Summarizing Panum’s lensless-tube observations and conversions (retinal disparity \(\Delta r\) with \(f = 12\ \text{mm}\); visual angle \(\theta\), independent of \(f\), rounded to the nearest arcminute):
 
-| Paper difference \(\Delta d\) | Retinal disparity \(\Delta r\) (with \(f = 12\ \text{mm}\)) | Visual angle \(\theta\) (independent of \(f\)) | Panum’s lensless-tube observation |
+| Paper \(\Delta d\) | Retina \(\Delta r\) | Angle \(\theta\) | Panum’s tube observation |
 |---:|---:|---:|:---|
 | \(2\ \text{mm}\) | \(0.052\ \text{mm}\) | ~\(15'\) | Fuses cleanly; ghost disappears |
 | \(3\ \text{mm}\) | \(0.078\ \text{mm}\) | ~\(22'\) | Barely fuses for an instant before ghost returns |

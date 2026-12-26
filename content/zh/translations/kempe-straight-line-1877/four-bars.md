@@ -3,6 +3,7 @@ title: "四根杆就够，还能转弯"
 description: "把平行四边形拧成交叉的，六根杆减到四根。两个人的信在邮路上擦肩而过。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/kempe/ch04/"]
 ---
 
 波塞利耶先生的发现，由[西尔维斯特](https://zh.wikipedia.org/wiki/詹姆斯·约瑟夫·西尔维斯特)教授介绍到英国。1874 年 1 月，他在皇家研究所作了一次讲演[^n5]，引起极大的兴趣，我国研究连杆就从此开始。

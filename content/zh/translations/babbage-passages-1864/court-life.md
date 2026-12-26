@@ -3,6 +3,7 @@ title: "宫廷经历（一）"
 description: "贵格会教徒道尔顿怎样穿上猩红色长袍觐见国王：几张椅子排成的预演，以及主教们的一场虚惊。"
 weight: 123
 book_number: "23"
+aliases: ["/translation/babbage/ch23/"]
 ---
 
 下面这封信，是我写给[道尔顿](https://zh.wikipedia.org/wiki/约翰·道尔顿)的传记作者亨利博士的，答复他询问我在为那位杰出哲学家争取年金一事中起过什么作用。它曾印在[《道尔顿传》](https://archive.org/details/memoirslifeands02henrgoog "1854 年原书扫描")里，因为能说明本章的题目，现在重印于此：

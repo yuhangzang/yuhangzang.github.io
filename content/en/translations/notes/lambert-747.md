@@ -45,14 +45,14 @@ Evaluating the formula across all eleven rows printed on p. 340 (§747) of the 1
 
 The 1760 Latin first edition reads \(LG = 5\), \(LD = 65\), \(CF = 7.04\), \(A = 0.4080\); Anding’s 1892 German edition (Heft 2, p. 32) prints \(LD = 68\). Testing both values:
 
-- With \(LD = 65\) (1760): \(A_{\text{calc}} \approx 0.4069\), differing from \(0.4080\) by only \(-0.0011\)—entirely consistent with the other ten normal rows (absolute residuals \(0.0001\) to \(0.0014\)).
+- With \(LD = 65\) (1760): \(A_{\text{calc}} \approx 0.4069\), differing from \(0.4080\) by only \(-0.0011\)—entirely consistent with the other nine normal rows (absolute residuals at most \(0.0014\)).
 - With \(LD = 68\) (1892): \(A_{\text{calc}} \approx 0.3718\), differing by \(-0.0362\), far outside normal rounding error.
 
 Thus the 1760 reading \(LD = 65\) matches Lambert’s albedo column, confirming that \(68\) in Anding (1892) is a typesetting error.
 
 ### Quantifying the row 8 discrepancy
 
-While ten rows agree within \(0.0014\), row 8 (\(LG = 8\), \(LD = 110\), \(CF = 6.72\), \(A = 0.4172\)) recalculates to \(0.3314\)—a discrepancy of \(-0.0858\), nearly two orders of magnitude larger.
+While ten rows agree within \(0.0014\), row 8 (\(LG = 8\), \(LD = 110\), \(CF = 6.72\), \(A = 0.4172\)) recalculates to \(0.3314\)—a discrepancy of \(-0.0858\), about 60 times the largest of those residuals.
 
 First, could \(A = 0.4172\) itself be a misprint? Summing all eleven printed values and checking §748’s reported total and mean:
 

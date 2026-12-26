@@ -3,6 +3,7 @@ title: "最亮的东西，最暗的学问"
 description: "天天看见光，却对它一无所知。没有理论，没有仪器，没有原理。朗伯就从这里开始。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/lambert/ch04/"]
 ---
 
 **光度学，或论光、颜色与阴影的度量和等级**

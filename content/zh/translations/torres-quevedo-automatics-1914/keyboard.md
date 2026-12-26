@@ -3,6 +3,7 @@ title: "先由人按键"
 description: "把记数器的一个值同时送往乘法器和打字机，再把积转送给加法器。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/torres-quevedo/ch04/"]
 ---
 
 ## 图六的接法

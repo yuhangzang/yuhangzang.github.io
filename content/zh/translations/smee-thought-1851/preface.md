@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "译者写的简短说明：作者史密的生平背景、关键译名说明与交互体验提示。"
 weight: 20
+aliases: ["/translation/smee/preface/"]
 ---
 
 这一页是译者写的，不属于原著。

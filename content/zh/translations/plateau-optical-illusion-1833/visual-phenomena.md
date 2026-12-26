@@ -3,6 +3,7 @@ title: "眼睛往回弹"
 description: "黑暗里根本没有光，那片绿色从哪里来？普拉托说，眼睛像弹簧一样，弹过了头。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/plateau/ch02/"]
 ---
 
 〔《论几种视觉现象》全文，1832 年 9 月 8 日。〕

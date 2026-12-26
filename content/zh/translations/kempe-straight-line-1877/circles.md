@@ -3,6 +3,7 @@ title: "画圆容易画线难"
 description: "圆规不必先有一个圆，直尺却必须先是直的。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/kempe/ch01/"]
 ---
 
 伟大的几何学家[欧几里得](https://zh.wikipedia.org/wiki/欧几里得)，在向我们证明《[几何原本](https://zh.wikipedia.org/wiki/几何原本)》里的各个命题之前，先要求我们能够完成某些操作。这些要求叫作**公设**，大致可以说，它们要求我们能够画直线和圆。

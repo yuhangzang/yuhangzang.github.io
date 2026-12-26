@@ -3,6 +3,7 @@ title: "第一原理"
 description: "引入论域 1 与选择符号 x、y、z，建立逻辑代数的三条基本定律，包括核心的指数律 x² = x。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/boole/ch02/"]
 ---
 
 ## 论域与选择符号 {#universe-and-elective-symbols}

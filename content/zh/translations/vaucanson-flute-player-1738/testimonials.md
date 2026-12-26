@@ -3,6 +3,7 @@ title: "同时代人的评语"
 description: "科学院的证明、王家审查官的批准书，以及英译者德札古利埃的一段话。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/vaucanson/ch07/"]
 ---
 
 ## 皇家科学院登记簿摘录 {#academy-certificate}

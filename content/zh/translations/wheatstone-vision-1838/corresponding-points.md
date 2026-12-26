@@ -3,6 +3,7 @@ title: "对应点并不可靠"
 description: "落在对应点上的像可以分成两个，大小不同的像可以合成一个；两眼各看一个字母，则会轮流出现。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/wheatstone/ch06/"]
 ---
 
 ## § 12　对应点上的像也会分开 {#s12}

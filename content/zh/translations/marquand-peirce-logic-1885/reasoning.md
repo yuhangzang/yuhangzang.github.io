@@ -3,6 +3,7 @@ title: "推理能不能摇出来"
 description: "皮尔士比较两架机器，指出它们都少做了一件事，也都多做了一件事。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/marquand-peirce/ch03/"]
 ---
 
 **逻辑机器**

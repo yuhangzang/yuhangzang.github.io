@@ -3,6 +3,7 @@ title: "数字盘、加法与进位机构"
 description: "借助六行六列共三十六只数字盘，分四步演示五次方表的计算与进位，并剖析销栓、棘爪、连锁进位波与防错机构。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/lardner/ch05/"]
 ---
 
 {{< fig num="1" src="/imgs/translation/lardner/fig-01.svg" class="ac-figure-detail" caption="差分机六行六列数字盘的初始状态：T 为 6⁵ = 7776，D¹ 至 D⁵ 为各级差分（译者按原刊图 1 重绘）" alt="六行六列共三十六只数字盘，标有 T、D1 至 D5 与 F 至 A，显示初始数字 007776、009031、004380、002550、000720、000120" />}}

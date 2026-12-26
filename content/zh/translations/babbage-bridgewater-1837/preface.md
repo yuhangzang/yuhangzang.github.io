@@ -2,6 +2,7 @@
 title: "阅读说明"
 description: "一台机器老老实实数到一亿零一，下一个数忽然变了。巴贝奇说，规律没有被打破，例外从一开始就写在里面。他还说，空气是一座图书馆，人说过的话永远留在其中。选译。"
 weight: 20
+aliases: ["/translation/bridgewater/preface/"]
 ---
 
 本页由译者撰写。

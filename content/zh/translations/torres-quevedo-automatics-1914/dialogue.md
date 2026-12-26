@@ -3,6 +3,7 @@ title: "一架能答话的机器"
 description: "三个换接器选出二十四条通路。假如把触点改成字母、数字和标点呢？"
 weight: 102
 book_number: "2"
+aliases: ["/translation/torres-quevedo/ch02/"]
 ---
 
 ## 一种情形，一只电磁铁

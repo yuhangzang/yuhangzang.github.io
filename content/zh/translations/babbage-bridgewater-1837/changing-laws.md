@@ -3,6 +3,7 @@ title: "数到一亿零一，规律变了"
 description: "看过一万次、一亿次，你就敢断定下一次吗？"
 weight: 101
 book_number: "1"
+aliases: ["/translation/bridgewater/ch01/"]
 ---
 
 *原书第二章　从自然事件中规律的改变，论证设计的存在*

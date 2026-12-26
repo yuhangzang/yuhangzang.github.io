@@ -3,6 +3,7 @@ title: "一根红柏木柱"
 description: "十六根指针，十个键，一架三十二厘米高的木匣子。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/marquand-peirce/ch01/"]
 ---
 
 **一种新逻辑机**

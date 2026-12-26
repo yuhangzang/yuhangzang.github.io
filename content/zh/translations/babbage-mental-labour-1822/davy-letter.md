@@ -3,6 +3,7 @@ title: "替下智力最低级的劳作"
 description: "他已经做出一台小机器，算得同人抄写一样快。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/mental-labour/ch01/"]
 ---
 
 **致汉弗莱·戴维爵士，准男爵，皇家学会会长**

@@ -3,6 +3,7 @@ title: "三段论"
 description: "把亚里士多德三段论的全部有效式归结为从两个代数方程中消去中项，并给出四格各式的完整对照与推导。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/boole/ch05/"]
 ---
 
 ## 传统逻辑提要 {#abstract}

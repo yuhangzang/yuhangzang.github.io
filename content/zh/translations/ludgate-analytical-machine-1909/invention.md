@@ -3,6 +3,7 @@ title: "六年，独自一人"
 description: "他先做完了第一稿设计，才知道八十年前有个巴贝奇。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/ludgate/ch01/"]
 ---
 
 *珀西·E. 卢德盖特　由 A. W. 康韦教授转交　1909 年 2 月 23 日宣读*

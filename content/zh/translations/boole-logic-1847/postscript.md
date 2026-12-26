@@ -3,6 +3,7 @@ title: "后记"
 description: "布尔在付印前补写的一节，补充了符号演算独立于数量起源的说明与进一步思考。"
 weight: 109
 book_number: "9"
+aliases: ["/translation/boole/ch09/"]
 ---
 
 在本书付印期间，我又想到若干补充说明与参考文献，谨附记于此。

@@ -2,6 +2,7 @@
 title: "附录"
 description: "关于奇迹与宗教的两条长注，铁路一章的补充，以及巴贝奇自己开列的著作目录。"
 weight: 200
+aliases: ["/translation/babbage/appendix/"]
 ---
 
 ## 注 A　奇迹 {#note-a}

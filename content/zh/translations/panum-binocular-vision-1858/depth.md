@@ -3,6 +3,7 @@ title: "右边那条走到前面来"
 description: "深度不看线有多粗、多黑，只看一件事：左右隔开多少。"
 weight: 106
 book_number: "6"
+aliases: ["/translation/panum/ch06/"]
 ---
 
 *选自原书第二部分第三章。*

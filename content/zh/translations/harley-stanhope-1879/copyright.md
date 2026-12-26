@@ -2,6 +2,7 @@
 title: "版权与声明"
 description: "原著的版权状态、底本、勘误、译文权利与更正方式。"
 weight: 900
+aliases: ["/translation/harley/copyright/"]
 ---
 
 ## 原著的版权状态

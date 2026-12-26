@@ -3,6 +3,7 @@ title: "竞选经历"
 description: "竞选委员会里的各色人等，从柏林和印度请回来的选民，在施罗普郡挑起一场竞选，以及公共马车上借出的六便士。"
 weight: 121
 book_number: "21"
+aliases: ["/translation/babbage/ch21/"]
 ---
 
 ## 拒绝投票给科普利 {#copley}

@@ -20,16 +20,7 @@ def collect(name, data):
 
 for url, page in meta["pages"].items():
     folder = url.strip("/")
-    if page["kind"] == "study":
-        html = (site / folder / "index.html").read_text()
-        article = re.search(r"<article data-study[^>]*>.*?</article>", html, re.S)[0]
-        collect("research/" + page["slug"] + ".html",
-                '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>' +
-                page["title"] + '</title><base href="' + page["csl"]["URL"] +
-                '"><style>body{max-width:44em;margin:3em auto;padding:1em;line-height:1.8}'
-                'td,th{padding:.3em;border-bottom:1px solid #aaa}a{color:#185786}</style>' +
-                article + "</html>")
-    elif page["kind"] != "work":
+    if page["kind"] != "work":
         parts = ["", "copyright/", "toc/"] if page["kind"] == "volume" else [""]
         for part in parts:
             name = folder + "/" + part + "index.md"
@@ -49,7 +40,7 @@ for filename in ["translations.json", "translation_research.json"]:
 collect("README.txt", f"""译丛校勘记 · 中文译丛
 {meta['zh']}（{meta['en']}）译注。{meta['orcid']}
 v{edition['version']} · {edition['date']}
-research 收录译丛校勘记，zh/translations 收录各卷正文与版权说明。
+zh/translations 与 translations 分别收录中文、英文各卷正文与版权说明，其下 notes、formalization、simulations 收录校勘记、定理形式化与算法复现。
 正文中的导航、参考文献和交互演示链接指向在线页面。各卷使用条件见各自的 copyright/index.md。
 """)
 collect("SHA256SUMS", "".join(f"{hashlib.sha256(files[n]).hexdigest()}  {n}\n" for n in sorted(files)))

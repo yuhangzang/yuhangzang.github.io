@@ -3,6 +3,7 @@ title: "圆把话说得太满"
 description: "说“凡 X 都是 Y”，有没有说某些 Y 不是 X？欧拉圆逼着画图的人先作决定。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/venn/ch01/"]
 ---
 
 **论命题与推理的图解和机械表示**

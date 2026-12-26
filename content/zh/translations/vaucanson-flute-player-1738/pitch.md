@@ -3,6 +3,7 @@ title: "声音为什么有高有低"
 description: "手指逐个放开笛孔，声音逐级升高；吹得更急，又高出一个八度。"
 weight: 102
 book_number: "2"
+aliases: ["/translation/vaucanson/ch02/"]
 ---
 
 ## 从最低的音开始 {#lowest-note}

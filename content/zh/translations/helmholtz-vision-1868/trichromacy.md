@@ -3,6 +3,7 @@ title: "三种颜色就够了"
 description: "牛顿画了一个圈，托马斯·杨猜到了三种神经。盯着蓝绿看一会儿，能看见世上没有的红。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/helmholtz-vision/ch04/"]
 ---
 
 眼睛分得出的颜色怎样排成一个系统，[牛顿](https://zh.wikipedia.org/wiki/艾萨克·牛顿)早已教给我们一个很简单的办法，用空间图形来表示它，颜色混合的规律也因此比较容易说清。

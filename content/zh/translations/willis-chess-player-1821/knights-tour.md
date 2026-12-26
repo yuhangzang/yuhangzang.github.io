@@ -3,6 +3,7 @@ title: "骑士走遍棋盘"
 description: "骑士每格只走一次，走遍整个棋盘。从 12 格的小棋盘到完整的 64 格，共 38 条路线。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/willis/ch07/"]
 ---
 
 *附录*

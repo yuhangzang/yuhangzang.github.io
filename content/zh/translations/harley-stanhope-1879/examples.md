@@ -3,6 +3,7 @@ title: "十道例题"
 description: "沿着同一条刻度读出推理的下限。把灰片转过来，又能算两次掷钱的概率。"
 weight: 105
 book_number: "5"
+aliases: ["/translation/harley/ch05/"]
 ---
 
 有下面这几个例子，仪器的用法就够清楚了。

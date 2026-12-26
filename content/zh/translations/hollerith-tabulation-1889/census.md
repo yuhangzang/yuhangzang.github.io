@@ -3,6 +3,7 @@ title: "五千万人，一道一道地画"
 description: "普查分两步，一步是去问，一步是去数。钱和工夫，大半耗在数上。"
 weight: 101
 book_number: "1"
+aliases: ["/translation/hollerith/ch01/"]
 ---
 
 *H. 霍勒里斯*

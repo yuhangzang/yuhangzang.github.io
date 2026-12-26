@@ -3,6 +3,7 @@ title: "调整"
 description: "机器装好以后还要调整。哪些只调一次，哪些要按时调，先调哪个，都可以写进记号。"
 weight: 104
 book_number: "4"
+aliases: ["/translation/mechanical-notation/ch04/"]
 ---
 
 ## 三类调整 {#three-kinds}

@@ -3,6 +3,7 @@ title: "九后面还是九"
 description: "九转到零要进位，恰好停在九上又怎么办？磨坊先把一连串的九接成链。"
 weight: 103
 book_number: "3"
+aliases: ["/translation/henry-babbage/ch03/"]
 ---
 
 ## 仓库

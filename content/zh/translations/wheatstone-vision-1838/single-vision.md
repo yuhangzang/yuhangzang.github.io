@@ -3,6 +3,7 @@ title: "两只眼睛为什么只看到一个"
 description: "逐一检讨前人的单视理论：双眼单视界、对应点、单视圆，然后用实验说明它们都不够用。"
 weight: 107
 book_number: "7"
+aliases: ["/translation/wheatstone/ch07/"]
 ---
 
 ## § 15　前人的理论 {#s15}

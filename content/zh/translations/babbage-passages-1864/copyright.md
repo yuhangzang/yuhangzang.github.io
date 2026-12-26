@@ -2,6 +2,7 @@
 title: "版权与声明"
 description: "原著的版权状态、译文权利、插图来源与更正方式。"
 weight: 900
+aliases: ["/translation/babbage/copyright/"]
 ---
 
 ## 原著的版权状态
