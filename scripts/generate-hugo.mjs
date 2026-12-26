@@ -18,6 +18,7 @@ import {
     structuredJSON
 } from './render-paper.mjs';
 import { updateMenu } from './translation-menu.mjs';
+import { generateTranslations } from './translation-citations.mjs';
 import { renderBibliography, renderLLMsFull, renderLLMsIndex } from './render-llms.mjs';
 
 function paperSlug(paper) {
@@ -132,6 +133,7 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
     const config = await readFile(configPath, 'utf8'), updated = updateMenu(config, translations);
     if (updated !== config) await writeFile(configPath, updated);
     validateBlogs(blogData);
+    await generateTranslations(rootDir, translations, pubData.author);
 
     const papersContentDirs = {
         en: path.join(rootDir, 'content/en/papers'),
@@ -307,7 +309,8 @@ export async function generateHugoAssets(rootDir = process.cwd()) {
     };
 
     await writeFile(path.join(rootDir, 'data/paper_meta.json'), JSON.stringify(metaBundle, null, 2) + '\n');
-    await writeFile(path.join(rootDir, 'static/publications.bib'), renderBibliography(pubData));
+    const papersBib = renderBibliography(pubData);
+    await writeFile(path.join(rootDir, 'static/publications.bib'), papersBib);
     await writeFile(path.join(staticDataDir, 'publications.json'), JSON.stringify(pubData, null, 2) + '\n');
     await writeFile(path.join(rootDir, 'static/llms.txt'), renderLLMsIndex(pubData, blogData));
     await writeFile(path.join(rootDir, 'static/llms-full.txt'), renderLLMsFull(pubData, blogData));

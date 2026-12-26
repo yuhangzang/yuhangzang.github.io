@@ -1,0 +1,20 @@
+{{ define "main" }}
+  {{- $work := index hugo.Data.translation_meta.pages .RelPermalink -}}
+  <div class="ac-canvas">
+    <div class="ac-shell tr-work">
+      <a class="ac-back-link" href="{{ $work.bookURL }}">← 回到《{{ $work.volume }}》</a>
+      <h1 class="ac-page-title">{{ .Title }}</h1>
+      {{ with $work.original }}<p class="tr-original"><i>{{ . }}</i></p>{{ end }}
+      <p class="tr-work-author">{{ $work.author }} 著 · {{ partial "translation/credit.html" . }} 译（{{ $work.year }}）</p>
+      <p>本篇收入《{{ $work.volume }}》中文译本，章号沿用该卷。</p>
+      <ol class="tr-work-list">
+        {{ range $work.chapters }}
+          <li><a href="{{ .url }}"><span>第 {{ .n }} 章</span>{{ .title }} <span>→</span></a></li>
+        {{ end }}
+      </ol>
+      <footer class="tr-work-links">
+        <a href="{{ $work.bookURL }}copyright/">底本与译文说明</a>
+      </footer>
+    </div>
+  </div>
+{{ end }}

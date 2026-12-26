@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0-rc.1",
+  "date": "2026-12-26",
+  "notes": [
+    {
+      "slug": "lambert-747",
+      "code": "N001",
+      "date": "2026-12-26",
+      "category": "底本比勘与数值复算",
+      "work": "朗伯《光度学》（1760）",
+      "workUrl": "/zh/translations/lambert-photometria-1760/",
+      "change": "对照 1760 年拉丁文初版与 1892 年安丁德译本，完成第 747 节实验表的逐行复算与异文考辨。"
+    },
+    {
+      "slug": "panum-four-millimetres",
+      "code": "N002",
+      "date": "2026-12-26",
+      "category": "实验条件与版本校读",
+      "work": "帕努姆《双眼视觉生理研究》（1858）",
+      "workUrl": "/zh/translations/panum-binocular-vision-1858/",
+      "change": "辨析透镜立体镜与双黑筒两组实验记录、德文原句句读界限及视网膜视差换算。"
+    }
+  ],
+  "formalizations": [
+    {
+      "slug": "kempe-1877",
+      "code": "F001",
+      "date": "2026-12-26",
+      "category": "Lean 4 / Mathlib4",
+      "work": "肯普《怎样画一条直线》（1877）",
+      "workUrl": "/zh/translations/kempe-straight-line-1877/",
+      "repo": "https://github.com/yuhangzang/classics-lean4"
+    }
+  ],
+  "simulations": [
+    {
+      "slug": "kruppa-1913",
+      "code": "S001",
+      "date": "2026-12-26",
+      "category": "SymPy / Python",
+      "work": "克鲁帕《从两幅已知内参的透视图测定三维物体》（1913）",
+      "workUrl": "/zh/translations/kruppa-1913/",
+      "repo": "https://github.com/yuhangzang/classics-sim"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{{- $isZh := eq .Page.Site.Language.Lang "zh" -}}
+<div class="tr-measures" tabindex="0" role="region" aria-label="{{ if $isZh }}朗伯第 747 节逐行复算表{{ else }}Row-by-row recalculation of Lambert §747{{ end }}">
+<table>
+  <caption>{{ if $isZh }}表 1　朗伯《光度学》第 747 节白纸反照率 11 次观测记录与近似式逐行复算对照（距离单位：巴黎寸；第 8 行高亮标示显著偏差）{{ else }}Table 1. Row-by-row comparison of Lambert’s eleven white-paper albedo measurements in Photometria §747 against formula recalculations (distances in Paris inches; row 8 highlighted for its large discrepancy).{{ end }}</caption>
+  <thead><tr>{{ if $isZh }}<th>序号</th><th>物距 LG</th><th>直照距 LD</th><th>像距 CF</th><th>初版表值 A</th><th>公式复算值</th><th>差值（复算 − 表值）</th>{{ else }}<th>Row</th><th>LG</th><th>LD</th><th>CF</th><th>Printed A (1760)</th><th>Recalculated A</th><th>Diff (Calc − Printed)</th>{{ end }}</tr></thead>
+  <tbody>
+    {{ range hugo.Data.translation_meta.research.rows }}
+    <tr{{ if eq (index . 0) 8 }} class="tr-outlier"{{ end }}>
+      {{ range $i, $value := . }}{{ if eq $i 0 }}<th scope="row">{{ . }}</th>{{ else }}<td>{{ . }}</td>{{ end }}{{ end }}
+    </tr>
+    {{ end }}
+  </tbody>
+</table>
+</div>

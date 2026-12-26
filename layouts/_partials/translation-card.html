@@ -1,23 +1,27 @@
 {{- /* A book card. Shelves on the landing page pass "brief" and get only the cover, title and author. */ -}}
 {{- $book := .book -}}{{- $lang := .lang -}}{{- $isZh := eq $lang "zh" -}}
 {{- $loc := index $book $lang -}}
+{{- $hasEn := and (not $isZh) $book.enUrl -}}
+{{- $href := cond $hasEn $book.enUrl $book.url -}}
+{{- $tocHref := cond $hasEn ($book.enTocUrl | default (printf "%stoc/" $book.enUrl)) $book.tocUrl -}}
+{{- $cover := cond (and $hasEn $book.enCover) $book.enCover $book.cover -}}
 <article class="ac-blog-card" id="{{ $book.id }}">
   <div class="ac-blog-card__media">
-    <img class="ac-blog-card__image" src="{{ $book.cover }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    <img class="ac-blog-card__image" src="{{ $cover }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
   </div>
   <div class="ac-blog-card__body">
-    <h3 class="ac-blog-card-title"><a class="ac-blog-card__link" href="{{ $book.url }}">{{ $loc.title }}</a></h3>
+    <h3 class="ac-blog-card-title"><a class="ac-blog-card__link" href="{{ $href }}">{{ $loc.title }}</a></h3>
     <p class="ac-blog-card__meta"><span>{{ partial "translation-author.html" $loc.author }}</span><span class="ac-blog-card__sep" aria-hidden="true">·</span><span>{{ $book.originalYear }}</span></p>
     {{- if not .brief }}
-    {{- $progress := partial "translation-progress.html" $book }}
+    {{- $progress := partial "translation-progress.html" (dict "book" $book "lang" (cond $hasEn "en" "zh")) }}
     <ul class="ac-blog-card__tags" aria-label="{{ if $isZh }}标签{{ else }}Tags{{ end }}">
       {{- range $i, $tag := $loc.tags }}
-      <li><a class="ac-blog-tag" href="{{ relLangURL "translation/all/" }}?{{ querify "tag" (index $book.en.tags $i) }}"><i class="fa-solid fa-tag" aria-hidden="true"></i><span>{{ $tag }}</span></a></li>
+      <li><a class="ac-blog-tag" href="{{ relLangURL "translations/all/" }}?{{ querify "tag" (index $book.en.tags $i) }}"><i class="fa-solid fa-tag" aria-hidden="true"></i><span>{{ $tag }}</span></a></li>
       {{- end }}
     </ul>
     <p class="ac-blog-card-summary">{{ $loc.summary }}</p>
     <div class="ac-blog-card__actions">
-      <a class="ac-blog-card__alt-link" href="{{ $book.tocUrl }}"><i class="fa-solid fa-list" aria-hidden="true"></i><span>{{ if $isZh }}完整目录{{ else }}Contents (Chinese){{ end }}</span></a>
+      <a class="ac-blog-card__alt-link" href="{{ $tocHref }}"><i class="fa-solid fa-list" aria-hidden="true"></i><span>{{ if $isZh }}完整目录{{ else if $hasEn }}Contents{{ else }}Contents (Chinese){{ end }}</span></a>
       <span class="ac-blog-card__sep" aria-hidden="true">·</span>
       <span class="ac-translation-progress">{{ if $isZh }}已译 {{ $progress.done }} / {{ $progress.total }} 章{{ else }}{{ $progress.done }} of {{ $progress.total }} chapters translated{{ end }}</span>
     </div>

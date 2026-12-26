@@ -1,0 +1,2 @@
+{{- $isZh := eq .Page.Site.Language.Lang "zh" -}}
+<span id="note-{{ .Get 0 }}" class="tr-note"{{ with .Get 1 }} data-note-title="{{ . }}"{{ end }}>{{ if $isZh }}译注{{ else }}Note{{ end }}</span>{{- "" -}}

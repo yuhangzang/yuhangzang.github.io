@@ -1,8 +1,23 @@
 {{- $css := resources.Get "css/academic.css" -}}
 {{- if hugo.IsProduction }}{{ $css = $css | minify | fingerprint }}{{ end -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}"{{- with $css.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end }}>
+{{- if eq .Section "translations" }}
+  {{- $readerCSS := resources.Get "css/translation.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $readerCSS.RelPermalink }}">
+{{- end }}
+{{- $citation := index hugo.Data.translation_meta.pages .RelPermalink -}}
+{{- if $citation }}
+{{- range $citation.tags }}
+<meta name="{{ index . 0 }}" content="{{ index . 1 }}">
+{{- end }}
+<script id="translation-schema" type="application/ld+json">{{ $citation.schema | safeJS }}</script>
+<link rel="alternate" type="application/vnd.citationstyles.csl+json" href="{{ $citation.exportBase }}.json" title="CSL JSON">
+<link rel="alternate" type="application/x-bibtex" href="{{ $citation.exportBase }}.bib" title="BibLaTeX">
+<link rel="alternate" type="application/x-research-info-systems" href="{{ $citation.exportBase }}.ris" title="RIS">
+{{- else if ne .Section "translations" }}
 <link rel="alternate" type="application/json" href="/data/publications.json" title="All publications (JSON)">
 <link rel="alternate" type="application/x-bibtex" href="/publications.bib" title="All publications (BibTeX)">
+{{- end }}
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for language models">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:image:width" content="1200">

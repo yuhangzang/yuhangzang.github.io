@@ -15,3 +15,4 @@ static/data/
 static/publications.bib
 static/llms.txt
 static/llms-full.txt
+data/translation_meta.json

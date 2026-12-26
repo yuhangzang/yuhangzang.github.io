@@ -1,0 +1,3 @@
+{{- $info := hugo.Data.translation_meta -}}
+<a href="{{ $info.orcid }}" title="ORCID">{{ if eq .Site.Language.Lang "zh" }}{{ $info.zh }}{{ else }}{{ $info.en }}{{ end }}</a>
+{{- "" -}}

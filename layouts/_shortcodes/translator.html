@@ -1,0 +1,3 @@
+{{- $person := hugo.Data.translation_meta -}}
+{{- $isZh := eq .Page.Site.Language.Lang "zh" -}}
+<a href="{{ $person.orcid }}" title="ORCID · {{ $person.en }}">{{ if $isZh }}{{ $person.zh }}{{ else }}{{ $person.en }}{{ end }}</a>{{- "" -}}

@@ -481,7 +481,7 @@ def stl(m):
 
 README = '''自动下棋机，1:10 打印套件
 按罗伯特·威利斯《自动下棋机解析》（1821 年）的图版重建。
-说明和组装步骤：https://yuhangzang.github.io/zh/translation/willis/ch04/#print-kit
+说明和组装步骤：https://yuhangzang.github.io/zh/translations/willis-chess-player-1821/cabinet/#print-kit
 
 STL 的单位是毫米，都已转到适合打印的方向，不要缩放。
 30-foot-print-4 打印四个，其余各打印一个。

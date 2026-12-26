@@ -17,7 +17,7 @@ const cited = selected.find(p => p.citation && p.shortName);
 const withResults = papers.find(p => p.content?.results?.length && p.content.takeaway);
 const samplePaper = paperPath(withResults);
 const { books, threads } = readJSON('data/translations.json');
-const bookPages = books.flatMap(b => [b.url, b.tocUrl, `${b.url}copyright/`, `${b.url}ch05/`]);
+const bookPages = books.flatMap(b => [b.url, b.tocUrl, `${b.url}copyright/`, `${b.url}${b.groups[0].chapters[0].slug}/`]);
 const snapshot = readJSON('data/metrics_snapshot.json');
 
 async function expectImageLoaded(locator) {
@@ -266,7 +266,7 @@ test('Translation index, contents page and chapters work and carry their rights 
     const byYear = list => [...list].sort((x, y) => x.originalYear - y.originalYear);
     const cardIds = root => root.locator('.ac-blog-card').evaluateAll(cards => cards.map(card => card.id));
     for (const lang of ['en', 'zh']) {
-        const home = lang === 'zh' ? '/zh/translation/' : '/translation/';
+        const home = lang === 'zh' ? '/zh/translations/' : '/translations/';
         // The landing page stays short: one row of featured books per thread.
         await page.goto(home);
         await expect(page.locator('.ac-thread h2')).toHaveText(threads.map(thread => thread[lang].title));
@@ -285,7 +285,7 @@ test('Translation index, contents page and chapters work and carry their rights 
             for (const book of own) {
                 const card = page.locator(`#${book.id}`);
                 await expect(card.locator('.ac-blog-card__link')).toHaveText(book[lang].title);
-                await expect(card.locator('.ac-blog-card__link')).toHaveAttribute('href', book.url);
+                await expect(card.locator('.ac-blog-card__link')).toHaveAttribute('href', lang === 'en' && book.enUrl ? book.enUrl : book.url);
                 await card.scrollIntoViewIfNeeded(); // Covers load as they come near.
                 await expectImageLoaded(card.locator('.ac-blog-card__image'));
             }
@@ -329,8 +329,8 @@ test('Translation index, contents page and chapters work and carry their rights 
             .toEqual([true, true, true, true]);
         await page.keyboard.press('Escape');
         expect(await page.locator('.td-shell-root__item').evaluateAll(as => as.map(a => a.getAttribute('href'))))
-            .toEqual(['/zh/publications/', '/zh/open-source/', '/zh/blog/', '/zh/translation/']);
-        await expect(page.locator(`.td-shell-root__item.td-is-active`)).toHaveAttribute('href', '/zh/translation/');
+            .toEqual(['/zh/publications/', '/zh/open-source/', '/zh/blog/', '/zh/translations/']);
+        await expect(page.locator(`.td-shell-root__item.td-is-active`)).toHaveAttribute('href', '/zh/translations/');
         await expect(page.locator(`#td-section-nav a[href="${book.url}"]`)).toHaveCount(1);
         const left = selector => page.locator(selector).first().evaluate(el => el.getBoundingClientRect().left);
         expect(await left('#td-section-nav .td-book-number')).toBeCloseTo(await left('#td-section-nav a[href$="/toc/"] > span'), 0);
@@ -349,10 +349,10 @@ test('The book catalogue filters by words, thread, decade and tag, and keeps the
     const [book] = books, tag = book.en.tags[0], decade = Math.floor(book.originalYear / 10) * 10;
 
     // The search on the landing page opens the catalogue with the same words.
-    await page.goto('/zh/translation/');
+    await page.goto('/zh/translations/');
     await page.locator('.ac-book-search input').fill(book.zh.title);
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/zh\/translation\/all\/\?q=/);
+    await expect(page).toHaveURL(/\/zh\/translations\/all\/\?q=/);
     await expect(page.locator(`.ac-catalog > #${book.id}`)).toBeVisible();
     await page.locator('#ac-catalog-reset').click();
     await expect(shown).toHaveCount(books.length);
@@ -372,7 +372,7 @@ test('The book catalogue filters by words, thread, decade and tag, and keeps the
     // Words may come in any order and mix a title with a year; the address means the same in both languages.
     const query = new URLSearchParams({ q: `${book.originalYear} ${book.en.title}`, tag });
     for (const prefix of ['', '/zh']) {
-        await page.goto(`${prefix}/translation/all/?${query}`);
+        await page.goto(`${prefix}/translations/all/?${query}`);
         expect(await shownIds()).toEqual([book.id]);
     }
     await page.locator('#ac-catalog-filters input').fill('zzzz');
@@ -464,10 +464,10 @@ test('All pages share identical container, navbar, and footer widths on desktop'
         '/zh/open-source/',
         '/blog/',
         '/zh/blog/',
-        '/translation/',
-        '/zh/translation/',
-        '/zh/translation/all/',
-        `/zh/translation/${threads[0].id}/`,
+        '/translations/',
+        '/zh/translations/',
+        '/zh/translations/all/',
+        `/zh/translations/${threads[0].id}/`,
         samplePaper, paperPath(withResults, 'zh')
     ];
 
@@ -528,7 +528,7 @@ test('All pages share identical container, navbar, and footer widths on desktop'
 test('Mobile layout has no horizontal overflow', async ({ page }) => {
     test.slow();
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const route of ['/', '/zh/', '/publications/', '/zh/publications/', '/open-source/', '/zh/open-source/', '/blog/', '/zh/translation/', '/zh/translation/all/', ...threads.map(t => `/zh/translation/${t.id}/`), ...bookPages, samplePaper, paperPath(withResults, 'zh')]) {
+    for (const route of ['/', '/zh/', '/publications/', '/zh/publications/', '/open-source/', '/zh/open-source/', '/blog/', '/zh/translations/', '/zh/translations/all/', ...threads.map(t => `/zh/translations/${t.id}/`), ...bookPages, samplePaper, paperPath(withResults, 'zh')]) {
         await page.goto(route);
         if (route === '/' || route === '/zh/') {
             await expect(page.locator('#featured')).toBeInViewport({ ratio: 1 });
@@ -630,7 +630,7 @@ test('The 3D chess automaton cabinet steps, opens and cuts', async ({ page }) =>
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/zh/translation/willis/ch04/');
+    await page.goto('/zh/translations/willis-chess-player-1821/cabinet/');
     const cabinet = page.locator('#cabinet-3d');
     await cabinet.scrollIntoViewIfNeeded();
     await expect(cabinet).toHaveClass(/is-ready/, { timeout: 20000 });
@@ -657,7 +657,7 @@ test('The 3D chess automaton cabinet steps, opens and cuts', async ({ page }) =>
 test('Tables keep short words whole and stay inside the page', async ({ page }) => {
     for (const width of [1280, 390]) {
         await page.setViewportSize({ width, height: 844 });
-        await page.goto('/zh/translation/mental-labour/ch04/');
+        await page.goto('/zh/translations/babbage-mental-labour-1822/pin-costs/');
         const table = page.locator('.td-content .td-table-scroll > table').first();
         // “女孩” and “5 先令 4½ 便士” used to break in the middle.
         for (const word of ['女孩', '5 先令 4½ 便士']) {
@@ -672,12 +672,12 @@ test('Book chapters offer corrections in the page action menu', async ({ page })
     const repo = 'https://github.com/yuhangzang/yuhangzang.github.io';
     const { url, groups } = books[0];
     const chapter = groups.flatMap(group => group.chapters).find(({ n }) => n === 1);
-    await page.goto(`${url}ch01/`);
+    await page.goto(`${url}${chapter.slug}/`);
     await page.locator('[data-td-page-actions-toggle]').click();
     const menu = page.locator('[data-td-page-actions-menu]');
     const edit = menu.getByRole('link', { name: '修改本页' });
     await expect(edit).toBeVisible();
-    await expect(edit).toHaveAttribute('href', `${repo}/edit/main/content${url}ch01.md`);
+    await expect(edit).toHaveAttribute('href', `${repo}/edit/main/content${url}${chapter.slug}.md`);
     const issue = new URL(await menu.getByRole('link', { name: '反馈错误' }).getAttribute('href'));
     expect(issue.origin + issue.pathname).toBe(`${repo}/issues/new`);
     expect(issue.searchParams.get('title')).toBe(chapter.title);
@@ -688,7 +688,7 @@ test('Interactive widgets for Lardner, Boole and Smee work without errors', asyn
     page.on('pageerror', error => errors.push(error.message));
 
     // Lardner: 4-stroke Difference Engine computes 6^5 = 7,776 -> 7^5 = 16,807
-    await page.goto('/zh/translation/lardner/ch05/');
+    await page.goto('/zh/translations/lardner-calculating-engine-1834/carry/');
     const eng = page.locator('#lardner-engine');
     await expect(eng).toContainText('7,776');
     await eng.locator('[data-full]').click();
@@ -698,14 +698,14 @@ test('Interactive widgets for Lardner, Boole and Smee work without errors', asyn
     await expect(eng).toContainText('100,010,002');
 
     // Boole: Syllogism elimination produces Barbara and Celarent
-    await page.goto('/zh/translation/boole/ch05/');
+    await page.goto('/zh/translations/boole-logic-1847/syllogisms/');
     const boolW = page.locator('#boole-syllogism');
     await expect(boolW.locator('[data-out]')).toContainText('Barbara');
     await boolW.locator('[data-major]').selectOption('E_YX');
     await expect(boolW.locator('[data-out]')).toContainText('Celarent');
 
     // Smee: Relational tree and Differential comparator
-    await page.goto('/zh/translation/smee/ch06/');
+    await page.goto('/zh/translations/smee-thought-1851/machines/');
     const smeeW = page.locator('#smee-machine');
     await smeeW.locator('[data-leaf="0100"]').click();
     await expect(smeeW.locator('[data-rel-out]')).toContainText('金属');
@@ -721,24 +721,24 @@ test('Demonstrations in the 1703–1909 machine volumes give the results printed
     test.setTimeout(60000); // Opens several pages in turn.
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    const open = async (path, id) => { await page.goto(`/zh/translation/${path}/`); return page.locator('#' + id); };
+    const open = async (path, id) => { await page.goto(`/zh/translations/${path}/`); return page.locator('#' + id); };
 
-    const piano = await open('jevons/ch07', 'logic-piano');
+    const piano = await open('jevons-inference-1870/logic-piano', 'logic-piano');
     for (const k of ['sA', 'c', 'pB', '.', 'sB', 'c', 'pC', '.', 'sA']) await piano.locator(`[data-key="${k}"]`).click();
     await expect(piano.locator('output')).toContainText('ABCD，ABCd');
     // "A or B is C" removes the rods with A or B but without C.
     for (const k of ['f', 'sA', 'so', 'sB', 'c', 'pC', '.']) await piano.locator(`[data-key="${k}"]`).click();
     await expect(piano.locator('output')).toContainText('留下 10 种，排除了 6 种');
 
-    const grid = await open('marquand-peirce/ch02', 'marquand-grid');
+    const grid = await open('marquand-peirce-logic-1885/four-girls', 'marquand-grid');
     for (const b of await grid.locator('[data-one]').all()) await b.click();
     await expect(grid.locator('output')).toContainText('ABCD，ABCd，abcD，abcd');
 
-    const reader = await open('hollerith/ch04', 'card-reader');
+    const reader = await open('hollerith-tabulation-1889/electric-reader', 'card-reader');
     await reader.locator('[data-press]').click();
     await expect(reader.locator('.hit')).toContainText('本国白人男');
 
-    const log = await open('ludgate/ch03', 'irish-log');
+    const log = await open('ludgate-analytical-machine-1909/index-numbers', 'irish-log');
     for (let a = 0; a < 10; a++) {
         await log.locator('[data-a]').selectOption(String(a));
         await expect(log.locator('output')).toContainText(`格写着 ${a * 9}。`);
@@ -748,12 +748,12 @@ test('Demonstrations in the 1703–1909 machine volumes give the results printed
     await log.locator('[data-b]').selectOption('5');
     await expect(log.locator('output')).toContainText('50 + 23 = 73，表三只排到 66');
 
-    const lines = await open('leibniz/ch03', 'fuxi-binary');
+    const lines = await open('leibniz-binary-1703/hexagrams', 'fuxi-binary');
     await lines.locator('[data-lines] button').first().click();
     await expect(lines.locator('[data-bits]')).toHaveText('100');
     await expect(lines.locator('[data-name]')).toHaveText('震');
 
-    const law = await open('bridgewater/ch01', 'law-engine');
+    const law = await open('babbage-bridgewater-1837/changing-laws', 'law-engine');
     await law.locator('[data-to="99999999"]').click();
     for (const value of ['100,000,000', '100,000,001', '100,010,002', '100,030,003', '100,060,004']) {
         await law.locator('[data-step]').click();
@@ -765,7 +765,7 @@ test('Demonstrations in the 1703–1909 machine volumes give the results printed
     await law.locator('[data-step]').click();
     await expect(law.locator('[data-now]')).toHaveText('？');
 
-    const rods = await open('kempe/ch02', 'linkage');
+    const rods = await open('kempe-straight-line-1877/watt', 'linkage');
     for (const k of ['peau', 'hart']) {
         await rods.locator(`[data-kind="${k}"]`).click();
         const x = [];
@@ -776,7 +776,7 @@ test('Demonstrations in the 1703–1909 machine volumes give the results printed
         expect(Math.max(...x) - Math.min(...x)).toBeLessThan(1e-9);
     }
 
-    const board = await open('carroll/ch04', 'carroll-board');
+    const board = await open('carroll-achilles-1895/syllogisms', 'carroll-board');
     for (const [i, answer] of ['没有 x 是 y′', '有的 x 是 y', '没有结论'].entries()) {
         await board.locator('[data-set]').nth(i).click();
         await expect(board.locator('output')).toContainText(answer);
@@ -788,41 +788,41 @@ test('Demonstrations in the volumes on sight and motion respond', async ({ page 
     test.setTimeout(60000); // Opens several pages in turn.
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    const open = async (path, id) => { await page.goto(`/zh/translation/${path}/`); return page.locator('#' + id); };
+    const open = async (path, id) => { await page.goto(`/zh/translations/${path}/`); return page.locator('#' + id); };
 
-    const cards = await open('brewster/ch05', 'stereo-lab');
+    const cards = await open('brewster-stereoscope-1856/truncated-cone', 'stereo-lab');
     await expect(cards.locator('output')).toContainText('小圆浮起来');
     await cards.locator('[data-swap]').click();
     await expect(cards.locator('output')).toContainText('小圆陷下去');
     await cards.locator('[data-way="far"]').click();
     await expect(cards.locator('output')).toContainText('小圆浮起来');
 
-    const spot = await open('helmholtz-vision/ch02', 'blind-spot');
+    const spot = await open('helmholtz-vision-1868/blind-spot', 'blind-spot');
     await spot.locator('[data-other]').check();
     await expect(spot.locator('output')).toContainText('用左眼盯住十字');
-    const after = await open('helmholtz-vision/ch04', 'after-image-lab');
+    const after = await open('helmholtz-vision-1868/trichromacy', 'after-image-lab');
     await after.locator('[data-go]').click();
     await expect(after.locator('[data-count]')).toHaveText('29');
 
-    const gait = await open('marey/ch07', 'gait-strip');
+    const gait = await open('marey-movement-1894/animation', 'gait-strip');
     for (const [n, name] of [['0', '溜蹄'], ['3', '慢步'], ['6', '快步']]) {
         await gait.locator('[data-shift]').fill(n);
         await expect(gait.locator('output')).toContainText(name);
     }
-    const disc = await open('plateau/ch01', 'phenakistiscope');
+    const disc = await open('plateau-optical-illusion-1833/dancers', 'phenakistiscope');
     await disc.locator('[data-run]').click();
     await expect(disc.locator('output')).toContainText('舞者自己在转');
     await disc.locator('[data-slit]').uncheck();
     await expect(disc.locator('output')).toContainText('连成一团');
 
-    const epipolar = await open('kruppa/ch02', 'epipolar-lab');
+    const epipolar = await open('kruppa-1913/epipoles', 'epipolar-lab');
     await epipolar.locator('[data-corner="1"]').click();
     await expect(epipolar.locator('output')).toContainText('应当在小圆圈处');
-    const cosine = await open('lambert/ch07', 'cosine-lab');
+    const cosine = await open('lambert-photometria-1760/solar-disc', 'cosine-lab');
     await cosine.locator('[data-high]').fill('0');
     await cosine.locator('[data-sun]').fill('60');
     await expect(cosine.locator('output')).toContainText('成 30 度，墙得到正照时的 50%');
-    const fusion = await open('panum/ch03', 'fusion-lab');
+    const fusion = await open('panum-binocular-vision-1858/fusion-threshold', 'fusion-lab');
     for (const [mm, verdict] of [['2', '合得干干净净'], ['3', '很勉强'], ['4', '影子一直都在']]) {
         await fusion.locator('[data-gap]').fill(mm);
         await expect(fusion.locator('output')).toContainText(verdict);
@@ -830,7 +830,7 @@ test('Demonstrations in the volumes on sight and motion respond', async ({ page 
     await expect(fusion.locator('[data-paper]')).toContainText('隔 10 毫米');
     await fusion.locator('[data-gap]').fill('2.5');
     await expect(fusion.locator('output')).toContainText('原书没有记下');
-    const kries = await open('hering-kries/ch08', 'kries-lab');
+    const kries = await open('hering-light-sense-1878/white-paper', 'kries-lab');
     const swatches = side => kries.locator('[data-' + side + '] i').evaluateAll(els => els.map(el => getComputedStyle(el).backgroundColor));
     expect(await swatches('seen')).toEqual(await swatches('raw'));
     await kries.locator('[data-adapt]').fill('100');
@@ -838,5 +838,44 @@ test('Demonstrations in the volumes on sight and motion respond', async ({ page 
     await expect(kries.locator('output')).toContainText('长波 L');
     const white = await kries.locator('[data-seen] i').first().evaluate(el => getComputedStyle(el).backgroundColor.match(/\d+/g).map(Number));
     expect(Math.max(...white) - Math.min(...white)).toBeLessThan(6);
+    expect(errors).toEqual([]);
+});
+
+test('Translations keep the reading surface and page actions clean while preserving academic metadata and notes', async ({ page }) => {
+    const volume = '/zh/translations/lambert-photometria-1760/';
+    const errors = trackErrors(page);
+    await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.copiedCitation = text; } } });
+    });
+    await page.goto(volume);
+    const toggle = page.locator('[data-td-page-actions-toggle]');
+    await expect(page.locator('.td-content [data-cite-open]')).toHaveCount(0);
+    await expect(page.locator('.td-page-actions__primary')).toHaveCount(0);
+    await toggle.click();
+    await expect(page.locator('[data-td-page-actions-menu] .td-page-actions__item')).toHaveText(['查看编辑历史', '修改本页', '反馈错误']);
+    await page.goto(volume + 'albedo/');
+    await page.locator('[data-td-page-actions-toggle]').click();
+    await expect(page.locator('[data-td-page-actions-menu] .td-page-actions__item')).toHaveText(['查看编辑历史', '修改本页', '反馈错误']);
+
+    await page.goto(volume + 'toc/');
+    await page.locator('.tr-sources a').filter({ hasText: '论光的渐弱' }).click();
+    await expect(page).toHaveURL('/zh/translations/bouguer-optique-1729/');
+    await expect(page.locator('.tr-work-list a')).toHaveCount(3);
+    await expect(page.locator('[data-cite-open]')).toHaveCount(0);
+    await page.locator('.tr-work-list a').first().click();
+    await expect(page.locator('meta[name="citation_author"]')).toHaveAttribute('content', 'Bouguer, Pierre');
+
+    await page.goto('/zh/translations/notes/');
+    await expect(page.locator('.ac-book-cover')).toBeVisible();
+    await expect(page.locator('#downloads')).toHaveCount(0);
+    const noteLinks = page.locator('.td-content ul a[href$="/"]');
+    await expect(noteLinks.first()).toContainText('N002');
+    await expect(noteLinks.last()).toContainText('N001');
+    await page.locator('.td-content a[href$="lambert-747/"]').click();
+    await expect(page).toHaveURL('/zh/translations/notes/lambert-747/');
+    await expect(page.locator('[data-cite-open]')).toHaveCount(0);
+    await expect(page.locator('.tr-cite-section')).toBeVisible();
+    await expect(page.locator('.tr-cite-section .ac-bibtex-code')).toContainText('@online{zang2026-lambert-747,');
+    await expect(page.locator('meta[name="citation_title"]')).toHaveAttribute('content', /朗伯《光度学》/);
     expect(errors).toEqual([]);
 });

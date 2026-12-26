@@ -118,7 +118,7 @@ languages:
             description: Why 71.3% of Codex exec calls run one tool
         - identifier: translation
           name: Translations
-          url: /translation/
+          url: /translations/
           weight: 40
           params:
             icon: fa-solid fa-language
@@ -126,7 +126,7 @@ languages:
         - identifier: translation-thinking-machines
           parent: translation
           name: "Thinking Machines"
-          url: /translation/thinking-machines/
+          url: /translations/thinking-machines/
           weight: 1
           params:
             icon: fa-solid fa-gears
@@ -134,16 +134,40 @@ languages:
         - identifier: translation-seeing-the-world
           parent: translation
           name: "How Eyes See the World"
-          url: /translation/seeing-the-world/
+          url: /translations/seeing-the-world/
           weight: 2
           params:
             icon: fa-solid fa-eye
             description: "9 books · Depth, light, colour and motion"
+        - identifier: translation-notes
+          parent: translation
+          name: "Textual Notes"
+          url: /translations/notes/
+          weight: 3
+          params:
+            icon: fa-solid fa-file-lines
+            description: "2 notes · Collation and recalculation"
+        - identifier: translation-formalization
+          parent: translation
+          name: "Formalized Theorems"
+          url: /translations/formalization/
+          weight: 4
+          params:
+            icon: fa-solid fa-square-check
+            description: "1 note · Lean 4 machine-checked proofs"
+        - identifier: translation-simulations
+          parent: translation
+          name: "Executable Classics"
+          url: /translations/simulations/
+          weight: 5
+          params:
+            icon: fa-solid fa-code
+            description: "1 note · Symbolic and numerical reproductions"
         - identifier: translation-all
           parent: translation
           name: "All Books"
-          url: /translation/all/
-          weight: 3
+          url: /translations/all/
+          weight: 6
           params:
             icon: fa-solid fa-table-list
             description: "Search by title, author, period or tag"
@@ -257,7 +281,7 @@ languages:
             description: 为什么 71.3% 的 Codex exec 只调用一个工具
         - identifier: translation
           name: 译丛
-          url: /zh/translation/
+          url: /zh/translations/
           weight: 40
           params:
             icon: fa-solid fa-language
@@ -265,7 +289,7 @@ languages:
         - identifier: translation-thinking-machines
           parent: translation
           name: "会思考的机器"
-          url: /zh/translation/thinking-machines/
+          url: /zh/translations/thinking-machines/
           weight: 1
           params:
             icon: fa-solid fa-gears
@@ -273,16 +297,40 @@ languages:
         - identifier: translation-seeing-the-world
           parent: translation
           name: "眼睛看见世界"
-          url: /zh/translation/seeing-the-world/
+          url: /zh/translations/seeing-the-world/
           weight: 2
           params:
             icon: fa-solid fa-eye
             description: "9 本 · 立体、光、颜色和运动"
+        - identifier: translation-notes
+          parent: translation
+          name: "译丛校勘记"
+          url: /zh/translations/notes/
+          weight: 3
+          params:
+            icon: fa-solid fa-file-lines
+            description: "2 篇 · 底本比勘与数值复算"
+        - identifier: translation-formalization
+          parent: translation
+          name: "定理形式化"
+          url: /zh/translations/formalization/
+          weight: 4
+          params:
+            icon: fa-solid fa-square-check
+            description: "1 篇 · Lean 4 机器验证证明"
+        - identifier: translation-simulations
+          parent: translation
+          name: "经典算法与仿真"
+          url: /zh/translations/simulations/
+          weight: 5
+          params:
+            icon: fa-solid fa-code
+            description: "1 篇 · 原典方程的可执行复现"
         - identifier: translation-all
           parent: translation
           name: "全部书目"
-          url: /zh/translation/all/
-          weight: 3
+          url: /zh/translations/all/
+          weight: 6
           params:
             icon: fa-solid fa-table-list
             description: "按书名、作者、年代和标签查找"

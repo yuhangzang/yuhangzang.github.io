@@ -1,0 +1,77 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { translationLibrary } from '../scripts/translation-citations.mjs';
+import { biblatex, noteCitation, ris } from '../assets/js/translation-formats.js';
+
+const read = file => JSON.parse(readFileSync(file, 'utf8'));
+const sources = read('data/translations.json');
+const { author } = read('data/publications.json');
+const { pages, volumes, works } = translationLibrary(sources, author);
+const chapter = (id,n) => {
+    const b = sources.books.find(b => b.id === id);
+    return pages[b.url + b.groups.flatMap(g => g.chapters).find(c => c.n === n).slug + '/'];
+};
+
+test('Canonical volume, work and chapter addresses agree with every downloadable citation', () => {
+    assert.equal(volumes.length, sources.books.length);
+    for (const [url,page] of Object.entries(pages)) {
+        assert.match(url,/^(\/zh)?\/translations\/[a-z0-9-]+-\d{4}\/([a-z0-9-]+\/)?$/);
+        assert.doesNotMatch(url,/\/ch\d+\/$/);
+        const content = readFileSync(`public${url}index.html`, 'utf8');
+        assert(!content.includes('data-cite-open'), url);
+        assert(!/data-td-action=["']?(?:copy_markdown|view_markdown)/.test(content), url);
+        assert(!content.includes('/zh/translation/'), url);
+        const schema = JSON.parse(content.match(/<script id="?translation-schema"?[^>]*>(.*?)<\/script>/s)[1]);
+        assert.equal(schema.url,page.csl.URL);
+        assert.equal(new URL(schema.url).pathname,url);
+        assert.deepEqual(read('public'+page.exportBase+'.json'),[page.csl]);
+        for (const [ext,format] of [['bib',biblatex],['ris',ris]]) {
+            assert.equal(readFileSync(`public${page.exportBase}.${ext}`,'utf8'),format(page.csl)+(ext === "ris" ? "\r\n" : "\n"));
+        }
+        const isEn = page.lang === 'en';
+        if (page.kind === 'essay') {
+            assert.equal(schema.author[0].name, isEn ? author.name : author.alternateName[0]);
+            assert(!schema.translator);
+        } else {
+            assert.equal(schema.translator.sameAs,'https://orcid.org/'+author.identifiers.orcid);
+            assert.deepEqual(page.csl.translator, isEn ? [{family:'Zang',given:'Yuhang'}] : [{family:'臧',given:'宇航'}]);
+        }
+    }
+    for (const work of works) for (const c of work.chapters) {
+        assert.equal(pages[c.url].source.url,work.url);
+    }
+});
+
+test('Collected translations attribute individual texts to their original authors', () => {
+    for (const [id,n,name,year] of [
+        ['lambert',1,'Bouguer',1729], ['lambert',10,'Lambert',1760],
+        ['kruppa',4,'Finsterwalder',1899], ['hering-kries',13,'von Kries',1905],
+        ['analytical-engine',1,'Taylor',1843], ['analytical-engine',3,'Menabrea',1843],
+        ['analytical-engine',13,'Lovelace',1843], ['henry-babbage',7,'Merrifield',1878]
+    ]) {
+        const { csl } = chapter(id,n);
+        assert.equal(csl.author[0].family,name);
+        assert.equal(csl['original-date']['date-parts'][0][0],year);
+        assert.equal(csl.issued['date-parts'][0][0],2026);
+    }
+    assert.deepEqual(pages[chapter('lambert',1).bookURL].csl.author.map(a=>a.family),['Lambert']);
+    assert.equal(pages[chapter('babbage',1).bookURL+'preface/'].csl.author[0].family,'Babbage');
+    const a=noteCitation(chapter('lambert',10),'note-distance','5','实验表');
+    const b=noteCitation(chapter('lambert',10),'note-distance','6','实验表');
+    assert.deepEqual(a,b);
+    assert.equal(a.csl.author[0].family,'臧');
+    assert.equal(new URL(a.csl.URL).hash,'#note-distance');
+});
+
+test('Reject an ambiguous chapter, duplicate chapter path or missing author', () => {
+    for (const mutate of [
+        b => delete b.groups[0].chapters[0].source,
+        b => { b.groups[0].chapters[0].slug = b.groups[0].chapters[1].slug; },
+        b => { b.edition.works[0].authors = ['unknown']; }
+    ]) {
+        const copy=structuredClone(sources);
+        mutate(copy.books.find(b=>b.id==='lambert'));
+        assert.throws(()=>translationLibrary(copy,author));
+    }
+});

@@ -1,0 +1,14 @@
+{{- /* One page per thread of data/translations.json, plus the catalogue. The same file serves both languages. */ -}}
+{{- $lang := .Site.Language.Lang -}}
+{{- range $i, $thread := hugo.Data.translations.threads -}}
+  {{- $text := index $thread $lang -}}
+  {{- $.AddPage (dict "path" $thread.id "title" $text.title "description" $text.description "type" "translation" "outputs" (slice "HTML") "layout" "landing" "weight" (add $i 1) "params" (dict "view" "thread" "thread" $thread.id)) -}}
+{{- end -}}
+{{- $isZh := eq $lang "zh" -}}
+{{- $.AddPage (dict "path" "all" "title" (cond $isZh "全部书目" "All Books") "description" (cond $isZh "按书名、作者、年代和标签查找译丛里的书。" "Find a translated book by title, author, period or tag.") "type" "translation" "outputs" (slice "HTML") "layout" "landing" "weight" 1000 "params" (dict "view" "catalog")) -}}
+
+{{- /* A source with its own address inside a collected translation. */ -}}
+{{- range hugo.Data.translation_meta.works -}}
+  {{- $item := index hugo.Data.translation_meta.pages . -}}
+  {{- $.AddPage (dict "path" (path.Base .) "title" $item.title "description" $item.summary "type" "translation" "layout" "work" "outputs" (slice "HTML") "params" (dict "no_list" true)) -}}
+{{- end -}}

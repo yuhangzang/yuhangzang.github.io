@@ -1,17 +1,25 @@
 {{- /* Full chapter list from data/translations.json. Chapters with a page are linked. */ -}}
 {{- $page := .Page -}}
+{{- $isZh := eq $page.Site.Language.Lang "zh" -}}
 {{- $id := .Get "book" -}}
 {{- range where hugo.Data.translations.books "id" $id -}}
-{{- $progress := partial "translation-progress.html" . }}
-<p class="ac-book-progress"><progress value="{{ $progress.done }}" max="{{ $progress.total }}">{{ $progress.done }}/{{ $progress.total }}</progress><span>已译 {{ $progress.done }} / {{ $progress.total }} 章</span></p>
+{{- $hasEn := and (not $isZh) .enUrl -}}
+{{- $lang := cond $hasEn "en" "zh" -}}
+{{- $base := cond $hasEn .enUrl (strings.TrimPrefix "/zh" .url) -}}
+{{- $progress := partial "translation-progress.html" (dict "book" . "lang" $lang) }}
+<p class="ac-book-progress"><progress value="{{ $progress.done }}" max="{{ $progress.total }}">{{ $progress.done }}/{{ $progress.total }}</progress><span>{{ if $isZh }}已译 {{ $progress.done }} / {{ $progress.total }} 章{{ else }}{{ $progress.done }} of {{ $progress.total }} chapters translated{{ end }}</span></p>
+{{- with (index hugo.Data.translation_meta.pages (cond $hasEn .enUrl .url)).sources }}
+<p class="tr-sources">{{ if $isZh }}分篇阅读{{ else }}Individual works{{ end }}{{ range . }}{{ if ne .url (strings.TrimSuffix "toc/" $page.RelPermalink) }} <a href="{{ .url }}">{{ if $isZh }}《{{ .title }}》{{ else }}<em>{{ .title }}</em>{{ end }}</a>{{ end }}{{ end }}</p>
+{{- end }}
 {{- range .groups }}
 <section class="ac-book-group">
-<h2>{{ .title }}</h2>
+<h2>{{ if $hasEn }}{{ .titleEn | default .title }}{{ else }}{{ .title }}{{ end }}</h2>
 <ol class="ac-book-chapters" start="{{ (index .chapters 0).n }}">
 {{- range .chapters }}
-{{- $chapter := $page.Site.GetPage (printf "/translation/%s/ch%02d" $id (int .n)) }}
+{{- $chapter := $page.Site.GetPage (printf "%s%s" $base .slug) }}
+{{- $chTitle := cond $hasEn (.titleEn | default .title) .title -}}
 <li value="{{ .n }}"{{ if not $chapter }} class="is-pending"{{ end }}>
-{{- with $chapter }}<a href="{{ .RelPermalink }}">{{ end }}{{ .title }}{{ if $chapter }}</a>{{ end }} <span class="ac-book-chapters__en" lang="en">{{ .en }}</span>{{ if not $chapter }} <span class="ac-book-chapters__todo">待译</span>{{ end }}
+{{- with $chapter }}<a href="{{ .RelPermalink }}">{{ end }}{{ $chTitle }}{{ if $chapter }}</a>{{ end }} <span class="ac-book-chapters__en" lang="en">{{ .en }}</span>{{ if not $chapter }} <span class="ac-book-chapters__todo">{{ if $isZh }}待译{{ else }}Pending{{ end }}</span>{{ end }}
 {{- with $chapter }}{{ with .Fragments.Headings }}
 <ol class="ac-book-sections">
 {{- range . }}{{ $h := slice . }}{{ if eq .Level 0 }}{{ $h = .Headings }}{{ end }}{{ range $h }}

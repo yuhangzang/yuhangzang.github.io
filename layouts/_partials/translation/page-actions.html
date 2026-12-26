@@ -1,0 +1,42 @@
+{{ $p := . -}}
+{{ if and $p.File (not (in (slice "term" "taxonomy") $p.Kind)) -}}
+  {{ $outputFormat := lower ($p.Store.Get "tdOutputFormat" | default "html") -}}
+  {{ $actionContext := partialCached "actions/context.html" $p $p.Site.BaseURL $p.Site.Language.Lang $p.Site.Version.Name $p.Site.Role.Name (partial "compare/page-key.html" $p) $outputFormat -}}
+  {{ partial "compare/entry.html" $p -}}
+  {{ if $actionContext.pagePlacement -}}
+    {{ $actionURLs := $actionContext.urls -}}
+    {{ $byID := $actionContext.byId -}}
+    {{ $reading := $actionURLs.history -}}
+    {{ $editing := or $actionURLs.edit $actionURLs.createIssue -}}
+    {{ if or $reading $editing -}}
+<div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context>
+  <div class="td-page-actions__group">
+    <button type="button" class="td-page-actions__toggle td-page-actions__toggle--solo"
+      data-td-page-actions-toggle aria-expanded="false" aria-controls="td-page-actions-menu"
+      aria-label="{{ T "ui_page_actions" }}">
+      <span>{{ T "ui_page_actions" }}</span>
+      {{ partialCached "shell/icon.html" "chevron-down" "chevron-down" }}
+    </button>
+  </div>
+  <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
+    aria-label="{{ T "ui_page_actions" }}">
+    {{- with $actionURLs.history }}
+    <li><a class="td-page-actions__item" data-td-action="view_history" href="{{ . }}" target="_blank" rel="noopener">
+      <i class="{{ $byID.view_history.icon }}" aria-hidden="true"></i><span>{{ T "ui_view_history" }}</span>
+    </a></li>
+    {{- end }}
+    {{- with $actionURLs.edit }}
+    <li><a class="td-page-actions__item" data-td-action="edit_page" href="{{ . }}" target="_blank" rel="noopener">
+      <i class="{{ $byID.edit_page.icon }}" aria-hidden="true"></i><span>{{ T "post_edit_this" }}</span>
+    </a></li>
+    {{- end }}
+    {{- with $actionURLs.createIssue }}
+    <li><a class="td-page-actions__item" data-td-action="create_issue" href="{{ . | safeURL }}" target="_blank" rel="noopener">
+      <i class="{{ $byID.create_issue.icon }}" aria-hidden="true"></i><span>{{ T "post_create_issue" }}</span>
+    </a></li>
+    {{- end }}
+  </ul>
+</div>
+    {{ end -}}
+  {{ end -}}
+{{ end -}}

@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- $isZh := eq .Site.Language.Lang "zh" -}}
+{{- $entry := index hugo.Data.translation_meta.pages .RelPermalink -}}
+{{- $body := .Render "_td-content" -}}
+{{- if and $entry (eq $entry.kind "study") -}}
+  {{- $absLabel := cond $isZh "摘要：" "Abstract: " -}}
+  {{- replace $body `<div class="lead">` (printf `<div class="lead tr-abstract"><strong>%s</strong>` $absLabel) 1 | safeHTML -}}
+  {{- with $entry.citeBox -}}
+  <section class="tr-cite-section" aria-labelledby="tr-cite-heading">
+    <div class="ac-bibtex-head">
+      <h2 id="tr-cite-heading">{{ if $isZh }}引用本文{{ else }}Cite this note{{ end }}</h2>
+      <div class="ac-bibtex-actions">
+        <button type="button" class="ac-chip-link ac-inline-copy" data-copy-text="{{ .bibtex }}" data-copied-label="{{ if $isZh }}已复制{{ else }}Copied{{ end }}" data-default-label="{{ if $isZh }}复制 BibTeX{{ else }}Copy BibTeX{{ end }}" lang="{{ if $isZh }}zh-CN{{ else }}en{{ end }}">{{ if $isZh }}复制 BibTeX{{ else }}Copy BibTeX{{ end }}</button>
+      </div>
+    </div>
+    <pre class="ac-bibtex-code"><code>{{ .bibtex }}</code></pre>
+  </section>
+  {{- end -}}
+{{- else -}}
+  {{ $body }}
+{{- end -}}
+{{ end }}

@@ -11,6 +11,9 @@
   {{ if .Params.book_byline }}{{ $root = . }}{{ end -}}
   {{ $tab := printf "%s | %s" .Title (cond (eq . $root) (string $root.Params.book_byline) $root.Title) -}}
   {{ $head := partial "head.html" . -}}
+  {{/* The theme represents book chapters as TechArticle. Keep its breadcrumb
+       graph, with the WebPage carrying our separately identified Chapter. */}}
+  {{ $head = replace $head "\"TechArticle\"" "\"WebPage\"" }}
   {{ $sidebarBrand := "" -}}
   {{ with $root.Params.book_brand }}{{ $sidebarBrand = . }}{{ end -}}
   <head>{{ replaceRE `(?s)<title>.*?</title>` (printf "<title>%s</title>" (htmlEscape $tab)) $head 1 | safeHTML }}</head>
@@ -42,7 +45,7 @@
         {{ end }}
         <main id="td-main-content" class="td-shell-main" tabindex="-1">
           <article class="td-shell-article">
-            {{ $actionsHTML := partial "actions/title-menu.html" . -}}
+            {{ $actionsHTML := partial "translation/page-actions.html" . -}}
             {{ partial "shell/article-topline.html" (dict "page" . "crumbs" $crumbs "actions" $actionsHTML) }}
             {{ block "main" . }}{{ end }}
           </article>

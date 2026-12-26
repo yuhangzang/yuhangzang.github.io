@@ -1,10 +1,16 @@
-{{- /* Count chapters that have a published page. The translated text only exists on the Chinese site. */ -}}
-{{- $id := .id -}}
+{{- /* Count chapters that have a published page in the requested language (default: zh). */ -}}
+{{- $book := . -}}
+{{- $lang := "zh" -}}
+{{- if isset . "book" -}}
+  {{- $book = .book -}}
+  {{- $lang = .lang | default "zh" -}}
+{{- end -}}
+{{- $base := cond (and (eq $lang "en") $book.enUrl) $book.enUrl (strings.TrimPrefix "/zh" $book.url) -}}
 {{- $total := 0 -}}
 {{- $done := 0 -}}
-{{- range .groups }}{{ range .chapters -}}
-  {{- $path := printf "/translation/%s/ch%02d" $id (int .n) -}}
+{{- range $book.groups }}{{ range .chapters -}}
+  {{- $path := printf "%s%s" $base .slug -}}
   {{- $total = add $total 1 -}}
-  {{- range where hugo.Sites "Language.Lang" "zh" }}{{ if .GetPage $path }}{{ $done = add $done 1 }}{{ end }}{{ end -}}
+  {{- range where hugo.Sites "Language.Lang" $lang }}{{ if .GetPage $path }}{{ $done = add $done 1 }}{{ end }}{{ end -}}
 {{- end }}{{ end -}}
 {{- return dict "done" $done "total" $total -}}
