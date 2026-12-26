@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { translationLibrary } from '../scripts/translation-citations.mjs';
 import { biblatex, ris } from '../assets/js/translation-formats.js';
 
@@ -64,6 +64,11 @@ test('Every exported citation has a known type and the language of its page', ()
     assert(Object.values(all).some(p => p.kind === 'study'));
     for (const [url, page] of Object.entries(all)) {
         const bib = readFileSync(`public${page.exportBase}.bib`, 'utf8');
+        if (page.kind === 'study') {
+            assert.equal(page.citeBox.bibtex, bib.trimEnd(), url);
+            assert(bib.includes(`date = {${page.date}}`), url);
+            assert(bib.includes(`version = {${page.csl.version}}`), url);
+        }
         assert.match(bib, /^@(book|incollection|online)\{/, url);
         assert(bib.includes(`langid = {${url.startsWith('/zh/') ? 'chinese' : 'english'}}`), url);
         assert.match(readFileSync(`public${page.exportBase}.ris`, 'utf8'), /^TY  - (BOOK|CHAP|ELEC)\r\n/, url);
@@ -79,6 +84,28 @@ test('Addresses published under /translation/ redirect to the current pages', ()
         ['willis/ch04/', 'willis-chess-player-1821/cabinet/'], ['babbage/', 'babbage-passages-1864/'],
         ['lambert/ch10/', 'lambert-photometria-1760/albedo/'], ['panum/toc/', 'panum-binocular-vision-1858/toc/']
     ]) assert.equal(target('/zh/translation/' + old), '/zh/translations/' + now);
+});
+
+test('Legacy book and chapter aliases also serve the original Markdown and RSS endpoints', () => {
+    let documents = 0, feeds = 0;
+    for (const book of sources.books) {
+        for (const file of readdirSync('content' + book.url).filter(f => f.endsWith('.md'))) {
+            const source = readFileSync('content' + book.url + file, 'utf8');
+            const old = source.match(/^aliases: \["(\/translation\/[^"]+)"\]/m)?.[1];
+            if (!old) continue;
+            const root = file === '_index.md';
+            const current = book.url + (root ? '' : file.slice(0, -3) + '/');
+            for (const name of root ? ['index.md', 'index.xml'] : ['index.md']) {
+                const body = readFileSync('public/zh' + old + name, 'utf8');
+                assert.equal(body, readFileSync('public' + current + name, 'utf8'), old);
+                if (name === 'index.xml') {
+                    assert.match(body, /<rss\b[^>]*>\s*<channel>/);
+                    feeds++;
+                } else documents++;
+            }
+        }
+    }
+    assert(documents >= 376 && feeds >= 30, `Only ${documents} documents and ${feeds} feeds`);
 });
 
 test('Reject an ambiguous chapter, duplicate chapter path or missing author', () => {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
+import { biblatex } from '../assets/js/translation-formats.js';
 import { personID, siteURL, structuredJSON } from './render-paper.mjs';
 
 const root = '/zh/translations/';
@@ -52,7 +53,6 @@ export async function addResearch(directory, books, {pages,zh,en,orcid}) {
             const title = field(content, 'title'), description = field(content, 'description');
             const id = idPrefix + slug, URL = siteURL+url;
             const [y, m, d] = entryDate.split('-').map(Number);
-            const monthShort = months[m - 1].replace('.', '');
             const csl = {id, type:'article', title, author:[owner], issued:{'date-parts':[entryDate.split('-').map(Number)]},
                 language:'zh-CN', URL, abstract:description, version,
                 note:`${zhLabel} ${code}。`};
@@ -64,7 +64,7 @@ export async function addResearch(directory, books, {pages,zh,en,orcid}) {
                 dateEn: `${months[m - 1]} ${d}, ${y}`,
                 displayTitle: `《${nestedTitle}》`,
                 url: URL,
-                bibtex: `@online{zang${y}-${slug},\n  title={${title}},\n  author={${zh}},\n  year={${y}},\n  month={${monthShort}},\n  url={${URL}},\n}`
+                bibtex: biblatex(csl)
             };
             const tags = [['citation_title',title],['citation_author',owner.family+', '+owner.given],['citation_author_orcid',orcid],
                 ['citation_publication_date',entryDate.replaceAll('-','/')],['citation_language','zh-CN'],['citation_public_url',URL],
@@ -96,7 +96,7 @@ export async function addResearch(directory, books, {pages,zh,en,orcid}) {
                     dateEn: `${months[m - 1]} ${d}, ${y}`,
                     displayTitle: enTitle,
                     url: enAbsUrl,
-                    bibtex: `@online{zang${y}-en-${slug},\n  title={${enTitle}},\n  author={${en}},\n  year={${y}},\n  month={${monthShort}},\n  url={${enAbsUrl}},\n}`
+                    bibtex: biblatex(enCsl)
                 };
                 const enTags = [
                     ['citation_title', enTitle], ['citation_author', `${enOwner.family}, ${enOwner.given}`], ['citation_author_orcid', orcid],

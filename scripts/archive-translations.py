@@ -26,8 +26,9 @@ for url, page in meta["pages"].items():
             name = folder + "/" + part + "index.md"
             text = (site / name).read_text()
             prefix = "../" * (name.count("/"))
-            text = re.sub(r'(?<=\()(?:(?:https://yuhangzang.github.io)?/imgs/translation/)',
-                          prefix + "imgs/translation/", text)
+            # Covers use HTML img tags, while chapter illustrations use Markdown.
+            text = re.sub(r"""(\]\(|\bsrc=["'])(?:https://yuhangzang\.github\.io)?/imgs/translation/""",
+                          r'\1' + prefix + "imgs/translation/", text)
             text = re.sub(r'(\]\(|(?:src|href)=")/(?!/)', r'\1https://yuhangzang.github.io/', text)
             collect(name, text)
 

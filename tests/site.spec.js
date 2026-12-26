@@ -875,7 +875,11 @@ test('Translations keep the reading surface and page actions clean while preserv
     await expect(page).toHaveURL('/zh/translations/notes/lambert-747/');
     await expect(page.locator('[data-cite-open]')).toHaveCount(0);
     await expect(page.locator('.tr-cite-section')).toBeVisible();
-    await expect(page.locator('.tr-cite-section .ac-bibtex-code')).toContainText('@online{zang2026-lambert-747,');
+    const bib = readFileSync('public/data/translations/study-lambert-747.bib', 'utf8').trimEnd();
+    expect(bib).toContain('@online{study-lambert-747,');
+    await expect(page.locator('.tr-cite-section .ac-bibtex-code')).toHaveText(bib);
+    await page.locator('.tr-cite-section .ac-inline-copy').click();
+    expect(await page.evaluate(() => window.copiedCitation)).toBe(bib);
     await expect(page.locator('meta[name="citation_title"]')).toHaveAttribute('content', /朗伯《光度学》/);
     expect(errors).toEqual([]);
 });

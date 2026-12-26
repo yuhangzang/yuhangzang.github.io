@@ -10,6 +10,7 @@
     "metrics": "node scripts/fetch-metrics.mjs",
     "generate": "node scripts/generate-hugo.mjs",
     "build": "node scripts/generate-hugo.mjs && hugo --gc --minify",
+    "postbuild": "node scripts/copy-translation-alternates.mjs",
     "dev": "node scripts/generate-hugo.mjs && hugo server -D --renderToMemory --disableFastRender",
     "test:unit": "node --test tests/*.test.js",
     "test:site": "playwright test",

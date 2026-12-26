@@ -33,7 +33,9 @@ The search template reads both language indexes from `data/paper_meta.json`. Pap
 
 ### Translation addresses and citations
 
-Published links use `/zh/translations/<author>-<work>-<year>/<chapter-slug>/`. Keep these slugs independent of the chapter number and display title. The shorter author-year form also works. The English index at `/translations/` links to the Chinese texts. Book IDs remain stable keys for illustrations and catalogue filters. When a published page moves, list its old address under `aliases` in the front matter, without the `/zh` prefix; `layouts/alias.html` redirects it and keeps the query and section.
+Use each book’s `url` in `data/translations.json` as its canonical address. Most chapter links follow `/zh/translations/<author>-<work>-<year>/<chapter-slug>/`. Keep slugs independent of chapter numbers and display titles. Short forms work only when explicitly configured. For example, `/zh/translations/kruppa-1913/` is a canonical address, while Lambert’s volume uses `/zh/translations/lambert-photometria-1760/`. The English index at `/translations/` links to the English edition when available and otherwise to the Chinese text.
+
+Keep book IDs stable for illustrations, filters and legacy paths. When moving a published page, add the old address under `aliases` in the front matter without the `/zh` prefix. The HTML redirect preserves the query and fragment. After Hugo runs, `npm run build` also copies the current Markdown and RSS files to the old `/zh/translation/<book-id>/` paths. When invoking Hugo directly, run `npm run postbuild` afterwards to include those files.
 
 - Set `edition.year` to the Chinese edition year. Register the historical texts in `edition.works` with their own years and contributor IDs. For a collection, put the source ID on each chapter. Use `edition.primary` when the book has a main work and supplements. Distinct work IDs get reading pages at `/zh/translations/<work-id>/`.
 - Use `{{< translator >}}` on the book's existing translator line. Set each preface or appendix in `edition.supplements` to `essay` for a translator's own text or `chapter` for a translation.

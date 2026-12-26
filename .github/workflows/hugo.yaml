@@ -70,7 +70,9 @@ jobs:
         env:
           HUGO_ENVIRONMENT: production
           BASE_URL: ${{ steps.pages.outputs.base_url || 'https://yuhangzang.github.io' }}
-        run: hugo --gc --minify --baseURL "${BASE_URL}/"
+        run: |
+          hugo --gc --minify --baseURL "${BASE_URL}/"
+          npm run postbuild
 
       - name: Check the generated site before deployment
         run: npm run check

@@ -11,7 +11,7 @@ export function biblatex(item) {
         title: item.title,
         [item.type === 'webpage' ? 'titleaddon' : 'booktitle']: item['container-title'],
         chapter: item['chapter-number'],
-        date: year(item.issued),
+        date: item.issued['date-parts'][0].map(n => String(n).padStart(2, '0')).join('-'),
         version: item.version,
         origdate: item['original-date'] && year(item['original-date']),
         origtitle: item['original-title'],
