@@ -1,81 +1,175 @@
 ---
 title: "克鲁帕（1913）五点相对定向六次曲线的精确符号复现与 36 = 26 + 10 消元验证"
 linkTitle: "克鲁帕（1913）五点六次曲线"
-description: "在有理数域复现克鲁帕 1913 年的五点相对定向方程。推导两条六次曲线在顶点 c 处的一阶恒等式，在两个算例中检验二阶项和 36 = 26 + 10 的结式次数分解，并将现代求解器给出的十个极点代回原方程作数值核验。"
+description: "把克鲁帕 1913 年论文的式 (1)–(9) 逐条写成程序，每条先列原式，再列代码和检验它的测试。原文把顶点 c 只计了一次，所以得出 11 个解；这里在两个算例中算出应为 10 个。"
 weight: 100
 book_number: "S001"
 ---
 
-## 引言
+1913 年，克鲁帕（Erwin Kruppa）研究了一个问题。两台内参已知的相机拍下同样五个点，能不能由两幅图推出相机的相对位置？他把问题化成两条六次曲线的交点，数出一般有 11 个解。后来的研究证明应为 10 个。这一页把他的式 (1)–(9) 逐条写成程序，查清多出来的一个从何而来。
 
-1913 年，埃尔温·克鲁帕（Erwin Kruppa）发表《从两幅已知内参的透视图测定三维物体》（本站中译本见[《从两幅已知内参的透视图测定三维物体》](/zh/translations/kruppa-1913/)），将两幅标定视图由五对对应点恢复相对定向的问题归结为像平面上两条六次曲线 \(A = 0\) 与 \(B = 0\) 的交点计数。
+## 怎样读这一页
 
-根据贝祖定理，两条六次曲线共有 \(6 \times 6 = 36\) 个交点。克鲁帕逐项剔除了基本三角形三顶点 \(a, b, c\)（计 \(3 + 3 + 1 = 7\)）、二次变换 \(\Sigma\) 的三个基本点 \(\bar d, \bar e, \bar p\)（计 \(4 + 4 + 4 = 12\)）以及圆锥曲线 \(C\) 上的其余点（计 \(6\)），合计剔除 25 个伪解，得出「一般有 11 个解」的结论。
+编号沿用原文，公式引自本站的[《从两幅已知内参的透视图测定三维物体》](/zh/translations/kruppa-1913/)。每条依次是原式、它的意思、Python 代码和折叠起来的测试，最后说明同原文的差别。代码里带点线的名字，点一下就跳到它的定义。
 
-配套仓库 [yuhangzang/classics-sim](https://github.com/yuhangzang/classics-sim) 按原文式 (1)–(9) 构造两条六次曲线。关键在于区分两个问题：两条曲线在顶点 \(c\) 各自都是光滑的，为什么相交时还要计两次？扣除多计或漏计的交点后，现代算法求出的极点是否满足这两条方程？
+全部公式都集中在 [equations.py](https://github.com/yuhangzang/classics-sim/blob/main/classics_sim/kruppa1913/equations.py) 里，这个文件不涉及任何算例，核对时拿它同原文比较即可。
 
-## 相关工作
-
-五点相对定向问题一般情形下恰有 **10** 组复数解（而非克鲁帕所计的 11 组），已由现代代数几何与多视图几何文献彻底确立：
-
-- **Demazure (1988)** 在本质矩阵（Essential Matrix）流形上直接证明三次约束簇的次数为 10；
-- **Faugeras & Maybank (1990)** 与 **Maybank (1993)** 复核了克鲁帕 1913 年的射影几何论证，指出克鲁帕漏算了曲线 \(A\) 与 \(B\) 在顶点 \(c = (0,0,1)\) 处的公共切线（交点重数应为 2 而非 1，由此 \(7 \to 8\)、\(25 \to 26\)、\(11 \to 10\)）；
-- **Nistér (2004)** 给出了高效实用的五点本质矩阵十次方程求解算法。
-
-本复现把克鲁帕的射影推导写成程序。曲线构造、局部重数检验和有限域消元使用精确算术，独立的现代求解器使用浮点数，结果按残差和射影距离评估。
-
-## 复现内容与四层验证
-
-全部源码位于 [classics_sim/kruppa1913/](https://github.com/yuhangzang/classics-sim/tree/main/classics_sim/kruppa1913)，包含三个模块：
-
-| 模块 | 对应原典位置 | 职责 |
+| | 内容 | 怎样检验 |
 |:--|:--|:--|
-| [scene.py](https://github.com/yuhangzang/classics-sim/blob/main/classics_sim/kruppa1913/scene.py) | 标定双视图与绝对二次曲线 | 用凯莱（Cayley）参数化构造严格有理旋转 \(R \in SO(3,\mathbb{Q})\) 与五对有理像点 |
-| [sextics.py](https://github.com/yuhangzang/classics-sim/blob/main/classics_sim/kruppa1913/sextics.py) | 原文式 (1)–(9)（见[第 9 章](/zh/translations/kruppa-1913/intersections/)） | 精确构造 \(\Phi_1, \Phi_2\)、二次双有理变换 \(\Sigma\) 与六次曲线 \(A, B\)，执行符号切触证明与有限域结式分解 |
-| [essential.py](https://github.com/yuhangzang/classics-sim/blob/main/classics_sim/kruppa1913/essential.py) | 现代对照（Demazure 1988 / Nistér 2004） | 独立求解本质矩阵三次方程组，将十个复极点映射回克鲁帕坐标逐一核验 |
+| [K1](#k1) | 式 (1)　从核点引切线 | 符号推导 |
+| [K2](#k2) | 式 (4)–(4b)　四个方程 | 符号推导，并代入已知答案 |
+| [K3](#k3) | 式 (5)–(6b)　换变量 | 符号推导 |
+| [K4](#k4) | 式 (7)　二次变换 Σ | 符号推导 |
+| [K5](#k5) | 式 (8)　Σ 在一条边上 | 符号推导 |
+| [K6](#k6) | 式 (9)　两条六次曲线 | 两个算例，精确计算 |
+| [K7](#k7) | 顶点 c 计几次 | **更正原文**　符号推导和两个算例 |
+| [K8](#k8) | 36 减去多少 | **更正原文**　两个算例，在素数模下计算 |
+| [K9](#k9) | 剩下的点就是解 | 两个算例，数值计算 |
 
-以下四步分别检查符号恒等式、已知位姿、结式次数与现代求解器的数值结果。
+符号推导证明的是多项式恒等式，对字母的一切取值成立。要让它们具有几何意义，还得排除一些特殊情形。克鲁帕把“一般情形”规定为，方程的任何一边都不为零、不为无穷大、也不是不定式。下面逐条写明会在哪里出问题。
 
-### 第一层　顶点 c 处的一阶恒等式
+## 四个方程
 
-不代入具体场景，保持全部 24 个符号参数（\(d_i, e_i, d'_i, e'_i, \delta_i, \delta'_i, \delta_{ij}, \delta'_{ij}\)）为不定元，直接展开克鲁帕式 (6a)、(6b) 与 (7) 在 \(c = (0,0,1)\) 处的泰勒展开。`prove_universal_tangency_at_c()` 给出恒等式：
+### K1　从核点引切线，式 (1) {#k1}
 
-$$A(c) \equiv 0,\qquad B(c) \equiv 0,\qquad \frac{\partial (A + B)}{\partial u_1}\Big|_c \equiv 0,\qquad \frac{\partial (A + B)}{\partial u_2}\Big|_c \equiv 0.$$
+$$\begin{aligned}
+A_{11} &= \delta_{12}x_2^2+\delta_{13}x_3^2+2\delta_1x_2x_3\\
+A_{12} &= \delta_3x_3^2-\delta_{12}x_1x_2-\delta_1x_1x_3-\delta_2x_2x_3\\
+A_{22} &= \delta_{12}x_1^2+\delta_{23}x_3^2+2\delta_2x_1x_3
+\end{aligned}\tag{1}$$
 
-以上等式针对原式中的 \(A,B\)。在 \(c\) 是两条曲线的光滑点且交点孤立时，非零梯度互为相反数，说明两曲线共切，交点重数**至少为 2**。仅凭一阶项无法排除更高阶接触。
+[第八章](/zh/translations/kruppa-1913/four-equations/)。从核点向绝对圆锥曲线的像引两条切线，式 (1) 给出它们同直线 ab 的交点。各个 δ 是圆锥曲线矩阵的二阶子式，代码里依次记作 `k` 的六个分量。
 
-要检验重数是否恰为 2，程序在 \(u_3=1\) 的局部坐标中进一步考察二次项。分别清除两式的分母后，梯度可能相差一个比例因子。`has_simple_tangency_at_c()` 先检查两梯度非零且成比例，再将两式作线性组合消去一次项。沿公切线代入后，二次项系数在下文两个有理算例中均非零，因此这两个算例在 \(c\) 处的交点重数恰为 **2**。
+{{< source-code show="minors tangent_form" fold="test_eq1_tangents_from_the_epipole" >}}
 
-### 第二层：严格有理真值注入（精确 `0/1` 残差）
+**同原文的差别**　公式没有差别。核点本身不在 ab 上时，它才表示两条切线。
 
-记 \(S=[s]_\times\)，即 \(Sv=s\times v\)。程序取 \(R=(I-S)^{-1}(I+S)\)，第二相机坐标为 \(X_2=RX_1+t\)。默认场景取 \(s=(1/2,-1/5,1/3)\)。由已知位姿算出两视图真实极点，经二次反演变换 \(\Phi_1,\Phi_2\) 得 \(\bar o_{\text{true}},\bar o'_{\text{true}}\)，代入原式可得
+### K2　消去比例因子，式 (4)–(4b) {#k2}
 
-$$\begin{gathered}\deg(A) = \deg(B) = 6,\qquad \Sigma(\bar o_{\text{true}}) \times \bar o'_{\text{true}} = \mathbf{0},\\ A(\bar o_{\text{true}}) = 0,\qquad B(\bar o_{\text{true}}) = 0.\end{gathered}$$
+$$\frac{d_3x_1-d_1x_3}{d_3x_2-d_2x_3}\cdot\frac{x_2}{x_1} = \frac{d_3'x_1'-d_1'x_3'}{d_3'x_2'-d_2'x_3'}\cdot\frac{x_2'}{x_1'}\tag{4}$$
 
-### 第三层：有限域上 36 次结式的精确分解（`36 = 26 + 10`）
+$$\frac{A_{11}}{A_{12}}\cdot\frac{x_1}{x_2}=\frac{A_{11}'}{A_{12}'}\cdot\frac{x_1'}{x_2'}\tag{4a}$$
 
-对两个有理算例作相同的射影坐标变换，再在 \(\mathbb{F}_p\)（\(p=1000003\)）上计算结式。下表列出按已知点的投影及公共因子归类后，各类因子对结式次数的贡献。不同交点可能投影到同一点，因此局部重数需另行检验。
+$$\frac{A_{22}}{A_{12}}\cdot\frac{x_2}{x_1}=\frac{A_{22}'}{A_{12}'}\cdot\frac{x_2'}{x_1'}\tag{4b}$$
 
-| 交点类别 | 克鲁帕计数 | 投影次数贡献 | 说明 |
-|:--|:--:|:--:|:--|
-| 顶点 \(a(1,0,0)\) | 3 | 3 | \(A\) 三重点、\(B\) 单点 |
-| 顶点 \(b(0,1,0)\) | 3 | 3 | \(A\) 单点、\(B\) 三重点 |
-| 顶点 \(c(0,0,1)\) | **1** | **2** | 两算例的局部重数另见第一层 |
-| 变换 \(\Sigma\) 基本点 \(\bar d, \bar e, \bar p\) | 12 | 12 | 三点各为二重点对二重点（\(4 + 4 + 4\)） |
-| 圆锥曲线 \(C\) 上其余点 | 6 | 6 | \(C \cap C'\) 除去 \(a, b\) 后的 6 点 |
-| **剔除伪解合计** | **25** | **26** | |
-| **剩余次数** | **11** | **10** | 含已知真值的投影 |
+[第八章](/zh/translations/kruppa-1913/four-equations/)。两组各七条射线成射影对应，消去式 (2)、(3) 里的比例因子，就得到四个方程。(4) 还有一式，把 d 换成 e 即可。
 
-### 第四层　现代五点求解器的数值代回
+{{< source-code show="eq4 eq4a eq4b" fold="test_eq4_follows_from_eq3 test_eq4_holds_at_the_true_epipoles" >}}
 
-对默认场景，`solve_essential_matrix_10()` 从五对视线建立核线约束，求得四维零空间，在仿射坐标中写作 \(E=xE_1+yE_2+zE_3+E_4\)。求解器用 \(10\times20\) 的 Macaulay 消元和 \(10\times10\) 的作用矩阵特征分解求解本质矩阵。`cross_check_epipoles()` 再由各矩阵的右零向量求出极点，经 \(\Phi_1\) 映回克鲁帕坐标，检验下列数值条件。
+**同原文的差别**　代码把分式写成交叉相乘。分母都不为零时，两种写法才等价，这正是克鲁帕所说的一般情形。
 
-- 10 个复极点两两之间的最小射影距离大于 \(10^{-3}\)，代入两条六次方程的相对残差均小于 \(10^{-10}\)。
-- 其中一个极点与已知真值的射影距离小于 \(10^{-11}\)。
+### K3　换变量，式 (5)–(6b) {#k3}
 
-这一步检验的是现代求解器给出的极点是否满足克鲁帕方程。程序并未独立求出扣除伪交点后的全部复交点，也未逐点建立两组解之间的双向匹配。
+$$x_1:x_2:x_3 = u_2u_3:u_3u_1:u_1u_2\tag{5}$$
 
-## 复现方式
+$$(d_1u_1-d_3u_3)(d_2'u_2'-d_3'u_3') = (d_1'u_1'-d_3'u_3')(d_2u_2-d_3u_3)\tag{6}$$
+
+[第八章](/zh/translations/kruppa-1913/four-equations/)。用代换 Φ 并约去公因子，四个方程都变简单。(6a)、(6b) 由 (4a)、(4b) 得来，可以写成 K6 里式 (9) 的形式。
+
+{{< source-code show="phi eq6 eq6a eq6b" fold="test_eq5_turns_eq4_into_eq6 test_eq4_and_eq6_differ_when_a_coordinate_is_zero" >}}
+
+**同原文的差别**　没有差别。原刊把 (6a)、(6b) 的公因子印得不清楚，第一项测试确认了译本的写法。第二项测试给出一个例子：u 有一个坐标为零时，(4) 成立而 (6) 不成立，所以约分只在一般情形下可行。
+
+## 两条六次曲线
+
+### K4　二次变换 Σ，式 (7) {#k4}
+
+$$\begin{aligned}
+u_1':u_2':u_3' =\ &\{d_2'e_3'[du]_2[eu]_3-d_3'e_2'[du]_3[eu]_2\}\\
+:\ &\{d_3'e_1'[du]_3[eu]_1-d_1'e_3'[du]_1[eu]_3\}\\
+:\ &\{d_1'e_2'[du]_1[eu]_2-d_2'e_1'[du]_2[eu]_1\}
+\end{aligned}\tag{7}$$
+
+[第九章](/zh/translations/kruppa-1913/intersections/)。(6) 的两个方程对 u′ 都是一次的，解出来就是 Σ。它把第一幅图的点变到第二幅图。
+
+{{< source-code show="bracket sigma" fold="test_eq7_solves_eq6 test_eq7_is_the_only_solution_unless_it_vanishes" >}}
+
+**同原文的差别**　比原文多证了一点。Σ(u) 不是 (0, 0, 0) 时，它是 (6) 的唯一解。在 d̄、ē 这样的基本点上它等于 (0, 0, 0)，不代表任何点。
+
+### K5　Σ 在边 u₃ = 0 上，式 (8) {#k5}
+
+$$\begin{aligned}
+u_1':u_2':u_3' =\ & u_1\,[e_1d_1(e'd')_1u_1+(e_2d_1e_3'd_2'-e_1d_2e_2'd_3')u_2]\\
+:\ & u_2\,[e_2d_2(e'd')_2u_2+(e_2d_1e_1'd_3'-e_1d_2e_3'd_1')u_1]\\
+:\ & u_1u_2\,[e_2d_1e_1'd_2'-e_1d_2e_2'd_1']
+\end{aligned}\tag{8}$$
+
+[第九章](/zh/translations/kruppa-1913/intersections/)。克鲁帕用它来查两条曲线在顶点 a、b 处的重数。
+
+{{< source-code show="eq8" fold="test_eq8_is_eq7_on_the_side_u3" >}}
+
+**同原文的差别**　公式没有差别，条件同 K4。
+
+### K6　曲线 A 和 B，式 (9) {#k6}
+
+$$MC' = M'C \quad\text{和}\quad NC' = N'C \tag{9}$$
+
+[第九章](/zh/translations/kruppa-1913/intersections/)。把 Σ 代入 (6a) 和 (6b)，就得到两条六次曲线 A 和 B，所求的点必在它们的交点之中。A 以 a 为三重点、以 b 为单点，B 正好相反。两条曲线都以 c 为单点，以 d̄、ē、p̄ 为二重点。
+
+{{< source-code show="conics" fold="build_kruppa_system test_orders_of_the_sextics_at_the_excluded_points" >}}
+
+**同原文的差别**　只在两个算例中精确算出，没有一般的证明。p̄ 没有单独算重数，只核对了它在 K8 的计数中占 4。
+
+## 数交点
+
+### K7　顶点 c 要计两次 {#k7}
+
+[第九章](/zh/translations/kruppa-1913/intersections/)。克鲁帕证明 c 是每条曲线的单点，于是只计一个交点。前半句是对的，后半句漏了一种情形，两条曲线可以在 c 处**相切**。
+
+把两条曲线在 c 处展开，会发现一次项恰好相反：
+
+$$A(c)=B(c)=0,\qquad \frac{\partial(A+B)}{\partial u_1}\Big|_c=\frac{\partial(A+B)}{\partial u_2}\Big|_c=0.$$
+
+一次项相反，切线就相同，交点至少要计两次。这一步对字母的一切取值成立。要确定恰好是两次，还得看二次项。
+
+{{< source-code show="prove_universal_tangency_at_c has_simple_tangency_at_c" fold="test_kruppas_argument_at_c_stops_at_one_curve test_layer1_universal_tangency_at_c test_tangency_requires_a_nonzero_quadratic_difference" >}}
+
+**同原文的差别**　更正原文。c 是孤立交点、两条曲线在那里又都光滑时，重数至少为 2；在两个算例中恰好为 2。福热拉和梅班克（1990）已指出这个漏计。
+
+### K8　36 − 26 = 10 {#k8}
+
+{{< fig num="B" src="/imgs/translation/kruppa/count.svg" caption="克鲁帕的账。每一格是一个交点。（译者补绘）" alt="图 B　六乘六共三十六格，七格属于 a、b、c 三点，十二格属于 d、e、p 三点，六格属于圆锥曲线 C，剩下十一格。" />}}
+
+[第九章](/zh/translations/kruppa-1913/intersections/)。两条六次曲线有 36 个交点，克鲁帕剔除 25 个，剩下 11 个。程序用消元算出同一笔账，只有 c 一行不同。
+
+| 交点 | 克鲁帕 | 程序 |
+|:--|:--:|:--:|
+| 顶点 a | 3 | 3 |
+| 顶点 b | 3 | 3 |
+| 顶点 c | **1** | **2** |
+| 基本点 d̄、ē、p̄ | 12 | 12 |
+| 圆锥曲线 C 上其余的点 | 6 | 6 |
+| 剔除合计 | **25** | **26** |
+| 剩下 | **11** | **10** |
+
+{{< source-code fold="verify_resultant_decomposition_mod_p test_layer3_exact_bezout_36_equals_26_plus_10" >}}
+
+**同原文的差别**　更正原文。这里算的是消元式的次数，只算了两个算例，并在素数 1000003 的模下进行。一般情形恰有十个解，证明见德马聚尔（1988）。
+
+### K9　剩下的十个点就是解 {#k9}
+
+[第九章](/zh/translations/kruppa-1913/intersections/)。为了不拿克鲁帕的方程自己证明自己，这里另写了一个现代的五点求解器，它不用上面任何一条公式。求出的十个核点两两不同，都落在 A、B 两条曲线上，也都不是被剔除的点。其中一个就是算例里预先知道的真实答案。
+
+{{< source-code fold="solve_essential_matrix_10 test_ten_modern_epipoles_are_not_excluded_points test_layer4_numerical_epipole_substitution test_layer2_exact_rational_ground_truth" >}}
+
+**同原文的差别**　这是浮点计算，不是证明。
+
+## 算例与查错
+
+两个算例都用有理数写成，相机位置和五个点预先给定，因此真实答案已知，代入方程时应当恰好得零。见 [scene.py](https://github.com/yuhangzang/classics-sim/blob/main/classics_sim/kruppa1913/scene.py)。
+
+下面几项测试故意改错一处，确认结果会跟着出错。
+
+{{< source-code fold="test_a_wrong_match_moves_the_curves_off_the_true_epipole test_a_sign_error_in_any_minor_is_caught test_default_cayley_direction" >}}
+
+## 没有复现的内容
+
+- “一般有十个解”的普遍证明。
+- 由核点求相机位置。每对核点对应两种定向，克鲁帕定理一的 22 就是这样来的，按十对核点算应为 20。
+- 定理二及其 24 个解。
+- 克鲁帕没有解出的六点问题。
+
+## 自己运行
 
 ```bash
 git clone https://github.com/yuhangzang/classics-sim.git
@@ -84,9 +178,7 @@ pip install -e ".[dev]"
 pytest -v
 ```
 
-## 结论
-
-两个算例都重现了从 \(36-25=11\) 到 \(36-26=10\) 的计数修正。少扣的一次来自顶点 \(c\) 处的共切。局部二阶检验解释了为什么这里要计两次，有限域结式给出整体次数分解，默认场景中的十个现代极点也通过了数值代回。
+其中 `tests/test_correspondence.py` 核对公式、测试和[对照表](https://github.com/yuhangzang/classics-sim/blob/main/classics_sim/kruppa1913/README.zh-CN.md)是否一一对应。
 
 ## 参考文献
 
@@ -95,4 +187,4 @@ pytest -v
 3. Faugeras, O. D., & Maybank, S. J. (1990). Motion from point matches: Multiplicity of solutions. *International Journal of Computer Vision*, 4(3), 225–246.
 4. Maybank, S. J. (1993). *Theory of Reconstruction from Image Motion*. Springer.
 5. Nistér, D. (2004). An efficient solution to the five-point relative pose problem. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 26(6), 756–770.
-6. Zang, Y. (2026). *Executable Classics* (`classics-sim`). GitHub repository: https://github.com/yuhangzang/classics-sim
+6. 版式参考 Terence Tao, [*Analysis I* 的 Lean 对照本](https://teorth.github.io/analysis/)。

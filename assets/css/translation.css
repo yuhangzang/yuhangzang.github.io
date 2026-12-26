@@ -40,3 +40,14 @@
 @media (max-width: 600px) {
   .tr-measures :is(th,td) { padding-inline: .23rem; font-size: .76rem; }
 }
+
+/* Statements and proofs quoted from the companion repositories */
+.ac-source { margin: 1rem 0 1.25rem; }
+.ac-source__head { display: flex; flex-wrap: wrap; gap: .2rem .9rem; align-items: baseline; font-size: .82rem; }
+.ac-source__head a { scroll-margin-top: 7rem; text-decoration: none; }
+.ac-source__head span { margin-inline-start: auto; color: var(--bs-secondary-color); }
+.ac-source .td-code { margin-block: .35rem .5rem; font-size: .92em; }
+.ac-source .td-code pre a { color: inherit; text-decoration: underline dotted; text-underline-offset: .22em; }
+.ac-source .td-code pre a:hover { text-decoration-style: solid; }
+.ac-source__fold > summary { cursor: pointer; font-size: .88rem; color: var(--bs-secondary-color); overflow-wrap: anywhere; }
+.ac-source__fold > p { margin: .4rem 0 0; font-size: .82rem; overflow-wrap: anywhere; }
