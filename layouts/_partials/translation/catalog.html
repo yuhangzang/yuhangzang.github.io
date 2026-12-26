@@ -1,0 +1,84 @@
+{{- $lang := .Site.Language.Lang -}}
+{{- $isZh := eq $lang "zh" -}}
+{{- $books := hugo.Data.translations.books -}}
+{{- $threads := hugo.Data.translations.threads -}}
+{{- $names := dict -}}{{- range $threads }}{{ $names = merge $names (dict .id (index . $lang).title) }}{{ end -}}
+{{- /* Both languages filter by the English tag, so an address means the same in each. */ -}}
+{{- $tags := dict -}}{{- $decades := slice -}}
+{{- range $book := $books -}}
+  {{- $decades = $decades | append (mul 10 (int (math.Floor (div (float .originalYear) 10)))) -}}
+  {{- range $i, $tag := .en.tags -}}
+    {{- $n := 1 }}{{ with index $tags $tag }}{{ $n = add .n 1 }}{{ end -}}
+    {{- $tags = merge $tags (dict $tag (dict "key" $tag "name" (index (index $book $lang).tags $i) "n" $n)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $tagList := slice }}{{ range $tags }}{{ $tagList = $tagList | append . }}{{ end -}}
+<div class="ac-canvas">
+  <div class="ac-canvas__glow" aria-hidden="true"></div>
+  <div class="ac-shell">
+    <a class="ac-back-link" href="{{ relLangURL "translation/" }}">← {{ if $isZh }}译丛{{ else }}Translations{{ end }}</a>
+    <header class="ac-page-header">
+      <div class="ac-page-header-main">
+        <h1 class="ac-page-title">{{ .Title }}</h1>
+        <p class="ac-page-lead">{{ .Description }}</p>
+      </div>
+    </header>
+
+    <section class="ac-filter-panel" id="ac-catalog-filters" data-expanded="false" data-filtered="false" aria-label="{{ if $isZh }}书目筛选{{ else }}Filter books{{ end }}">
+      <div class="ac-filter-row">
+        <label class="ac-search-field">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" name="q" placeholder="{{ if $isZh }}搜索书名、作者或原名…{{ else }}Search title or author…{{ end }}" aria-label="{{ if $isZh }}搜索书目{{ else }}Search books{{ end }}" autocomplete="off">
+        </label>
+        <button type="button" id="ac-filter-toggle" class="ac-btn ac-btn-ghost" aria-expanded="false" aria-controls="ac-catalog-filters">
+          <i class="fa-solid fa-filter" aria-hidden="true"></i>{{ if $isZh }}筛选{{ else }}Filters{{ end }}
+        </button>
+        <select class="ac-select" name="thread" aria-label="{{ if $isZh }}按专题筛选{{ else }}Filter by thread{{ end }}">
+          <option value="">{{ if $isZh }}全部专题{{ else }}All threads{{ end }}</option>
+          {{- range $threads }}
+          <option value="{{ .id }}">{{ (index . $lang).title }}</option>
+          {{- end }}
+        </select>
+        <select class="ac-select" name="decade" aria-label="{{ if $isZh }}按年代筛选{{ else }}Filter by decade{{ end }}">
+          <option value="">{{ if $isZh }}全部年代{{ else }}All decades{{ end }}</option>
+          {{- range sort (uniq $decades) }}
+          <option value="{{ . }}">{{ . }}{{ if $isZh }} 年代{{ else }}s{{ end }}</option>
+          {{- end }}
+        </select>
+        <select class="ac-select" name="tag" aria-label="{{ if $isZh }}按标签筛选{{ else }}Filter by tag{{ end }}">
+          <option value="">{{ if $isZh }}全部标签{{ else }}All tags{{ end }}</option>
+          {{- range sort $tagList "n" "desc" }}
+          <option value="{{ .key }}">{{ .name }} ({{ .n }})</option>
+          {{- end }}
+        </select>
+      </div>
+      <div class="ac-filter-status-row">
+        <div class="ac-filter-status" id="ac-catalog-status" aria-live="polite"
+          data-all="{{ if $isZh }}共 {{ len $books }} 本，按原著年代排列{{ else }}{{ len $books }} books, oldest original first{{ end }}"
+          data-filtered="{{ if $isZh }}找到 {shown} 本，共 {{ len $books }} 本{{ else }}{shown} of {{ len $books }} books{{ end }}">
+          {{- if $isZh }}共 {{ len $books }} 本，按原著年代排列{{ else }}{{ len $books }} books, oldest original first{{ end -}}
+        </div>
+        <button type="button" id="ac-catalog-reset" class="ac-btn ac-btn-ghost" hidden>{{ if $isZh }}重置{{ else }}Reset{{ end }}</button>
+      </div>
+    </section>
+
+    <ol class="ac-catalog" id="ac-catalog">
+      {{- range $book := sort $books "originalYear" }}
+      {{- $loc := index . $lang }}
+      {{- $search := slice .originalYear .original .zh.title .en.title (partial "translation-author.html" .zh.author) (partial "translation-author.html" .en.author) (delimit .zh.tags " ") (delimit .en.tags " ") }}
+      <li id="{{ .id }}" data-thread="{{ .thread }}" data-decade="{{ mul 10 (int (math.Floor (div (float .originalYear) 10))) }}" data-tag="{{ delimit .en.tags "|" }}" data-search="{{ lower (delimit $search " ") }}">
+        <time datetime="{{ .originalYear }}">{{ .originalYear }}</time>
+        <a class="ac-catalog__title" href="{{ .url }}">{{ $loc.title }}</a>
+        <span class="ac-catalog__author">{{ partial "translation-author.html" $loc.author }}</span>
+        <a class="ac-catalog__thread" href="{{ relLangURL (printf "translation/%s/" .thread) }}">{{ index $names .thread }}</a>
+        <span class="ac-catalog__tags">
+          {{- range $i, $tag := $loc.tags }}
+          <a href="?{{ querify "tag" (index $book.en.tags $i) }}">{{ $tag }}</a>
+          {{- end }}
+        </span>
+      </li>
+      {{- end }}
+    </ol>
+    <p class="ac-catalog-empty" id="ac-catalog-empty" hidden>{{ if $isZh }}没有找到这样的书，换个词试试。{{ else }}No book matches. Try another word.{{ end }}</p>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上转动五种连杆]({{ .Page.Permalink }}#linkage)
+{{- else -}}
+<figure class="ac-lab" id="linkage" hidden>
+  <figcaption><strong>译者演示　转一转连杆</strong></figcaption>
+  <div class="ac-lab__row" role="group" aria-label="选一种机构"><button type="button" data-kind="watt">瓦特</button><button type="button" data-kind="roberts">罗伯茨</button><button type="button" data-kind="cheb">切比雪夫</button><button type="button" data-kind="peau">波塞利耶</button><button type="button" data-kind="hart">哈特</button></div>
+  <svg class="ac-lab__paper" role="img" aria-label="连杆和描点的轨迹" data-svg></svg>
+  <div class="ac-lab__row"><label class="ac-lab__grow">拨动 <input type="range" min="0" max="1000" value="120" data-t></label><button type="button" data-run aria-pressed="false">自己走</button></div>
+  <output aria-live="polite" data-out></output>
+</figure>
+<script>
+(() => {
+    const root = document.getElementById('linkage');
+    const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
+    const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k], sub = (a, b) => add(a, b, -1), len = v => Math.hypot(...v), at = (r, t) => [r * Math.cos(t), r * Math.sin(t)];
+    // Where a circle about p meets a circle about q; side chooses one of the two points.
+    function meet(p, r, q, s, side) {
+        const v = sub(q, p), d = len(v), a = (d * d + r * r - s * s) / (2 * d), h2 = r * r - a * a;
+        if (h2 < -1e-9) return null;
+        const h = Math.sqrt(Math.max(0, h2)) * side;
+        return [p[0] + (v[0] * a - v[1] * h) / d, p[1] + (v[1] * a + v[0] * h) / d];
+    }
+    // Three-bar motions run out along one branch and come back along the other.
+    function three({ A, B, r, link, start, side, pen }) {
+        const pose = (t, s) => { const P = add(A, at(r, t)), Q = meet(P, link, B, r, s); return Q && { bars: [[A, P], [P, Q], [Q, B]], fixed: [A, B], pen: pen(P, Q) }; };
+        const limit = dir => { let a = start, b = start; while (pose(b, side) && Math.abs(b - start) < 7) b += dir * .01; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; pose(m, side) ? a = m : b = m; } return a; };
+        const lo = limit(-1), hi = limit(1);
+        const ease = u => (1 - Math.cos(Math.PI * u)) / 2;
+        return u => u < .5 ? pose(lo + (hi - lo) * ease(u * 2), side) : pose(hi - (hi - lo) * ease(u * 2 - 1), -side);
+    }
+    const mid = (P, Q) => add(P, sub(Q, P), .5);
+    function straight(r, range, build) { return u => { const t = range * Math.cos(2 * Math.PI * u); return build([r + r * Math.cos(2 * t), r * Math.sin(2 * t)], [r, 0]); }; }
+    const kinds = {
+        watt: { view: [-5.8, -5, 11.6, 10], line: [[0, -3.6], [0, 3.6]], move: three({ A: [-5, 1.5], B: [5, -1.5], r: 5, link: 3, start: 0, side: -1, pen: mid }),
+            say: '三根杆。描点走一个拉长的 8 字，只有中间一段几乎是直的。' },
+        roberts: { view: [-8.4, -4.6, 16.8, 13.6], line: [[-3.4, 0], [3.4, 0]], move: three({ A: [-2, 0], B: [2, 0], r: 4.4, link: 2, start: Math.acos(1 / 4.4), side: -1, pen: (P, Q) => meet(P, 4.4, Q, 4.4, -1) }), plate: true,
+            say: '三根杆，中间一根是倒三角形的板。描点在两个固定点之间贴着直线走，出了界就跑远了。' },
+        cheb: { view: [-6, -.9, 12, 6.8], line: [[-3.2, 4], [3.2, 4]], move: three({ A: [-2, 0], B: [2, 0], r: 5, link: 2, start: Math.atan2(4, 3), side: 1, pen: mid }),
+            say: '三根杆，两腿交叉。在两个固定点上方，描点几乎走平，到了两头才往上拐，从高处绕回来。' },
+        peau: { view: [-1, -4.3, 10.6, 8.6], line: [[(36 - 5.76) / 4, -4], [(36 - 5.76) / 4, 4]], move: straight(2, .47, (C, Q) => { const s = len(C), e = [C[0] / s, C[1] / s], p = (36 - 5.76) / s, P = [e[0] * p, e[1] * p], m = (s + p) / 2, h = Math.sqrt(Math.max(0, 36 - m * m)), M = [e[0] * m, e[1] * m], a = add(M, [-e[1], e[0]], h), b = add(M, [-e[1], e[0]], -h); return { bars: [[[0, 0], a], [[0, 0], b], [a, C], [C, b], [b, P], [P, a], [Q, C]], fixed: [[0, 0], Q], pen: P, dot: C }; }),
+            say: '七根杆。蓝点在圆上走，描点就准确地走在直线上，一丝不差。' },
+        hart: { view: [-2.6, -4, 9.6, 8], line: [[(49 - 9) / 4 / 3.2, -3.4], [(49 - 9) / 4 / 3.2, 3.4]], move: straight(1.6, .5, (C, Q) => { const s = len(C), e = [C[0] / s, C[1] / s], q = s, p = (49 - 9) / 4 / q, h = Math.sqrt(Math.max(0, 9 - (p - q) ** 2)), O = [-(p + q) / 2, h / 2], put = ([x, y]) => add([e[0] * (x - O[0]), e[1] * (x - O[0])], [-e[1], e[0]], y - O[1]), [a, b, c, d] = [[-q, h], [-p, 0], [q, h], [p, 0]].map(put); return { bars: [[a, b], [b, c], [c, d], [d, a], [Q, C]], fixed: [[0, 0], Q], pen: put([(p - q) / 2, h / 2]), dot: C }; }),
+            say: '五根杆就够了。四根交叉起来，四个中点总在一条线上，描点同样走出真正的直线。' }
+    };
+    const f = p => p.map(v => v.toFixed(3)).join(' ');
+    let kind = 'watt', raf, last;
+    function draw() {
+        const k = kinds[kind], pose = k.move(+$('[data-t]').value / 1000), [x, y, w, h] = k.view, u = w / 100;
+        k.trace ||= Array.from({ length: 401 }, (_, i) => k.move(i / 400)).filter(Boolean).map(p => p.pen);
+        const seg = (a, b) => `M${f(a)}L${f(b)}`;
+        // The y axis points up, as in the printed figures.
+        $('[data-svg]').setAttribute('viewBox', `${x} ${-y - h} ${w} ${h}`);
+        $('[data-svg]').innerHTML = `<g transform="scale(1 -1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${seg(...k.line)}" stroke="#a89a7c" stroke-width="${u * .5}" stroke-dasharray="${u} ${u * 1.4}"/>`
+            + `<path d="M${k.trace.map(f).join('L')}" stroke="#a63426" stroke-width="${u * .6}"/>`
+            + (pose ? (k.plate ? `<path d="${seg(pose.bars[1][0], pose.pen)}L${f(pose.bars[1][1])}Z" fill="#c9dcdacc" stroke="#302e28" stroke-width="${u * .5}"/>` : '')
+            + pose.bars.map(b => `<path d="${seg(...b)}" stroke="#302e28" stroke-width="${u * 2}"/><path d="${seg(...b)}" stroke="#d9b071" stroke-width="${u * 1.3}"/>`).join('')
+            + pose.bars.flat().map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${u * 1.1}" fill="#fffdf4" stroke="#302e28" stroke-width="${u * .4}"/>`).join('')
+            + pose.fixed.map(p => `<rect x="${p[0] - u * 1.7}" y="${p[1] - u * 1.7}" width="${u * 3.4}" height="${u * 3.4}" fill="#6f6a60"/>`).join('')
+            + (pose.dot ? `<circle cx="${pose.dot[0]}" cy="${pose.dot[1]}" r="${u * 1.3}" fill="#28618f"/>` : '')
+            + `<circle cx="${pose.pen[0]}" cy="${pose.pen[1]}" r="${u * 1.7}" fill="#a63426"/>` : '') + '</g>';
+    }
+    function choose(k) { kind = k; $$('[data-kind]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === k)); $('[data-out]').textContent = kinds[k].say; draw(); }
+    function tick(now) { const t = $('[data-t]'); t.value = (+t.value + Math.min(50, now - last) * .12) % 1000; last = now; draw(); raf = requestAnimationFrame(tick); }
+    $$('[data-kind]').forEach(b => b.onclick = () => choose(b.dataset.kind));
+    $('[data-t]').step = 'any'; $('[data-t]').oninput = draw;
+    $('[data-run]').onclick = e => { const go = !raf; if (go) { last = performance.now(); raf = requestAnimationFrame(tick); } else { cancelAnimationFrame(raf); raf = 0; } e.target.textContent = go ? '停下' : '自己走'; e.target.setAttribute('aria-pressed', go); };
+    choose('watt');
+    root.hidden = false;
+})();
+</script>
+{{- end -}}

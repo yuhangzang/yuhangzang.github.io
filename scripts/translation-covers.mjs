@@ -3,7 +3,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { plates, gear, path, circle, group, repeat, rect, text, escape } from './cover-plates.mjs';
+import { plates as firstPlates, gear, path, circle, group, repeat, rect, text, escape } from './cover-plates.mjs';
+import { lineagePlates } from './lineage-plates.mjs';
+
+const plates = { ...firstPlates, ...lineagePlates };
 
 const { books, threads } = JSON.parse(readFileSync(new URL('../data/translations.json', import.meta.url)));
 const byId = new Map(books.map(book => [book.id, book]));
@@ -27,7 +30,22 @@ const editions = {
         original: ['The Analytical Engine','with the Committee’s Report of 1878'], caption: '双凸轮与链节' },
     'torres-quevedo': { color: '#622f26', sub: '自动学的定义及其应用的理论范围',
         original: ['Ensayos sobre Automática','Su definición. Extensión teórica','de sus aplicaciones'], caption: '滚筒的十六拍' },
-    wheatstone: { color: '#253974', year: '1838 · 1852', original: ['Contributions to the Physiology','of Vision'], caption: '立体镜与双眼视差' }
+    wheatstone: { color: '#253974', year: '1838 · 1852', original: ['Contributions to the Physiology','of Vision'], caption: '立体镜与双眼视差' },
+    jevons: { color: '#4b3522', lines: ['论逻辑推理的','机械实现'],
+        original: ['On the Mechanical Performance','of Logical Inference'], caption: '逻辑琴的窗口与键盘' },
+    'marquand-peirce': { color: '#2b3e2f', lines: ['一种新逻辑机','与逻辑机器'], year: '1885 · 1887',
+        original: ['A New Logical Machine','Logical Machines'], caption: '十六根指针与十个键' },
+    hollerith: { color: '#263c4a', sub: '一八九〇年人口普查的机器', original: ['An Electric Tabulating System'], caption: '穿孔卡与计数器' },
+    ludgate: { color: '#3f2f4a', lines: ['论一种拟议中的','分析机'], original: ['On a Proposed Analytical Machine'], caption: '梭子与字杆' },
+    leibniz: { color: '#5f2c2a', sub: '附算术机器简述', original: ['Explication de l’arithmétique binaire','Machina arithmetica'], caption: '八卦与二进制' },
+    'mental-labour': { color: '#234541', sub: '附致戴维爵士的信', original: ['On the Division of Mental Labour','A Letter to Sir Humphry Davy'], caption: '普罗尼的三组人' },
+    bridgewater: { color: '#1f4050', lines: ['第九篇','布里奇沃特论文'], original: ['The Ninth Bridgewater Treatise','A Fragment'], caption: '水面的波纹' },
+    kempe: { color: '#4c3a26', sub: '一次关于连杆的演讲', original: ['How to Draw a Straight Line'], caption: '波塞利耶连杆' },
+    carroll: { color: '#512b45', lines: ['乌龟对阿基里斯','说了什么'], year: '1895 · 1896', original: ['What the Tortoise Said to Achilles','Symbolic Logic'], caption: '三字图与红灰子' },
+    brewster: { color: '#1c4b5c', sub: '历史、理论与构造', original: ['The Stereoscope'], caption: '透镜立体镜与双眼图' },
+    'helmholtz-vision': { color: '#2b2f66', original: ['Die neueren Fortschritte','in der Theorie des Sehens'], caption: '眼睛与视网膜' },
+    marey: { color: '#1d3a44', original: ['Le Mouvement'], caption: '连续照片与步态谱' },
+    plateau: { color: '#3b2a5e', sub: '附偶生颜色理论', original: ['Sur un nouveau genre','d’illusions d’optique'], caption: '诡盘上的舞者' }
 };
 
 function materials({color}, optics) {
@@ -92,7 +110,7 @@ function lettering(book, edition, thread, foil, cream, optics) {
     const words=(x,y,s,n,c=cream,attrs='')=>text(x,y,s,n,c,align+' '+attrs);
     const top = group(116,119,badge)
         + words(156,129,thread,28,foil,'letter-spacing="4" font-weight="600"')
-        + path(`M${169+thread.length*32} 119H${optics?425:521}`,foil,1.35)
+        + path(`M${169+thread.length*32} 119H${optics||edition.year?425:521}`,foil,1.35)
         + text(662,130,year,35,foil,'text-anchor="end" letter-spacing="3"');
     const title=lines.map((s,i)=>words(90,lines.length===2?243+i*103:sub?266:307,s,titleSize,cream,
         'font-weight="bold" letter-spacing=".8"')).join('')

@@ -1,0 +1,56 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上压一张卡片]({{ .Page.Permalink }}#card-reader)
+{{- else -}}
+<figure class="ac-lab" id="card-reader" hidden>
+  <figcaption><strong>译者演示　一张卡片，一次压下</strong></figcaption>
+  <div class="ac-lab__row" data-fields></div>
+  <div class="ac-lab__row"><button type="button" class="btn btn-sm btn-primary" data-press>放进压机，压下</button><button type="button" data-many>随机来一百张</button><button type="button" data-zero>计数器归零</button></div>
+  <div class="reader-dials" data-dials></div>
+  <output aria-live="polite" data-out>选好孔的位置，再压下手柄。一张卡片只让一只计数器走一格。</output>
+</figure>
+<style>
+.reader-dials{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));gap:.6rem;margin:1rem 0}
+.reader-dials div{text-align:center;padding:.5rem;border-radius:8px;border:1px solid transparent}
+.reader-dials .hit{border-color:#b5533d;background:#b5533d18}
+.reader-dials svg{width:4.6rem;display:block;margin:auto}
+.reader-dials circle{fill:#fffdf4;stroke:#40382e;stroke-width:2}
+.reader-dials .ticks{stroke:#40382e;stroke-width:1.5}
+.reader-dials .short{fill:#1b6671}.reader-dials .long{fill:#a63426}
+.reader-dials span{display:block;font-size:.85rem}
+</style>
+<script>
+(() => {
+    const root = document.getElementById('card-reader');
+    const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
+    const fields = [['性别', ['男', '女']], ['人种', ['白人', '有色人种']], ['出生地', ['本国', '外国']]], pick = [0, 0, 0];
+    const names = ['本国白人男', '本国白人女', '外国白人男', '外国白人女', '有色人种男', '有色人种女'], count = Array(6).fill(0);
+    fields.forEach(([title, list], f) => {
+        const box = document.createElement('div'); box.className = 'ac-lab__set'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', title);
+        box.append(title + ' ');
+        list.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '○ ' + s; b.dataset.hole = f + '' + i; b.onclick = () => { pick[f] = i; draw(); }; box.append(b); });
+        $('[data-fields]').append(box);
+    });
+    names.forEach(n => { const el = document.createElement('div'); el.innerHTML = `<svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46"/><path class="ticks" d="${Array.from({ length: 20 }, (_, i) => { const a = i * Math.PI / 10; return `M${40 * Math.cos(a)} ${40 * Math.sin(a)}L${44 * Math.cos(a)} ${44 * Math.sin(a)}`; }).join('')}"/><path class="short" d="M-3 5L0 -24L3 5Z"/><path class="long" d="M-2 5L0 -38L2 5Z"/></svg><span>${n}</span><b>0</b>`; $('[data-dials]').append(el); });
+    const slot = ([sex, race, born]) => (race ? 4 : born * 2) + sex;
+    function draw(hit) {
+        $$('[data-hole]').forEach(b => { const on = pick[b.dataset.hole[0]] === +b.dataset.hole[1]; b.setAttribute('aria-pressed', on); b.textContent = (on ? '●' : '○') + b.textContent.slice(1); });
+        [...$('[data-dials]').children].forEach((el, i) => {
+            el.classList.toggle('hit', i === hit); el.querySelector('b').textContent = count[i];
+            el.querySelector('.long').setAttribute('transform', `rotate(${count[i] * 3.6})`);
+            el.querySelector('.short').setAttribute('transform', `rotate(${count[i] * .036})`);
+        });
+    }
+    $('[data-press]').onclick = () => {
+        const i = slot(pick); count[i]++; draw(i);
+        $('[data-out]').textContent = `三根针穿过卡片，落进水银。电流依次经过${pick[1] ? '有色人种' : fields[2][1][pick[2]] + '白人'}和${fields[0][1][pick[0]]}的触点，“${names[i]}”走了一格。`;
+    };
+    $('[data-many]').onclick = () => {
+        for (let i = 0; i < 100; i++) count[slot([Math.random() < .5 ? 0 : 1, Math.random() < .12 ? 1 : 0, Math.random() < .15 ? 1 : 0])]++;
+        draw(); $('[data-out]').textContent = `一百张压完，六只计数器合计 ${count.reduce((a, b) => a + b, 0)}。长针走完一圈是一百，短针才挪一小格。（卡片是随机编的，不是人口普查的数字。）`;
+    };
+    $('[data-zero]').onclick = () => { count.fill(0); draw(); $('[data-out]').textContent = '指针都拨回零。'; };
+    draw();
+    root.hidden = false;
+})();
+</script>
+{{- end -}}

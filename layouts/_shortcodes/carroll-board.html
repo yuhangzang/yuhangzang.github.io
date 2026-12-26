@@ -1,0 +1,59 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上摆棋子]({{ .Page.Permalink }}#carroll-board)
+{{- else -}}
+<figure class="ac-lab" id="carroll-board" hidden>
+  <figcaption><strong>译者演示　摆一摆红子和灰子</strong></figcaption>
+  <div class="ac-lab__row" data-premise="x"></div>
+  <div class="ac-lab__row" data-premise="y"></div>
+  <div class="ac-lab__row"><span>书里的例子</span><button type="button" data-set="0 0 3|2 2 0">儿子</button><button type="button" data-set="0 1 2|1 2 0">猫</button><button type="button" data-set="2 0 2|1 2 0">囚犯</button></div>
+  <svg class="ac-lab__paper" viewBox="0 0 560 262" role="img" aria-label="三字图和两字图" data-svg></svg>
+  <output aria-live="polite" data-out></output>
+</figure>
+<script>
+(() => {
+    const root = document.getElementById('carroll-board');
+    const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
+    const forms = ['没有', '有的', '凡'], terms = v => [v, v + '′', 'm', 'm′'];
+    const premises = $$('[data-premise]').map((row, k) => {
+        const v = row.dataset.premise, make = list => { const s = document.createElement('select'); list.forEach((t, i) => s.add(new Option(t, i))); return s; };
+        const form = make(forms), subject = make(terms(v)), object = make(['', '']), link = document.createElement('span');
+        form.setAttribute('aria-label', '说法'); subject.setAttribute('aria-label', '主语'); object.setAttribute('aria-label', '谓语');
+        const refill = () => { const other = +subject.value < 2 ? 2 : 0, keep = object.selectedIndex; [0, 1].forEach(i => { object.options[i].value = other + i; object.options[i].text = terms(v)[other + i]; }); object.selectedIndex = keep; link.textContent = +form.value === 2 ? '都是' : '是'; };
+        row.append(`前提${'一二'[k]}`, form, subject, link, object);
+        [form, subject, object].forEach(s => s.onchange = () => { refill(); draw(); });
+        return { v, set(a, b, c) { form.value = a; subject.value = b; refill(); object.value = c; }, get: () => [+form.value, +subject.value, +object.value] };
+    });
+    // A cell is [x, y, m], each 0 for the letter itself and 1 for its denial.
+    const cells = Array.from({ length: 8 }, (_, i) => [i >> 2 & 1, i >> 1 & 1, i & 1]);
+    const has = (v, t) => c => (t < 2 ? c[v === 'x' ? 0 : 1] : c[2]) === t % 2;
+    const place = ([x, y, m]) => [(y ? 1 : -1) * (m ? 82 : 30), (x ? 1 : -1) * (m ? 82 : 30)];
+    const small = i => [(i & 1 ? 1 : -1) * 32, (i & 2 ? 1 : -1) * 32];
+    const chip = ([x, y], s) => `<circle cx="${x}" cy="${y}" r="13" fill="${s === 'I' ? '#c8553f' : '#8e9b99'}" stroke="#302e28"/><text x="${x}" y="${y + 6}" fill="#fff" font-weight="bold">${s}</text>`;
+    function draw() {
+        const empty = new Set(), some = [];
+        premises.forEach(({ v, get }) => {
+            const [form, s, o] = get(), S = has(v, s), P = has(v, o);
+            cells.forEach((c, i) => { if (S(c) && (form === 0 && P(c) || form === 2 && !P(c))) empty.add(i); });
+            if (form) some.push(cells.map((c, i) => S(c) && P(c) ? i : -1).filter(i => i >= 0));
+        });
+        const live = some.map(set => set.filter(i => !empty.has(i))), clash = live.some(set => !set.length);
+        const quarter = [0, 1, 2, 3].map(q => { const set = [q * 2, q * 2 + 1]; return set.every(i => empty.has(i)) ? 'O' : live.some(l => l.length && l.every(i => set.includes(i))) ? 'I' : ''; });
+        const board = (x, s, inner) => `<g transform="translate(${x} 128)"><path d="M${-s} ${-s}H${s}V${s}H${-s}ZM${-s} 0H${s}M0 ${-s}V${s}${inner ? 'M-58 -58H58V58H-58Z' : ''}" fill="none" stroke="#302e28" stroke-width="2"/><g fill="#1b6671" font-style="italic" font-size="15"><text x="${-s - 12}" y="${-s / 2 + 5}">x</text><text x="${-s - 12}" y="${s / 2 + 5}">x′</text><text x="${-s / 2}" y="${-s - 6}">y</text><text x="${s / 2}" y="${-s - 6}">y′</text></g>`;
+        $('[data-svg]').innerHTML = `<g text-anchor="middle" font-family="Georgia,serif" font-size="17">` + board(170, 108, true) + [...empty].map(i => chip(place(cells[i]), 'O')).join('')
+            + live.filter(l => l.length).map(l => { const p = l.map(i => place(cells[i])); return chip([0, 1].map(k => p.reduce((s, q) => s + q[k], 0) / p.length), 'I'); }).join('') + '</g>'
+            + '<path d="M320 128h40m-8 -6l8 6l-8 6" fill="none" stroke="#302e28" stroke-width="2"/>' + board(450, 62, false) + (clash ? '' : quarter.map((s, i) => s ? chip(small(i), s) : '').join('')) + '</g></g>';
+        const word = (v, n) => v + (n ? '′' : ''), ends = [];
+        quarter.forEach((s, q) => {
+            const x = q >> 1, y = q & 1, twin = x * 2 + (1 - y), flip = (1 - x) * 2 + y;
+            if (s === 'I') ends.push(quarter[twin] === 'O' ? `凡 ${word('x', x)} 都是 ${word('y', y)}` : quarter[flip] === 'O' ? `凡 ${word('y', y)} 都是 ${word('x', x)}` : `有的 ${word('x', x)} 是 ${word('y', y)}`);
+            else if (s === 'O' && quarter[twin] !== 'I' && quarter[flip] !== 'I') ends.push(`没有 ${word('x', x)} 是 ${word('y', y)}`);
+        });
+        $('[data-out]').textContent = clash ? '两个前提互相矛盾，红子没有地方可放。' : ends.length ? `结论　${ends.join('；')}。` : '红子还坐在篱笆上，或灰子凑不满一格。没有结论。';
+    }
+    const load = s => { s.split('|').forEach((p, i) => premises[i].set(...p.split(' '))); draw(); };
+    $$('[data-set]').forEach(b => b.onclick = () => load(b.dataset.set));
+    load('0 0 3|2 2 0');
+    root.hidden = false;
+})();
+</script>
+{{- end -}}

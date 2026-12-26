@@ -1,0 +1,29 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上找盲点]({{ .Page.Permalink }}#blind-spot)
+{{- else -}}
+<figure class="ac-lab" id="blind-spot" hidden>
+  <figcaption><strong>译者演示　让一个黑点消失</strong></figcaption>
+  <div class="ac-lab__scroll"><svg class="ac-lab__paper blind" viewBox="0 0 420 130" role="img" aria-label="左边一个十字，右边一个黑圆点" data-svg></svg></div>
+  <div class="ac-lab__row"><label class="ac-lab__grow">图的大小 <input type="range" min="50" max="100" value="80" data-size></label><label><input type="checkbox" data-line> 画一条线穿过黑点</label><label><input type="checkbox" data-other> 换左眼</label></div>
+  <output aria-live="polite" data-out></output>
+</figure>
+<style>
+.ac-lab .blind{margin:0 auto}
+</style>
+<script>
+(() => {
+    const root = document.getElementById('blind-spot');
+    const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
+    function draw() {
+        const left = $('[data-other]').checked, cross = left ? 354 : 66, spot = left ? 66 : 354;
+        $('[data-svg]').style.width = $('[data-size]').value + '%';
+        $('[data-svg]').innerHTML = ($('[data-line]').checked ? `<path d="M${spot - 60} 65H${spot + 60}" stroke="#28618f" stroke-width="5"/>` : '') + `<path d="M${cross - 11} 65h22M${cross} 54v22" stroke="#302e28" stroke-width="3"/><circle cx="${spot}" cy="65" r="24" fill="#1d1c19"/>`;
+        $('[data-out]').textContent = `闭上${left ? '右' : '左'}眼，用${left ? '左' : '右'}眼盯住十字，不要去看黑点。脸从远处慢慢移近。离屏幕大约是十字到黑点间隔的三四倍时，黑点不见了，再近一些又回来。`
+            + ($('[data-line]').checked ? '有线穿过时，留意消失的那一处是空着，还是给补上了。' : '');
+    }
+    $$('input').forEach(i => i.oninput = draw);
+    draw();
+    root.hidden = false;
+})();
+</script>
+{{- end -}}

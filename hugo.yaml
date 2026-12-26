@@ -126,19 +126,27 @@ languages:
         - identifier: translation-thinking-machines
           parent: translation
           name: "Thinking Machines"
-          url: /translation/#thinking-machines
+          url: /translation/thinking-machines/
           weight: 1
           params:
             icon: fa-solid fa-gears
-            description: "12 books · Automata to the Analytical Engine"
+            description: "21 books · From Leibniz to the punched card"
         - identifier: translation-seeing-the-world
           parent: translation
           name: "How Eyes See the World"
-          url: /translation/#seeing-the-world
+          url: /translation/seeing-the-world/
           weight: 2
           params:
             icon: fa-solid fa-eye
-            description: "1 book · How two eyes see depth"
+            description: "5 books · Depth, colour and motion"
+        - identifier: translation-all
+          parent: translation
+          name: "All Books"
+          url: /translation/all/
+          weight: 3
+          params:
+            icon: fa-solid fa-table-list
+            description: "Search by title, author, period or tag"
         # END translation threads (en)
   zh:
     label: 简体中文
@@ -257,19 +265,27 @@ languages:
         - identifier: translation-thinking-machines
           parent: translation
           name: "会思考的机器"
-          url: /zh/translation/#thinking-machines
+          url: /zh/translation/thinking-machines/
           weight: 1
           params:
             icon: fa-solid fa-gears
-            description: "12 本 · 从自动木偶到分析机"
+            description: "21 本 · 从莱布尼茨到穿孔卡"
         - identifier: translation-seeing-the-world
           parent: translation
           name: "眼睛看见世界"
-          url: /zh/translation/#seeing-the-world
+          url: /zh/translation/seeing-the-world/
           weight: 2
           params:
             icon: fa-solid fa-eye
-            description: "1 本 · 双眼怎样看出立体"
+            description: "5 本 · 立体、颜色和运动"
+        - identifier: translation-all
+          parent: translation
+          name: "全部书目"
+          url: /zh/translation/all/
+          weight: 3
+          params:
+            icon: fa-solid fa-table-list
+            description: "按书名、作者、年代和标签查找"
         # END translation threads (zh)
 
 markup:

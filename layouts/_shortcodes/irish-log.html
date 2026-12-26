@@ -1,0 +1,31 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上推滑杆]({{ .Page.Permalink }}#irish-log)
+{{- else -}}
+<figure class="ac-lab" id="irish-log" hidden>
+  <figcaption><strong>译者演示　用加法做一次乘法</strong></figcaption>
+  <div class="ac-lab__row"><label>被乘数 <select data-a></select></label><label>乘数 <select data-b></select></label></div>
+  <div class="ac-lab__scroll"><svg class="ac-lab__paper" viewBox="0 0 740 128" role="img" aria-label="两段滑杆接在一起" data-svg></svg></div>
+  <output aria-live="polite" data-out></output>
+</figure>
+<script>
+(() => {
+    const root = document.getElementById('irish-log');
+    const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
+    const index = [50, 0, 1, 7, 2, 23, 8, 33, 3, 14], scale = 6.6;
+    ['[data-a]', '[data-b]'].forEach((s, k) => { for (let i = 0; i < 10; i++) $(s).add(new Option(i, i)); $(s).value = k ? 9 : 8; $(s).onchange = draw; });
+    function draw() {
+        const a = +$('[data-a]').value, b = +$('[data-b]').value, p = index[a], q = index[b], x = 24;
+        const pairs = [];
+        for (let i = 0; i < 10; i++) for (let j = i; j < 10; j++) if (index[i] + index[j] === p + q) pairs.push(`${i} × ${j}`);
+        const bar = (s, w, c) => `<rect x="${x + s * scale}" y="30" width="${Math.max(2, w * scale)}" height="34" fill="${c}" stroke="#302e28"/>` + (w > 1 ? `<text x="${x + (s + w / 2) * scale}" y="53">${w}</text>` : '');
+        $('[data-svg]').innerHTML = bar(0, p, '#f1ddaf') + bar(p, q, '#c9dcda')
+            + `<path d="M${x + (p + q) * scale} 16V82" stroke="#a63426" stroke-width="3"/><path d="M${x} 92H${x + 100 * scale}" stroke="#302e28"/>`
+            + Array.from({ length: 11 }, (_, i) => `<path d="M${x + i * 10 * scale} 92v-6" stroke="#302e28"/><text x="${x + i * 10 * scale}" y="112">${i * 10}</text>`).join('');
+        $('[data-out]').textContent = `${a} 的指数是 ${p}，${b} 的指数是 ${q}。${p} + ${q} = ${p + q}，` + (p + q > 66 ? `表三只排到 66，超出的 73、83 和 100，表二都注明是零，所以积是 0。` : `查表三，第 ${p + q} 格写着 ${a * b}。`)
+             + (pairs.length > 1 ? `落在这一格的还有别的乘法：${pairs.join('，')}，积都一样。` : '');
+    }
+    draw();
+    root.hidden = false;
+})();
+</script>
+{{- end -}}

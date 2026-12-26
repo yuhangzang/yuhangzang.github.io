@@ -263,22 +263,35 @@ test('Blog external card index works in EN and ZH', async ({ page }) => {
 test('Translation index, contents page and chapters work and carry their rights notice', async ({ page }) => {
     test.setTimeout(Math.max(120000, books.length * 20000)); // Opens every chapter of every book.
     const errors = trackErrors(page);
+    const byYear = list => [...list].sort((x, y) => x.originalYear - y.originalYear);
+    const cardIds = root => root.locator('.ac-blog-card').evaluateAll(cards => cards.map(card => card.id));
     for (const lang of ['en', 'zh']) {
-        await page.goto(lang === 'zh' ? '/zh/translation/' : '/translation/');
-        await expect(page.locator('.ac-blog-card')).toHaveCount(books.length);
-        await expect(page.locator('.ac-thread > h2')).toHaveText(threads.map(thread => thread[lang].title));
-        // Within a thread, the oldest original comes first.
-        for (const { id } of threads) {
-            const expected = books.filter(book => book.thread === id).sort((x, y) => x.originalYear - y.originalYear);
-            expect(await page.locator(`section[aria-labelledby="${id}"] .ac-blog-card`).evaluateAll(cards => cards.map(card => card.id)))
-                .toEqual(expected.map(book => book.id));
+        const home = lang === 'zh' ? '/zh/translation/' : '/translation/';
+        // The landing page stays short: one row of featured books per thread.
+        await page.goto(home);
+        await expect(page.locator('.ac-thread h2')).toHaveText(threads.map(thread => thread[lang].title));
+        for (const { id, featured } of threads) {
+            const shelf = page.locator(`section[aria-labelledby="${id}"]`);
+            expect(await cardIds(shelf)).toEqual(featured);
+            await expect(shelf.locator('.ac-more-link')).toHaveAttribute('href', `${home}${id}/`);
+            await expect(shelf.locator('.ac-more-link')).toContainText(String(books.filter(book => book.thread === id).length));
         }
-        for (const book of books) {
-            const card = page.locator(`section[aria-labelledby="${book.thread}"] #${book.id}`);
-            await expect(card.locator('.ac-blog-card__link')).toHaveText(book[lang].title);
-            await expect(card.locator('.ac-blog-card__link')).toHaveAttribute('href', book.url);
-            await expectImageLoaded(card.locator('.ac-blog-card__image'));
+        // A thread page has every book of the thread, oldest original first within each group.
+        for (const thread of threads) {
+            await page.goto(`${home}${thread.id}/`);
+            await expect(page.locator('h1')).toHaveText(thread[lang].title);
+            const own = byYear(books.filter(book => book.thread === thread.id));
+            expect(await cardIds(page)).toEqual((thread.groups ? thread.groups.flatMap(group => own.filter(book => book.group === group.id)) : own).map(book => book.id));
+            for (const book of own) {
+                const card = page.locator(`#${book.id}`);
+                await expect(card.locator('.ac-blog-card__link')).toHaveText(book[lang].title);
+                await expect(card.locator('.ac-blog-card__link')).toHaveAttribute('href', book.url);
+                await card.scrollIntoViewIfNeeded(); // Covers load as they come near.
+                await expectImageLoaded(card.locator('.ac-blog-card__image'));
+            }
         }
+        await page.goto(`${home}all/`);
+        await expect(page.locator('.ac-catalog__title')).toHaveText(byYear(books).map(book => book[lang].title));
     }
     for (const book of books) {
         const chapters = book.groups.flatMap(g => g.chapters);
@@ -325,6 +338,46 @@ test('Translation index, contents page and chapters work and carry their rights 
         await expect(page.locator('.td-content')).toContainText('公有领域');
         await expect(page.locator('.td-content')).toContainText('权利通知');
     }
+    expect(errors).toEqual([]);
+});
+
+test('The book catalogue filters by words, thread, decade and tag, and keeps the view in the address', async ({ page }) => {
+    const errors = trackErrors(page);
+    const shown = page.locator('.ac-catalog > li:visible');
+    const ids = list => list.map(book => book.id).sort();
+    const shownIds = async () => (await shown.evaluateAll(rows => rows.map(row => row.id))).sort();
+    const [book] = books, tag = book.en.tags[0], decade = Math.floor(book.originalYear / 10) * 10;
+
+    // The search on the landing page opens the catalogue with the same words.
+    await page.goto('/zh/translation/');
+    await page.locator('.ac-book-search input').fill(book.zh.title);
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/zh\/translation\/all\/\?q=/);
+    await expect(page.locator(`.ac-catalog > #${book.id}`)).toBeVisible();
+    await page.locator('#ac-catalog-reset').click();
+    await expect(shown).toHaveCount(books.length);
+    await expect(page).toHaveURL(/\/all\/$/);
+
+    for (const [name, value, match] of [
+        ['thread', book.thread, b => b.thread === book.thread],
+        ['decade', String(decade), b => Math.floor(b.originalYear / 10) * 10 === decade],
+        ['tag', tag, b => b.en.tags.includes(tag)]
+    ]) {
+        await page.locator(`#ac-catalog-filters select[name="${name}"]`).selectOption(value);
+        expect(await shownIds()).toEqual(ids(books.filter(match)));
+        expect(new URL(page.url()).searchParams.get(name)).toBe(value);
+        await page.locator('#ac-catalog-reset').click();
+    }
+
+    // Words may come in any order and mix a title with a year; the address means the same in both languages.
+    const query = new URLSearchParams({ q: `${book.originalYear} ${book.en.title}`, tag });
+    for (const prefix of ['', '/zh']) {
+        await page.goto(`${prefix}/translation/all/?${query}`);
+        expect(await shownIds()).toEqual([book.id]);
+    }
+    await page.locator('#ac-catalog-filters input').fill('zzzz');
+    await expect(shown).toHaveCount(0);
+    await expect(page.locator('#ac-catalog-empty')).toBeVisible();
     expect(errors).toEqual([]);
 });
 
@@ -413,6 +466,8 @@ test('All pages share identical container, navbar, and footer widths on desktop'
         '/zh/blog/',
         '/translation/',
         '/zh/translation/',
+        '/zh/translation/all/',
+        `/zh/translation/${threads[0].id}/`,
         samplePaper, paperPath(withResults, 'zh')
     ];
 
@@ -473,7 +528,7 @@ test('All pages share identical container, navbar, and footer widths on desktop'
 test('Mobile layout has no horizontal overflow', async ({ page }) => {
     test.slow();
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const route of ['/', '/zh/', '/publications/', '/zh/publications/', '/open-source/', '/zh/open-source/', '/blog/', '/zh/translation/', ...bookPages, samplePaper, paperPath(withResults, 'zh')]) {
+    for (const route of ['/', '/zh/', '/publications/', '/zh/publications/', '/open-source/', '/zh/open-source/', '/blog/', '/zh/translation/', '/zh/translation/all/', ...threads.map(t => `/zh/translation/${t.id}/`), ...bookPages, samplePaper, paperPath(withResults, 'zh')]) {
         await page.goto(route);
         if (route === '/' || route === '/zh/') {
             await expect(page.locator('#featured')).toBeInViewport({ ratio: 1 });
@@ -599,16 +654,30 @@ test('The 3D chess automaton cabinet steps, opens and cuts', async ({ page }) =>
     expect(errors).toEqual([]);
 });
 
+test('Tables keep short words whole and stay inside the page', async ({ page }) => {
+    for (const width of [1280, 390]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto('/zh/translation/mental-labour/ch04/');
+        const table = page.locator('.td-content .td-table-scroll > table').first();
+        // “女孩” and “5 先令 4½ 便士” used to break in the middle.
+        for (const word of ['女孩', '5 先令 4½ 便士']) {
+            const cell = table.getByRole('cell', { name: word, exact: true }).first();
+            expect(await cell.evaluate(el => { const r = document.createRange(); r.selectNodeContents(el); return r.getClientRects().length; })).toBe(1);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(2);
+    }
+});
+
 test('Book chapters offer corrections in the page action menu', async ({ page }) => {
     const repo = 'https://github.com/yuhangzang/yuhangzang.github.io';
     const { url, groups } = books[0];
-    const chapter = groups.flatMap(group => group.chapters).find(({ n }) => n === 5);
-    await page.goto(`${url}ch05/`);
+    const chapter = groups.flatMap(group => group.chapters).find(({ n }) => n === 1);
+    await page.goto(`${url}ch01/`);
     await page.locator('[data-td-page-actions-toggle]').click();
     const menu = page.locator('[data-td-page-actions-menu]');
     const edit = menu.getByRole('link', { name: '修改本页' });
     await expect(edit).toBeVisible();
-    await expect(edit).toHaveAttribute('href', `${repo}/edit/main/content${url}ch05.md`);
+    await expect(edit).toHaveAttribute('href', `${repo}/edit/main/content${url}ch01.md`);
     const issue = new URL(await menu.getByRole('link', { name: '反馈错误' }).getAttribute('href'));
     expect(issue.origin + issue.pathname).toBe(`${repo}/issues/new`);
     expect(issue.searchParams.get('title')).toBe(chapter.title);
@@ -645,5 +714,105 @@ test('Interactive widgets for Lardner, Boole and Smee work without errors', asyn
     await smeeW.locator('[data-p2="0"]').selectOption('4');
     await expect(smeeW.locator('[data-diff-out]')).toContainText('否（No）');
 
+    expect(errors).toEqual([]);
+});
+
+test('Demonstrations in the 1703–1909 machine volumes give the results printed in the books', async ({ page }) => {
+    test.setTimeout(60000); // Opens several pages in turn.
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const open = async (path, id) => { await page.goto(`/zh/translation/${path}/`); return page.locator('#' + id); };
+
+    const piano = await open('jevons/ch07', 'logic-piano');
+    for (const k of ['sA', 'c', 'pB', '.', 'sB', 'c', 'pC', '.', 'sA']) await piano.locator(`[data-key="${k}"]`).click();
+    await expect(piano.locator('output')).toContainText('ABCD，ABCd');
+    // "A or B is C" removes the rods with A or B but without C.
+    for (const k of ['f', 'sA', 'so', 'sB', 'c', 'pC', '.']) await piano.locator(`[data-key="${k}"]`).click();
+    await expect(piano.locator('output')).toContainText('留下 10 种，排除了 6 种');
+
+    const grid = await open('marquand-peirce/ch02', 'marquand-grid');
+    for (const b of await grid.locator('[data-one]').all()) await b.click();
+    await expect(grid.locator('output')).toContainText('ABCD，ABCd，abcD，abcd');
+
+    const reader = await open('hollerith/ch04', 'card-reader');
+    await reader.locator('[data-press]').click();
+    await expect(reader.locator('.hit')).toContainText('本国白人男');
+
+    const log = await open('ludgate/ch03', 'irish-log');
+    for (let a = 0; a < 10; a++) {
+        await log.locator('[data-a]').selectOption(String(a));
+        await expect(log.locator('output')).toContainText(`格写着 ${a * 9}。`);
+    }
+    // 0 × 5 has the index 73, beyond the end of the third table.
+    await log.locator('[data-a]').selectOption('0');
+    await log.locator('[data-b]').selectOption('5');
+    await expect(log.locator('output')).toContainText('50 + 23 = 73，表三只排到 66');
+
+    const lines = await open('leibniz/ch03', 'fuxi-binary');
+    await lines.locator('[data-lines] button').first().click();
+    await expect(lines.locator('[data-bits]')).toHaveText('100');
+    await expect(lines.locator('[data-name]')).toHaveText('震');
+
+    const law = await open('bridgewater/ch01', 'law-engine');
+    await law.locator('[data-to="99999999"]').click();
+    for (const value of ['100,000,000', '100,000,001', '100,010,002', '100,030,003', '100,060,004']) {
+        await law.locator('[data-step]').click();
+        await expect(law.locator('[data-now]')).toHaveText(value);
+    }
+    // The second law holds for 2,761 terms and fails at the next.
+    await law.locator('[data-to]').nth(2).click();
+    await expect(law.locator('output')).toContainText('第 2,761 个三角形数');
+    await law.locator('[data-step]').click();
+    await expect(law.locator('[data-now]')).toHaveText('？');
+
+    const rods = await open('kempe/ch02', 'linkage');
+    for (const k of ['peau', 'hart']) {
+        await rods.locator(`[data-kind="${k}"]`).click();
+        const x = [];
+        for (const t of ['0', '130', '290', '470', '800']) {
+            await rods.locator('[data-t]').fill(t);
+            x.push(await rods.locator('[data-svg] circle').last().getAttribute('cx'));
+        }
+        expect(Math.max(...x) - Math.min(...x)).toBeLessThan(1e-9);
+    }
+
+    const board = await open('carroll/ch04', 'carroll-board');
+    for (const [i, answer] of ['没有 x 是 y′', '有的 x 是 y', '没有结论'].entries()) {
+        await board.locator('[data-set]').nth(i).click();
+        await expect(board.locator('output')).toContainText(answer);
+    }
+    expect(errors).toEqual([]);
+});
+
+test('Demonstrations in the volumes on sight and motion respond', async ({ page }) => {
+    test.setTimeout(60000); // Opens several pages in turn.
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const open = async (path, id) => { await page.goto(`/zh/translation/${path}/`); return page.locator('#' + id); };
+
+    const cards = await open('brewster/ch05', 'stereo-lab');
+    await expect(cards.locator('output')).toContainText('小圆浮起来');
+    await cards.locator('[data-swap]').click();
+    await expect(cards.locator('output')).toContainText('小圆陷下去');
+    await cards.locator('[data-way="far"]').click();
+    await expect(cards.locator('output')).toContainText('小圆浮起来');
+
+    const spot = await open('helmholtz-vision/ch02', 'blind-spot');
+    await spot.locator('[data-other]').check();
+    await expect(spot.locator('output')).toContainText('用左眼盯住十字');
+    const after = await open('helmholtz-vision/ch04', 'after-image-lab');
+    await after.locator('[data-go]').click();
+    await expect(after.locator('[data-count]')).toHaveText('29');
+
+    const gait = await open('marey/ch07', 'gait-strip');
+    for (const [n, name] of [['0', '溜蹄'], ['3', '慢步'], ['6', '快步']]) {
+        await gait.locator('[data-shift]').fill(n);
+        await expect(gait.locator('output')).toContainText(name);
+    }
+    const disc = await open('plateau/ch01', 'phenakistiscope');
+    await disc.locator('[data-run]').click();
+    await expect(disc.locator('output')).toContainText('舞者自己在转');
+    await disc.locator('[data-slit]').uncheck();
+    await expect(disc.locator('output')).toContainText('连成一团');
     expect(errors).toEqual([]);
 });

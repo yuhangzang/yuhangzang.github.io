@@ -1,58 +1,7 @@
 {{ define "td-style-layout" -}}
 {{- .Store.Set "tdStyleLayout/html" "landing" -}}
 {{- end }}
+{{- /* The theme gives its search box only to pages with the layout "landing", so all three views share it. */ -}}
 {{ define "main" -}}
-{{- $lang := .Site.Language.Lang -}}
-{{- $isZh := eq $lang "zh" -}}
-<div class="ac-canvas">
-  <div class="ac-canvas__glow" aria-hidden="true"></div>
-  <div class="ac-shell">
-    <div class="ac-eyebrow-rule" aria-hidden="true">
-      <span>{{ if $isZh }}经典中译{{ else }}CLASSICS IN CHINESE{{ end }}</span>
-      <i></i>
-    </div>
-    <header class="ac-page-header">
-      <div class="ac-page-header-main">
-        <h1 class="ac-page-title">{{ .Title }}</h1>
-        <p class="ac-page-lead">
-          {{ if $isZh }}独立翻译的计算机史早期文献、视觉科学奠基论文与科学技术经典。{{ else }}Independent Chinese translations of early computing classics, foundational vision papers, and works in the history of science and technology.{{ end }}
-        </p>
-      </div>
-    </header>
-
-    {{- /* Books are grouped by thread, oldest original first. */}}
-    {{- range hugo.Data.translations.threads }}
-    {{- $thread := index . $lang }}
-    <section class="ac-thread" aria-labelledby="{{ .id }}">
-      <h2 id="{{ .id }}" class="ac-section-title">{{ $thread.title }}</h2>
-      <div class="ac-blog-grid">
-        {{- range sort (where hugo.Data.translations.books "thread" .id) "originalYear" }}
-        {{- $loc := index . $lang -}}
-        {{- $progress := partial "translation-progress.html" . -}}
-        <article class="ac-blog-card" id="{{ .id }}">
-          <div class="ac-blog-card__media">
-            <img class="ac-blog-card__image" src="{{ .cover }}" alt="" width="1280" height="720" decoding="async">
-          </div>
-          <div class="ac-blog-card__body">
-            <h3 class="ac-blog-card-title"><a class="ac-blog-card__link" href="{{ .url }}">{{ $loc.title }}</a></h3>
-            <p class="ac-blog-card__meta"><span>{{ $loc.author }}</span></p>
-            <ul class="ac-blog-card__tags" aria-label="{{ if $isZh }}标签{{ else }}Tags{{ end }}">
-              {{- range $loc.tags }}
-              <li class="ac-blog-tag"><i class="fa-solid fa-tag" aria-hidden="true"></i><span>{{ . }}</span></li>
-              {{- end }}
-            </ul>
-            <p class="ac-blog-card-summary">{{ $loc.summary }}</p>
-            <div class="ac-blog-card__actions">
-              <a class="ac-blog-card__alt-link" href="{{ .tocUrl }}"><i class="fa-solid fa-list" aria-hidden="true"></i><span>{{ if $isZh }}完整目录{{ else }}Contents (Chinese){{ end }}</span></a>
-              <span class="ac-blog-card__sep" aria-hidden="true">·</span>
-              <span class="ac-translation-progress">{{ if $isZh }}已译 {{ $progress.done }} / {{ $progress.total }} 章{{ else }}{{ $progress.done }} of {{ $progress.total }} chapters translated{{ end }}</span>
-            </div>
-          </div>
-        </article>
-        {{- end }}
-      </div>
-    </section>
-    {{- end }}
-  </div>
-</div>
+{{ partial (printf "translation/%s.html" (.Params.view | default "shelves")) . }}
 {{ end -}}

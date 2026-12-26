@@ -1,0 +1,82 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上弹琴键]({{ .Page.Permalink }}#logic-piano)
+{{- else -}}
+<figure class="ac-lab" id="logic-piano" hidden>
+  <figcaption><strong>译者演示　在逻辑琴上弹一句</strong></figcaption>
+  <div class="ac-lab__scroll"><div class="piano-window" data-window aria-hidden="true"></div>
+  <div class="piano-keys" data-keys role="group" aria-label="二十一个键"></div></div>
+  <div class="ac-lab__row"><span>替你弹</span>
+    <button type="button" data-play="sA c pB .">A 是 B</button>
+    <button type="button" data-play="sB c pC .">B 是 C</button>
+    <button type="button" data-play="sA sB c pC pD .">AB 是 CD</button>
+    <button type="button" data-play="sA so sB c pC .">A 或 B 是 C</button>
+  </div>
+  <output aria-live="polite" data-out>四条缝里是十六种组合。按“终了”随时重来。</output>
+</figure>
+<style>
+.piano-window{display:grid;grid-template-columns:repeat(16,1fr);gap:.4rem 1px;background:#d8bc86;border-radius:6px 6px 0 0;padding:.8rem;min-width:32rem;color:#2e2a25;font-family:Georgia,serif}
+.piano-window span{background:#fdf6e2;text-align:center;font-size:1.05rem;font-weight:700;line-height:1.6;transition:color .2s,background .2s}
+.piano-window .low,.piano-keys .low{font-style:italic;font-weight:400}
+.piano-window .gone{color:transparent;background:#cbb78f}
+.piano-keys{display:grid;grid-template-columns:repeat(21,1fr);gap:2px;background:#ad8650;border-radius:0 0 6px 6px;padding:.5rem .4rem;min-width:32rem}
+.ac-lab .piano-keys button{padding:.8rem 0;border:1px solid #6d5333;background:#fffaf0;color:#2e2a25;font-family:Georgia,serif;font-size:1rem;line-height:1.1;min-width:0;border-radius:0 0 4px 4px}
+.ac-lab .piano-keys .op{background:#ecd5a2;font-size:.78rem;writing-mode:vertical-rl;padding:.4rem 0;letter-spacing:.1em;display:grid;place-items:center}
+.ac-lab .piano-keys .hit{background:#c9745d;color:#fff}
+</style>
+<script>
+(() => {
+    const root = document.getElementById('logic-piano');
+    const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
+    const combos = Array.from({ length: 16 }, (_, i) => [...'ABCD'].map((c, j) => i >> (3 - j) & 1 ? c.toLowerCase() : c));
+    // Each rod stands in one of the four positions of section 39.
+    let rods = Array(16).fill(1), timer, done = [];
+    const names = { c: '是', '.': '句点', f: '终了', so: '或（主）', po: '或（谓）' };
+    const name = k => names[k] || k[1];
+    const swap = map => { rods = rods.map(p => map[p] || p); };
+    function press(k) {
+        if (k === 'f') { swap({ 2: 1, 3: 1, 4: 1 }); done = []; }
+        else if (k === '.') swap({ 2: 1, 3: 4 });
+        else if (k === 'c') swap({ 3: 1 });
+        else if (k === 'so') swap({ 2: 1, 1: 3 });
+        else if (k === 'po') swap({ 3: 1, 1: 2 });
+        else rods = rods.map((p, i) => p === 1 && !combos[i].includes(k[1]) ? (k[0] === 's' ? 2 : 3) : p);
+        if (k !== 'f') done.push(name(k));
+        draw(k);
+    }
+    const cells = [];
+    for (let r = 0; r < 4; r++) for (let i = 0; i < 16; i++) {
+        const el = document.createElement('span');
+        el.textContent = combos[i][r]; el.className = /[a-z]/.test(combos[i][r]) ? 'low' : '';
+        $('[data-window]').append(el); cells.push([el, i]);
+    }
+    const order = ['f', 'so', ...[...'dDcCbBaA'].map(c => 's' + c), 'c', ...[...'AaBbCcDd'].map(c => 'p' + c), 'po', '.'];
+    order.forEach(k => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.dataset.key = k;
+        b.textContent = { f: '终了', so: '或', po: '或', c: '是', '.': '句点' }[k] || k[1];
+        b.setAttribute('aria-label', (k[0] === 's' ? '主语键 ' : k[0] === 'p' ? '谓语键 ' : '') + b.textContent);
+        if (/^[sp][a-d]$/.test(k)) b.className = 'low';
+        if (k.length === 1 || k[1] === 'o') b.classList.add('op');
+        b.onclick = () => { clearTimeout(timer); press(k); };
+        $('[data-keys]').append(b);
+    });
+    function draw(k) {
+        cells.forEach(([el, i]) => { el.classList.toggle('gone', rods[i] !== 1); });
+        const left = combos.filter((_, i) => rods[i] === 1).map(c => c.join('')), n = p => rods.filter(x => x === p).length;
+        const tail = k === 'f' ? '木杆全部回到原位，十六种组合都在。'
+            : k === '.' ? `这句话印好了。留下 ${left.length} 种，排除了 ${n(4)} 种。`
+            : `窗口里剩 ${left.length} 种，第二位置 ${n(2)} 根，第三位置 ${n(3)} 根，第四位置 ${n(4)} 根。`;
+        $('[data-out]').textContent = (done.length ? '按过　' + done.slice(-14).join(' ') + '　→　' : '') + tail + (left.length && left.length < 9 ? '　' + left.join('，') : '');
+        if (k) { const b = $(`[data-key="${k}"]`); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 260); }
+    }
+    $$('[data-play]').forEach(b => b.onclick = () => {
+        clearTimeout(timer);
+        const queue = b.dataset.play.split(' ');
+        if (rods.some(p => p === 2 || p === 3)) queue.unshift('.');
+        const step = () => { press(queue.shift()); if (queue.length) timer = setTimeout(step, 480); };
+        step();
+    });
+    root.hidden = false;
+})();
+</script>
+{{- end -}}

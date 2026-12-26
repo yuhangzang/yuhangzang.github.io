@@ -1,0 +1,50 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上推纸条]({{ .Page.Permalink }}#gait-strip)
+{{- else -}}
+<figure class="ac-lab" id="gait-strip" hidden>
+  <figcaption><strong>译者演示　把后半身往前推</strong></figcaption>
+  <div class="gait-stage"><div class="gait-horse" data-horse><i></i><i></i></div><svg class="ac-lab__paper" viewBox="0 0 420 124" role="img" aria-label="四只蹄子的着地记号" data-bars></svg></div>
+  <div class="gait-paper" aria-hidden="true"><i></i><i data-hind></i></div>
+  <div class="ac-lab__row"><label class="ac-lab__grow">后半身往前推 <input type="range" min="0" max="6" value="0" data-shift></label><button type="button" data-run aria-pressed="false">转起来</button><button type="button" data-next>下一格</button></div>
+  <output aria-live="polite" data-out></output>
+</figure>
+<style>
+.gait-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem;align-items:center}
+.gait-horse{position:relative;aspect-ratio:160/130;max-width:19rem;width:100%;margin:auto;background:#fbf8ef;border-radius:6px;overflow:hidden}
+.gait-horse i{position:absolute;inset:0;background:url(/imgs/translation/marey/strip-front.svg) 0 0/1200% 100% no-repeat}
+.gait-horse i+i{background-image:url(/imgs/translation/marey/strip-hind.svg)}
+.gait-paper{container-type:inline-size;margin:.8rem 0;border-radius:4px;overflow:hidden}
+.gait-paper i{display:block;aspect-ratio:1920/130;background:#fbf8ef url(/imgs/translation/marey/strip-front.svg) 0 0/100% 100% repeat-x;border:solid #30292033;border-width:1px 0}
+.gait-paper i+i{background-image:url(/imgs/translation/marey/strip-hind.svg);transition:background-position .3s}
+</style>
+<script>
+(() => {
+    const root = document.getElementById('gait-strip');
+    const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
+    const names = ['溜蹄', '破溜蹄', '破溜蹄', '慢步', '散乱的快步', '散乱的快步', '快步'];
+    const say = ['同侧两腿一齐动。', '后腿略微抢先。', '后腿抢先更多，四只蹄子快要分开落地。', '四只蹄子一只接一只落地，间隔相等。', '对角的两腿正在凑近。', '对角的两腿差一点就碰齐了。', '对角两腿一齐动，两声一步。'];
+    const [front, hind] = $$('[data-horse] i');
+    let frame = 0, timer;
+    const shift = () => +$('[data-shift]').value, sprite = (el, i) => { el.style.backgroundPosition = `${i % 12 / 11 * 100}% 0`; };
+    function pose() {
+        sprite(front, frame); sprite(hind, frame + shift());
+        const x = 40 + (frame + .5) / 24 * 370; $('[data-bars] .now').setAttribute('d', `M${x} 6V100`);
+    }
+    function draw() {
+        const s = shift(), rows = [[0, 0], [6, 1], [-s, 0], [6 - s, 1]];
+        // A foot is on the ground from a quarter to three quarters of its own cycle.
+        $('[data-bars]').innerHTML = '<rect x="40" y="6" width="370" height="94" fill="#1d2226"/>' + rows.map(([d, far], r) => [-1, 0, 1, 2].map(k => { const a = Math.max(0, 3 + d + k * 12), b = Math.min(24, 9 + d + k * 12); return b > a ? `<rect x="${40 + a / 24 * 370}" y="${13 + r * 21}" width="${(b - a) / 24 * 370}" height="14" fill="${far ? '#8d958f' : '#f7f0dc'}"/>` : ''; }).join('')).join('')
+            + '<g font-size="12" text-anchor="end" fill="#302e28"><text x="34" y="35">前蹄</text><text x="34" y="77">后蹄</text></g><text x="225" y="114" text-anchor="middle" font-size="12" fill="#302e28">白的是右蹄，灰的是左蹄</text><path class="now" stroke="#e0563d" stroke-width="2"/>';
+        $('[data-hind]').style.backgroundPosition = `${-s / 12 * 100}cqw 0`;
+        $('[data-out]').textContent = `往前推 ${s} 格，后腿早 ${s ? s + '/12' : '0'} 步。${names[s]}：${say[s]}`;
+        pose();
+    }
+    const next = () => { frame = (frame + 1) % 24; pose(); };
+    $('[data-shift]').oninput = draw;
+    $('[data-next]').onclick = next;
+    $('[data-run]').onclick = e => { if (timer) { clearInterval(timer); timer = 0; } else timer = setInterval(next, 95); e.target.textContent = timer ? '停下' : '转起来'; e.target.setAttribute('aria-pressed', !!timer); };
+    draw();
+    root.hidden = false;
+})();
+</script>
+{{- end -}}

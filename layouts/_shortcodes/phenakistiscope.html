@@ -1,0 +1,43 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上转圆盘]({{ .Page.Permalink }}#phenakistiscope)
+{{- else -}}
+<figure class="ac-lab" id="phenakistiscope" hidden>
+  <figcaption><strong>译者演示　站到镜子前</strong></figcaption>
+  <canvas class="phena" width="840" height="840" role="img" aria-label="画着十六个小舞者的圆盘"></canvas>
+  <div class="ac-lab__row"><button type="button" class="btn btn-sm btn-primary" data-run aria-pressed="false">转起来</button><button type="button" data-turn>换个方向</button><label><input type="checkbox" data-slit checked> 从细缝里看</label><label class="ac-lab__grow">快慢 <input type="range" min="1" max="20" value="9" data-speed></label></div>
+  <output aria-live="polite" data-out></output>
+</figure>
+<style>
+.phena{display:block;width:min(26rem,100%);margin:0 auto 1rem;border-radius:50%}
+</style>
+<script>
+(() => {
+    const root = document.getElementById('phenakistiscope');
+    const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
+    const canvas = $('canvas'), g = canvas.getContext('2d'), disc = new Image(), TAU = 2 * Math.PI;
+    // turn counts sectors, sixteen to a revolution.
+    let turn = 0, dir = 1, raf = 0, last = 0;
+    const paint = (angle, alpha) => { g.globalAlpha = alpha; g.setTransform(1, 0, 0, 1, 420, 420); g.rotate(angle); g.drawImage(disc, -420, -420, 840, 840); };
+    function draw(step = 0) {
+        g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, 840, 840);
+        // Through the slits only whole sectors are ever seen; without them the eye keeps the whole smear.
+        if ($('[data-slit]').checked) return paint(Math.floor(turn) * TAU / 16, 1);
+        const n = step ? 24 : 1;
+        for (let i = 0; i < n; i++) paint((turn - dir * i / n * step) * TAU / 16, 1 / (i + 1));
+    }
+    const speed = () => +$('[data-speed]').value;
+    function tick(now) { turn = (turn + dir * speed() * Math.min(.1, (now - last) / 1000) + 1600) % 1600; last = now; draw(Math.min(3, speed() / 8)); raf = requestAnimationFrame(tick); }
+    function say() {
+        const s = speed();
+        $('[data-out]').textContent = !raf ? '圆盘停着。十六个舞者各差十六分之一圈。'
+            : !$('[data-slit]').checked ? '不隔着缝看，图形一路扫过去，连成一团。'
+            : `每秒经过 ${s} 道缝。圆盘好像停住了，舞者自己在转。` + (s < 6 ? '太慢，看得出是一张张图。' : '');
+    }
+    $('[data-run]').onclick = e => { if (raf) { cancelAnimationFrame(raf); raf = 0; draw(); } else { last = performance.now(); raf = requestAnimationFrame(tick); } e.target.textContent = raf ? '停下' : '转起来'; e.target.setAttribute('aria-pressed', !!raf); say(); };
+    $('[data-turn]').onclick = () => { dir = -dir; };
+    $('[data-slit]').onchange = () => { draw(); say(); }; $('[data-speed]').oninput = say;
+    disc.onload = () => draw(); disc.src = '/imgs/translation/plateau/disc.svg'; say();
+    root.hidden = false;
+})();
+</script>
+{{- end -}}

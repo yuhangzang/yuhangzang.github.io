@@ -2062,12 +2062,84 @@ html {
   .ac-export summary.ac-btn { padding-inline: 0.45rem; }
 }
 
-/* Translated books */
+/* Translated books: shelves on the landing page, a page per thread, and the catalogue */
 .ac-thread + .ac-thread { margin-top: 2.75rem; }
-.ac-thread > .ac-section-title { margin-bottom: 1.1rem; scroll-margin-top: 80px; }
-.ac-thread .ac-blog-card-summary { display: block; overflow: visible; }
+.ac-thread > .ac-section-title { margin-bottom: 1.1rem; }
+.ac-section-title { scroll-margin-top: 80px; }
+.ac-shelf-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1.25rem; margin-bottom: 1.1rem; }
+.ac-book-search { display: flex; flex-wrap: wrap; gap: 0.6rem; flex: 0 1 430px; }
+.ac-book-search .ac-search-field { flex: 1 1 200px; min-width: 0; }
+.ac-thread-intro { max-width: 78ch; margin: 0 0 1.5rem; line-height: 1.85; color: var(--bs-body-color); }
+.ac-thread-groups { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.75rem; }
+.ac-thread-groups .ac-venue-pill { text-decoration: none; }
+.ac-blog-card__tags a.ac-blog-tag { position: relative; z-index: 2; text-decoration: none; }
+a.ac-blog-tag:hover { color: var(--bs-link-color); }
+.ac-back-link { display: inline-block; margin-bottom: 0.5rem; font-size: 0.86rem; font-weight: 600; text-decoration: none; }
+
+.ac-catalog { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--bs-border-color); }
+.ac-catalog > li {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1.4fr) minmax(0, 1.1fr) 8.5rem minmax(0, 1.4fr);
+  gap: 0 1rem;
+  align-items: baseline;
+  padding: 0.3rem 0.4rem;
+  border-bottom: 1px solid var(--bs-border-color);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--bs-secondary-color);
+}
+.ac-catalog > li[hidden] { display: none; }
+.ac-catalog > li:hover { background: var(--bs-tertiary-bg); }
+.ac-catalog time { font-variant-numeric: tabular-nums; }
+.ac-catalog__title { font-size: 0.94rem; font-weight: 650; color: var(--bs-emphasis-color); text-decoration: none; }
+.ac-catalog__title:hover { color: var(--bs-link-color); }
+.ac-catalog a:not(.ac-catalog__title) { color: inherit; text-decoration: none; }
+.ac-catalog a:not(.ac-catalog__title):hover { color: var(--bs-link-color); text-decoration: underline; }
+.ac-catalog__tags { display: flex; flex-wrap: wrap; gap: 0 0.7rem; }
+.ac-catalog-empty { padding: 2rem 0; color: var(--bs-secondary-color); }
+
+@media (max-width: 1020px) {
+  /* Shelves scroll sideways, so each thread stays one row tall. */
+  .ac-shelf { display: flex; overflow-x: auto; scroll-snap-type: x proximity; gap: 0.9rem; padding: 3px 3px 0.6rem; }
+  .ac-shelf > .ac-blog-card { flex: 0 0 min(76%, 340px); scroll-snap-align: start; }
+}
+@media (max-width: 860px) {
+  .ac-catalog > li { grid-template-columns: 3rem minmax(0, 1fr); padding: 0.6rem 0.2rem; }
+  .ac-catalog__author { grid-column: 2; font-size: 0.8rem; }
+  .ac-catalog__thread, .ac-catalog__tags { display: none; }
+}
+@media (max-width: 680px) {
+  .ac-book-search { flex-basis: 100%; }
+  /* A thread page can hold dozens of books: small cover beside the title. */
+  .ac-thread-list { gap: 0.7rem; }
+  .ac-thread-list > .ac-blog-card { display: grid; grid-template-columns: 118px minmax(0, 1fr); align-items: start; }
+  .ac-thread-list .ac-blog-card__media { margin: 0.8rem 0 0.8rem 0.8rem; width: auto; border: 0; border-radius: 6px; }
+  .ac-thread-list .ac-blog-card__body { padding: 0.7rem 0.85rem; }
+  .ac-thread-list .ac-blog-card-summary { margin-top: 0.3rem; font-size: 0.8rem; line-height: 1.55; -webkit-line-clamp: 2; line-clamp: 2; }
+  .ac-thread-list :is(.ac-blog-card__tags, .ac-blog-card__actions) { display: none; }
+}
 
 .ac-blog-card__image[src$='.svg'] { object-fit: cover; }
+
+/* Tables in the books: close rows, columns as wide as their contents, and no broken short words. */
+.td-content .td-table-scroll { width: fit-content; }
+.td-content .td-table-scroll > table { width: auto; min-width: 0; font-size: 0.9rem; line-height: 1.5; }
+.td-content .td-table-scroll > table:not(.td-initial) > :not(caption) > * > :is(th, td) { padding: 0.32rem 0.8rem; overflow-wrap: break-word; }
+.td-content .td-table-scroll thead th { text-wrap-style: balance; line-height: 1.4; vertical-align: bottom; }
+.td-content .td-table-scroll thead th:not([class]) { min-width: 6.5em; }
+.td-content .ac-cell-word { white-space: nowrap; }
+@media (min-width: 640px) {
+  .td-content table:not(:has(th:nth-child(7))) td.ac-cell-phrase { white-space: nowrap; }
+}
+@media (max-width: 639.98px) {
+  /* Five columns scroll sideways on a phone anyway, so their cells need not break. */
+  .td-content table:has(th:nth-child(5)):not(:has(th:nth-child(7))) td.ac-cell-phrase { white-space: nowrap; }
+  .td-content .td-table-scroll > table:not(.td-initial) > :not(caption) > * > :is(th, td) { padding: 0.3rem 0.55rem; }
+}
+
+/* Eight columns or more: smaller type and gaps, so that the table fits beside the contents list. */
+.td-content .td-table-scroll > table:has(th:nth-child(8)):not(:has(.katex)) { font-size: 0.82rem; }
+.td-content .td-table-scroll > table:not(.td-initial):has(th:nth-child(8)):not(:has(.katex)) > :not(caption) > * > :is(th, td) { padding-inline: 0.22rem; min-width: 2.2em; }
 
 /* Formulas stay on one line in table cells; the table scrolls instead. */
 .td-content table:has(.katex) :is(.katex, td:first-child, th),
@@ -2199,3 +2271,23 @@ body.td-book .td-shell-tree__link > .td-book-number {
 }
 .ac-cabinet__cut input { flex: 1; max-width: 24rem; accent-color: #1b5a8a; }
 .ac-cabinet figcaption { margin-top: .6rem; font-size: .875rem; opacity: .85; }
+
+/* Small working demonstrations in the translations. Drawings keep a paper ground in dark mode. */
+.ac-lab { padding: 1rem; margin: 1.5rem 0; border: 1px solid var(--bs-border-color, #d7cbbb); border-radius: 10px; }
+.ac-lab > figcaption { margin: 0 0 .8rem; font-size: 1rem; }
+.ac-lab__row { display: flex; flex-wrap: wrap; gap: .5rem .7rem; align-items: center; margin: .7rem 0; }
+.ac-lab__set { display: inline-flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.ac-lab__split { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; }
+.ac-lab__split > :last-child { flex: 1 1 14rem; }
+.ac-lab__scroll { overflow-x: auto; }
+.ac-lab__grow { display: flex; flex: 1 1 13rem; gap: .6rem; align-items: center; }
+.ac-lab__grow input { flex: 1; min-width: 6rem; }
+.ac-lab__paper { display: block; width: 100%; max-height: 28rem; margin: auto; background: #fbf8ef; border-radius: 6px; font-family: Georgia, "Songti SC", serif; }
+.ac-lab__paper text { fill: #302e28; }
+.ac-lab__paper [fill] text, .ac-lab__paper text[fill] { fill: inherit; }
+.ac-lab button:not(.btn) { padding: .28rem .6rem; border: 1px solid #94876280; border-radius: 5px; background: transparent; color: inherit; font: inherit; font-size: .9rem; cursor: pointer; }
+.ac-lab button[aria-pressed="true"]:not(.btn) { background: #1b6671; border-color: #1b6671; color: #fff; }
+.ac-lab button:disabled { opacity: .45; cursor: default; }
+.ac-lab select { padding: .15rem .3rem; border: 1px solid #94876280; border-radius: 4px; background: transparent; color: inherit; font-size: 1rem; }
+.ac-lab option { background: #fff; color: #222; }
+.ac-lab output { display: block; min-height: 3.2em; margin-top: .7rem; font-size: .95rem; }

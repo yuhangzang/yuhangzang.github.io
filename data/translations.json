@@ -5,30 +5,987 @@
       "icon": "fa-solid fa-gears",
       "zh": {
         "title": "会思考的机器",
-        "description": "从自动木偶到分析机"
+        "description": "从莱布尼茨到穿孔卡",
+        "intro": "[莱布尼茨](/zh/translation/leibniz/)用 0 和 1 写出所有的数，也造过能乘会除的机器。一百多年后，巴贝奇从[普罗尼的分工](/zh/translation/mental-labour/)得到启发，要让机器算完整张数表。[拉德纳](/zh/translation/lardner/)向公众讲解差分机，[洛夫莱斯](/zh/translation/analytical-engine/)为分析机写下长长的注释。另一条线从[布尔](/zh/translation/boole/)开始：推理可以写成代数。[杰文斯](/zh/translation/jevons/)把它做进一架带键盘的机器，[维恩](/zh/translation/venn/)把它画成图。至于像人一样动起来的机器，可以先看[沃康松](/zh/translation/vaucanson/)的长笛手，再看[威利斯](/zh/translation/willis/)怎样推断下棋木像里藏着人。"
       },
       "en": {
         "title": "Thinking Machines",
-        "description": "Automata to the Analytical Engine"
-      }
+        "description": "From Leibniz to the punched card",
+        "intro": "[Leibniz](/zh/translation/leibniz/) wrote every number with 0 and 1, and built a machine that could multiply and divide. A century later Babbage, prompted by [Prony’s division of labour](/zh/translation/mental-labour/), set out to have a machine compute whole tables. [Lardner](/zh/translation/lardner/) explained the Difference Engine to the public, and [Lovelace](/zh/translation/analytical-engine/) annotated the Analytical Engine at length. A second line starts with [Boole](/zh/translation/boole/), who wrote reasoning as algebra; [Jevons](/zh/translation/jevons/) put it into a machine with a keyboard, and [Venn](/zh/translation/venn/) drew it. For machines that move like people, begin with [Vaucanson’s](/zh/translation/vaucanson/) flute player, then see how [Willis](/zh/translation/willis/) worked out that a man was hidden inside the chess player."
+      },
+      "featured": [
+        "willis",
+        "analytical-engine",
+        "boole"
+      ],
+      "groups": [
+        {
+          "id": "automata",
+          "zh": "自动机与机构",
+          "en": "Automata and mechanisms"
+        },
+        {
+          "id": "calculators",
+          "zh": "计算机器",
+          "en": "Calculating machines"
+        },
+        {
+          "id": "logic",
+          "zh": "逻辑与逻辑机器",
+          "en": "Logic and its machines"
+        }
+      ]
     },
     {
       "id": "seeing-the-world",
       "icon": "fa-solid fa-eye",
       "zh": {
         "title": "眼睛看见世界",
-        "description": "双眼怎样看出立体"
+        "description": "立体、颜色和运动",
+        "intro": "[惠斯通](/zh/translation/wheatstone/)用两张略有不同的图说明，立体感来自两只眼睛看到的差别。[布儒斯特](/zh/translation/brewster/)把立体镜改成透镜式，并写了一整本书。[亥姆霍兹](/zh/translation/helmholtz-vision/)接着问：眼睛送来的只是信号，我们又怎样读懂它？运动是另一条线：[普拉托](/zh/translation/plateau/)让一圈静止的小人跳起舞来，[马雷](/zh/translation/marey/)反过来，把马和鸟的动作拆成一张张照片。"
       },
       "en": {
         "title": "How Eyes See the World",
-        "description": "How two eyes see depth"
-      }
+        "description": "Depth, colour and motion",
+        "intro": "[Wheatstone](/zh/translation/wheatstone/) used pairs of slightly different drawings to show that depth comes from what the two eyes see differently. [Brewster](/zh/translation/brewster/) gave the stereoscope lenses and wrote a whole book about it. [Helmholtz](/zh/translation/helmholtz-vision/) then asked how we learn to read the signals the eyes send. Motion is a second line: [Plateau](/zh/translation/plateau/) made a ring of still figures dance, and [Marey](/zh/translation/marey/) did the reverse, taking the movements of horses and birds apart into photographs."
+      },
+      "featured": [
+        "wheatstone",
+        "plateau",
+        "marey"
+      ]
     }
   ],
   "books": [
     {
+      "id": "plateau",
+      "thread": "seeing-the-world",
+      "url": "/zh/translation/plateau/",
+      "tocUrl": "/zh/translation/plateau/toc/",
+      "cover": "/imgs/translation/plateau/cover.svg",
+      "original": "Sur un nouveau genre d'illusions d'optique",
+      "originalYear": 1833,
+      "zh": {
+        "title": "一种新的光学错觉",
+        "author": "约瑟夫·普拉托 著 · 臧宇航 译（AI 辅助）",
+        "summary": "剪一张圆纸板，开十六道缝，画十六个略有不同的小人，对着镜子一转，小人自己跳起舞来。四页短文写出了动画的原理。另一篇讲眼睛为什么会看见不存在的颜色。",
+        "tags": [
+          "视觉错觉",
+          "电影前史"
+        ]
+      },
+      "en": {
+        "title": "A New Kind of Optical Illusion",
+        "author": "Joseph Plateau · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Cut a cardboard disc, open sixteen slits, draw sixteen slightly different dancers, spin it before a mirror, and they dance. Four pages that set out the principle of animation, with a companion note on why the eye sees colours that are not there.",
+        "tags": [
+          "Optical illusions",
+          "Before cinema"
+        ]
+      },
+      "groups": [
+        {
+          "title": "让画动起来",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "十六个小舞者",
+              "en": "Sixteen Little Dancers"
+            }
+          ]
+        },
+        {
+          "title": "不存在的颜色",
+          "chapters": [
+            {
+              "n": 2,
+              "title": "眼睛往回弹",
+              "en": "The Eye Rebounds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marey",
+      "thread": "seeing-the-world",
+      "url": "/zh/translation/marey/",
+      "tocUrl": "/zh/translation/marey/toc/",
+      "cover": "/imgs/translation/marey/cover.svg",
+      "original": "Le Mouvement (selections)",
+      "originalYear": 1894,
+      "zh": {
+        "title": "运动",
+        "author": "艾蒂安-朱尔·马雷 著 · 臧宇航 译（AI 辅助）",
+        "summary": "马跑起来四蹄怎样落地？蜜蜂一秒扇几次翅膀？一位生理学家不信自己的眼睛，让马蹄自己写字，又造了一支每秒拍十二张的枪。书出版的次年，电影就诞生了。",
+        "tags": [
+          "连续摄影",
+          "电影前史"
+        ]
+      },
+      "en": {
+        "title": "Movement",
+        "author": "Étienne-Jules Marey · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "How do a horse's hoofs fall, and how fast does a bee beat its wings? A physiologist who distrusted his own eyes made the hoofs write for themselves and built a gun that took twelve pictures a second. A year after the book, cinema arrived.",
+        "tags": [
+          "Chronophotography",
+          "Before cinema"
+        ]
+      },
+      "groups": [
+        {
+          "title": "让时间写字",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "让马蹄自己写字",
+              "en": "Writing Time"
+            },
+            {
+              "n": 2,
+              "title": "十根手指和一根指针",
+              "en": "Fingers and Needles"
+            }
+          ]
+        },
+        {
+          "title": "让光线写字",
+          "chapters": [
+            {
+              "n": 3,
+              "title": "一张底片，许多个自己",
+              "en": "The Fixed Plate"
+            },
+            {
+              "n": 4,
+              "title": "一支照相的枪",
+              "en": "The Photographic Gun"
+            }
+          ]
+        },
+        {
+          "title": "眼睛没见过的",
+          "chapters": [
+            {
+              "n": 5,
+              "title": "难看，也许只是没见过",
+              "en": "Art and the Runner"
+            },
+            {
+              "n": 6,
+              "title": "给黄蜂的翅膀贴金",
+              "en": "The Gilded Wing"
+            }
+          ]
+        },
+        {
+          "title": "再让它动起来",
+          "chapters": [
+            {
+              "n": 7,
+              "title": "再让它活过来",
+              "en": "Synthesis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "helmholtz-vision",
+      "thread": "seeing-the-world",
+      "url": "/zh/translation/helmholtz-vision/",
+      "tocUrl": "/zh/translation/helmholtz-vision/toc/",
+      "cover": "/imgs/translation/helmholtz-vision/cover.svg",
+      "original": "Die neueren Fortschritte in der Theorie des Sehens",
+      "originalYear": 1868,
+      "zh": {
+        "title": "视觉理论的新进展",
+        "author": "赫尔曼·冯·亥姆霍兹 著 · 臧宇航 译（AI 辅助）",
+        "summary": "要是眼镜商卖给我这样一台仪器，我一定退货。亥姆霍兹先数落眼睛的种种毛病，再问一个更大的问题：凭着这样粗糙的零件，我们怎么把世界看得又准又稳？他的回答是，看是学会的。",
+        "tags": [
+          "视觉科学",
+          "感知"
+        ]
+      },
+      "en": {
+        "title": "Recent Progress in the Theory of Vision",
+        "author": "Hermann von Helmholtz · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "If an optician sold me an instrument this faulty I would send it back. Helmholtz lists the defects of the eye, shows that colours are signs and not pictures, and argues that we learn to see by experiment. Translated in full from the German.",
+        "tags": [
+          "Vision science",
+          "Perception"
+        ]
+      },
+      "groups": [
+        {
+          "title": "光学器官",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "眼睛是一台照相机",
+              "en": "The Eye as a Camera"
+            },
+            {
+              "n": 2,
+              "title": "我要把这台仪器退回去",
+              "en": "An Instrument I Would Send Back"
+            }
+          ]
+        },
+        {
+          "title": "视觉感觉",
+          "chapters": [
+            {
+              "n": 3,
+              "title": "电报线和神经",
+              "en": "Nerves and Telegraph Wires"
+            },
+            {
+              "n": 4,
+              "title": "三种颜色就够了",
+              "en": "Three Colours Are Enough"
+            },
+            {
+              "n": 5,
+              "title": "颜色是记号，不是图像",
+              "en": "Signs, Not Pictures"
+            }
+          ]
+        },
+        {
+          "title": "视觉知觉",
+          "chapters": [
+            {
+              "n": 6,
+              "title": "是一粒沙还是两粒",
+              "en": "One Grain or Two"
+            },
+            {
+              "n": 7,
+              "title": "两张平面图怎样变成立体",
+              "en": "Two Flat Pictures Make a Solid"
+            },
+            {
+              "n": 8,
+              "title": "我们是怎样学会看的",
+              "en": "How We Learn to See"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brewster",
+      "thread": "seeing-the-world",
+      "url": "/zh/translation/brewster/",
+      "tocUrl": "/zh/translation/brewster/toc/",
+      "cover": "/imgs/translation/brewster/cover.svg",
+      "original": "The Stereoscope: Its History, Theory, and Construction (selections)",
+      "originalYear": 1856,
+      "zh": {
+        "title": "立体镜",
+        "author": "大卫·布儒斯特 著 · 臧宇航 译（AI 辅助）",
+        "summary": "惠斯通用两面镜子造出第一台立体镜，布儒斯特把一片透镜切成两半装进小木匣，卖了五十万台。这本书讲它的来历和用法，讲浮在空中的墙纸，也不忘处处同惠斯通争功。",
+        "tags": [
+          "双眼视觉",
+          "立体照片"
+        ]
+      },
+      "en": {
+        "title": "The Stereoscope",
+        "author": "David Brewster · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Wheatstone built the first stereoscope from two mirrors; Brewster cut a lens in half, put it in a small box, and half a million were sold. Selections on the instrument, the wallpaper that floats in mid-air, photographic ghosts, and a long quarrel over priority.",
+        "tags": [
+          "Binocular vision",
+          "Stereo photography"
+        ]
+      },
+      "groups": [
+        {
+          "title": "谁先想到的",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "第三种深浅",
+              "en": "Introduction"
+            },
+            {
+              "n": 2,
+              "title": "欧几里得早就知道？",
+              "en": "From Euclid to Leonardo"
+            },
+            {
+              "n": 3,
+              "title": "伦敦没人肯做，巴黎排起长队",
+              "en": "The Lenticular Stereoscope Goes to Paris"
+            }
+          ]
+        },
+        {
+          "title": "小木匣",
+          "chapters": [
+            {
+              "n": 4,
+              "title": "把一片透镜切成两半",
+              "en": "The Lenticular Stereoscope"
+            }
+          ]
+        },
+        {
+          "title": "眼睛的把戏",
+          "chapters": [
+            {
+              "n": 5,
+              "title": "两个圆圈变成一座圆台",
+              "en": "The Theory of Stereoscopic Vision"
+            },
+            {
+              "n": 6,
+              "title": "墙纸浮到了半空中",
+              "en": "The Suspended Wall"
+            },
+            {
+              "n": 7,
+              "title": "教室、鬼魂和沙滩上的脚印",
+              "en": "Lessons, Ghosts, Footprints"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carroll",
+      "thread": "thinking-machines",
+      "group": "logic",
+      "url": "/zh/translation/carroll/",
+      "tocUrl": "/zh/translation/carroll/toc/",
+      "cover": "/imgs/translation/carroll/cover.svg",
+      "original": "What the Tortoise Said to Achilles; Symbolic Logic, Part I (selections)",
+      "originalYear": 1895,
+      "zh": {
+        "title": "乌龟对阿基里斯说了什么",
+        "author": "刘易斯·卡罗尔 著 · 臧宇航 译（AI 辅助）",
+        "summary": "写《爱丽丝》的数学教师晚年一心要教孩子逻辑。前面是乌龟怎样把阿基里斯逼到无路可走的名篇全文，后面是他的格子棋盘、懂法语的猫，和一步步推出“我总躲着袋鼠”的十个前提。",
+        "tags": [
+          "逻辑",
+          "图解推理"
+        ]
+      },
+      "en": {
+        "title": "What the Tortoise Said to Achilles, with Selections from Symbolic Logic",
+        "author": "Lewis Carroll · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "The author of Alice spent his last years teaching children logic. Here is the whole of the Tortoise's infinite regress, followed by selections from Symbolic Logic: the board and counters, the cats who understand French, and ten premisses that end with a kangaroo.",
+        "tags": [
+          "Logic",
+          "Diagrams"
+        ]
+      },
+      "groups": [
+        {
+          "title": "一场跑不完的赛跑",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "乌龟对阿基里斯说了什么",
+              "en": "What the Tortoise Said to Achilles"
+            }
+          ]
+        },
+        {
+          "title": "棋盘上的推理",
+          "chapters": [
+            {
+              "n": 2,
+              "title": "四条规则",
+              "en": "To Learners"
+            },
+            {
+              "n": 3,
+              "title": "一张桌子，四堆书",
+              "en": "The Biliteral Diagram"
+            },
+            {
+              "n": 4,
+              "title": "有些小鸡懂法语",
+              "en": "Problems in Syllogisms"
+            },
+            {
+              "n": 5,
+              "title": "十句话推出一只袋鼠",
+              "en": "Soriteses"
+            }
+          ]
+        },
+        {
+          "title": "同维恩比一比",
+          "chapters": [
+            {
+              "n": 6,
+              "title": "维恩先生的圈外还有一片荒野",
+              "en": "Euler, Venn, and My Method"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kempe",
+      "thread": "thinking-machines",
+      "group": "automata",
+      "url": "/zh/translation/kempe/",
+      "tocUrl": "/zh/translation/kempe/toc/",
+      "cover": "/imgs/translation/kempe/cover.svg",
+      "original": "How to Draw a Straight Line: A Lecture on Linkages",
+      "originalYear": 1877,
+      "zh": {
+        "title": "怎样画一条直线",
+        "author": "A. B. 肯普 著 · 臧宇航 译（AI 辅助）",
+        "summary": "画圆只要一根针和一支笔，画直线却得先有一把直尺，那么第一把直尺怎么来？从瓦特到波塞利耶，人们用几根铰接的杆子找了八十年。三十四幅图全部重绘。",
+        "tags": [
+          "连杆机构",
+          "几何"
+        ]
+      },
+      "en": {
+        "title": "How to Draw a Straight Line",
+        "author": "A. B. Kempe · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "A circle needs only a pin and a pencil, but a straight line needs a ruler, and where does the ruler get its edge? From Watt to Peaucellier, eighty years of jointed rods. Kempe's 1877 lecture in full, with all 34 figures redrawn.",
+        "tags": [
+          "Linkages",
+          "Geometry"
+        ]
+      },
+      "groups": [
+        {
+          "title": "直尺从哪里来",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "画圆容易画线难",
+              "en": "Circles are easy"
+            },
+            {
+              "n": 2,
+              "title": "瓦特差一点就画直了",
+              "en": "Watt, Roberts, Tchebicheff"
+            },
+            {
+              "n": 3,
+              "title": "一位军官的七根杆",
+              "en": "Peaucellier's cell"
+            }
+          ]
+        },
+        {
+          "title": "杆子的把戏",
+          "chapters": [
+            {
+              "n": 4,
+              "title": "四根杆就够，还能转弯",
+              "en": "Hart and Sylvester"
+            },
+            {
+              "n": 5,
+              "title": "风筝叠风筝，桌面走直线",
+              "en": "Kites, rulers and tables"
+            },
+            {
+              "n": 6,
+              "title": "把一个角分成三份",
+              "en": "Reversors and trisection"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bridgewater",
+      "thread": "thinking-machines",
+      "group": "calculators",
+      "url": "/zh/translation/bridgewater/",
+      "tocUrl": "/zh/translation/bridgewater/toc/",
+      "cover": "/imgs/translation/bridgewater/cover.svg",
+      "original": "The Ninth Bridgewater Treatise: A Fragment",
+      "originalYear": 1837,
+      "zh": {
+        "title": "第九篇布里奇沃特论文",
+        "author": "查尔斯·巴贝奇 著 · 臧宇航 译（AI 辅助）",
+        "summary": "一台机器老老实实数到一亿零一，下一个数忽然变了。巴贝奇说，规律没有被打破，例外从一开始就写在里面。他还说，空气是一座图书馆，人说过的话永远留在其中。选译。",
+        "tags": [
+          "差分机",
+          "自然规律",
+          "选译"
+        ]
+      },
+      "en": {
+        "title": "The Ninth Bridgewater Treatise",
+        "author": "Charles Babbage · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "A machine counts faithfully to 100,000,001, and then the next number is wrong. Babbage's point is that no law was broken: the exception was there from the start. And the air, he adds, is one vast library of everything ever said. Selections: chapters II, VIII and IX with two appendix notes.",
+        "tags": [
+          "Difference Engine",
+          "Laws of nature",
+          "Selections"
+        ]
+      },
+      "groups": [
+        {
+          "title": "数到一亿以后",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "数到一亿零一，规律变了",
+              "en": "Chapter II, first part"
+            },
+            {
+              "n": 2,
+              "title": "不必再伸手的设计者",
+              "en": "Chapter II, second part"
+            },
+            {
+              "n": 3,
+              "title": "例外，早就写在规律里",
+              "en": "Chapter VIII"
+            }
+          ]
+        },
+        {
+          "title": "空气是一座图书馆",
+          "chapters": [
+            {
+              "n": 4,
+              "title": "空气是一座图书馆",
+              "en": "Chapter IX"
+            },
+            {
+              "n": 5,
+              "title": "两篇附录，机器与拉普拉斯",
+              "en": "Appendix, Notes B and C"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mental-labour",
+      "thread": "thinking-machines",
+      "group": "calculators",
+      "url": "/zh/translation/mental-labour/",
+      "tocUrl": "/zh/translation/mental-labour/toc/",
+      "cover": "/imgs/translation/mental-labour/cover.svg",
+      "original": "A Letter to Sir Humphry Davy; On the Economy of Machinery and Manufactures (chapters XIX, XX)",
+      "originalYear": 1822,
+      "zh": {
+        "title": "脑力劳动的分工",
+        "author": "查尔斯·巴贝奇 著 · 臧宇航 译（AI 辅助）",
+        "summary": "1822 年，巴贝奇写信告诉皇家学会会长，机器可以接过人类智力最低级的劳作。十年后他又从别针厂讲到普罗尼的对数工场，说明一桩脑力活怎样拆开，拆到最后怎样交给机器。",
+        "tags": [
+          "差分机",
+          "分工",
+          "选译"
+        ]
+      },
+      "en": {
+        "title": "The Division of Mental Labour",
+        "author": "Charles Babbage · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "In 1822 Babbage told the President of the Royal Society that a machine could take over one of the lowest operations of human intellect. Ten years later he went from pin-making to Prony's logarithm factory to show how thinking is divided until a machine can do the last share. The Davy letter in full, with chapters XIX (abridged) and XX of the Economy of Machinery.",
+        "tags": [
+          "Difference Engine",
+          "Division of labour",
+          "Selections"
+        ]
+      },
+      "groups": [
+        {
+          "title": "写给戴维的信",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "替下智力最低级的劳作",
+              "en": "One of the lowest operations of intellect"
+            },
+            {
+              "n": 2,
+              "title": "九十六个人，减到十二个",
+              "en": "From ninety-six to twelve"
+            }
+          ]
+        },
+        {
+          "title": "从别针到对数",
+          "chapters": [
+            {
+              "n": 3,
+              "title": "做针的人，不必样样都会",
+              "en": "§§217–225　Why labour is divided"
+            },
+            {
+              "n": 4,
+              "title": "一磅别针，十个人",
+              "en": "§§226–240　The Babbage principle"
+            },
+            {
+              "n": 5,
+              "title": "像做别针一样做对数",
+              "en": "§§241–246　Prony's logarithm factory"
+            },
+            {
+              "n": 6,
+              "title": "三只钟，敲出平方数",
+              "en": "§§247–252　Three clocks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leibniz",
+      "thread": "thinking-machines",
+      "group": "calculators",
+      "url": "/zh/translation/leibniz/",
+      "tocUrl": "/zh/translation/leibniz/toc/",
+      "cover": "/imgs/translation/leibniz/cover.svg",
+      "original": "Explication de l'arithmétique binaire; Brevis descriptio machinae arithmeticae",
+      "originalYear": 1703,
+      "zh": {
+        "title": "零与一",
+        "author": "戈特弗里德·威廉·莱布尼茨 著 · 臧宇航 译（AI 辅助）",
+        "summary": "莱布尼茨的两篇短文。一篇只用 0 和 1 写出所有的数，又在八卦里认出同样的次序。另一篇讲他年轻时造的机器，转几圈大轮就能乘除，连小孩也会用。",
+        "tags": [
+          "二进制",
+          "计算机史"
+        ]
+      },
+      "en": {
+        "title": "Zero and One",
+        "author": "Gottfried Wilhelm Leibniz · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Two short pieces by Leibniz, in full: the 1703 paper that writes every number with 0 and 1 and finds the same order in the trigrams of the I Ching, and the 1710 account of his calculating machine, worked by a child, multiplying 1709 by 365.",
+        "tags": [
+          "Binary",
+          "History of computing"
+        ]
+      },
+      "groups": [
+        {
+          "title": "只用零和一",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "到二就进一",
+              "en": "Counting by twos"
+            },
+            {
+              "n": 2,
+              "title": "什么都不用背",
+              "en": "Arithmetic without tables"
+            },
+            {
+              "n": 3,
+              "title": "北京寄来的六十四卦",
+              "en": "The figures of Fohy"
+            }
+          ]
+        },
+        {
+          "title": "转动大轮",
+          "chapters": [
+            {
+              "n": 4,
+              "title": "一个孩子就能算",
+              "en": "The arithmetical machine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ludgate",
+      "thread": "thinking-machines",
+      "group": "calculators",
+      "url": "/zh/translation/ludgate/",
+      "tocUrl": "/zh/translation/ludgate/toc/",
+      "cover": "/imgs/translation/ludgate/cover.svg",
+      "original": "On a Proposed Analytical Machine",
+      "originalYear": 1909,
+      "zh": {
+        "title": "论一种拟议中的分析机",
+        "author": "珀西·E. 卢德盖特 著 · 臧宇航 译（AI 辅助）",
+        "summary": "巴贝奇去世三十八年后，都柏林一位审计员独自设计出第二台分析机。数存在梭子里，算式写在穿孔纸上，乘法靠一套自编的指数，一次加法就查出积来。",
+        "tags": [
+          "分析机",
+          "计算机史"
+        ]
+      },
+      "en": {
+        "title": "On a Proposed Analytical Machine",
+        "author": "Percy E. Ludgate · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Thirty-eight years after Babbage's death a Dublin auditor designed a second analytical engine on his own: numbers in shuttles, formulas on perforated paper, and multiplication by a set of index numbers of his invention. The 1909 paper in full.",
+        "tags": [
+          "Analytical Engine",
+          "History of computing"
+        ]
+      },
+      "groups": [
+        {
+          "title": "第二台分析机",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "六年，独自一人",
+              "en": "Six years' work"
+            },
+            {
+              "n": 2,
+              "title": "一卷纸，既管运算又管取数",
+              "en": "The formula-paper"
+            }
+          ]
+        },
+        {
+          "title": "梭子与指数",
+          "chapters": [
+            {
+              "n": 3,
+              "title": "给每个数字编一个号",
+              "en": "The shuttles and the index numbers"
+            },
+            {
+              "n": 4,
+              "title": "9247 乘 8132，机器怎样算",
+              "en": "A worked example"
+            }
+          ]
+        },
+        {
+          "title": "怎样使用它",
+          "chapters": [
+            {
+              "n": 5,
+              "title": "教会它一次，它就记住了",
+              "en": "Key-boards, speed and scope"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hollerith",
+      "thread": "thinking-machines",
+      "group": "calculators",
+      "url": "/zh/translation/hollerith/",
+      "tocUrl": "/zh/translation/hollerith/toc/",
+      "cover": "/imgs/translation/hollerith/cover.svg",
+      "original": "An Electric Tabulating System",
+      "originalYear": 1889,
+      "zh": {
+        "title": "一种电动制表系统",
+        "author": "赫尔曼·霍勒里斯 著 · 臧宇航 译（AI 辅助）",
+        "summary": "六千多万人的普查，怎样在几年里数清？霍勒里斯把每个人的情况打成卡片上的孔，针穿过孔，接通电路，计数器走一格，分类箱的盖子同时弹开。",
+        "tags": [
+          "穿孔卡片",
+          "数据处理"
+        ]
+      },
+      "en": {
+        "title": "An Electric Tabulating System",
+        "author": "Herman Hollerith · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "How do you count sixty million people in time? Hollerith turns each person into holes in a card; a pin drops through, a circuit closes, a counter advances and a sorting lid springs open. The 1889 paper in full.",
+        "tags": [
+          "Punched cards",
+          "Data processing"
+        ]
+      },
+      "groups": [
+        {
+          "title": "数不过来的国家",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "五千万人，一道一道地画",
+              "en": "The census and its cost"
+            },
+            {
+              "n": 2,
+              "title": "底片曝光了，却没有冲洗",
+              "en": "Facts gathered but never compiled"
+            }
+          ]
+        },
+        {
+          "title": "孔、针和电路",
+          "chapters": [
+            {
+              "n": 3,
+              "title": "一个人，一张卡片",
+              "en": "Cards and punches"
+            },
+            {
+              "n": 4,
+              "title": "针穿过孔，落进水银",
+              "en": "The press, the counters and the sorting-box"
+            },
+            {
+              "n": 5,
+              "title": "几个条件，一起数",
+              "en": "Relays, combinations, time and accuracy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marquand-peirce",
+      "thread": "thinking-machines",
+      "group": "logic",
+      "url": "/zh/translation/marquand-peirce/",
+      "tocUrl": "/zh/translation/marquand-peirce/toc/",
+      "cover": "/imgs/translation/marquand-peirce/cover.svg",
+      "original": "A New Logical Machine; Logical Machines",
+      "originalYear": 1885,
+      "zh": {
+        "title": "一种新逻辑机与逻辑机器",
+        "author": "马昆德、皮尔士 著 · 臧宇航 译（AI 辅助）",
+        "summary": "马昆德把推理机改成一块四行四列的指针盘，只用十个键。他的老师皮尔士看过以后追问，思想里有多少可以交给机器，又有哪一段永远得由人自己来。两篇短文合为一册。",
+        "tags": [
+          "逻辑机器",
+          "机器与思想"
+        ]
+      },
+      "en": {
+        "title": "A New Logical Machine; Logical Machines",
+        "author": "Allan Marquand and Charles S. Peirce · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Marquand reduces the logic machine to sixteen pointers in a square and ten keys; Peirce then asks how much of thinking a machine could ever be made to do. Two short papers of 1885 and 1887 in one volume.",
+        "tags": [
+          "Logic machines",
+          "Minds and machines"
+        ]
+      },
+      "groups": [
+        {
+          "title": "马昆德《一种新逻辑机》",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "一根红柏木柱",
+              "en": "Marquand: construction of the machine"
+            },
+            {
+              "n": 2,
+              "title": "四个女孩，谁在家",
+              "en": "Marquand: solving problems"
+            }
+          ]
+        },
+        {
+          "title": "皮尔士《逻辑机器》",
+          "chapters": [
+            {
+              "n": 3,
+              "title": "推理能不能摇出来",
+              "en": "Peirce: the machines of Jevons and Marquand compared"
+            },
+            {
+              "n": 4,
+              "title": "一切机器都是推理机",
+              "en": "Peirce: the secret of reasoning machines, and their impotence"
+            },
+            {
+              "n": 5,
+              "title": "从手摇织机到提花机",
+              "en": "Peirce: a six-letter machine and the logic of relations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jevons",
+      "thread": "thinking-machines",
+      "group": "logic",
+      "url": "/zh/translation/jevons/",
+      "tocUrl": "/zh/translation/jevons/toc/",
+      "cover": "/imgs/translation/jevons/cover.svg",
+      "original": "On the Mechanical Performance of Logical Inference",
+      "originalYear": 1870,
+      "zh": {
+        "title": "论逻辑推理的机械实现",
+        "author": "威廉·斯坦利·杰文斯 著 · 臧宇航 译（AI 辅助）",
+        "summary": "二十一个琴键，十六对木杆。把一句话按进琴键，凡与它矛盾的组合就从格窗里消失，剩下的便是结论。杰文斯在这篇论文里讲清了“逻辑钢琴”的道理和构造。",
+        "tags": [
+          "逻辑机器",
+          "数理逻辑"
+        ]
+      },
+      "en": {
+        "title": "On the Mechanical Performance of Logical Inference",
+        "author": "William Stanley Jevons · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Twenty-one keys and sixteen pairs of rods: play a premise on the keyboard and every combination that contradicts it drops out of sight. Jevons's full account of the 'logical piano', with an instrument you can play.",
+        "tags": [
+          "Logic machines",
+          "Mathematical logic"
+        ]
+      },
+      "groups": [
+        {
+          "title": "从石子到推理机",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "从石子到差分机",
+              "en": "§§ 1–7. Mechanical aids to calculation, and none for logic"
+            },
+            {
+              "n": 2,
+              "title": "布尔看见了全局",
+              "en": "§§ 8–12. What Boole achieved, and how he obscured it"
+            }
+          ]
+        },
+        {
+          "title": "不用机器怎样推",
+          "chapters": [
+            {
+              "n": 3,
+              "title": "三条规律就够了",
+              "en": "§§ 13–19. The Laws of Thought and the indirect method"
+            },
+            {
+              "n": 4,
+              "title": "石板和算盘",
+              "en": "§§ 20–22. The Logical Abecedarium, Slate and Abacus"
+            },
+            {
+              "n": 5,
+              "title": "升一升，降一降",
+              "en": "§§ 23–31. Classification by raising and lowering"
+            }
+          ]
+        },
+        {
+          "title": "把推理交给木杆",
+          "chapters": [
+            {
+              "n": 6,
+              "title": "十六对木杆，二百七十二枚钉",
+              "en": "§§ 32–41. Construction of the machine"
+            },
+            {
+              "n": 7,
+              "title": "在琴键上推理",
+              "en": "§§ 42–50. Playing propositions on the keys"
+            },
+            {
+              "n": 8,
+              "title": "布尔的一道难题",
+              "en": "§§ 51–56 and Note. Boole's problem, and what the machine is for"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "torres-quevedo",
       "thread": "thinking-machines",
+      "group": "automata",
       "url": "/zh/translation/torres-quevedo/",
       "tocUrl": "/zh/translation/torres-quevedo/toc/",
       "cover": "/imgs/translation/torres-quevedo/cover.svg",
@@ -108,6 +1065,7 @@
     {
       "id": "henry-babbage",
       "thread": "thinking-machines",
+      "group": "calculators",
       "url": "/zh/translation/henry-babbage/",
       "tocUrl": "/zh/translation/henry-babbage/toc/",
       "cover": "/imgs/translation/henry-babbage/cover.svg",
@@ -197,6 +1155,7 @@
     {
       "id": "venn",
       "thread": "thinking-machines",
+      "group": "logic",
       "url": "/zh/translation/venn/",
       "tocUrl": "/zh/translation/venn/toc/",
       "cover": "/imgs/translation/venn/cover.svg",
@@ -261,6 +1220,7 @@
     {
       "id": "harley",
       "thread": "thinking-machines",
+      "group": "logic",
       "url": "/zh/translation/harley/",
       "tocUrl": "/zh/translation/harley/toc/",
       "cover": "/imgs/translation/harley/cover.svg",
@@ -330,6 +1290,7 @@
     {
       "id": "smee",
       "thread": "thinking-machines",
+      "group": "logic",
       "url": "/zh/translation/smee/",
       "tocUrl": "/zh/translation/smee/toc/",
       "cover": "/imgs/translation/smee/cover.svg",
@@ -349,8 +1310,8 @@
         "author": "Alfred Smee · Chinese translation by Yuhang Zang (AI-assisted)",
         "summary": "Alfred Smee’s 1851 treatise connecting nerve combinations, language, and reasoning, featuring his Relational and Differential Machines. In Chinese, translated from the public-domain original, with every diagram redrawn and an interactive machine simulator.",
         "tags": [
-          "Logical machines",
-          "Computing history"
+          "Logic machines",
+          "History of computing"
         ]
       },
       "groups": [
@@ -419,6 +1380,7 @@
     {
       "id": "boole",
       "thread": "thinking-machines",
+      "group": "logic",
       "url": "/zh/translation/boole/",
       "tocUrl": "/zh/translation/boole/toc/",
       "cover": "/imgs/translation/boole/cover.svg",
@@ -508,6 +1470,7 @@
     {
       "id": "lardner",
       "thread": "thinking-machines",
+      "group": "calculators",
       "url": "/zh/translation/lardner/",
       "tocUrl": "/zh/translation/lardner/toc/",
       "cover": "/imgs/translation/lardner/cover.svg",
@@ -528,7 +1491,7 @@
         "summary": "Lardner’s celebrated 1834 Edinburgh Review exposition of Babbage’s Difference Engine—from error-ridden tables and Prony’s division of labour to the four-stroke dial mechanism, stereotyping, and discontinuous laws. In Chinese, with redrawn plates and an interactive simulator.",
         "tags": [
           "Difference Engine",
-          "Computing history"
+          "History of computing"
         ]
       },
       "groups": [
@@ -597,6 +1560,7 @@
     {
       "id": "mechanical-notation",
       "thread": "thinking-machines",
+      "group": "calculators",
       "url": "/zh/translation/mechanical-notation/",
       "tocUrl": "/zh/translation/mechanical-notation/toc/",
       "cover": "/imgs/translation/mechanical-notation/cover.svg",
@@ -617,7 +1581,7 @@
         "summary": "Babbage’s 1826 notation for showing what every part of a machine is doing at every moment, worked out for a striking clock and a hydraulic ram. In Chinese, translated from the public-domain original, with every plate redrawn.",
         "tags": [
           "Mechanical notation",
-          "Computing history"
+          "History of computing"
         ]
       },
       "groups": [
@@ -671,6 +1635,7 @@
     {
       "id": "willis",
       "thread": "thinking-machines",
+      "group": "automata",
       "url": "/zh/translation/willis/",
       "tocUrl": "/zh/translation/willis/toc/",
       "cover": "/imgs/translation/willis/cover.svg",
@@ -750,6 +1715,7 @@
     {
       "id": "vaucanson",
       "thread": "thinking-machines",
+      "group": "automata",
       "url": "/zh/translation/vaucanson/",
       "tocUrl": "/zh/translation/vaucanson/toc/",
       "cover": "/imgs/translation/vaucanson/cover.svg",
@@ -770,7 +1736,7 @@
         "summary": "Vaucanson’s 1738 account of a life-size figure that really played the flute, driven by a barrel set with brass bars, with his letter on the digesting duck and the pipe-and-tabor player. In Chinese, translated from the public-domain French original, with newly drawn figures.",
         "tags": [
           "Automata",
-          "Paper"
+          "Papers"
         ]
       },
       "groups": [
@@ -839,6 +1805,7 @@
     {
       "id": "babbage",
       "thread": "thinking-machines",
+      "group": "calculators",
       "url": "/zh/translation/babbage/",
       "tocUrl": "/zh/translation/babbage/toc/",
       "cover": "/imgs/translation/babbage/cover.svg",
@@ -1182,6 +2149,7 @@
     {
       "id": "analytical-engine",
       "thread": "thinking-machines",
+      "group": "calculators",
       "url": "/zh/translation/analytical-engine/",
       "tocUrl": "/zh/translation/analytical-engine/toc/",
       "cover": "/imgs/translation/analytical-engine/cover.svg",

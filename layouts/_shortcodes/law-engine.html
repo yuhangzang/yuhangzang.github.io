@@ -1,0 +1,45 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上看机器数数]({{ .Page.Permalink }}#law-engine)
+{{- else -}}
+<figure class="ac-lab" id="law-engine" hidden>
+  <figcaption><strong>译者演示　您要数上多久才放心</strong></figcaption>
+  <div class="law-wheel"><small data-prev></small><b data-now></b></div>
+  <div class="ac-lab__row"><button type="button" class="btn btn-sm btn-primary" data-step="1">转一格</button><button type="button" data-run aria-pressed="false">一直转</button><button type="button" data-to="50000">跳到第五万项</button><button type="button" data-to="99999999">跳到一亿跟前</button><button type="button" data-to="100002762">跳到新规律的尽头</button><button type="button" data-to="1">从头来</button></div>
+  <output aria-live="polite" data-out></output>
+</figure>
+<style>
+.law-wheel{background:#24303a;color:#fdf3d8;border-radius:8px;padding:1.1rem;text-align:center;font-family:Georgia,serif;font-variant-numeric:tabular-nums lining-nums}
+.law-wheel small{display:block;min-height:1.5em;opacity:.65}
+.law-wheel b{font-size:clamp(1.6rem,7vw,2.8rem);letter-spacing:.04em}
+</style>
+<script>
+(() => {
+    const root = document.getElementById('law-engine');
+    const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
+    // The run given in the text: the natural numbers, then 10,000 times the triangular numbers on top.
+    const turn = 100000001, end = turn + 2761, fmt = v => v.toLocaleString('en-US');
+    const value = n => { const k = Math.max(0, n - turn); return n + 10000 * k * (k + 1) / 2; };
+    let n = 1, timer;
+    function draw() {
+        const over = n > end;
+        $('[data-prev]').textContent = n > 1 ? '上一项　' + fmt(value(n - 1)) : '';
+        $('[data-now]').textContent = over ? '？' : fmt(value(n));
+        $('[data-out]').textContent = `第 ${fmt(n)} 项。` + (over ? '连三角形数的规律也失效了。巴贝奇没有写出这一项是多少。'
+            : n <= turn ? (n > 1 ? '比上一项大一。' : '') + (n === turn ? '再转一格试试。' : n >= 50000 ? '看了这么多项，谁还会怀疑下一项也大一？' : '')
+            : `比“每次大一”的预期多出 ${fmt(value(n) - n)}，是一万乘以第 ${fmt(n - turn)} 个三角形数。`);
+        $('[data-step]').disabled = over;
+        if (over) stop();
+    }
+    const stop = () => { clearInterval(timer); timer = 0; $('[data-run]').textContent = '一直转'; $('[data-run]').setAttribute('aria-pressed', 'false'); $('[data-out]').setAttribute('aria-live', 'polite'); };
+    $('[data-step]').onclick = () => { stop(); n++; draw(); };
+    $('[data-run]').onclick = () => {
+        if (timer) return stop();
+        $('[data-out]').setAttribute('aria-live', 'off'); $('[data-run]').textContent = '停下'; $('[data-run]').setAttribute('aria-pressed', 'true');
+        timer = setInterval(() => { if (n > end) return stop(); n++; draw(); }, 450);
+    };
+    $$('[data-to]').forEach(b => b.onclick = () => { stop(); n = +b.dataset.to; draw(); });
+    draw();
+    root.hidden = false;
+})();
+</script>
+{{- end -}}

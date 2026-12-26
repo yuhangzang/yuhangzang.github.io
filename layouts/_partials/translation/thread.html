@@ -1,0 +1,46 @@
+{{- $lang := .Site.Language.Lang -}}
+{{- $isZh := eq $lang "zh" -}}
+{{- $books := hugo.Data.translations.books -}}
+{{- $id := .Params.thread -}}
+{{- $books = sort (where $books "thread" $id) "originalYear" -}}
+<div class="ac-canvas">
+  <div class="ac-canvas__glow" aria-hidden="true"></div>
+  <div class="ac-shell">
+    {{- range where hugo.Data.translations.threads "id" $id }}
+    {{- $thread := index . $lang }}
+    <a class="ac-back-link" href="{{ relLangURL "translation/" }}">← {{ if $isZh }}译丛{{ else }}Translations{{ end }}</a>
+    <header class="ac-page-header">
+      <div class="ac-page-header-main">
+        <h1 class="ac-page-title">{{ $thread.title }}</h1>
+        <p class="ac-page-lead">{{ $thread.description }}{{ if $isZh }}，共 {{ len $books }} 本，按原著年代排列。{{ else }}. {{ len $books }} books, oldest original first.{{ end }}</p>
+      </div>
+      <a class="ac-btn ac-btn-ghost" href="{{ relLangURL "translation/all/" }}?{{ querify "thread" $id }}">{{ if $isZh }}在书目中筛选{{ else }}Filter in the catalogue{{ end }}</a>
+    </header>
+    <p class="ac-thread-intro">{{ $thread.intro | markdownify }}</p>
+
+    {{- if .groups }}
+    <nav class="ac-thread-groups" aria-label="{{ if $isZh }}分组{{ else }}Groups{{ end }}">
+      {{- range .groups }}
+      <a class="ac-venue-pill" href="#{{ .id }}">{{ index . $lang }} · {{ len (where $books "group" .id) }}</a>
+      {{- end }}
+    </nav>
+    {{- range .groups }}
+    <section class="ac-thread" aria-labelledby="{{ .id }}">
+      <h2 id="{{ .id }}" class="ac-section-title">{{ index . $lang }}</h2>
+      <div class="ac-blog-grid ac-thread-list">
+        {{- range where $books "group" .id }}
+        {{ partial "translation-card.html" (dict "book" . "lang" $lang) }}
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+    {{- else }}
+    <div class="ac-blog-grid ac-thread-list">
+      {{- range $books }}
+      {{ partial "translation-card.html" (dict "book" . "lang" $lang) }}
+      {{- end }}
+    </div>
+    {{- end }}
+    {{- end }}
+  </div>
+</div>

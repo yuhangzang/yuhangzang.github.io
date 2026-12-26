@@ -275,6 +275,66 @@ import { formatCount, githubClient, hfMetrics, SCHOLAR_URL } from './metrics.js'
     restoreFilters();
   }
 
+  // The catalogue of translated books. The filters live in the address, so a view can be shared.
+  const catalog = document.getElementById('ac-catalog');
+  if (catalog) {
+    const rows = [...catalog.children];
+    const panel = document.getElementById('ac-catalog-filters');
+    const search = panel.querySelector('input'), selects = [...panel.querySelectorAll('select')];
+    const status = document.getElementById('ac-catalog-status'), reset = document.getElementById('ac-catalog-reset');
+    const empty = document.getElementById('ac-catalog-empty'), toggle = document.getElementById('ac-filter-toggle');
+    const expand = open => {
+      panel.dataset.expanded = String(open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    function filterBooks() {
+      const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const chosen = selects.filter(select => select.value);
+      const url = new URL(location.href);
+      for (const field of [search, ...selects]) {
+        const value = field.value.trim();
+        if (value) url.searchParams.set(field.name, value);
+        else url.searchParams.delete(field.name);
+      }
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
+
+      let shown = 0;
+      for (const row of rows) {
+        row.hidden = !(words.every(word => row.dataset.search.includes(word))
+          && chosen.every(select => row.dataset[select.name].split('|').includes(select.value)));
+        if (!row.hidden) shown += 1;
+      }
+      const filtered = words.length + chosen.length > 0;
+      panel.dataset.filtered = String(filtered);
+      reset.hidden = !filtered;
+      empty.hidden = shown > 0;
+      status.textContent = (filtered ? status.dataset.filtered : status.dataset.all).replace('{shown}', shown);
+    }
+
+    function restoreBooks() {
+      const params = new URLSearchParams(location.search);
+      search.value = params.get('q') || '';
+      for (const select of selects) {
+        const value = params.get(select.name);
+        select.value = [...select.options].some(option => option.value === value) ? value : '';
+      }
+      expand(selects.some(select => select.value));
+      filterBooks();
+    }
+
+    toggle.addEventListener('click', () => expand(panel.dataset.expanded !== 'true'));
+    search.addEventListener('input', filterBooks);
+    selects.forEach(select => select.addEventListener('change', filterBooks));
+    reset.addEventListener('click', () => {
+      for (const field of [search, ...selects]) field.value = '';
+      filterBooks();
+      search.focus();
+    });
+    window.addEventListener('popstate', restoreBooks);
+    restoreBooks();
+  }
+
   // The current total combines refreshed cards with exact build-time counters
   // for every other visible card. Rounded labels are never used for arithmetic.
   const areaButtons = [...document.querySelectorAll('.ac-area-filters button')];

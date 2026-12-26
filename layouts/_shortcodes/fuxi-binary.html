@@ -1,0 +1,38 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上拨爻]({{ .Page.Permalink }}#fuxi-binary)
+{{- else -}}
+<figure class="ac-lab" id="fuxi-binary" hidden>
+  <figcaption><strong>译者演示　拨动三条爻</strong></figcaption>
+  <div class="ac-lab__split"><div class="fuxi" data-lines role="group" aria-label="三条爻，最上一爻是个位"></div><div class="fuxi-answer"><b data-name></b><span data-bits></span><strong data-n></strong></div></div>
+  <div class="ac-lab__row"><button type="button" class="btn btn-sm btn-primary" data-up>加一</button><button type="button" data-down>减一</button></div>
+  <output aria-live="polite" data-out></output>
+</figure>
+<style>
+.fuxi{display:grid;gap:.4rem;width:13rem}
+.ac-lab .fuxi button{display:flex;align-items:center;gap:.8rem;border:0;padding:.35rem;background:none}
+.fuxi i{width:8rem;height:1rem;background:linear-gradient(90deg,currentColor 42%,transparent 42% 58%,currentColor 58%)}
+.fuxi .whole i{background:currentColor}
+.fuxi span{font-size:.85rem;opacity:.75}
+.fuxi-answer{display:flex;gap:1.2rem;align-items:baseline;font-family:Georgia,serif;font-size:1.7rem}
+.fuxi-answer strong{color:#b5533d;font-size:2.4rem}
+</style>
+<script>
+(() => {
+    const root = document.getElementById('fuxi-binary');
+    const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
+    const names = ['坤', '艮', '坎', '巽', '震', '离', '兑', '乾'], digits = ['个位', '二位', '四位'];
+    let n = 5;
+    digits.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<i></i><span>${s}</span>`; b.onclick = () => { n ^= 1 << i; draw(); }; $('[data-lines]').append(b); });
+    $('[data-up]').onclick = () => { n = (n + 1) % 8; draw(); };
+    $('[data-down]').onclick = () => { n = (n + 7) % 8; draw(); };
+    function draw() {
+        [...$('[data-lines]').children].forEach((b, i) => { const on = n >> i & 1; b.classList.toggle('whole', !!on); b.setAttribute('aria-label', `${digits[i]}，${on ? '阳爻，1' : '阴爻，0'}`); });
+        $('[data-name]').textContent = names[n]; $('[data-bits]').textContent = n.toString(2).padStart(3, '0'); $('[data-n]').textContent = n;
+        const parts = [4, 2, 1].filter(v => n & v);
+        $('[data-out]').textContent = (parts.length ? parts.join(' + ') + ' = ' + n : '三条都断开，是 0') + '。整线算 1，断线算 0，最上一爻是个位。';
+    }
+    draw();
+    root.hidden = false;
+})();
+</script>
+{{- end -}}

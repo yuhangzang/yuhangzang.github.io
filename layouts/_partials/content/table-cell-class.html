@@ -1,0 +1,7 @@
+{{- /* Class for a short table cell: up to 5 characters, or a number, never wrap; up to 10 wrap only on a phone. */ -}}
+{{- $text := . | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- $n := strings.RuneCount $text -}}
+{{- $class := "" -}}
+{{- if or (le $n 5) (and (le $n 10) (findRE `^[0-9.,/½¼¾°+−-]+$` $text)) }}{{ $class = "ac-cell-word" }}{{ else if le $n 10 }}{{ $class = "ac-cell-phrase" }}{{ end -}}
+{{- $attr := "" }}{{ with $class }}{{ $attr = printf ` class="%s"` . }}{{ end -}}
+{{- return safeHTMLAttr $attr -}}
