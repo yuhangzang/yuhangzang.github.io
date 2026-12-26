@@ -12,9 +12,11 @@ test('both languages show the same declarations, and the synced data holds exact
         const [zh, en] = ['zh', 'en'].map(l => readFileSync(`content/${l}/translations/${section}/${slug}.md`, 'utf8'));
         assert.deepEqual(usedNames(zh), usedNames(en));
         assert.deepEqual(Object.keys(data[slug].items).sort(), [...new Set(usedNames(zh))].sort());
-        const claims = text => [...text.matchAll(/^### (K\d+).*\{#(k\d+)\}$/gm)].map(m => m.slice(1));
-        assert.deepEqual(claims(zh), Array.from({ length: 9 }, (_, i) => [`K${i + 1}`, `k${i + 1}`]));
-        assert.deepEqual(claims(en), claims(zh));
+        if (slug === 'kempe-1877') {
+            const claims = text => [...text.matchAll(/^### (K\d+).*\{#(k\d+)\}$/gm)].map(m => m.slice(1));
+            assert.deepEqual(claims(zh), Array.from({ length: 9 }, (_, i) => [`K${i + 1}`, `k${i + 1}`]));
+            assert.deepEqual(claims(en), claims(zh));
+        }
     }
 });
 

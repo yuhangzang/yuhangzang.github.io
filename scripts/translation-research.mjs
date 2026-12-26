@@ -25,10 +25,11 @@ export const researchSeries = [
     { id: 'formalization', key: 'formalizations', code: 'F', prefix: 'formal-', label: 'Formalized Theorem', icon: 'fa-solid fa-square-check',
         zh: 'Lean 4 机器验证证明', en: 'Lean 4 machine-checked proofs' },
     { id: 'simulations', key: 'simulations', code: 'S', prefix: 'sim-', label: 'Executable Classic', icon: 'fa-solid fa-code',
-        zh: '原典方程的可执行复现', en: 'Symbolic and numerical reproductions' }
+        zh: 'Python 复现算法', en: 'Symbolic and numerical reproductions' }
 ];
 
 const field = (src, key) => src.match(new RegExp('^' + key + ': "(.+)"$', 'm'))[1];
+const optField = (src, key) => src.match(new RegExp('^' + key + ': "(.+)"$', 'm'))?.[1] || '';
 const months = ['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
 const newest = (a, b) => b.date.localeCompare(a.date) || Number(b.code.slice(1)) - Number(a.code.slice(1));
 
@@ -36,7 +37,7 @@ function studyPage(entry, series, lang, content, version, credit) {
     const owner = credit.owners[lang];
     const isZh = lang === 'zh';
     const { slug, code, date } = entry;
-    const title = field(content, 'title'), description = field(content, 'description');
+    const title = field(content, 'title'), description = optField(content, 'description');
     assert.equal(field(content, 'book_number'), code, slug);
     const id = (isZh ? '' : 'en-') + series.prefix + slug;
     const url = series.url + slug + '/', URL = siteURL + url;
@@ -45,7 +46,7 @@ function studyPage(entry, series, lang, content, version, credit) {
     const parts = date.split('-').map(Number);
     const [year, month, day] = parts;
     const csl = {id, type:'article', title, author:[owner], issued:{'date-parts':[parts]},
-        language, URL, abstract:description, version, note:label + (isZh ? '。' : '.')};
+        language, URL, ...(description ? {abstract:description} : {}), version, note:label + (isZh ? '。' : '.')};
     const text = isZh ? `${name}（${date}）。〈${title}〉，${label}，v${version}。 ${URL}`
         : `${name} (${date}). ${title}, ${label}. ${URL}`;
     const citeBox = {
@@ -59,7 +60,7 @@ function studyPage(entry, series, lang, content, version, credit) {
         ['DC.creator',name],['DC.type','Text'],['DC.identifier',URL]];
     const schema = structuredJSON({
         '@context':'https://schema.org','@type':'ScholarlyArticle','@id':URL+'#text',url:URL,mainEntityOfPage:URL,
-        name:title,headline:title,abstract:description,version,inLanguage:language,datePublished:date,
+        name:title,headline:title,...(description ? {abstract:description} : {}),version,inLanguage:language,datePublished:date,
         author:[{'@type':'Person','@id':personID,name,alternateName:isZh ? credit.en : credit.zh,sameAs:credit.orcid}]
     });
     return {...entry, kind:'study', lang, url, title, description, citeBox, bookURL:url, owner, csl, text, schema, tags,

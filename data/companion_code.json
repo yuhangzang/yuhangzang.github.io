@@ -176,7 +176,7 @@
   },
   "kruppa-1913": {
     "repo": "yuhangzang/classics-sim",
-    "commit": "e4efb38babffe128f0758109343de26fe43d45ef",
+    "commit": "c7293dbeb61a963f37256e138d7b5d34987961e3",
     "language": "python",
     "items": {
       "minors": {
@@ -190,12 +190,6 @@
         "start": 26,
         "end": 36,
         "code": "def tangent_form(k, x):\n    \"\"\"Eq. (1): A11, A12, A22. Their quadratic form gives the points where the two tangents\n    from the epipole `x` to the conic meet the side y3 = 0.\n    \"\"\"\n    d12, d13, d23, d1, d2, d3 = k\n    x1, x2, x3 = x\n    return (\n        d12 * x2**2 + d13 * x3**2 + 2 * d1 * x2 * x3,\n        d3 * x3**2 - d12 * x1 * x2 - d1 * x1 * x3 - d2 * x2 * x3,\n        d12 * x1**2 + d23 * x3**2 + 2 * d2 * x1 * x3,\n    )"
-      },
-      "test_eq1_tangents_from_the_epipole": {
-        "path": "tests/test_kruppa1913_equations.py",
-        "start": 27,
-        "end": 39,
-        "code": "@pytest.mark.claim(\"K1\", \"minors\", \"tangent_form\")\ndef test_eq1_tangents_from_the_epipole():\n    a = Matrix(3, 3, lambda i, j: symbols(f\"a{min(i, j) + 1}{max(i, j) + 1}\"))\n    x, (y1, y2) = Matrix(symbols(\"x1:4\")), symbols(\"y1 y2\")\n    y = Matrix([y1, y2, 0])\n\n    def q(p, r):\n        return (p.T * a * r)[0]\n\n    # The line xy touches the conic exactly when this discriminant vanishes.\n    discriminant = q(x, x) * q(y, y) - q(x, y) ** 2\n    a11, a12, a22 = tangent_form(minors(a), x)\n    assert expand(a11 * y1**2 + 2 * a12 * y1 * y2 + a22 * y2**2 - discriminant) == 0"
       },
       "eq4": {
         "path": "classics_sim/kruppa1913/equations.py",
@@ -214,18 +208,6 @@
         "start": 53,
         "end": 57,
         "code": "def eq4b(k, kp, x, xp):\n    \"\"\"Eq. (4b), cross-multiplied.\"\"\"\n    _, a12, a22 = tangent_form(k, x)\n    _, b12, b22 = tangent_form(kp, xp)\n    return a22 * x[1] * b12 * xp[0] - b22 * xp[1] * a12 * x[0]"
-      },
-      "test_eq4_follows_from_eq3": {
-        "path": "tests/test_kruppa1913_equations.py",
-        "start": 42,
-        "end": 58,
-        "code": "@pytest.mark.claim(\"K2\", \"eq4\")\ndef test_eq4_follows_from_eq3():\n    a, b, x3, x3p = symbols(\"a b x3 x3p\")\n    x = (*symbols(\"x1 x2\"), x3)\n    xp = (a * x[0], b * x[1], x3p)\n    # (3) also asks that (d'x')_2 : (d'x')_1 = a (dx)_2 : b (dx)_1, with (dx)_1 = d2 x3 - d3 x2.\n    dx1, dx2 = D[1] * x3 - D[2] * x[1], D[2] * x[0] - D[0] * x3\n    s = symbols(\"s\")\n    dp1 = cancel((DP[2] * xp[0] - s * a * dx2) / x3p)\n    dp2 = cancel((DP[2] * xp[1] + s * b * dx1) / x3p)\n    assert cancel(eq4(D, (dp1, dp2, DP[2]), x, xp)) == 0\n\n    # The third line of (3), used to eliminate A'11, A'12 and A'22.\n    a11, a12, a22 = symbols(\"A11 A12 A22\")\n    b11, b12, b22 = a11 / a**2, a12 / (a * b), a22 / b**2\n    assert cancel(a11 * x[0] * b12 * xp[1] - b11 * xp[0] * a12 * x[1]) == 0\n    assert cancel(a22 * x[1] * b12 * xp[0] - b22 * xp[1] * a12 * x[0]) == 0"
-      },
-      "test_eq4_holds_at_the_true_epipoles": {
-        "path": "tests/test_kruppa1913_equations.py",
-        "start": 61,
-        "end": 68,
-        "code": "@pytest.mark.claim(\"K2\", \"eq4\", \"eq4a\", \"eq4b\")\n@SCENES\ndef test_eq4_holds_at_the_true_epipoles(scene):\n    s = build_kruppa_system(scene)\n    x, xp = s.H1.inv() * scene.epipole_1_cam, s.H2.inv() * scene.epipole_2_cam\n    k, kp = minors(s.H1.T * s.H1), minors(s.H2.T * s.H2)\n    assert eq4(s.d, s.dp, x, xp) == eq4(s.e, s.ep, x, xp) == 0\n    assert eq4a(k, kp, x, xp) == eq4b(k, kp, x, xp) == 0"
       },
       "phi": {
         "path": "classics_sim/kruppa1913/equations.py",
@@ -251,18 +233,6 @@
         "end": 94,
         "code": "def eq6b(k, kp, u, up):\n    \"\"\"Eq. (6b), in the form N C' - N' C of Eq. (9).\"\"\"\n    _, n, c = conics(k, u)\n    _, np_, cp = conics(kp, up)\n    return n * cp - np_ * c"
       },
-      "test_eq5_turns_eq4_into_eq6": {
-        "path": "tests/test_kruppa1913_equations.py",
-        "start": 71,
-        "end": 81,
-        "code": "@pytest.mark.claim(\"K3\", \"phi\", \"eq6\", \"eq6a\", \"eq6b\")\ndef test_eq5_turns_eq4_into_eq6():\n    # These are the common factors Kruppa says he divided out.\n    x, xp = phi(U), phi(UP)\n    (u1, u2, u3), (v1, v2, v3) = U, UP\n    assert expand(eq4(D, DP, x, xp) - u1 * u2 * u3 * v1 * v2 * v3 * eq6(D, DP, U, UP)) == 0\n    # The minus sign comes from A12, which (6a) and (6b) use with the opposite sign.\n    factor_a = -(u1**2) * u2 * u3 * v1**2 * v2 * v3\n    factor_b = -u1 * u2**2 * u3 * v1 * v2**2 * v3\n    assert expand(eq4a(K, KP, x, xp) - factor_a * eq6a(K, KP, U, UP)) == 0\n    assert expand(eq4b(K, KP, x, xp) - factor_b * eq6b(K, KP, U, UP)) == 0"
-      },
-      "test_eq4_and_eq6_differ_when_a_coordinate_is_zero": {
-        "path": "tests/test_kruppa1913_equations.py",
-        "start": 84,
-        "end": 89,
-        "code": "@pytest.mark.claim(\"K3\", \"phi\", \"eq6\")\ndef test_eq4_and_eq6_differ_when_a_coordinate_is_zero():\n    # The factor divided out above is zero here, so (4) holds and (6) does not.\n    d, u, up = (1, 1, 1), (0, 1, 1), (1, 2, 1)\n    assert eq4(d, d, phi(u), phi(up)) == 0\n    assert eq6(d, d, u, up) == -1"
-      },
       "bracket": {
         "path": "classics_sim/kruppa1913/equations.py",
         "start": 97,
@@ -275,29 +245,11 @@
         "end": 113,
         "code": "def sigma(d, e, dp, ep, u):\n    \"\"\"Eq. (7): the quadratic transformation Σ, which solves the two equations (6) for u'.\"\"\"\n    du, eu = bracket(d, u), bracket(e, u)\n    return (\n        dp[1] * ep[2] * du[1] * eu[2] - dp[2] * ep[1] * du[2] * eu[1],\n        dp[2] * ep[0] * du[2] * eu[0] - dp[0] * ep[2] * du[0] * eu[2],\n        dp[0] * ep[1] * du[0] * eu[1] - dp[1] * ep[0] * du[1] * eu[0],\n    )"
       },
-      "test_eq7_solves_eq6": {
-        "path": "tests/test_kruppa1913_equations.py",
-        "start": 92,
-        "end": 96,
-        "code": "@pytest.mark.claim(\"K4\", \"sigma\")\ndef test_eq7_solves_eq6():\n    up = sigma(D, E, DP, EP, U)\n    assert expand(eq6(D, DP, U, up)) == 0\n    assert expand(eq6(E, EP, U, up)) == 0"
-      },
-      "test_eq7_is_the_only_solution_unless_it_vanishes": {
-        "path": "tests/test_kruppa1913_equations.py",
-        "start": 99,
-        "end": 109,
-        "code": "@pytest.mark.claim(\"K4\", \"sigma\")\ndef test_eq7_is_the_only_solution_unless_it_vanishes():\n    # Both equations (6) are linear in u'. Σ is the cross product of their coefficients, so it is\n    # zero exactly when the two equations are dependent.\n    first = Matrix([diff(eq6(D, DP, U, UP), v) for v in UP])\n    second = Matrix([diff(eq6(E, EP, U, UP), v) for v in UP])\n    assert expand(first.dot(UP) - eq6(D, DP, U, UP)) == 0\n    assert (first.cross(second) - Matrix(sigma(D, E, DP, EP, U))).expand() == Matrix([0, 0, 0])\n    # At d̄ the first equation disappears, and Σ gives no point.\n    d_bar = [1 / c for c in D]\n    assert [cancel(c) for c in sigma(D, E, DP, EP, d_bar)] == [0, 0, 0]"
-      },
       "eq8": {
         "path": "classics_sim/kruppa1913/equations.py",
         "start": 116,
         "end": 124,
         "code": "def eq8(d, e, dp, ep, u1, u2):\n    \"\"\"Eq. (8): Σ on the side u3 = 0.\"\"\"\n    return (\n        u1 * (e[0] * d[0] * (ep[1] * dp[2] - ep[2] * dp[1]) * u1\n              + (e[1] * d[0] * ep[2] * dp[1] - e[0] * d[1] * ep[1] * dp[2]) * u2),\n        u2 * (e[1] * d[1] * (ep[2] * dp[0] - ep[0] * dp[2]) * u2\n              + (e[1] * d[0] * ep[0] * dp[2] - e[0] * d[1] * ep[2] * dp[0]) * u1),\n        u1 * u2 * (e[1] * d[0] * ep[0] * dp[1] - e[0] * d[1] * ep[1] * dp[0]),\n    )"
-      },
-      "test_eq8_is_eq7_on_the_side_u3": {
-        "path": "tests/test_kruppa1913_equations.py",
-        "start": 112,
-        "end": 116,
-        "code": "@pytest.mark.claim(\"K5\", \"eq8\")\ndef test_eq8_is_eq7_on_the_side_u3():\n    u1, u2, _ = U\n    side = sigma(D, E, DP, EP, (u1, u2, 0))\n    assert all(expand(p - q) == 0 for p, q in zip(side, eq8(D, E, DP, EP, u1, u2)))"
       },
       "conics": {
         "path": "classics_sim/kruppa1913/equations.py",
@@ -311,12 +263,6 @@
         "end": 139,
         "code": "def build_kruppa_system(scene: RationalStereoScene) -> KruppaSystem:\n    p1 = scene.rays_1\n    p2 = scene.rays_2\n\n    H1 = Matrix.hstack(p1[0], p1[1], p1[2])\n    H2 = Matrix.hstack(p2[0], p2[1], p2[2])\n    if H1.det() == 0 or H2.det() == 0:\n        raise ValueError(\"First three image points must form a non-degenerate triangle in both views.\")\n\n    H1_inv = H1.inv()\n    H2_inv = H2.inv()\n    d, e = H1_inv * p1[3], H1_inv * p1[4]\n    dp, ep = H2_inv * p2[3], H2_inv * p2[4]\n\n    # Image of absolute conic x^T x = 0 under y = H^{-1} x is y^T (H^T H) y = 0\n    k, kp = minors(H1.T * H1), minors(H2.T * H2)\n\n    o1 = H1_inv * scene.epipole_1_cam\n    o2 = H2_inv * scene.epipole_2_cam\n    u_true = Matrix([1 / o1[0], 1 / o1[1], 1 / o1[2]])\n    up_true = Matrix([1 / o2[0], 1 / o2[1], 1 / o2[2]])\n\n    u = symbols(\"u1 u2 u3\")\n    U1p, U2p, U3p = up = tuple(expand(c) for c in sigma(d, e, dp, ep, u))\n    C, Cp = conics(k, u)[2], conics(kp, up)[2]\n    A = Poly(expand(eq6a(k, kp, u, up)), *u, domain=\"QQ\").clear_denoms()[1]\n    B = Poly(expand(eq6b(k, kp, u, up)), *u, domain=\"QQ\").clear_denoms()[1]\n\n    return KruppaSystem(\n        scene=scene,\n        u=u,\n        H1=H1,\n        H2=H2,\n        d=d,\n        e=e,\n        dp=dp,\n        ep=ep,\n        U1p=U1p,\n        U2p=U2p,\n        U3p=U3p,\n        C=C,\n        Cp=Cp,\n        A=A,\n        B=B,\n        u_true=u_true,\n        up_true=up_true,\n    )"
       },
-      "test_orders_of_the_sextics_at_the_excluded_points": {
-        "path": "tests/test_kruppa1913_equations.py",
-        "start": 128,
-        "end": 138,
-        "code": "@pytest.mark.claim(\"K6\", \"build_kruppa_system\")\n@SCENES\ndef test_orders_of_the_sextics_at_the_excluded_points(scene):\n    s = build_kruppa_system(scene)\n    d_bar, e_bar = ([1 / c for c in v] for v in (s.d, s.e))\n    expected = {(1, 0, 0): (3, 1), (0, 1, 0): (1, 3), (0, 0, 1): (1, 1),\n                tuple(d_bar): (2, 2), tuple(e_bar): (2, 2)}\n    for point, orders in expected.items():\n        point = [Rational(c) for c in point]\n        assert (_order_at(s.A, s.u, point), _order_at(s.B, s.u, point)) == orders\n        assert s.A.as_expr().subs(dict(zip(s.u, point))) == 0"
-      },
       "prove_universal_tangency_at_c": {
         "path": "classics_sim/kruppa1913/sextics.py",
         "start": 14,
@@ -329,77 +275,11 @@
         "end": 90,
         "code": "def has_simple_tangency_at_c(self) -> bool:\n    \"\"\"Independent denominator clearing rescales the gradients. Cancel the\n    linear terms before testing the quadratic difference on the common tangent.\n    \"\"\"\n    x, y, z = self.u\n    a, b = (Poly(f.as_expr().subs(z, 1), x, y) for f in (self.A, self.B))\n    if a.TC() or b.TC():\n        return False\n    ax, ay = a.coeff_monomial(x), a.coeff_monomial(y)\n    bx, by = b.coeff_monomial(x), b.coeff_monomial(y)\n    if not (ax or ay) or not (bx or by) or ax * by != ay * bx:\n        return False\n    diff = bx * a - ax * b if ax else by * a - ay * b\n    return (\n        ay**2 * diff.coeff_monomial(x**2)\n        - ay * ax * diff.coeff_monomial(x * y)\n        + ax**2 * diff.coeff_monomial(y**2)\n    ) != 0"
       },
-      "test_kruppas_argument_at_c_stops_at_one_curve": {
-        "path": "tests/test_kruppa1913_equations.py",
-        "start": 141,
-        "end": 150,
-        "code": "@pytest.mark.claim(\"K7\")\ndef test_kruppas_argument_at_c_stops_at_one_curve():\n    # He shows that c is a simple root of A on the side u2 = 0, which is right. So is the same\n    # statement for B on u1 = 0. Neither says how the two curves meet each other.\n    u1, u2, _ = U\n    twist = (DP[0] * EP[1] - DP[1] * EP[0]) ** 2\n    for eq, point, t, minor in ((eq6a, (u1, 0, 1), u1, K[4]), (eq6b, (0, u2, 1), u2, K[3])):\n        f = Poly(expand(eq(K, KP, point, sigma(D, E, DP, EP, point))), t)\n        assert f.nth(0) == 0\n        assert factor(diff(f.nth(1), KP[0]) + D[2] ** 2 * E[2] ** 2 * minor * twist) == 0"
-      },
-      "test_layer1_universal_tangency_at_c": {
-        "path": "tests/test_kruppa1913.py",
-        "start": 17,
-        "end": 23,
-        "code": "@pytest.mark.claim(\"K7\", \"prove_universal_tangency_at_c\")\ndef test_layer1_universal_tangency_at_c():\n    res = prove_universal_tangency_at_c()\n    assert res[\"A_at_c\"] == 0\n    assert res[\"B_at_c\"] == 0\n    assert res[\"dA_du1_plus_dB_du1\"] == 0\n    assert res[\"dA_du2_plus_dB_du2\"] == 0"
-      },
-      "test_tangency_requires_a_nonzero_quadratic_difference": {
-        "path": "tests/test_kruppa1913.py",
-        "start": 47,
-        "end": 56,
-        "code": "@pytest.mark.claim(\"K7\")\ndef test_tangency_requires_a_nonzero_quadratic_difference():\n    sys = build_kruppa_system(default_scene())\n    x, y, z = sys.u\n    a = Poly(y * z**5, x, y, z)\n    for power in (1, 2, 3):\n        b = Poly(-2 * y * z**5 + x**power * z**(6 - power), x, y, z)\n        assert replace(sys, A=a, B=b).has_simple_tangency_at_c() == (power == 2)\n    singular = Poly(x**2 * z**4, x, y, z)\n    assert not replace(sys, A=a, B=singular).has_simple_tangency_at_c()"
-      },
       "verify_resultant_decomposition_mod_p": {
         "path": "classics_sim/kruppa1913/sextics.py",
         "start": 142,
         "end": 234,
         "code": "def verify_resultant_decomposition_mod_p(\n    sys: KruppaSystem, p: int = 1000003\n) -> dict[str, int]:\n    \"\"\"The “genuine” tally counts residual degrees after removing known extraneous factors.\"\"\"\n    u1, u2, u3 = sys.u\n    S = Matrix([[1, 2, 3], [1, 5, 7], [2, 3, 11]])\n    S_inv = S.inv()\n    v1, v2, v3 = symbols(\"v1 v2 v3\")\n    u_vec = S * Matrix([v1, v2, v3])\n    subs_map = {u1: u_vec[0], u2: u_vec[1], u3: u_vec[2]}\n\n    def to_gf(expr: sp.Expr) -> Poly:\n        poly_zz = Poly(expand(expr), u1, u2, u3, domain=\"QQ\").clear_denoms()[1]\n        return Poly(expand(poly_zz.as_expr().subs(subs_map)), v1, v2, v3, domain=sp.GF(p))\n\n    As = Poly(expand(sys.A.as_expr().subs(subs_map)), v1, v2, v3, domain=sp.GF(p))\n    Bs = Poly(expand(sys.B.as_expr().subs(subs_map)), v1, v2, v3, domain=sp.GF(p))\n    Cs, Cps = to_gf(sys.C), to_gf(sys.Cp)\n    U1s, U2s, U3s = to_gf(sys.U1p), to_gf(sys.U2p), to_gf(sys.U3p)\n\n    def res_v1(P1: Poly, P2: Poly) -> Poly:\n        return Poly(\n            resultant(\n                Poly(P1.as_expr().subs(v2, 1), v3, v1, domain=sp.GF(p)),\n                Poly(P2.as_expr().subs(v2, 1), v3, v1, domain=sp.GF(p)),\n                v3,\n            ),\n            v1,\n            domain=sp.GF(p),\n        )\n\n    res_AB = res_v1(As, Bs)\n    res_CCp = res_v1(Cs, Cps)\n    gcd_U = sp.gcd(res_v1(U1s, U2s), res_v1(U1s, U3s))\n\n    def proj_mod(pt: list[Rational]) -> int:\n        vv = S_inv * Matrix(pt)\n        r = Rational(vv[0]) / Rational(vv[1])\n        return (int(r.p) * pow(int(r.q), -1, p)) % p\n\n    known = {\n        \"a\": proj_mod([Rational(1), Rational(0), Rational(0)]),\n        \"b\": proj_mod([Rational(0), Rational(1), Rational(0)]),\n        \"c\": proj_mod([Rational(0), Rational(0), Rational(1)]),\n        \"d_bar\": proj_mod([1 / sys.d[0], 1 / sys.d[1], 1 / sys.d[2]]),\n        \"e_bar\": proj_mod([1 / sys.e[0], 1 / sys.e[1], 1 / sys.e[2]]),\n        \"u_true\": proj_mod([sys.u_true[0], sys.u_true[1], sys.u_true[2]]),\n    }\n\n    tally = {\n        \"bezout_total\": res_AB.degree(),\n        \"a\": 0,\n        \"b\": 0,\n        \"c\": 0,\n        \"d_bar\": 0,\n        \"e_bar\": 0,\n        \"p_bar\": 0,\n        \"conic_C_other\": 0,\n        \"genuine\": 0,\n        \"u_true_found\": 0,\n    }\n\n    _, facs = res_AB.factor_list()\n    for f, mult in facs:\n        contrib = f.degree() * mult\n        matched_named = None\n        if f.degree() == 1:\n            r = (-int(f.nth(0)) * pow(int(f.nth(1)), -1, p)) % p\n            for name, pr in known.items():\n                if pr == r:\n                    matched_named = name\n                    break\n        if matched_named in (\"a\", \"b\", \"c\", \"d_bar\", \"e_bar\"):\n            tally[matched_named] += contrib\n        elif sp.rem(gcd_U, f).is_zero:\n            tally[\"p_bar\"] += contrib\n        elif sp.rem(res_CCp, f).is_zero:\n            tally[\"conic_C_other\"] += contrib\n        else:\n            tally[\"genuine\"] += contrib\n            if matched_named == \"u_true\":\n                tally[\"u_true_found\"] += contrib\n\n    tally[\"extraneous_total\"] = (\n        tally[\"a\"]\n        + tally[\"b\"]\n        + tally[\"c\"]\n        + tally[\"d_bar\"]\n        + tally[\"e_bar\"]\n        + tally[\"p_bar\"]\n        + tally[\"conic_C_other\"]\n    )\n    return tally"
-      },
-      "test_layer3_exact_bezout_36_equals_26_plus_10": {
-        "path": "tests/test_kruppa1913.py",
-        "start": 59,
-        "end": 75,
-        "code": "@pytest.mark.claim(\"K8\", \"verify_resultant_decomposition_mod_p\")\ndef test_layer3_exact_bezout_36_equals_26_plus_10():\n    for scene in (default_scene(), second_scene()):\n        sys = build_kruppa_system(scene)\n        assert sys.has_simple_tangency_at_c()\n        tally = verify_resultant_decomposition_mod_p(sys, p=1000003)\n        assert tally[\"bezout_total\"] == 36\n        assert tally[\"a\"] == 3\n        assert tally[\"b\"] == 3\n        assert tally[\"c\"] == 2\n        assert tally[\"d_bar\"] == 4\n        assert tally[\"e_bar\"] == 4\n        assert tally[\"p_bar\"] == 4\n        assert tally[\"conic_C_other\"] == 6\n        assert tally[\"extraneous_total\"] == 26\n        assert tally[\"genuine\"] == 10\n        assert tally[\"u_true_found\"] == 1"
-      },
-      "solve_essential_matrix_10": {
-        "path": "classics_sim/kruppa1913/essential.py",
-        "start": 38,
-        "end": 124,
-        "code": "def solve_essential_matrix_10(scene: RationalStereoScene) -> list[np.ndarray]:\n    \"\"\"Return complex solutions of the Demazure cubics for a generic calibrated five-point scene.\"\"\"\n    X, Y, Z, W = _five_point_nullspace(scene)\n    E = [\n        [\n            {(1, 0, 0): X[i, j], (0, 1, 0): Y[i, j], (0, 0, 1): Z[i, j], (0, 0, 0): W[i, j]}\n            for j in range(3)\n        ]\n        for i in range(3)\n    ]\n\n    EET = [[{} for _ in range(3)] for _ in range(3)]\n    for i in range(3):\n        for j in range(3):\n            acc: dict[tuple[int, int, int], float] = {}\n            for k in range(3):\n                acc = _poly_add(acc, _poly_mult_3(E[i][k], E[j][k]))\n            EET[i][j] = acc\n\n    tr = _poly_add(_poly_add(EET[0][0], EET[1][1]), EET[2][2])\n\n    eqs: list[dict[tuple[int, int, int], float]] = []\n    for i in range(3):\n        for j in range(3):\n            acc = {}\n            for k in range(3):\n                acc = _poly_add(acc, _poly_mult_3(EET[i][k], E[k][j]), 2.0)\n            acc = _poly_add(acc, _poly_mult_3(tr, E[i][j]), -1.0)\n            eqs.append(acc)\n\n    def det3(M):\n        t1 = _poly_mult_3(M[0][0], _poly_add(_poly_mult_3(M[1][1], M[2][2]), _poly_mult_3(M[1][2], M[2][1]), -1.0))\n        t2 = _poly_mult_3(M[0][1], _poly_add(_poly_mult_3(M[1][0], M[2][2]), _poly_mult_3(M[1][2], M[2][0]), -1.0))\n        t3 = _poly_mult_3(M[0][2], _poly_add(_poly_mult_3(M[1][0], M[2][1]), _poly_mult_3(M[1][1], M[2][0]), -1.0))\n        return _poly_add(_poly_add(t1, t2, -1.0), t3, 1.0)\n\n    eqs.append(det3(E))\n\n    elim_mons = [\n        (3, 0, 0), (2, 1, 0), (1, 2, 0), (0, 3, 0),\n        (2, 0, 1), (1, 1, 1), (0, 2, 1),\n        (1, 0, 2), (0, 1, 2), (0, 0, 3),\n    ]\n    basis_mons = [\n        (2, 0, 0), (1, 1, 0), (0, 2, 0),\n        (1, 0, 1), (0, 1, 1), (0, 0, 2),\n        (1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 0, 0),\n    ]\n    all_mons = elim_mons + basis_mons\n    A_mat = np.zeros((10, 20), dtype=np.float64)\n    for r, eq in enumerate(eqs):\n        for c, mon in enumerate(all_mons):\n            A_mat[r, c] = eq.get(mon, 0.0)\n\n    M_reduce = -np.linalg.solve(A_mat[:, :10], A_mat[:, 10:])\n\n    basis_idx = {m: i for i, m in enumerate(basis_mons)}\n    elim_idx = {m: i for i, m in enumerate(elim_mons)}\n    Mz = np.zeros((10, 10), dtype=np.float64)\n    for i, (a, b, c) in enumerate(basis_mons):\n        zm = (a, b, c + 1)\n        if zm in basis_idx:\n            Mz[i, basis_idx[zm]] = 1.0\n        else:\n            Mz[i, :] = M_reduce[elim_idx[zm], :]\n\n    # Rows encode multiplication by z, so evaluation gives a right eigenvector.\n    eigvals, eigvecs = np.linalg.eig(Mz)\n    solutions: list[np.ndarray] = []\n    for k in range(10):\n        v = eigvecs[:, k]\n        v = v / v[9]\n        xv, yv, zv = v[6], v[7], v[8]\n        Ek = xv * X + yv * Y + zv * Z + W\n        Ek = Ek / np.linalg.norm(Ek)\n        # Expanding the determinant avoids LU warnings on rank-two matrices.\n        EETk = Ek @ Ek.T\n        res_tr = np.linalg.norm(2 * EETk @ Ek - np.trace(EETk) * Ek)\n        det_ek = (\n            Ek[0, 0] * (Ek[1, 1] * Ek[2, 2] - Ek[1, 2] * Ek[2, 1])\n            - Ek[0, 1] * (Ek[1, 0] * Ek[2, 2] - Ek[1, 2] * Ek[2, 0])\n            + Ek[0, 2] * (Ek[1, 0] * Ek[2, 1] - Ek[1, 1] * Ek[2, 0])\n        )\n        res_det = abs(det_ek)\n        assert res_tr < 1e-8 and res_det < 1e-8, f\"Essential residual too large: {res_tr}, {res_det}\"\n        solutions.append(Ek)\n    return solutions"
-      },
-      "test_ten_modern_epipoles_are_not_excluded_points": {
-        "path": "tests/test_kruppa1913_equations.py",
-        "start": 153,
-        "end": 174,
-        "code": "@pytest.mark.claim(\"K9\", \"solve_essential_matrix_10\")\n@SCENES\ndef test_ten_modern_epipoles_are_not_excluded_points(scene):\n    # Ten distinct common points outside the excluded set fill the residual degree of ten.\n    import numpy as np\n    from sympy import lambdify\n\n    s = build_kruppa_system(scene)\n    f = lambdify(s.u, [s.A.as_expr(), s.B.as_expr(), s.C, s.U1p, s.U2p, s.U3p], \"numpy\")\n    scale = [max(abs(float(c)) for c in Poly(p.as_expr(), *s.u).coeffs())\n             for p in (s.A, s.B, s.C, s.U1p, s.U2p, s.U3p)]\n    h_inv = np.array(s.H1.inv().tolist(), dtype=complex)\n    points = []\n    for essential in solve_essential_matrix_10(scene):\n        u = 1 / (h_inv @ np.linalg.svd(essential)[2][-1].conj())\n        u /= np.linalg.norm(u)\n        a, b, c, *up = (abs(v) / w for v, w in zip(f(*u), scale))\n        assert max(a, b) < 1e-9\n        assert c > 1e-6 and max(up) > 1e-6 and min(abs(u)) > 1e-6\n        points.append(u)\n    gaps = [np.linalg.norm(np.cross(p, q)) for i, p in enumerate(points) for q in points[:i]]\n    assert len(points) == 10 and min(gaps) > 1e-3"
-      },
-      "test_layer4_numerical_epipole_substitution": {
-        "path": "tests/test_kruppa1913.py",
-        "start": 78,
-        "end": 88,
-        "code": "@pytest.mark.claim(\"K9\")\ndef test_layer4_numerical_epipole_substitution():\n    scene = default_scene()\n    sys = build_kruppa_system(scene)\n    assert verify_bijection_with_kruppa is cross_check_epipoles\n    report = cross_check_epipoles(scene, sys)\n    assert report[\"num_solutions\"] == 10\n    assert report[\"max_A_rel_residual\"] < 1e-10\n    assert report[\"max_B_rel_residual\"] < 1e-10\n    assert report[\"min_pairwise_proj_sep\"] > 1e-3\n    assert report[\"ground_truth_match_err\"] < 1e-11"
-      },
-      "test_layer2_exact_rational_ground_truth": {
-        "path": "tests/test_kruppa1913.py",
-        "start": 32,
-        "end": 44,
-        "code": "@pytest.mark.claim(\"K9\")\ndef test_layer2_exact_rational_ground_truth():\n    scene = default_scene()\n    sys = build_kruppa_system(scene)\n\n    assert sys.A.total_degree() == 6\n    assert sys.B.total_degree() == 6\n\n    sig = sys.eval_sigma(sys.u_true)\n    assert sig.cross(sys.up_true) == Matrix([0, 0, 0])\n\n    valA, valB = sys.eval_sextics(sys.u_true)\n    assert valA == 0 and valB == 0"
-      },
-      "test_a_wrong_match_moves_the_curves_off_the_true_epipole": {
-        "path": "tests/test_kruppa1913_equations.py",
-        "start": 187,
-        "end": 191,
-        "code": "def test_a_wrong_match_moves_the_curves_off_the_true_epipole():\n    good = default_scene()\n    s = build_kruppa_system(MismatchedScene(good.R, good.t, good.points_3d))\n    assert s.eval_sigma(s.u_true).cross(s.up_true) != Matrix([0, 0, 0])\n    assert all(v != 0 for v in s.eval_sextics(s.u_true))"
-      },
-      "test_a_sign_error_in_any_minor_is_caught": {
-        "path": "tests/test_kruppa1913_equations.py",
-        "start": 194,
-        "end": 200,
-        "code": "@pytest.mark.parametrize(\"index\", range(6))\ndef test_a_sign_error_in_any_minor_is_caught(index):\n    s = build_kruppa_system(default_scene())\n    k, kp = list(minors(s.H1.T * s.H1)), minors(s.H2.T * s.H2)\n    assert eq6a(k, kp, s.u_true, s.up_true) == eq6b(k, kp, s.u_true, s.up_true) == 0\n    k[index] = -k[index]\n    assert (eq6a(k, kp, s.u_true, s.up_true), eq6b(k, kp, s.u_true, s.up_true)) != (0, 0)"
-      },
-      "test_default_cayley_direction": {
-        "path": "tests/test_kruppa1913.py",
-        "start": 26,
-        "end": 29,
-        "code": "def test_default_cayley_direction():\n    # Keep this sign check independent of skew().\n    S = Matrix([[0, -10, -6], [10, 0, -15], [6, 15, 0]]) / 30\n    assert (eye(3) - S) * default_scene().R == eye(3) + S"
       }
     }
   }

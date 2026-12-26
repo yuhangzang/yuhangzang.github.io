@@ -290,14 +290,14 @@ function renderSimulationsCoverBase(isEn) {
     const title = isEn
         ? words(90, 250, 'Executable', 68, cream, 'font-weight="bold" letter-spacing=".5"')
             + words(90, 324, 'Classics', 68, cream, 'font-weight="bold" letter-spacing=".5"')
-        : words(90, 266, '经典算法与仿真', 76, cream, 'font-weight="bold" letter-spacing=".8"')
-            + words(94, 342, '原典方程的可执行复现与验真', 36, cream, 'font-weight="600" letter-spacing="1"');
+        : words(90, 266, '算法代码复现', 76, cream, 'font-weight="bold" letter-spacing=".8"')
+            + words(94, 342, 'Python 复现算法', 36, cream, 'font-weight="600" letter-spacing="1"');
     const foreign = isEn
         ? words(95, 418, 'Symbolic & Numerical Reproductions', 30, foil, 'font-style="italic"')
             + words(95, 458, 'of Classic Vision & Computing Algorithms', 28, foil, 'font-style="italic"')
         : words(95, 424, 'Executable Classics & Symbolic Audits', 31, foil, 'font-style="italic"')
             + words(95, 464, 'Exact Equations from Primary Sources', 29, foil, 'font-style="italic"');
-    const label = escape(isEn ? 'Executable Classics cover, Symbolic and Numerical Reproductions' : '《经典算法与仿真》封面，原典方程的可执行复现');
+    const label = escape(isEn ? 'Executable Classics cover, Symbolic and Numerical Reproductions' : '《算法代码复现》封面，Python 复现算法');
     return studyCover(isEn, {color, line, rule, badge, caption, margin, drawing, offset: -14, title, foreign, label});
 }
 

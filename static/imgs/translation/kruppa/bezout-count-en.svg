@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 344" width="740" height="344" role="img" aria-label="6x6 grid of 36 Bezout intersections: 3 at a, 3 at b, 2 at c (highlighting the missed tangency), 12 at base points, 6 on conic C, leaving 10 genuine epipole pairs" font-family="Georgia,Songti SC,STSong,Noto Serif CJK SC,serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="740" height="344" fill="#fbf8ef"/>
+<text x="370" y="25" font-size="15" fill="#302e28" font-weight="600" text-anchor="middle">36 Bézout intersections: Kruppa counted 11, exact count is 10</text>
+<rect x="36" y="42" width="38" height="38" rx="3" fill="#e3cf9b" stroke="#302e28" stroke-width="1.2"/>
+<text x="55.0" y="67.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">a</text>
+<rect x="80" y="42" width="38" height="38" rx="3" fill="#e3cf9b" stroke="#302e28" stroke-width="1.2"/>
+<text x="99.0" y="67.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">a</text>
+<rect x="124" y="42" width="38" height="38" rx="3" fill="#e3cf9b" stroke="#302e28" stroke-width="1.2"/>
+<text x="143.0" y="67.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">a</text>
+<rect x="168" y="42" width="38" height="38" rx="3" fill="#e3cf9b" stroke="#302e28" stroke-width="1.2"/>
+<text x="187.0" y="67.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">b</text>
+<rect x="212" y="42" width="38" height="38" rx="3" fill="#e3cf9b" stroke="#302e28" stroke-width="1.2"/>
+<text x="231.0" y="67.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">b</text>
+<rect x="256" y="42" width="38" height="38" rx="3" fill="#e3cf9b" stroke="#302e28" stroke-width="1.2"/>
+<text x="275.0" y="67.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">b</text>
+<rect x="36" y="86" width="38" height="38" rx="3" fill="#e3cf9b" stroke="#302e28" stroke-width="1.2"/>
+<text x="55.0" y="111.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">c</text>
+<rect x="80" y="86" width="38" height="38" rx="3" fill="#f6d7cb" stroke="#a63426" stroke-width="2.4"/>
+<text x="99.0" y="111.0" font-size="17" fill="#a63426" font-style="italic" font-weight="700" text-anchor="middle">c</text>
+<text x="115" y="97" font-size="9.5" fill="#a63426" font-weight="700" text-anchor="end">+1</text>
+<rect x="124" y="86" width="38" height="38" rx="3" fill="#e5b9a9" stroke="#302e28" stroke-width="1.2"/>
+<text x="143.0" y="111.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">d̄</text>
+<rect x="168" y="86" width="38" height="38" rx="3" fill="#e5b9a9" stroke="#302e28" stroke-width="1.2"/>
+<text x="187.0" y="111.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">d̄</text>
+<rect x="212" y="86" width="38" height="38" rx="3" fill="#e5b9a9" stroke="#302e28" stroke-width="1.2"/>
+<text x="231.0" y="111.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">d̄</text>
+<rect x="256" y="86" width="38" height="38" rx="3" fill="#e5b9a9" stroke="#302e28" stroke-width="1.2"/>
+<text x="275.0" y="111.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">d̄</text>
+<rect x="36" y="130" width="38" height="38" rx="3" fill="#e5b9a9" stroke="#302e28" stroke-width="1.2"/>
+<text x="55.0" y="155.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">ē</text>
+<rect x="80" y="130" width="38" height="38" rx="3" fill="#e5b9a9" stroke="#302e28" stroke-width="1.2"/>
+<text x="99.0" y="155.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">ē</text>
+<rect x="124" y="130" width="38" height="38" rx="3" fill="#e5b9a9" stroke="#302e28" stroke-width="1.2"/>
+<text x="143.0" y="155.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">ē</text>
+<rect x="168" y="130" width="38" height="38" rx="3" fill="#e5b9a9" stroke="#302e28" stroke-width="1.2"/>
+<text x="187.0" y="155.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">ē</text>
+<rect x="212" y="130" width="38" height="38" rx="3" fill="#e5b9a9" stroke="#302e28" stroke-width="1.2"/>
+<text x="231.0" y="155.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">p̄</text>
+<rect x="256" y="130" width="38" height="38" rx="3" fill="#e5b9a9" stroke="#302e28" stroke-width="1.2"/>
+<text x="275.0" y="155.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">p̄</text>
+<rect x="36" y="174" width="38" height="38" rx="3" fill="#e5b9a9" stroke="#302e28" stroke-width="1.2"/>
+<text x="55.0" y="199.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">p̄</text>
+<rect x="80" y="174" width="38" height="38" rx="3" fill="#e5b9a9" stroke="#302e28" stroke-width="1.2"/>
+<text x="99.0" y="199.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">p̄</text>
+<rect x="124" y="174" width="38" height="38" rx="3" fill="#b9d2cf" stroke="#302e28" stroke-width="1.2"/>
+<text x="143.0" y="199.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">C</text>
+<rect x="168" y="174" width="38" height="38" rx="3" fill="#b9d2cf" stroke="#302e28" stroke-width="1.2"/>
+<text x="187.0" y="199.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">C</text>
+<rect x="212" y="174" width="38" height="38" rx="3" fill="#b9d2cf" stroke="#302e28" stroke-width="1.2"/>
+<text x="231.0" y="199.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">C</text>
+<rect x="256" y="174" width="38" height="38" rx="3" fill="#b9d2cf" stroke="#302e28" stroke-width="1.2"/>
+<text x="275.0" y="199.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">C</text>
+<rect x="36" y="218" width="38" height="38" rx="3" fill="#b9d2cf" stroke="#302e28" stroke-width="1.2"/>
+<text x="55.0" y="243.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">C</text>
+<rect x="80" y="218" width="38" height="38" rx="3" fill="#b9d2cf" stroke="#302e28" stroke-width="1.2"/>
+<text x="99.0" y="243.0" font-size="17" fill="#302e28" font-style="italic" text-anchor="middle">C</text>
+<rect x="124" y="218" width="38" height="38" rx="3" fill="#fffdf4" stroke="#302e28" stroke-width="1.2"/>
+<circle cx="143.0" cy="237.0" r="7.5" fill="#a63426"/>
+<rect x="168" y="218" width="38" height="38" rx="3" fill="#fffdf4" stroke="#302e28" stroke-width="1.2"/>
+<circle cx="187.0" cy="237.0" r="7.5" fill="#a63426"/>
+<rect x="212" y="218" width="38" height="38" rx="3" fill="#fffdf4" stroke="#302e28" stroke-width="1.2"/>
+<circle cx="231.0" cy="237.0" r="7.5" fill="#a63426"/>
+<rect x="256" y="218" width="38" height="38" rx="3" fill="#fffdf4" stroke="#302e28" stroke-width="1.2"/>
+<circle cx="275.0" cy="237.0" r="7.5" fill="#a63426"/>
+<rect x="36" y="262" width="38" height="38" rx="3" fill="#fffdf4" stroke="#302e28" stroke-width="1.2"/>
+<circle cx="55.0" cy="281.0" r="7.5" fill="#a63426"/>
+<rect x="80" y="262" width="38" height="38" rx="3" fill="#fffdf4" stroke="#302e28" stroke-width="1.2"/>
+<circle cx="99.0" cy="281.0" r="7.5" fill="#a63426"/>
+<rect x="124" y="262" width="38" height="38" rx="3" fill="#fffdf4" stroke="#302e28" stroke-width="1.2"/>
+<circle cx="143.0" cy="281.0" r="7.5" fill="#a63426"/>
+<rect x="168" y="262" width="38" height="38" rx="3" fill="#fffdf4" stroke="#302e28" stroke-width="1.2"/>
+<circle cx="187.0" cy="281.0" r="7.5" fill="#a63426"/>
+<rect x="212" y="262" width="38" height="38" rx="3" fill="#fffdf4" stroke="#302e28" stroke-width="1.2"/>
+<circle cx="231.0" cy="281.0" r="7.5" fill="#a63426"/>
+<rect x="256" y="262" width="38" height="38" rx="3" fill="#fffdf4" stroke="#302e28" stroke-width="1.2"/>
+<circle cx="275.0" cy="281.0" r="7.5" fill="#a63426"/>
+<rect x="336" y="58" width="22" height="22" rx="3" fill="#e3cf9b" stroke="#302e28" stroke-width="1.2"/>
+<text x="394" y="75" font-size="20" fill="#302e28" font-weight="700" text-anchor="end">6</text>
+<text x="408" y="74" font-size="14" fill="#302e28" text-anchor="start">Vertices <tspan font-style="italic">a, b</tspan> (3 each)</text>
+<rect x="336" y="106" width="22" height="22" rx="3" fill="#f6d7cb" stroke="#a63426" stroke-width="2.2"/>
+<text x="347" y="122" font-size="13" fill="#a63426" font-style="italic" font-weight="700" text-anchor="middle">c</text>
+<text x="394" y="123" font-size="20" fill="#a63426" font-weight="700" text-anchor="end">2</text>
+<text x="408" y="122" font-size="14" fill="#302e28" text-anchor="start">Vertex <tspan font-style="italic">c</tspan> (Kruppa: 1, actual: <tspan font-weight="700" fill="#a63426">2</tspan>)</text>
+<rect x="336" y="154" width="22" height="22" rx="3" fill="#e5b9a9" stroke="#302e28" stroke-width="1.2"/>
+<text x="394" y="171" font-size="20" fill="#302e28" font-weight="700" text-anchor="end">12</text>
+<text x="408" y="170" font-size="14" fill="#302e28" text-anchor="start">Base points <tspan font-style="italic">d̄, ē, p̄</tspan> (3 × 4)</text>
+<rect x="336" y="202" width="22" height="22" rx="3" fill="#b9d2cf" stroke="#302e28" stroke-width="1.2"/>
+<text x="394" y="219" font-size="20" fill="#302e28" font-weight="700" text-anchor="end">6</text>
+<text x="408" y="218" font-size="14" fill="#302e28" text-anchor="start">Other zeros of <tspan font-style="italic">C, C′</tspan></text>
+<rect x="336" y="250" width="22" height="22" rx="3" fill="#fffdf4" stroke="#302e28" stroke-width="1.2"/>
+<circle cx="347" cy="261" r="5.5" fill="#a63426"/>
+<text x="394" y="267" font-size="20" fill="#a63426" font-weight="700" text-anchor="end">10</text>
+<text x="408" y="266" font-size="14" fill="#302e28" text-anchor="start">Remaining epipole pairs</text>
+<line x1="36" y1="312" x2="704" y2="312" stroke="#dfd5bf" stroke-width="1.2"/>
+<text x="370" y="332" font-size="14.5" fill="#302e28" font-weight="600" text-anchor="middle">36 − (6 + 2 + 12 + 6) = 10 epipole pairs (20 poses)</text>
+</svg>

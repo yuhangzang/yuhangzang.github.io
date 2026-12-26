@@ -320,12 +320,12 @@ languages:
             description: "1 篇 · Lean 4 机器验证证明"
         - identifier: translation-simulations
           parent: translation
-          name: "经典算法与仿真"
+          name: "算法代码复现"
           url: /zh/translations/simulations/
           weight: 5
           params:
             icon: fa-solid fa-code
-            description: "1 篇 · 原典方程的可执行复现"
+            description: "1 篇 · Python 复现算法"
         - identifier: translation-all
           parent: translation
           name: "全部书目"

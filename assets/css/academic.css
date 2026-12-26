@@ -2139,6 +2139,59 @@ a.ac-blog-tag:hover { color: var(--bs-link-color); }
   padding-inline: 2rem;
 }
 
+/* Equal margins centre short equations. On narrow screens the left margin
+   yields first, leaving the number in the same scroll area as the formula. */
+.ac-numbered-equations .katex-display { container-type: inline-size; }
+.ac-numbered-equations .katex-display > .katex {
+  font-size: clamp(.95em, 4.68cqi, 1.21em);
+}
+.ac-numbered-equations .td-content .katex-display > .katex > .katex-html:has(> .katex-tag, > .tag) {
+  display: flex;
+  align-items: baseline;
+  width: auto;
+  padding: 0;
+}
+.ac-numbered-equations .katex-display .katex-html:has(> .katex-tag, > .tag)::before {
+  content: "";
+  flex: 1 1 .5em;
+}
+.ac-numbered-equations .katex-display > .katex > .katex-html > :is(.katex-tag, .tag) {
+  position: static;
+  flex: 1 0 0;
+  text-align: right;
+  min-width: max-content;
+  padding-left: .5em;
+}
+.ac-numbered-equations .td-content .td-table-scroll {
+  margin-inline: auto;
+  margin-top: 0.45rem;
+}
+.ac-numbered-equations .td-content .ac-table-caption {
+  text-align: center;
+  margin: 1.1rem auto 0.45rem;
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+  max-width: 44rem;
+}
+.td-content ol.ac-references {
+  list-style: none;
+  padding-left: 2.5em;
+  counter-reset: ac-ref;
+}
+.td-content ol.ac-references > li {
+  counter-increment: ac-ref;
+  position: relative;
+  margin-bottom: 0.45rem;
+}
+.td-content ol.ac-references > li::before {
+  content: "[" counter(ac-ref) "]";
+  position: absolute;
+  left: -2.5em;
+  width: 2.1em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 .td-content .ac-wide { overflow-x: auto; }
 .td-content .ac-wide img { width: 1200px; max-width: none; }
 .td-book-figure--fig:not(.ac-wide) img { max-height: 26rem; }
