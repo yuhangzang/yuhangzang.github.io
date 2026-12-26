@@ -1,8 +1,9 @@
-// Cover plates for the 1703–1914 lineage volumes, drawn in the 440 × 420 inset.
+// Cover plates for the lineage volumes, drawn in the 440 × 420 inset.
 import { group, path, circle, rect, text, repeat, gear } from './cover-plates.mjs';
 import { oval, dot, line, curve, sample, polar, n2 } from './figure-kit.mjs';
 import { horse, dancer } from './figure-bodies.mjs';
 
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 const ink='#392f27', teal='#195b5e', red='#a53c2c', gold='#a57a3e', paper='#fff8e6', thin='#a99b80';
 const hatch='url(#hatch)', brass='url(#brass)', tint='#ead6a3', blue='#196694', coral='#b14a3e', mist='#dcebee';
 const it='font-style="italic"', bold='font-weight="bold"', dash='stroke-dasharray="5 6"';
@@ -87,4 +88,32 @@ function plateau() {
     return circle(0,0,194,'#20262b',ink,2.4)+repeat(16,i=>group(0,0,rect(-4,-188,8,38,paper,'none'),i*22.5))+circle(0,0,143,paper,ink,1.6)
         +repeat(16,i=>group(0,0,line(0,-28,0,-143,thin,.8),i*22.5+11.25)+group(0,0,dancer(0,-66,i/16*2*Math.PI,{size:.78,dress:i%2?blue:coral}),i*22.5))+circle(0,0,26,mist,ink,1.8)+circle(0,0,6,brass,ink,1.6);
 }
-export const lineagePlates={jevons,'marquand-peirce':marquand,hollerith,ludgate,leibniz,'mental-labour':labour,bridgewater,kempe,carroll,brewster,'helmholtz-vision':helmholtz,marey,plateau};
+const at=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t), P=p=>p.map(n2).join(' ');
+function kruppa() {
+    // Two pictures of one house, meeting in the line where matching epipolar planes cross.
+    const L=[[-168,-150],[0,-196],[0,128],[-168,174]], R=[[0,-196],[168,-150],[168,174],[0,128]], e1=[-128,92], e2=[128,92];
+    const face=(q,c)=>path(`M${q.map(P).join('L')}Z`,ink,2.2,c);
+    const house=s=>path(`M${s*112} 22V-46L${s*80} -86L${s*52} -34V38Z`,ink,2,tint)+path(`M${s*80} -86L${s*40} -78L${s*26} -36L${s*52} -34Z`,ink,2,coral)+path(`M${s*52} -34L${s*26} -36V28L${s*52} 38Z`,ink,2,'#cdb37b');
+    return face(L,mist)+face(R,paper)+house(-1)+house(1)+[-128,-62,-10,46].map((y,i)=>line(...e1,0,y,i===1?red:thin,i===1?3:1.5)+line(...e2,0,y,i===1?red:thin,i===1?3:1.5)+dot(0,y,i===1?6:3.4,i===1?red:ink)).join('')
+        +line(0,-196,0,128,ink,3)+line(-206,92,206,92,blue,2.2,dash)+[e1,e2].map(p=>dot(...p,7,blue)).join('')+[-206,206].map(x=>circle(x,92,8,brass,ink,1.6)).join('');
+}
+function lambert() {
+    // A lamp, a wall at a slant, and the cosine lobe that leaves it.
+    const lobe=path('M0 96'+repeat(61,i=>{const a=i*3-90,r=190*Math.cos(a*Math.PI/180),[x,y]=polar(r,a-90);return `L${n2(x)} ${n2(y+96)}`;})+'Z',gold,2,'#f7e3a5');
+    return rect(-206,-190,412,366,'#232b31',ink,2.4,4)+path('M-168 -140L-46 96H46Z','none',0,'#f4d27033')+lobe+repeat(13,i=>{const a=i*13-78,r=190*Math.cos(a*Math.PI/180),[x,y]=polar(r,a-90);return line(0,96,n2(x),n2(y+96),teal,1.7);})
+        +line(-150,-116,0,96,'#f5cf58',4)+circle(-158,-130,24,'#f5cf58',ink,2)+repeat(12,i=>line(...at([-158,-130],polar(31,i*30,-158,-130),1),...polar(42,i*30,-158,-130),'#f5cf58',2.2))
+        +rect(-190,96,380,30,paper,ink,2)+rect(-190,126,380,34,hatch,ink,1.5)+circle(0,96,6,red,ink,1.4)+line(0,96,0,-124,paper,1.5,dash);
+}
+function panum() {
+    const cones=(cx,on)=>`<g>`+repeat(15,r=>repeat(15,c=>{const x=(c-7)*12+(r&1?6:0),y=(r-7)*10.5;return Math.hypot(x,y)<82?circle(n2(cx+x),n2(y-92),5,on(x,y),thin,.9):'';}))+'</g>';
+    return cones(-104,(x,y)=>Math.hypot(x,y)<4?red:paper)+cones(104,(x,y)=>Math.hypot(x,y)<45?'#8fc0bd':paper)+circle(104,-92,46,'none',teal,3)+circle(-104,-92,88,'none',ink,2)+circle(104,-92,88,'none',ink,2)
+        +path('M-104 -92Q0 -168 58 -108',red,2.4)+[[-150,34,40],[0,34,24],[150,34,32]].map(([x,y,w],i)=>rect(x-58,y,116,132,paper,ink,2)+[-1,1].map(s=>rect(x+s*w/2-2.5,y+14,5,104,i===2?red:ink,'none')).join('')).join('')
+        +text(-75,107,'+',28)+text(75,107,'=',28);
+}
+function hering() {
+    const wheel=['#d0382e','#edc822','#259a5b','#2c62bd'],ring=(r0,r1,a,b,c)=>path(`M${P(polar(r1,a))}A${r1} ${r1} 0 0 1 ${P(polar(r1,b))}L${P(polar(r0,b))}A${r0} ${r0} 0 0 0 ${P(polar(r0,a))}Z`,c,.6,c);
+    return repeat(72,i=>{const q=Math.floor(i/18);return ring(128,192,i*5-92.5,i*5-87.4,mix(wheel[q],wheel[(q+1)%4],(i%18)/18));})+circle(0,0,192,'none',ink,2.4)+circle(0,0,128,paper,ink,2.4)
+        +path('M0 -104A104 104 0 0 1 0 104Z',ink,1.6,'#fffdf4')+path('M0 -104A104 104 0 0 0 0 104Z',ink,1.6,'#262a2d')+[-52,52].map(x=>rect(x-22,-22,44,44,'#8b8b88','none')).join('')
+        +[0,90].map(a=>line(...polar(112,a),...polar(126,a),ink,3)+line(...polar(112,a+180),...polar(126,a+180),ink,3)).join('');
+}
+export const lineagePlates={kruppa,lambert,panum,'hering-kries':hering,jevons,'marquand-peirce':marquand,hollerith,ludgate,leibniz,'mental-labour':labour,bridgewater,kempe,carroll,brewster,'helmholtz-vision':helmholtz,marey,plateau};

@@ -814,5 +814,29 @@ test('Demonstrations in the volumes on sight and motion respond', async ({ page 
     await expect(disc.locator('output')).toContainText('舞者自己在转');
     await disc.locator('[data-slit]').uncheck();
     await expect(disc.locator('output')).toContainText('连成一团');
+
+    const epipolar = await open('kruppa/ch02', 'epipolar-lab');
+    await epipolar.locator('[data-corner="1"]').click();
+    await expect(epipolar.locator('output')).toContainText('应当在小圆圈处');
+    const cosine = await open('lambert/ch07', 'cosine-lab');
+    await cosine.locator('[data-high]').fill('0');
+    await cosine.locator('[data-sun]').fill('60');
+    await expect(cosine.locator('output')).toContainText('成 30 度，墙得到正照时的 50%');
+    const fusion = await open('panum/ch03', 'fusion-lab');
+    for (const [mm, verdict] of [['2', '合得干干净净'], ['3', '很勉强'], ['4', '影子一直都在']]) {
+        await fusion.locator('[data-gap]').fill(mm);
+        await expect(fusion.locator('output')).toContainText(verdict);
+    }
+    await expect(fusion.locator('[data-paper]')).toContainText('隔 10 毫米');
+    await fusion.locator('[data-gap]').fill('2.5');
+    await expect(fusion.locator('output')).toContainText('原书没有记下');
+    const kries = await open('hering-kries/ch08', 'kries-lab');
+    const swatches = side => kries.locator('[data-' + side + '] i').evaluateAll(els => els.map(el => getComputedStyle(el).backgroundColor));
+    expect(await swatches('seen')).toEqual(await swatches('raw'));
+    await kries.locator('[data-adapt]').fill('100');
+    await expect(kries.locator('output')).toContainText('白纸又白了');
+    await expect(kries.locator('output')).toContainText('长波 L');
+    const white = await kries.locator('[data-seen] i').first().evaluate(el => getComputedStyle(el).backgroundColor.match(/\d+/g).map(Number));
+    expect(Math.max(...white) - Math.min(...white)).toBeLessThan(6);
     expect(errors).toEqual([]);
 });

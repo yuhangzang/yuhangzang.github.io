@@ -1,0 +1,35 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上转动灯光，看漫反射]({{ .Page.Permalink }}#cosine-lab)
+{{- else -}}
+<figure class="ac-lab" id="cosine-lab" hidden>
+  <figcaption><strong>译者演示　转动灯光，看漫反射</strong></figcaption>
+  <div class="ac-lab__split"><canvas width="360" height="260" data-ball role="img" aria-label="一个石膏球和一面白墙，被一盏灯照着" style="max-width:100%"></canvas>
+  <div>
+    <label class="ac-lab__grow">灯的方向 <input type="range" min="-85" max="85" value="-45" data-sun aria-label="灯的方向"></label>
+    <label class="ac-lab__grow">灯的高度 <input type="range" min="0" max="80" value="35" data-high aria-label="灯的高度"></label>
+    <label class="ac-lab__grow">看的角度 <input type="range" min="-75" max="75" value="0" data-eye aria-label="看墙的角度"></label>
+    <output aria-live="polite" data-out></output>
+  </div></div>
+</figure>
+<script>
+(() => {
+    const root = document.getElementById('cosine-lab'), $ = s => root.querySelector(s), g = $('[data-ball]').getContext('2d'), rad = Math.PI / 180;
+    const tone = v => { v = Math.max(0, Math.min(1, v)); return Math.round(255 * (v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055)); };
+    function draw() {
+        const a = $('[data-sun]').value * rad, b = $('[data-high]').value * rad, eye = $('[data-eye]').value * rad;
+        const L = [Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b)], ambient = .03, albedo = .82;
+        const im = g.createImageData(360, 260), R = 84, wall = Math.max(0, L[2]);
+        for (let y = 0; y < 260; y++) for (let x = 0; x < 360; x++) {
+            const u = (x - 112) / R, v = (130 - y) / R, r = u * u + v * v; let c = [24, 28, 32];
+            if (r < 1) { const s = ambient + albedo * Math.max(0, u * L[0] + v * L[1] + Math.sqrt(1 - r) * L[2]); c = [tone(s), tone(s * .97), tone(s * .9)]; }
+            else { const half = 72 * Math.cos(eye); if (Math.abs(x - 284) < half && y > 58 && y < 202) { const s = ambient + albedo * wall; c = [tone(s), tone(s * .97), tone(s * .9)]; } }
+            const i = 4 * (y * 360 + x); im.data[i] = c[0]; im.data[i + 1] = c[1]; im.data[i + 2] = c[2]; im.data[i + 3] = 255;
+        }
+        g.putImageData(im, 0, 0); g.fillStyle = '#d9d4c4'; g.font = '14px Georgia, "Songti SC", serif'; g.textAlign = 'center'; g.fillText('石膏球', 112, 240); g.fillText('白墙', 284, 240);
+        const angle = Math.round(90 - Math.acos(Math.min(1, L[2])) / rad);
+        $('[data-out]').textContent = `光线同墙面成 ${angle} 度，墙得到正照时的 ${Math.round(100 * wall)}%。${Math.abs($('[data-eye]').value) > 8 ? `换个角度看，墙只剩 ${Math.round(100 * Math.cos(eye))}% 宽，送来的光也少到 ${Math.round(100 * Math.cos(eye))}%，两样抵消，明暗不变。` : '现在拖一拖“看的角度”，墙会变窄，明暗却不变。'}`;
+    }
+    root.querySelectorAll('input').forEach(i => i.oninput = draw); draw(); root.hidden = false;
+})();
+</script>
+{{- end -}}

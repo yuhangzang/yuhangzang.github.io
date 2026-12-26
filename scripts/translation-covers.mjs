@@ -45,7 +45,11 @@ const editions = {
     brewster: { color: '#1c4b5c', sub: '历史、理论与构造', original: ['The Stereoscope'], caption: '透镜立体镜与双眼图' },
     'helmholtz-vision': { color: '#2b2f66', original: ['Die neueren Fortschritte','in der Theorie des Sehens'], caption: '眼睛与视网膜' },
     marey: { color: '#1d3a44', original: ['Le Mouvement'], caption: '连续照片与步态谱' },
-    plateau: { color: '#3b2a5e', sub: '附偶生颜色理论', original: ['Sur un nouveau genre','d’illusions d’optique'], caption: '诡盘上的舞者' }
+    plateau: { color: '#3b2a5e', sub: '附偶生颜色理论', original: ['Sur un nouveau genre','d’illusions d’optique'], caption: '诡盘上的舞者' },
+    kruppa: { color: '#2b3b50', lines: ['从两幅已知内参的','透视图测定三维物体'], original: ['Zur Ermittlung eines Objektes','aus zwei Perspektiven','mit innerer Orientierung'], caption: '两张照片与核线' },
+    lambert: { color: '#5b431c', sub: '附布格论光的渐弱', original: ['Photometria sive de mensura','et gradibus luminis'], caption: '漫反射的余弦' },
+    panum: { color: '#4a2743', original: ['Physiologische Untersuchungen','über das Sehen mit zwei Augen'], caption: '融合区与两对竖线' },
+    'hering-kries': { color: '#1f4837', sub: '附冯·克里斯色适应论文', original: ['Zur Lehre vom Lichtsinne','Chromatische Adaptation'], caption: '对立的四种颜色' }
 };
 
 function materials({color}, optics) {

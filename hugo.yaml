@@ -138,7 +138,7 @@ languages:
           weight: 2
           params:
             icon: fa-solid fa-eye
-            description: "5 books · Depth, colour and motion"
+            description: "9 books · Depth, light, colour and motion"
         - identifier: translation-all
           parent: translation
           name: "All Books"
@@ -277,7 +277,7 @@ languages:
           weight: 2
           params:
             icon: fa-solid fa-eye
-            description: "5 本 · 立体、颜色和运动"
+            description: "9 本 · 立体、光、颜色和运动"
         - identifier: translation-all
           parent: translation
           name: "全部书目"

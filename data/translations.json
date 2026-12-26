@@ -41,13 +41,13 @@
       "icon": "fa-solid fa-eye",
       "zh": {
         "title": "眼睛看见世界",
-        "description": "立体、颜色和运动",
-        "intro": "[惠斯通](/zh/translation/wheatstone/)用两张略有不同的图说明，立体感来自两只眼睛看到的差别。[布儒斯特](/zh/translation/brewster/)把立体镜改成透镜式，并写了一整本书。[亥姆霍兹](/zh/translation/helmholtz-vision/)接着问：眼睛送来的只是信号，我们又怎样读懂它？运动是另一条线：[普拉托](/zh/translation/plateau/)让一圈静止的小人跳起舞来，[马雷](/zh/translation/marey/)反过来，把马和鸟的动作拆成一张张照片。"
+        "description": "立体、光、颜色和运动",
+        "intro": "[惠斯通](/zh/translation/wheatstone/)用两张略有不同的图说明，立体感来自两只眼睛看到的差别。[布儒斯特](/zh/translation/brewster/)把立体镜改成透镜式，并写了一整本书。[帕努姆](/zh/translation/panum/)量出两只眼睛的像能差多少还看成一个，[克鲁帕](/zh/translation/kruppa/)则从两张内参已知的照片里，凭五对点算出相机相对位置的几种可能。[亥姆霍兹](/zh/translation/helmholtz-vision/)接着问：眼睛送来的只是信号，我们又怎样读懂它？光和颜色另成一路：[朗伯](/zh/translation/lambert/)定下白墙怎样把光散开，[赫林和冯·克里斯](/zh/translation/hering-kries/)解释了白纸在黄灯下为什么还是白的。最后一条线是运动：[普拉托](/zh/translation/plateau/)让一圈静止的小人跳起舞来，[马雷](/zh/translation/marey/)反过来，把马和鸟的动作拆成一张张照片。"
       },
       "en": {
         "title": "How Eyes See the World",
-        "description": "Depth, colour and motion",
-        "intro": "[Wheatstone](/zh/translation/wheatstone/) used pairs of slightly different drawings to show that depth comes from what the two eyes see differently. [Brewster](/zh/translation/brewster/) gave the stereoscope lenses and wrote a whole book about it. [Helmholtz](/zh/translation/helmholtz-vision/) then asked how we learn to read the signals the eyes send. Motion is a second line: [Plateau](/zh/translation/plateau/) made a ring of still figures dance, and [Marey](/zh/translation/marey/) did the reverse, taking the movements of horses and birds apart into photographs."
+        "description": "Depth, light, colour and motion",
+        "intro": "[Wheatstone](/zh/translation/wheatstone/) used pairs of slightly different drawings to show that depth comes from what the two eyes see differently. [Brewster](/zh/translation/brewster/) gave the stereoscope lenses and wrote a whole book about it. [Panum](/zh/translation/panum/) measured how far the two images may differ and still be seen as one, and [Kruppa](/zh/translation/kruppa/) showed how five point matches in two calibrated views constrain the relative camera pose. [Helmholtz](/zh/translation/helmholtz-vision/) then asked how we learn to read the signals the eyes send. Light and colour form a second line: [Lambert](/zh/translation/lambert/) worked out how a white wall scatters light, and [Hering and von Kries](/zh/translation/hering-kries/) explained why white paper stays white under a yellow lamp. Motion is a third: [Plateau](/zh/translation/plateau/) made a ring of still figures dance, and [Marey](/zh/translation/marey/) did the reverse, taking the movements of horses and birds apart into photographs."
       },
       "featured": [
         "wheatstone",
@@ -57,6 +57,403 @@
     }
   ],
   "books": [
+    {
+      "id": "kruppa",
+      "thread": "seeing-the-world",
+      "url": "/zh/translation/kruppa/",
+      "tocUrl": "/zh/translation/kruppa/toc/",
+      "cover": "/imgs/translation/kruppa/cover.svg",
+      "original": "Zur Ermittlung eines Objektes aus zwei Perspektiven mit innerer Orientierung",
+      "originalYear": 1913,
+      "zh": {
+        "title": "从两幅已知内参的透视图测定三维物体",
+        "author": "埃尔温·克鲁帕 著 · 臧宇航 译（AI 辅助）",
+        "summary": "知道相机的内参，给同一样东西拍两张照片，认出五个相同的点，能算出几种可能的拍法？那五个点的立体形状呢？克鲁帕在 1913 年用十页纸解了这道题。附豪克与芬斯特瓦尔德两篇前驱选译。",
+        "tags": [
+          "计算机视觉",
+          "摄影测量",
+          "论文"
+        ]
+      },
+      "en": {
+        "title": "Determining an Object from Two Perspectives with Known Inner Orientation",
+        "author": "Erwin Kruppa, with Guido Hauck and Sebastian Finsterwalder · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Given two calibrated views and five matching points, what camera poses and shapes are possible, up to scale? Kruppa's ten pages of 1913 are the first solution of the five-point problem; with selections from his forerunners Hauck (1883) and Finsterwalder (1899).",
+        "tags": [
+          "Computer vision",
+          "Photogrammetry",
+          "Papers"
+        ]
+      },
+      "groups": [
+        {
+          "title": "豪克：三幅图的关系（1883，选译）",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "两幅图里藏着第三幅",
+              "en": "Hauck § 1: from two projections to a third"
+            },
+            {
+              "n": 2,
+              "title": "核点",
+              "en": "Hauck § 2: the Kernpunkte"
+            },
+            {
+              "n": 3,
+              "title": "三个核点对",
+              "en": "Hauck § 3: the fundamental construction"
+            }
+          ]
+        },
+        {
+          "title": "芬斯特瓦尔德：几张照片才够（1899，选译）",
+          "chapters": [
+            {
+              "n": 4,
+              "title": "照片能告诉我们什么",
+              "en": "Finsterwalder §§ 1–10: definitions and epipoles"
+            },
+            {
+              "n": 5,
+              "title": "不标定，要几张",
+              "en": "Finsterwalder §§ 11–14: uncalibrated reconstruction"
+            },
+            {
+              "n": 6,
+              "title": "知道内参，两张就够",
+              "en": "Finsterwalder §§ 15, 17–18: calibrated views, symmetry and mirrors"
+            }
+          ]
+        },
+        {
+          "title": "克鲁帕：五个点就够（1913，全译）",
+          "chapters": [
+            {
+              "n": 7,
+              "title": "五个点",
+              "en": "Kruppa: the two theorems"
+            },
+            {
+              "n": 8,
+              "title": "四个方程",
+              "en": "Kruppa: the four equations"
+            },
+            {
+              "n": 9,
+              "title": "三十六减二十五",
+              "en": "Kruppa: counting the solutions"
+            },
+            {
+              "n": 10,
+              "title": "摆回原位",
+              "en": "Kruppa: orientation, theorem 2, and remarks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lambert",
+      "thread": "seeing-the-world",
+      "url": "/zh/translation/lambert/",
+      "tocUrl": "/zh/translation/lambert/toc/",
+      "cover": "/imgs/translation/lambert/cover.svg",
+      "original": "Photometria sive de mensura et gradibus luminis, colorum et umbrae",
+      "originalYear": 1760,
+      "zh": {
+        "title": "光度学",
+        "author": "约翰·海因里希·朗伯 著 · 臧宇航 译（AI 辅助）",
+        "summary": "一面白墙，从哪个角度看都一样亮。这件平常事背后的规律，今天画三维场景时还常用到。朗伯 1760 年写下了它，还造了“反照率”这个词。附布格 1729 年的开山之作选译，他用一支蜡烛量出了太阳比月亮亮多少倍。",
+        "tags": [
+          "视觉科学",
+          "计算机图形学",
+          "计算机视觉"
+        ]
+      },
+      "en": {
+        "title": "Photometria: On Measuring Light",
+        "author": "Johann Heinrich Lambert, with Pierre Bouguer · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "A white wall looks equally bright from every side. Lambert found the law behind that in 1760, and it still figures in 3D rendering. Selections from the Photometria on illumination, the cosine law and albedo, preceded by selections from Bouguer's Essai of 1729, which measured the Sun against a candle.",
+        "tags": [
+          "Vision science",
+          "Computer graphics",
+          "Computer vision"
+        ]
+      },
+      "groups": [
+        {
+          "title": "布格：论光的渐弱（1729，选译）",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "一支蜡烛，一把尺子",
+              "en": "Bouguer § I: how to measure light"
+            },
+            {
+              "n": 2,
+              "title": "玻璃、海水、月亮、太阳",
+              "en": "Bouguer § I: four measurements"
+            },
+            {
+              "n": 3,
+              "title": "每一层，减去同样的一份",
+              "en": "Bouguer §§ II–III: the law of extinction"
+            }
+          ]
+        },
+        {
+          "title": "朗伯：眼睛当裁判（1760，选译）",
+          "chapters": [
+            {
+              "n": 4,
+              "title": "最亮的东西，最暗的学问",
+              "en": "Lambert §§ 1–16: the state of the art"
+            },
+            {
+              "n": 5,
+              "title": "分清几个字",
+              "en": "Lambert §§ 18–44: definitions"
+            },
+            {
+              "n": 6,
+              "title": "三条定律，互相作证",
+              "en": "Lambert §§ 46–63: the three laws"
+            }
+          ]
+        },
+        {
+          "title": "朗伯：光怎样照亮一个面",
+          "chapters": [
+            {
+              "n": 7,
+              "title": "太阳为什么像个圆盘",
+              "en": "Lambert §§ 70–86: the cosine law"
+            },
+            {
+              "n": 8,
+              "title": "只看它有多大",
+              "en": "Lambert §§ 87–101: solid angle is all"
+            },
+            {
+              "n": 9,
+              "title": "把天空加起来",
+              "en": "Lambert §§ 107–140: adding up the hemisphere"
+            }
+          ]
+        },
+        {
+          "title": "朗伯：白纸与月亮",
+          "chapters": [
+            {
+              "n": 10,
+              "title": "白有多白",
+              "en": "Lambert §§ 702–751: albedo"
+            },
+            {
+              "n": 11,
+              "title": "给月亮算账",
+              "en": "Lambert §§ 1035–1078: moonlight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hering-kries",
+      "thread": "seeing-the-world",
+      "url": "/zh/translation/hering-kries/",
+      "tocUrl": "/zh/translation/hering-kries/toc/",
+      "cover": "/imgs/translation/hering-kries/cover.svg",
+      "original": "Zur Lehre vom Lichtsinne",
+      "originalYear": 1878,
+      "zh": {
+        "title": "论光觉",
+        "author": "埃瓦尔德·赫林、约翰内斯·冯·克里斯 著 · 臧宇航 译（AI 辅助）",
+        "summary": "为什么有发蓝的绿，却没有发红的绿？为什么白纸到了灯下还是白的？赫林把颜色分成三对冤家，说眼睛会自己找回平衡。冯·克里斯接着问，能不能只用三个系数写出这种变化？今天给照片调白平衡，也用得到这个想法。",
+        "tags": [
+          "视觉科学",
+          "计算机视觉",
+          "视觉错觉"
+        ]
+      },
+      "en": {
+        "title": "On the Theory of the Light Sense",
+        "author": "Ewald Hering, with Johannes von Kries · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "Why is there a bluish green but never a reddish green? Why does white paper stay white by lamplight? Hering sorted colours into three opposing pairs and said the eye finds its own balance. Von Kries asked whether three coefficients could describe the change. His idea lives on in photographic white balance.",
+        "tags": [
+          "Vision science",
+          "Computer vision",
+          "Visual illusions"
+        ]
+      },
+      "groups": [
+        {
+          "title": "赫林：黑与白（1878，选译）",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "余像边上的光",
+              "en": "§§ 1–5"
+            },
+            {
+              "n": 2,
+              "title": "没有光的地方，反而不黑",
+              "en": "§§ 21, 23"
+            },
+            {
+              "n": 3,
+              "title": "给灰色一个分数",
+              "en": "§ 22"
+            },
+            {
+              "n": 4,
+              "title": "看见，就是感到自己在变",
+              "en": "§§ 27–28"
+            },
+            {
+              "n": 5,
+              "title": "一处受光，四邻变暗",
+              "en": "§ 32"
+            }
+          ]
+        },
+        {
+          "title": "赫林：四种颜色（1878，选译）",
+          "chapters": [
+            {
+              "n": 6,
+              "title": "没有发红的绿",
+              "en": "§§ 38–39"
+            },
+            {
+              "n": 7,
+              "title": "三种物质，六种感觉",
+              "en": "§§ 42–43"
+            },
+            {
+              "n": 8,
+              "title": "灯下的白纸为什么还是白的",
+              "en": "§§ 24, 46"
+            },
+            {
+              "n": 9,
+              "title": "杨对在哪里，错在哪里",
+              "en": "§§ 47–48"
+            }
+          ]
+        },
+        {
+          "title": "冯·克里斯：三个系数（1902、1905）",
+          "chapters": [
+            {
+              "n": 10,
+              "title": "两条律",
+              "en": "冯·克里斯，1902 年（一）"
+            },
+            {
+              "n": 11,
+              "title": "知道三种光的变化以后",
+              "en": "冯·克里斯，1902 年（二）"
+            },
+            {
+              "n": 12,
+              "title": "盯过白光，为什么还得多加色光",
+              "en": "冯·克里斯，1902 年（三）"
+            },
+            {
+              "n": 13,
+              "title": "系数定律",
+              "en": "冯·克里斯，1905 年"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "panum",
+      "thread": "seeing-the-world",
+      "url": "/zh/translation/panum/",
+      "tocUrl": "/zh/translation/panum/toc/",
+      "cover": "/imgs/translation/panum/cover.svg",
+      "original": "Physiologische Untersuchungen über das Sehen mit zwei Augen",
+      "originalYear": 1858,
+      "zh": {
+        "title": "双眼视觉生理研究",
+        "author": "彼得·卢兹维·帕努姆 著 · 臧宇航 译（AI 辅助）",
+        "summary": "两只眼睛看到的像不一样，为什么我们没有整天看见重影？帕努姆画了几对直线，把差别一毫米一毫米加上去，量出了眼睛能容忍多少。这个范围今天叫“帕努姆融合区”，三维电影和 VR 眼镜都要守着它设计。",
+        "tags": [
+          "视觉科学",
+          "计算机视觉"
+        ]
+      },
+      "en": {
+        "title": "Physiological Investigations on Seeing with Two Eyes",
+        "author": "Peter Ludvig Panum · Chinese translation by Yuhang Zang (AI-assisted)",
+        "summary": "The two eyes receive different images, so why do we not see double all day? Panum drew pairs of lines, widened the difference a millimetre at a time, and measured how much the eyes will forgive. The range is now called Panum's fusional area, and every 3D film and VR headset has to respect it.",
+        "tags": [
+          "Vision science",
+          "Computer vision"
+        ]
+      },
+      "groups": [
+        {
+          "title": "两个像合成一个",
+          "chapters": [
+            {
+              "n": 1,
+              "title": "先别急着请出心灵",
+              "en": "Introduction; Part I, ch. 2"
+            },
+            {
+              "n": 2,
+              "title": "线条会互相吸引",
+              "en": "Part II, ch. 1, §§ 1–3 and 6"
+            }
+          ]
+        },
+        {
+          "title": "差多少还能看成一个",
+          "chapters": [
+            {
+              "n": 3,
+              "title": "第四毫米",
+              "en": "Part II, ch. 2, §§ 1–2"
+            },
+            {
+              "n": 4,
+              "title": "是合成了，还是抹掉了",
+              "en": "Part II, ch. 2, §§ 3–4"
+            },
+            {
+              "n": 5,
+              "title": "一个点，对着一个圈",
+              "en": "Part II, ch. 2: retrospect"
+            }
+          ]
+        },
+        {
+          "title": "深度从哪里来",
+          "chapters": [
+            {
+              "n": 6,
+              "title": "右边那条走到前面来",
+              "en": "Part II, ch. 3, § 1"
+            },
+            {
+              "n": 7,
+              "title": "一条线，配两条线",
+              "en": "Part II, ch. 3, §§ 2–3"
+            },
+            {
+              "n": 8,
+              "title": "小鸡没有学过",
+              "en": "Part II, ch. 3: retrospect; Conclusion; Résumé"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "plateau",
       "thread": "seeing-the-world",

@@ -1,0 +1,36 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上点灯，看白纸怎样变回白的]({{ .Page.Permalink }}#kries-lab)
+{{- else -}}
+<figure class="ac-lab" id="kries-lab" hidden>
+  <figcaption><strong>译者演示　点上灯，看白纸怎样变回白的</strong></figcaption>
+  <div class="kries-row"><div><div class="kries-table" data-raw></div><small>进到眼睛里的光</small></div><div><div class="kries-table" data-seen></div><small>改调以后看见的</small></div></div>
+  <div class="ac-lab__row"><span class="ac-lab__set" role="group" aria-label="照明"><button type="button" data-lamp="1,1,1">日光</button><button type="button" data-lamp="1.35,0.86,0.34">灯泡</button><button type="button" data-lamp="0.78,1,1.42">背阴处</button><button type="button" data-lamp="0.75,1.12,0.62">树荫下</button></span><label class="ac-lab__grow">适应了几成 <input type="range" min="0" max="100" value="0" data-adapt aria-label="适应程度"></label></div>
+  <output aria-live="polite" data-out></output>
+</figure>
+<style>
+.kries-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;text-align:center}
+.kries-table{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;padding:.7rem;border-radius:6px}
+.kries-table i{height:3.6rem;border-radius:2px}
+</style>
+<script>
+(() => {
+    const root = document.getElementById('kries-lab'), $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
+    const papers = [[.86, .86, .84], [.62, .06, .05], [.75, .56, .05], [.08, .33, .1], [.05, .13, .5], [.2, .2, .2]], desk = [.3, .2, .12];
+    // Linear sRGB to cone responses (Hunt–Pointer–Estevez), and back.
+    const M = [[.31399, .63951, .04650], [.15537, .75789, .08670], [.01775, .10944, .87257]];
+    const inv = (m => { const [a, b, c] = m, x = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]], u = x(b, c), v = x(c, a), w = x(a, b), d = a[0] * u[0] + a[1] * u[1] + a[2] * u[2]; return [0, 1, 2].map(i => [u[i] / d, v[i] / d, w[i] / d]); })(M);
+    const mul = (m, v) => m.map(r => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
+    const css = v => `rgb(${v.map(c => { c = Math.max(0, Math.min(1, c)); return Math.round(255 * (c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055)); }).join(',')})`;
+    let lamp;
+    function draw() {
+        const w = lamp.dataset.lamp.split(',').map(Number), t = $('[data-adapt]').value / 100, target = mul(M, [1, 1, 1]), k = mul(M, w).map((c, i) => (target[i] / c) ** t);
+        const raw = p => p.map((c, i) => c * w[i] / Math.max(1, ...w)), seen = p => mul(inv, mul(M, p.map((c, i) => c * w[i])).map((c, i) => c * k[i])), top = Math.max(1, ...seen([1, 1, 1]));
+        for (const [sel, f] of [['[data-raw]', raw], ['[data-seen]', p => seen(p).map(c => c / top)]]) { $(sel).style.background = css(f(desk)); $(sel).innerHTML = papers.map(p => `<i style="background:${css(f(p))}"></i>`).join(''); }
+        $$('[data-lamp]').forEach(b => b.setAttribute('aria-pressed', b === lamp));
+        $('[data-out]').textContent = `视锥的三个系数：长波 L ${k[0].toFixed(2)}，中波 M ${k[1].toFixed(2)}，短波 S ${k[2].toFixed(2)}。` + (lamp === $('[data-lamp]') ? '日光作标准，系数都是 1。换一盏灯试试。' : t < .2 ? '刚走进来，左上角的白纸带着照明的颜色。把适应往上推。' : t < .9 ? '眼睛正在改调，照明的颜色一点点退下去。' : '白纸又白了，灰纸也灰了，几张彩纸回来大半。在这个模型里，一共只动了三个数。');
+    }
+    $$('[data-lamp]').forEach(b => b.onclick = () => { lamp = b; $('[data-adapt]').value = 0; draw(); });
+    $('[data-adapt]').oninput = draw; lamp = $$('[data-lamp]')[1]; draw(); root.hidden = false;
+})();
+</script>
+{{- end -}}

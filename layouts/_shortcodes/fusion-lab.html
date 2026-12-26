@@ -1,0 +1,26 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上把差别一点点加大，看重影何时出现]({{ .Page.Permalink }}#fusion-lab)
+{{- else -}}
+<figure class="ac-lab" id="fusion-lab" hidden>
+  <figcaption><strong>译者演示　把差别一点点加大</strong></figcaption>
+  <svg class="ac-lab__paper" viewBox="0 0 640 250" role="img" aria-label="给左右两眼看的两对竖线，间隔之差可以调节" data-paper></svg>
+  <div class="ac-lab__row"><label class="ac-lab__grow">两边相差 <input type="range" min="0" max="6" step="0.5" value="2" data-gap aria-label="间隔之差，毫米"></label><button type="button" data-swap aria-pressed="false">对眼看</button></div>
+  <output aria-live="polite" data-out></output>
+</figure>
+<script>
+(() => {
+    const root = document.getElementById('fusion-lab'), $ = s => root.querySelector(s); let swap = false;
+    function draw() {
+        const d = +$('[data-gap]').value, k = 7, wide = 8 + d / 2, slim = 8 - d / 2, order = swap ? [slim, wide] : [wide, slim];
+        // 460 mm from picture to nodal point, 12 mm from nodal point to retina, about 0.005 mm per cone.
+        const retina = d * 12 / 460, cones = Math.round(retina / .005), arc = Math.round(Math.atan(d / 460) * 180 / Math.PI * 60);
+        const pair = (cx, w) => [-1, 1].map(s => `<rect x="${cx + s * w * k / 2 - 2}" y="40" width="4" height="130" fill="#302e28"/>`).join('') + `<circle cx="${cx}" cy="105" r="2.5" fill="#a63426"/>`;
+        $('[data-paper]').innerHTML = order.map((w, i) => { const x = i ? 335 : 185; return `<rect x="${x - 65}" y="20" width="130" height="170" fill="#fff" stroke="#302e28" stroke-width="1.4"/>` + pair(x, w) + `<text x="${x}" y="215" text-anchor="middle" font-size="15">${(swap ? !i : i) ? '给右眼' : '给左眼'}，隔 ${w} 毫米</text>`; }).join('')
+            + `<text x="490" y="60" font-size="16">视网膜上差</text><text x="490" y="88" font-size="22" style="fill:#a63426">${retina.toFixed(3)} 毫米</text><text x="490" y="120" font-size="16">约 ${cones} 个视锥</text><text x="490" y="146" font-size="16">${arc} 角分</text>`;
+        $('[data-out]').textContent = (d === 0 ? '两对线完全相同，合起来是平的。' : d === 2 ? '帕努姆：不带影子，合得干干净净，右边一条在前。' : d === 3 ? '帕努姆：很勉强，只有一瞬间看成单一的线，随后影子又冒出来。' : d === 4 ? '帕努姆：影子一直都在，可是前后仍旧分得出来。' : '原书没有记下这个差值的空筒观察结果。试试 2、3、4 毫米。') + '毫米数按他的仪器算，屏幕上的大小不一定相同，你自己的界限也会不同。';
+        $('[data-swap]').setAttribute('aria-pressed', swap);
+    }
+    $('[data-gap]').oninput = draw; $('[data-swap]').onclick = () => { swap = !swap; draw(); }; draw(); root.hidden = false;
+})();
+</script>
+{{- end -}}

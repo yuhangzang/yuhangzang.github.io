@@ -1,0 +1,52 @@
+{{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
+> 译者演示　[在网页上拖动一个点，看它的核线]({{ .Page.Permalink }}#epipolar-lab)
+{{- else -}}
+<figure class="ac-lab" id="epipolar-lab" hidden>
+  <figcaption><strong>译者演示　左图点一下，右图只要沿一条线找</strong></figcaption>
+  <svg class="ac-lab__paper epi-paper" viewBox="0 0 720 290" role="img" aria-label="左右两幅照片，拍的是同一个盒子。左图上的点可以拖动，右图画出它的核线。" data-paper></svg>
+  <div class="ac-lab__row"><label class="ac-lab__grow">沿光轴的深度 <input type="range" min="0" max="100" value="45" data-depth aria-label="深度"></label><span class="ac-lab__set" role="group" aria-label="选一个角"><button type="button" data-corner="0">屋顶</button><button type="button" data-corner="1">墙角</button><button type="button" data-corner="2">窗台</button></span></div>
+  <output aria-live="polite" data-out></output>
+</figure>
+<style>
+.epi-paper{touch-action:none;cursor:crosshair}
+</style>
+<script>
+(() => {
+    const root = document.getElementById('epipolar-lab'), $ = s => root.querySelector(s), svg = $('[data-paper]');
+    // Two calibrated cameras; the epipoles are inside both pictures, as in Hauck's figure.
+    const f = 168, size = 330, h = 250;
+    const cams = [{c: [-1.6, 0, 0], yaw: .82, ox: 15}, {c: [1.6, .15, 0], yaw: -.82, ox: 375}];
+    const axes = a => [[Math.cos(a), 0, -Math.sin(a)], [Math.sin(a), 0, Math.cos(a)]];
+    const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), sub = (a, b) => a.map((v, i) => v - b[i]);
+    const see = (k, p) => { const [r, n] = axes(cams[k].yaw), d = sub(p, cams[k].c), z = dot(d, n); return [size / 2 + f * dot(d, r) / z, h / 2 - f * d[1] / z, z]; };
+    const ray = (k, x, y, t) => { const [r, n] = axes(cams[k].yaw), u = (x - size / 2) / f, v = -(y - h / 2) / f; return cams[k].c.map((c, i) => c + t * (n[i] + u * r[i] + (i === 1 ? v : 0))); };
+    const B = [[-.8, -.7, 2.2], [.6, -.7, 2.2], [.6, -.7, 3.4], [-.8, -.7, 3.4]], T = B.map(p => [p[0], .55, p[2]]), R = [[-.1, 1.05, 2.2], [-.1, 1.05, 3.4]];
+    const W = [[.05, -.15, 2.2], [.35, -.15, 2.2], [.35, .2, 2.2], [.05, .2, 2.2]];
+    const faces = [[[B[0], B[1], T[1], R[0], T[0]], '#f3e8cc'], [W, '#8fb1c2'], [[T[1], T[2], R[1], R[0]], '#c78a62'], [[B[1], B[2], T[2], T[1]], '#d9c9a4'], [[B[0], B[3], T[3], T[0]], '#d9c9a4'], [[T[0], T[3], R[1], R[0]], '#c78a62']];
+    const order = k => k ? [faces[0], faces[1], faces[2], faces[3]] : [faces[0], faces[1], faces[5], faces[4]];
+    const corners = [R[0], B[1], W[0]];
+    const e = [see(0, cams[1].c), see(1, cams[0].c)];
+    let point = see(0, corners[0]).slice(0, 2);
+    const num = v => v.toFixed(1), at = (k, p) => `${num(p[0])},${num(p[1])}`;
+    function extent(a, b) { const d = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(...d) || 1; return [[a[0] - d[0] / L * 900, a[1] - d[1] / L * 900], [a[0] + d[0] / L * 900, a[1] + d[1] / L * 900]]; }
+    const near = 1.1, distance = () => near * 12 ** ($('[data-depth]').value / 100);
+    function draw() {
+        const t = distance(), X = ray(0, ...point, t), q = see(1, X), other = see(1, ray(0, ...point, 2.6)), lines = [extent(e[0], point), extent(e[1], other)];
+        const inside = q[2] > 0 && q[0] >= 0 && q[0] <= size && q[1] >= 0 && q[1] <= h;
+        svg.innerHTML = [0, 1].map(k => `<svg x="${cams[k].ox}" y="8" width="${size}" height="${h}" viewBox="0 0 ${size} ${h}"><rect width="${size}" height="${h}" fill="#fffdf4"/>` + order(k).map(([p, c]) => `<polygon points="${p.map(v => at(k, see(k, v))).join(' ')}" fill="${c}" stroke="#302e28" stroke-width="1.4" stroke-linejoin="round"/>`).join('')
+            + `<line x1="${num(lines[k][0][0])}" y1="${num(lines[k][0][1])}" x2="${num(lines[k][1][0])}" y2="${num(lines[k][1][1])}" stroke="${k ? '#a63426' : '#a6342666'}" stroke-width="2.2"/>`
+            + `<circle cx="${num(e[k][0])}" cy="${num(e[k][1])}" r="5" fill="#1b6671"/>`
+            + (k === 0 ? `<circle cx="${num(point[0])}" cy="${num(point[1])}" r="8" fill="#a63426" stroke="#fff" stroke-width="2"/>` : inside ? `<circle cx="${num(q[0])}" cy="${num(q[1])}" r="7" fill="none" stroke="#a63426" stroke-width="3"/>` : '')
+            + `<rect x="1" y="1" width="${size - 2}" height="${h - 2}" fill="none" stroke="#302e28" stroke-width="1.6"/></svg>`).join('') + `<text x="180" y="281" text-anchor="middle" font-size="16">左边的照片，拖动红点</text><text x="540" y="281" text-anchor="middle" font-size="16">右边的照片</text>`;
+        $('[data-out]').textContent = `绿点是核点，也就是另一台相机的投影中心在这幅图里的像。左图的红点到底多远，单看左图说不出来；但不管多远，它在右图里都落在这条红线上。${inside ? `现在假定深度为 ${t.toFixed(1)} 个单位，应当在小圆圈处。` : `假定深度为 ${t.toFixed(1)} 个单位，就出了右图的画面。`}`;
+    }
+    function move(ev) { const b = svg.getBoundingClientRect(), s = 720 / b.width; const x = (ev.clientX - b.left - (b.width - Math.min(b.width, b.height * 720 / 290)) / 2) * 720 / Math.min(b.width, b.height * 720 / 290) - cams[0].ox, y = (ev.clientY - b.top) * 720 / Math.min(b.width, b.height * 720 / 290) - 8; if (x < -20 || x > size + 20) return; point = [Math.max(6, Math.min(size - 6, x)), Math.max(6, Math.min(h - 6, y))]; draw(); }
+    svg.addEventListener('pointerdown', ev => { svg.setPointerCapture(ev.pointerId); move(ev); });
+    svg.addEventListener('pointermove', ev => ev.buttons && move(ev));
+    $('[data-depth]').oninput = draw;
+    root.querySelectorAll('[data-corner]').forEach(b => b.onclick = () => { const p = corners[b.dataset.corner], v = see(0, p); point = v.slice(0, 2); $('[data-depth]').value = 100 * Math.log(v[2] / near) / Math.log(12); draw(); });
+    root.querySelector('[data-corner]').click();
+    root.hidden = false;
+})();
+</script>
+{{- end -}}
