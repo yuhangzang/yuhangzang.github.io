@@ -8,14 +8,18 @@
   <div class="ac-canvas__glow" aria-hidden="true"></div>
   <div class="ac-shell">
     <div class="ac-eyebrow-rule" aria-hidden="true">
-      <span>{{ if $isZh }}经典中译{{ else }}CLASSICS, ANNOTATED{{ end }}</span>
+      <span>{{ if $isZh }}经典译注{{ else }}CLASSICS, ANNOTATED{{ end }}</span>
       <i></i>
     </div>
     <header class="ac-page-header">
       <div class="ac-page-header-main">
         <h1 class="ac-page-title">{{ .Title }}</h1>
         <p class="ac-page-lead">
-          {{ if $isZh }}计算机史早期文献、视觉科学奠基论文与科学技术经典。{{ partial "translation/credit.html" . }}译注。{{ else }}Classics of computing, vision and the history of science, translated into Chinese and annotated by {{ partial "translation/credit.html" . }}.{{ end }}
+          {{ if $isZh -}}
+            计算机史早期文献、视觉科学奠基论文与科学技术经典，由{{ partial "translation/credit.html" . }}翻译、校注。
+          {{- else -}}
+            Classics of computing, vision and the history of science. Translations and annotated editions in Chinese and English by {{ partial "translation/credit.html" . }}.
+          {{- end }}
         </p>
       </div>
       <form class="ac-book-search" action="{{ $catalog }}" role="search">
