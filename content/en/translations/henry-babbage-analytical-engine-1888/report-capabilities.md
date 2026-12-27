@@ -39,7 +39,7 @@ Mr. Babbage had also considered the indication of the passage through infinity a
 
 ## Note 3. Mr. Babbage’s letter to Arago {#note3}
 
-In a letter written by Mr. Babbage to [Arago](https://en.wikipedia.org/wiki/Fran%C3%A7ois_Arago) in December 1839, the following explanation of the use of these cards is given. It probably conveys the idea in the fewest words possible. It is only necessary to add that their twofold employment embodies the separation of the symbols of operation from those of quantity.
+In a letter written by Mr. Babbage to [Arago](https://en.wikipedia.org/wiki/François_Arago) in December 1839, the following explanation of the use of these cards is given. It probably conveys the idea in the fewest words possible. It is only necessary to add that their twofold employment embodies the separation of the symbols of operation from those of quantity.
 
 > “You are aware that the system of cards which Jacquard invented are the means by which we can communicate to a very ordinary loom orders to weave any pattern that may be desired. Availing myself of the same beautiful invention, I have by similar means communicated to my calculating engine orders to calculate my formula however complicated; but I have also advanced one stage further, and I have communicated through the same means orders to follow certain laws in the use of those cards, and thus the calculating engine can solve any equations, eliminate between any number of variables, and perform the highest operations of analysis.”
 

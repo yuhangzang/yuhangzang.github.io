@@ -9,9 +9,9 @@ body_class: "ac-numbered-equations"
 
 ## 1. 帕努姆融合区与两页原文的校读疑点 {#problem}
 
-人眼之所以能凭两幅略有差异的平面图像感知三维深度，靠的是[双眼视觉](https://zh.wikipedia.org/wiki/%E5%8F%8C%E7%9C%BC%E8%A7%86%E8%A7%89)把左右两眼存在轻微[视差](https://zh.wikipedia.org/wiki/%E8%A7%86%E5%B7%AE)的物像合成为单一画面；只有当视差超过一定限度，才会分裂成[复视](https://zh.wikipedia.org/wiki/%E5%A4%8D%E8%A7%86)（重影）。1858 年，丹麦生理学家彼得·卢兹维·帕努姆（Peter Ludvig Panum）在基尔出版的《双眼视觉生理研究》[[1]](#ref-1)中，首次通过定量实验证明左右两眼并非只有落在严格几何对应点上的像才能合拢，[视网膜](https://zh.wikipedia.org/wiki/%E8%A7%86%E7%BD%91%E8%86%9C)上每个点周围都存在一块有限大小的「对应感知圈」，即后世在[立体视觉](https://zh.wikipedia.org/wiki/%E7%AB%8B%E4%BD%93%E8%A7%86%E8%A7%89)与视觉生理学中通称的**帕努姆融合区**（Panum’s fusional area）。
+人眼之所以能凭两幅略有差异的平面图像感知三维深度，靠的是[双眼视觉](https://zh.wikipedia.org/wiki/%E5%8F%8C%E7%9C%BC%E8%A7%86%E8%A7%89)把左右两眼存在轻微[视差](https://en.wikipedia.org/wiki/Binocular_disparity "英文维基百科")的物像合成为单一画面；只有当视差超过一定限度，才会分裂成[复视](https://zh.wikipedia.org/wiki/%E5%A4%8D%E8%A7%86)（重影）。1858 年，丹麦生理学家彼得·卢兹维·帕努姆（Peter Ludvig Panum）在基尔出版的《双眼视觉生理研究》[[1]](#ref-1)中，首次通过定量实验证明左右两眼并非只有落在严格几何对应点上的像才能合拢，[视网膜](https://zh.wikipedia.org/wiki/视网膜)上每个点周围都存在一块有限大小的「对应感知圈」，即后世在[立体视觉](https://zh.wikipedia.org/wiki/%E7%AB%8B%E4%BD%93%E8%A7%86%E8%A7%89)与视觉生理学中通称的**帕努姆融合区**（Panum’s fusional area）。
 
-原书第二部分第二章第 54–55 页（中译本见[《第四毫米》](/zh/translations/panum-binocular-vision-1858/fusion-threshold/) [[5]](#ref-5)）虽然只有两页篇幅，却在连续段落里先后切换了两套仪器（透镜立体镜与无透镜双黑筒）、记录了两位观察者（帕努姆本人与卡斯滕教授），并由纸面毫米数折算出视网膜像差与[视锥细胞](https://zh.wikipedia.org/wiki/%E8%A7%86%E9%94%A5%E7%BB%86%E8%83%9E)宽度。对照 1858 年基尔德文初版逐句校读并定量复算后，有三处极易在翻译与转述中滑过的边界浮出水面：4 毫米处的德文句读管辖范围、两套仪器的记录与受试者边界，以及简化眼焦距变化对视网膜尺度和视角阈值的不同影响。
+原书第二部分第二章第 54–55 页（中译本见[《第四毫米》](/zh/translations/panum-binocular-vision-1858/fusion-threshold/) [[5]](#ref-5)）虽然只有两页篇幅，却在连续段落里先后切换了两套仪器（透镜立体镜与无透镜双黑筒）、记录了两位观察者（帕努姆本人与卡斯滕教授），并由纸面毫米数折算出视网膜像差与[视锥细胞](https://zh.wikipedia.org/wiki/视锥细胞)宽度。对照 1858 年基尔德文初版逐句校读并定量复算后，有三处极易在翻译与转述中滑过的边界浮出水面：4 毫米处的德文句读管辖范围、两套仪器的记录与受试者边界，以及简化眼焦距变化对视网膜尺度和视角阈值的不同影响。
 
 {{< fig num="1" src="/imgs/translation/panum/fusion-apparatus.svg" caption="帕努姆（1858）第 54–55 页双目融合阈值实验概览。(a) 左右眼双竖线刺激的纸面间距差 Δd = |dL − dR|，原书测定的是不残留淡灰虚影的干净单像上限，而非深度感上限；(b) 透镜立体镜与 460 毫米无透镜双黑筒两套仪器的几何参数与受试者边界。" alt="图 1　双联示意图。(a) 左右眼双竖线刺激的纸面间距差，以及干净单像与带淡灰虚影的区别；(b) 透镜立体镜与 460 毫米无透镜双黑筒两套仪器的对比。" />}}
 
@@ -23,7 +23,7 @@ $$\Delta d = |d_L - d_R|.$$
 
 在给出读数之前，原书明确区分了两件事。第一，\(1\) 至 \(4\ \text{mm}\) 都是直接量在纸面图卡上的线距，必须结合观察距离与光学放大率，才能折算为视网膜像差或视角。第二，**立体深度感**与**无重影干净单像**是两回事：即便重影已经明显，观察者依然看得出右线悬浮在左线前方，而第 54–55 页测定的严格是后者，即不再残留淡灰虚影的最大容许视差。
 
-第 54 页先记下一组用普通透镜[立体镜](https://en.wikipedia.org/wiki/Stereoscope "英文维基百科")做的观察（汇总见[表 1](#tab-1)）：帕努姆依次测试了 \(\Delta d = 1, 2, 3, 4\ \text{mm}\) 的线对，并附记卡斯滕（Gustav Karsten）教授在 \(3\ \text{mm}\) 时仍能完全合拢。原书仅在[前一节电火花照明实验](https://upload.wikimedia.org/wikipedia/commons/e/ef/Physiologische_Untersuchungen_%C3%BCber_das_Sehen_mit_zwei_Augen_%28IA_physiologischeun00panu%29.pdf#page=69)中提过当地物理研究所，这一节并未交代阈值测试的地点，也未指明立体镜的具体型号与焦距。
+第 54 页先记下一组用普通透镜[立体镜](https://zh.wikipedia.org/wiki/实体镜)做的观察（汇总见[表 1](#tab-1)）：帕努姆依次测试了 \(\Delta d = 1, 2, 3, 4\ \text{mm}\) 的线对，并附记卡斯滕（Gustav Karsten）教授在 \(3\ \text{mm}\) 时仍能完全合拢。原书仅在[前一节电火花照明实验](https://upload.wikimedia.org/wikipedia/commons/e/ef/Physiologische_Untersuchungen_%C3%BCber_das_Sehen_mit_zwei_Augen_%28IA_physiologischeun00panu%29.pdf#page=69)中提过当地物理研究所，这一节并未交代阈值测试的地点，也未指明立体镜的具体型号与焦距。
 
 <p id="tab-1" class="ac-table-caption"><span class="td-fig-label">表 1</span> 帕努姆（1858）第 54 页透镜立体镜实验观察记录。</p>
 

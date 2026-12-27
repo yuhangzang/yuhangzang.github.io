@@ -9,7 +9,7 @@ M. Peaucellier’s discovery was introduced into England by Professor [Sylvester
 
 ## Hart’s crossed quadrilateral {#hart}
 
-In August of the same year [Mr. Hart](https://en.wikipedia.org/wiki/Hart%27s_inversors) of Woolwich Academy read a paper at the British Association meeting[^n6], in which he showed that M. Peaucellier’s cell could be replaced by an apparatus containing only four links instead of six. The new linkage is arrived at thus.
+In August of the same year Mr. Hart of Woolwich Academy read a paper at the British Association meeting[^n6], in which he showed that M. Peaucellier’s cell could be replaced by an [apparatus containing only four links](https://en.wikipedia.org/wiki/Hart%27s_inversors) instead of six. The new linkage is arrived at thus.
 
 {{< fig num="11" src="/imgs/translation/kempe/fig-11.svg" caption="Two more long links make Peaucellier’s cell a double one. (Redrawn)" alt="Two more long bars on a small rhombus make a symmetrical double cell with four points in line." />}}
 

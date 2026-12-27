@@ -167,7 +167,7 @@ aliases: ["/translation/helmholtz-vision/ch08/"]
 [^nerf]: {{< t-note "nerf" >}}　今天的计算机视觉里有一类做法，给机器看一件东西许多角度的照片和相机的位置，让它学会从没有见过的角度把这件东西画出来，想法与这一段十分接近。
 [^group]: {{< t-note "group" >}}　这一段的想法，亥姆霍兹后来用到几何学的基础上：空间就是由“可以移动而不改变自身”的动作规定的。
 [^tacit]: {{< t-note "tacit" >}}　汉语里“认得”和“知道”的差别，恰好同德语的 kennen 和 wissen 相近。二十世纪的[波兰尼](https://zh.wikipedia.org/wiki/迈克尔·波兰尼)把这种说不出来的知识叫作“默会知识”。
-[^syllogism]: {{< t-note "syllogism" >}}　大前提、小前提、结论，正是[三段论](https://zh.wikipedia.org/wiki/三段论)的格式。同一时期，[布尔](../../boole-logic-1847/)和[杰文斯](../../jevons-inference-1870/)正设法把三段论变成代数和机器，亥姆霍兹却说，眼睛早就在不声不响地做它了。
+[^syllogism]: {{< t-note "syllogism" >}}　大前提、小前提、结论，正是[三段论](https://zh.wikipedia.org/wiki/三段論)的格式。同一时期，[布尔](../../boole-logic-1847/)和[杰文斯](../../jevons-inference-1870/)正设法把三段论变成代数和机器，亥姆霍兹却说，眼睛早就在不声不响地做它了。
 [^spalding]: 原注　见斯波尔丁先生和安伯利夫人的观察，据廷德尔转述（在英国科学促进会的演讲，1874 年）。{{< t-note "spalding" >}}　安伯利夫人是哲学家[伯特兰·罗素](https://zh.wikipedia.org/wiki/伯特兰·罗素)的母亲，[斯波尔丁](https://en.wikipedia.org/wiki/Douglas_Spalding "英文维基百科")是她家的家庭教师。
 [^imprint]: {{< t-note "imprint" >}}　这就是后来所谓的[铭印](https://zh.wikipedia.org/wiki/銘印)。
 [^million]: {{< t-note "million" >}}　今天的估计是每只眼睛约一百万条。

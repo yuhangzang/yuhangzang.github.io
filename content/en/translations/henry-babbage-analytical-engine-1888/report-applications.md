@@ -23,6 +23,6 @@ If all sorts of heavy work of this kind could be easily and quickly, as well as 
 
 ## The history of logarithms {#logarithms}
 
-If intelligently directed and saved from wasteful use, such a machine might mark an era in the history of computation, as decided as the introduction of [logarithms](https://en.wikipedia.org/wiki/History_of_logarithms) in the seventeenth century did in trigonometrical and astronomical arithmetic. Care might be required to guard against misuse, especially against the imposition of Sisyphean tasks upon it by influential sciolists.
+If intelligently directed and saved from wasteful use, such a machine might mark an era in the history of computation, as decided as the [introduction of logarithms](https://en.wikipedia.org/wiki/History_of_logarithms) in the seventeenth century did in trigonometrical and astronomical arithmetic. Care might be required to guard against misuse, especially against the imposition of Sisyphean tasks upon it by influential sciolists.
 
 This, however, is no more than has happened in the history of logarithms. Much work has been done with them which could more easily have been done without them, and the old reproach is probably true, that more work has been spent upon making tables than has been saved by their use. Yet, on the whole, there can be no reasonable doubt that the first calculation of logarithmic tables was an expenditure of capital which has repaid itself over and over again. So probably would the analytical engine, whatever its cost, if we could be assured of its success.

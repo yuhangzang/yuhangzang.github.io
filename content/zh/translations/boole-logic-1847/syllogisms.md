@@ -8,7 +8,7 @@ aliases: ["/translation/boole/ch05/"]
 
 ## 传统逻辑提要 {#abstract}
 
-[三段论](https://zh.wikipedia.org/wiki/三段论)由三个命题组成，最后一个命题称为**结论**，它是前两个命题（称为**前提**）的逻辑推论；例如[^carroll-counters]：
+[三段论](https://zh.wikipedia.org/wiki/三段論)由三个命题组成，最后一个命题称为**结论**，它是前两个命题（称为**前提**）的逻辑推论；例如[^carroll-counters]：
 
 | 组成部分 | 命题 |
 | :--- | :--- |

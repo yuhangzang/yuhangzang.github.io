@@ -44,6 +44,6 @@ aliases: ["/translation/panum/preface/"]
 | correspondirender Empfindungskreis | 对应感觉圈 | 今天的**帕努姆融合区** |
 | Horopter | 单视界 | [落在两眼对应点上的各处](https://en.wikipedia.org/wiki/Horopter "英文维基百科") |
 | Projectionslinie | 投射线 | 从视网膜一点经瞳孔伸到外界的直线 |
-| binoculäre Parallaxe | 双眼视差 | [视差](https://zh.wikipedia.org/wiki/视差)的一种 |
+| binoculäre Parallaxe | [双眼视差](https://en.wikipedia.org/wiki/Binocular_disparity "英文维基百科") | 视差的一种 |
 
 [^neuron]: {{< t-note "neuron" >}}　[休伯尔和维泽尔 1962 年](https://doi.org/10.1113/jphysiol.1962.sp006837)在猫的视皮层找到同时听命于两只眼睛的细胞，[巴洛等人 1967 年](https://doi.org/10.1113/jphysiol.1967.sp008360)又找到专对某一种双眼差别起反应的细胞。

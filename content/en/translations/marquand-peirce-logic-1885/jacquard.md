@@ -31,7 +31,7 @@ or, what comes to the same thing,
 
 ## The logic of relations {#relations}
 
-I do not think there would be any great difficulty in constructing a machine which should work the [logic of relations](https://en.wikipedia.org/wiki/Algebraic_logic) with a large number of terms. But owing to the great variety of ways in which the same premises can be combined to produce different conclusions in that branch of logic, the machine, in its first state of development, would be no more mechanical than a hand-loom for weaving in many colors with many shuttles.
+I do not think there would be any great difficulty in constructing a machine which should work the [logic of relations](https://en.wikipedia.org/wiki/Relation_algebra) with a large number of terms. But owing to the great variety of ways in which the same premises can be combined to produce different conclusions in that branch of logic, the machine, in its first state of development, would be no more mechanical than a hand-loom for weaving in many colors with many shuttles.
 
 The study of how to pass from such a machine as that to one corresponding to a [Jacquard loom](https://en.wikipedia.org/wiki/Jacquard_machine), would be likely to do very much for the improvement of logic.[^jacquard]
 

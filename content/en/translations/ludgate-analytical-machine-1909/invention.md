@@ -37,7 +37,7 @@ It is unnecessary for me to prove the possibility of designing a machine capable
 
 [^eighty]: {{< t-note "eighty" >}} Babbage began to plan the Analytical Engine in 1834, seventy-five years before this paper.
 [^alive]: {{< t-note "alive" >}} There was at least one: Babbage’s youngest son [Henry](https://en.wikipedia.org/wiki/Henry_Prevost_Babbage), then eighty-four, who in 1888 had [lectured on how the store and the mill were to work](https://www.fourmilab.ch/babbage/hpb.html).
-[^own]: {{< t-note "own" >}} The first is a remark by the Italian astronomer [Giovanni Plana](https://en.wikipedia.org/wiki/Giovanni_Antonio_Amedeo_Plana), as Babbage reports it. The other three come from Ada Lovelace’s [Note A](https://www.fourmilab.ch/babbage/sketch.html#NoteA) to Menabrea’s paper.
+[^own]: {{< t-note "own" >}} The first is a remark by the Italian astronomer [Giovanni Plana](https://en.wikipedia.org/wiki/Giovanni_Plana), as Babbage reports it. The other three come from Ada Lovelace’s [Note A](https://www.fourmilab.ch/babbage/sketch.html#NoteA) to Menabrea’s paper.
 [^p129]: Author’s note. C. Babbage: “Passages from the Life of a Philosopher,” p. 129. {{< t-note "p129" >}} See [the passage](https://www.gutenberg.org/cache/epub/57532/pg57532-images.html#p129). Plana’s sentence there begins “Your engine seems to give us the same control.”
 [^s691]: Author’s note. R. Taylor’s “Scientific Memoirs,” 1843, vol. iii., p. 691.
 [^s694]: Author’s note. R. Taylor’s “Scientific Memoirs,” 1843, vol. iii., p. 694.

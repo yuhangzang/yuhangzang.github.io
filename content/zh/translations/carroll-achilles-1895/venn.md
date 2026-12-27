@@ -11,7 +11,7 @@ aliases: ["/translation/carroll/ch06/"]
 {{< section-link "欧拉的圆" >}}
 ## 欧拉的圆 {#euler}
 
-图解起初似乎只用来表示**命题**。在[欧拉](https://zh.wikipedia.org/wiki/莱昂哈德·欧拉)那著名的圆里，每个圆算是装着一类事物，图由两个圆组成，显示两类之间包含和排斥的关系。
+图解起初似乎只用来表示**命题**。在[欧拉](https://zh.wikipedia.org/wiki/萊昂哈德·歐拉)那著名的圆里，每个圆算是装着一类事物，图由两个圆组成，显示两类之间包含和排斥的关系。
 
 {{< fig num="7" src="/imgs/translation/carroll/euler.svg" caption="欧拉的四种图。（译者重绘）" alt="四幅图依次为，x 圆在 y 圆内，y 圆在 x 圆内，两圆分离，两圆相交。" class="ac-figure-detail" />}}
 

@@ -38,7 +38,7 @@ Line-by-line checking of page [15](https://www.gutenberg.org/files/25155/25155-p
 
 ## 3. Hart’s Cell: Saving Two Bars with an Antiparallelogram {#hart}
 
-Peaucellier’s mechanism uses seven bars in total. In 1875, Harry Hart [[3]](#ref-3) showed that four crossed bars suffice for circle inversion, reducing the complete straight-line mechanism to **five bars** (Chapter 4 of the lecture). As shown in [Fig. 3(a)](#fig-3), two equal pairs of bars \(AB=CD=a\) and \(AD=CB=b\) are crossed into an [antiparallelogram](https://en.wikipedia.org/wiki/Antiparallelogram) ([Hart’s inversor](https://en.wikipedia.org/wiki/Hart%27s_inversor)), and four points are marked along the four bars in the common ratio \(t:(1-t)\) (writing \(C'\) for Kempe’s point \(C\) to distinguish it from the pivot \(C\), the four points are \(O,C',P,O'\)).
+Peaucellier’s mechanism uses seven bars in total. In 1875, Harry Hart [[3]](#ref-3) showed that four crossed bars suffice for circle inversion, reducing the complete straight-line mechanism to **five bars** (Chapter 4 of the lecture). As shown in [Fig. 3(a)](#fig-3), two equal pairs of bars \(AB=CD=a\) and \(AD=CB=b\) are crossed into an [antiparallelogram](https://en.wikipedia.org/wiki/Antiparallelogram) ([Hart’s inversor](https://en.wikipedia.org/wiki/Hart%27s_inversors)), and four points are marked along the four bars in the common ratio \(t:(1-t)\) (writing \(C'\) for Kempe’s point \(C\) to distinguish it from the pivot \(C\), the four points are \(O,C',P,O'\)).
 
 The same coordinate-free inner-product algebra establishes three properties (machine-checked proofs in [Appendix B](#hart-code)):
 1. **Four-point collinearity**: for any real ratio \(t\) (even beyond the pivots), \(O,C',P,O'\) are always collinear;

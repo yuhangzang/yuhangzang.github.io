@@ -89,12 +89,12 @@ A slight mistake had, however, occurred, which was not discovered until long aft
 
 In this chapter may be placed one or two epigrams which, though upon subjects of transitory interest, may amuse those who are acquainted with the attending circumstances.
 
-It will be remembered that great discussion arose about the conflicting claims of [Adams](https://en.wikipedia.org/wiki/John_Couch_Adams) and [Le Verrier](https://en.wikipedia.org/wiki/Urbain_Le_Verrier) to the discovery of the planet [Neptune](https://en.wikipedia.org/wiki/Neptune). A great controversy resulted, which was at last summed up in the following couplet:—
+It will be remembered that great discussion arose about the conflicting claims of [Adams](https://en.wikipedia.org/wiki/John_Couch_Adams) and [Le Verrier](https://en.wikipedia.org/wiki/Urbain_Le_Verrier) to the [discovery of the planet Neptune](https://en.wikipedia.org/wiki/Discovery_of_Neptune). A great controversy resulted, which was at last summed up in the following couplet:—
 
 > “When [Airy](https://en.wikipedia.org/wiki/George_Biddell_Airy) was told, he wouldn’t believe it;\
 > When [Challis](https://en.wikipedia.org/wiki/James_Challis) saw, he couldn’t perceive it.”[^neptune]
 
-The clever and eccentric member for East Surrey, the late [Henry Drummond](https://en.wikipedia.org/wiki/Henry_Drummond_(1786–1860)), who founded a professorship of Political Economy at Oxford, made in the House of Commons a most amusing, though rather strong speech against the modern miracles of the [Roman Catholic Church](https://en.wikipedia.org/wiki/Catholicism), in which he spoke of “their bleeding pictures, their winking statues, and the Virgin’s milk.” On this some profane wag wrote the following couplet:—
+The clever and eccentric member for East Surrey, the late [Henry Drummond](https://en.wikipedia.org/wiki/Henry_Drummond_(1786–1860)), who founded a professorship of Political Economy at Oxford, made in the House of Commons a most amusing, though rather strong speech against the modern miracles of the [Roman Catholic Church](https://en.wikipedia.org/wiki/Catholic_Church), in which he spoke of “their bleeding pictures, their winking statues, and the Virgin’s milk.” On this some profane wag wrote the following couplet:—
 
 > “Sagacious Drummond, explain, with your divinity:\
 > Why reject the milk, yet swallow the virginity?”[^drummond]
@@ -105,5 +105,5 @@ I was particularly struck with this idea when I saw, for the first time, at Colo
 
 [^fn51]: Author’s note. Toss up a bishop. {{< t-note "bishop" >}} The joke is that a bishop always goes with the wind.
 [^borrow]: {{< t-note "borrow" >}} [George Borrow](https://en.wikipedia.org/wiki/George_Borrow), who wrote of his life among the Gypsies.
-[^neptune]: {{< t-note "neptune" >}} Airy was Astronomer Royal, and [Challis](https://en.wikipedia.org/wiki/James_Challis) director of the Cambridge Observatory. In his search Challis had recorded [Neptune](https://en.wikipedia.org/wiki/Discovery_of_Neptune) without recognising it.
+[^neptune]: {{< t-note "neptune" >}} Airy was Astronomer Royal, and [Challis](https://en.wikipedia.org/wiki/James_Challis) director of the Cambridge Observatory. In his search Challis had recorded [Neptune](https://en.wikipedia.org/wiki/Neptune) without recognising it.
 [^drummond]: {{< t-note "drummond" >}} [Drummond](https://en.wikipedia.org/wiki/Henry_Drummond_(1786–1860)) belonged to the Catholic Apostolic Church, which also held the Virgin Birth.

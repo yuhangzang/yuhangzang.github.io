@@ -54,5 +54,5 @@ Blown upon by a hundred horse-power, I sympathised with [Disraeli](https://en.wi
 Emerging from my reverie, I made the preconcerted signal; the iron door was opened, and we were again on our road to Leeds.
 
 [^furnace]: {{< t-note "furnace" >}} The three who were cast into the burning fiery furnace and came out unhurt, in [Daniel 3](https://en.wikisource.org/wiki/Bible_(King_James)/Daniel#Chapter_3).
-[^origen]: {{< t-note "origen" >}} [Origen](https://en.wikipedia.org/wiki/Origen) held that all would be saved in the end. [F. D. Maurice](https://en.wikipedia.org/wiki/Frederick_Denison_Maurice) lost his chair at King’s College in 1853 for doubting eternal punishment.
+[^origen]: {{< t-note "origen" >}} [Origen](https://en.wikipedia.org/wiki/Origen) held that all would be saved in the end. [F. D. Maurice](https://en.wikipedia.org/wiki/F._D._Maurice) lost his chair at King’s College in 1853 for doubting eternal punishment.
 [^milnes]: {{< t-note "milnes" >}} No doubt [Richard Monckton Milnes](https://en.wikipedia.org/wiki/Richard_Monckton_Milnes,_1st_Baron_Houghton), poet and politician, who was nicknamed “the Cool of the Evening.” The name was said to be Sydney Smith’s, who denied it in [a letter to Milnes of 22 April 1842](https://www.wehd.com/litcrit/Richard_Monckton_Milnes_Lord_Houghton.html).

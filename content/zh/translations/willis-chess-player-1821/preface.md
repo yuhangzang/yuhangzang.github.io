@@ -9,7 +9,7 @@ aliases: ["/translation/willis/preface/"]
 
 ## 这台机器 {#the-machine}
 
-自动下棋机后来通称[“土耳其人”](https://zh.wikipedia.org/wiki/土耳其行棋傀儡)。[肯佩伦](https://zh.wikipedia.org/wiki/沃爾夫岡·馮·肯佩倫)在 1769 年造出它，次年在维也纳首次展出；1783 年前后到过英国。1804 年，它转到[梅尔策尔](https://zh.wikipedia.org/wiki/約翰·內波穆克·梅爾策爾)手里。1819 年他带着机器再到英国巡展，威利斯看的就是这一次。1854 年，机器毁于火灾。
+自动下棋机后来通称[“土耳其人”](https://en.wikipedia.org/wiki/Mechanical_Turk "英文维基百科")。[肯佩伦](https://zh.wikipedia.org/wiki/沃爾夫岡·馮·肯佩倫)在 1769 年造出它，次年在维也纳首次展出；1783 年前后到过英国。1804 年，它转到[梅尔策尔](https://zh.wikipedia.org/wiki/約翰·內波穆克·梅爾策爾)手里。1819 年他带着机器再到英国巡展，威利斯看的就是这一次。1854 年，机器毁于火灾。
 
 ## 作者 {#the-author}
 

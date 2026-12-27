@@ -22,7 +22,7 @@ Of the various machines I have had occasion to examine, many of those for Additi
 
 The earliest idea that I can trace in my own mind of calculating arithmetical Tables by machinery arose in this manner:—
 
-One evening I was sitting in the rooms of the [Analytical Society](https://en.wikipedia.org/wiki/Analytical_Society), at Cambridge, my head leaning forward on the Table in a kind of dreamy mood, with a Table of [logarithms](https://en.wikipedia.org/wiki/Common_logarithm) lying open before me. Another member, coming into the room, and seeing me half asleep, called out, “Well, Babbage, what are you dreaming about?” to which I replied, “I am thinking that all these Tables (pointing to the logarithms) might be calculated by machinery.”
+One evening I was sitting in the rooms of the [Analytical Society](https://en.wikipedia.org/wiki/Analytical_Society), at Cambridge, my head leaning forward on the Table in a kind of dreamy mood, with a [Table of logarithms](https://en.wikipedia.org/wiki/Mathematical_table#Tables_of_logarithms) lying open before me. Another member, coming into the room, and seeing me half asleep, called out, “Well, Babbage, what are you dreaming about?” to which I replied, “I am thinking that all these Tables (pointing to the logarithms) might be calculated by machinery.”
 
 I am indebted to my friend, the Rev. Dr. Robinson, the Master of the Temple, for this anecdote. The event must have happened either in 1812 or 1813.
 

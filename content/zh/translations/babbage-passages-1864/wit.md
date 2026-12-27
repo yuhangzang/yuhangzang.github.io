@@ -94,7 +94,7 @@ M 夫人那天晚上还有几个约会，她说：“只要告诉我，他是个
 > “[艾里](https://zh.wikipedia.org/wiki/喬治·比德爾·艾里)听人告诉他，他不肯相信；\
 > [查利斯](https://zh.wikipedia.org/wiki/詹姆斯·查理士)亲眼看见，却没有看清。”[^neptune]
 
-聪明而古怪的东萨里议员，已故的[亨利·德拉蒙德](https://en.wikipedia.org/wiki/Henry_Drummond_%281786–1860%29 "英文维基百科")，曾在牛津创设政治经济学教席。他在下议院发表了一篇非常有趣、但措辞颇为激烈的演说，反对[罗马天主教会](https://zh.wikipedia.org/wiki/天主教會)的现代奇迹，其中谈到“他们流血的画像、眨眼的雕像，以及圣母的乳汁”。有个亵渎神灵的滑稽人，为此写了下面这两行诗：
+聪明而古怪的东萨里议员，已故的[亨利·德拉蒙德](https://en.wikipedia.org/wiki/Henry_Drummond_(1786–1860) "英文维基百科")，曾在牛津创设政治经济学教席。他在下议院发表了一篇非常有趣、但措辞颇为激烈的演说，反对[罗马天主教会](https://zh.wikipedia.org/wiki/天主教會)的现代奇迹，其中谈到“他们流血的画像、眨眼的雕像，以及圣母的乳汁”。有个亵渎神灵的滑稽人，为此写了下面这两行诗：
 
 > “睿智的德拉蒙德，请用您的神学说明：\
 > 为什么乳汁不肯喝，童贞却一口吞下？”[^drummond]
@@ -108,4 +108,4 @@ M 夫人那天晚上还有几个约会，她说：“只要告诉我，他是个
 [^bishop]: 原注：抛起一位主教。{{< t-note "bishop" >}}：讽刺主教像风向标一样，随风转向。
 [^borrow]: {{< t-note "borrow" >}}：乔治·博罗，英国作家，以写吉卜赛人生活的作品闻名。参见英文维基百科[“乔治·博罗”](https://en.wikipedia.org/wiki/George_Borrow)。
 [^neptune]: {{< t-note "neptune" >}}：艾里是当时的皇家天文学家，查利斯是剑桥天文台台长。查利斯在搜寻中曾记录到海王星，却没有认出来。参见维基百科[“詹姆斯·查利斯”](https://zh.wikipedia.org/wiki/詹姆斯·查理士)、[“海王星的发现”](https://zh.wikipedia.org/wiki/海王星的發現)。
-[^drummond]: {{< t-note "drummond" >}}：德拉蒙德是英国国教会以外的使徒教会成员，也信奉童贞生子的教义，故有此问。参见英文维基百科[“亨利·德拉蒙德”](https://en.wikipedia.org/wiki/Henry_Drummond_%281786%E2%80%931860%29)。原文 *swallow* 双关，既指吞咽，也指轻信。
+[^drummond]: {{< t-note "drummond" >}}：德拉蒙德是英国国教会以外的使徒教会成员，也信奉童贞生子的教义，故有此问。参见英文维基百科[“亨利·德拉蒙德”](https://en.wikipedia.org/wiki/Henry_Drummond_(1786–1860) "英文维基百科")。原文 *swallow* 双关，既指吞咽，也指轻信。

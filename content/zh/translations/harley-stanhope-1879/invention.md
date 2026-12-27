@@ -22,7 +22,7 @@ aliases: ["/translation/harley/ch01/"]
 {{< section-link "杰文斯以前" >}}
 ## 杰文斯以前 {#before-jevons}
 
-[杰文斯](https://zh.wikipedia.org/wiki/威廉姆·斯坦利·杰文斯)教授在介绍自己那架逻辑机的论文[^jevons]里说过一段话。
+[杰文斯](https://zh.wikipedia.org/wiki/威廉·斯坦利·杰文斯)教授在介绍自己那架逻辑机的论文[^jevons]里说过一段话。
 
 > 一件发明问世，迟早总会有人发觉，原来早有人先得其意了。例外实在少得很。可是直到此刻，我还不知道在我以前有过哪怕一次尝试，要设计或造出一架能做逻辑推演的机器。说到真有一架推理机，我想也只有在[斯威夫特](https://zh.wikipedia.org/wiki/乔纳森·斯威夫特)的讽刺作品里才找得到一点影子。
 

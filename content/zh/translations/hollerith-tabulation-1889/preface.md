@@ -10,7 +10,7 @@ aliases: ["/translation/hollerith/preface/"]
 {{< section-link "从指令到数据" >}}
 ## 从指令到数据 {#instructions-to-data}
 
-穿孔卡片原是织机上的东西。[雅卡尔](https://zh.wikipedia.org/wiki/雅卡尔织布机)用它决定哪几根经线该提起。[巴贝奇](../../henry-babbage-analytical-engine-1888/carry/)借来指挥分析机，卡片上是运算的次序和数在仓库里的位置。这两种卡片上写的都是命令。
+穿孔卡片原是织机上的东西。[雅卡尔](https://zh.wikipedia.org/wiki/约瑟夫·马里·雅卡尔)用它决定哪几根经线该提起。[巴贝奇](../../henry-babbage-analytical-engine-1888/carry/)借来指挥分析机，卡片上是运算的次序和数在仓库里的位置。这两种卡片上写的都是命令。
 
 霍勒里斯的卡片上写的是事实。一张卡片一个人，孔打在哪里，就表示这人是男是女、多大年纪、在哪里出生。机器本身的动作始终不变，变的是一张张送进来的卡片。
 

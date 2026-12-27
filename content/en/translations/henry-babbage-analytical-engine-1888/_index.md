@@ -7,7 +7,7 @@ book_byline: "Henry P. Babbage, ed. Yuhang Zang"
 
 <img class="ac-book-cover" src="/imgs/translation/henry-babbage/cover-en.svg" alt="" width="1280" height="720">
 
-- **Author**: [Henry P. Babbage](https://en.wikipedia.org/wiki/Henry_Babbage) (1824–1918)
+- **Author**: [Henry P. Babbage](https://en.wikipedia.org/wiki/Henry_Prevost_Babbage) (1824–1918)
 - **Editor**: {{< translator >}}
 - **First published**: paper read to the British Association at Bath, 1888; with the committee’s report of 1878, drawn up by C. W. Merrifield
 - **Text**: both complete, in the original English

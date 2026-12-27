@@ -14,7 +14,7 @@ aliases: ["/translation/smee/ch01/"]
 
 ## 序言 {#preface}
 
-这本小书，是我长期以来潜心撰写的[电生物学](https://en.wikipedia.org/wiki/Alfred_Smee#Electrical_research "英文维基百科")系列著作的又一部续作。这项工作可谓肇始于多年以前，其中一部分探究甚至在我尚为医学生时便已着手展开。当年我旁听[梅奥教授](https://en.wikipedia.org/wiki/Herbert_Mayo "英文维基百科")的[生理学](https://zh.wikipedia.org/wiki/生理学)讲座时，深感学界对大脑机能的阐释远不能令人满意；竟几乎无人致力于将心智活动与产生这些活动的器官联系起来，这令我大为惊讶。这位才华横溢的学者因深谙[神经系统](https://zh.wikipedia.org/wiki/神经系统)而备受推崇，我不仅有幸受教于他门下，后来更有幸在[托德教授](https://en.wikipedia.org/wiki/Robert_Bentley_Todd "英文维基百科")的指导下继续深造——托德教授在这一生理学分支上的造诣同样卓著。[^mayo-todd]
+这本小书，是我长期以来潜心撰写的[电生物学](https://en.wikipedia.org/wiki/Alfred_Smee#Selected_publications "英文维基百科")系列著作的又一部续作。这项工作可谓肇始于多年以前，其中一部分探究甚至在我尚为医学生时便已着手展开。当年我旁听[梅奥教授](https://en.wikipedia.org/wiki/Herbert_Mayo "英文维基百科")的[生理学](https://zh.wikipedia.org/wiki/生理学)讲座时，深感学界对大脑机能的阐释远不能令人满意；竟几乎无人致力于将心智活动与产生这些活动的器官联系起来，这令我大为惊讶。这位才华横溢的学者因深谙[神经系统](https://zh.wikipedia.org/wiki/神经系统)而备受推崇，我不仅有幸受教于他门下，后来更有幸在[托德教授](https://en.wikipedia.org/wiki/Robert_Bentley_Todd "英文维基百科")的指导下继续深造——托德教授在这一生理学分支上的造诣同样卓著。[^mayo-todd]
 
 自那时起，我便立志以神经系统的结构与机能为根基，尝试构建一套心智哲学体系，并将其与心理科学中观察到的事实加以对照印证。在早期实验中我发现，除须熟稔其他物理力之外，对[流电学](https://en.wikipedia.org/wiki/Galvanism "英文维基百科")（Galvanism）的透彻掌握亦不可或缺。尽管我曾师从已故的[丹尼尔教授](https://zh.wikipedia.org/wiki/约翰·弗雷德里克·丹尼尔)，但在实践层面我仍感到这门科学尚有许多东西需要亲身钻研；正是在汲取这些实践知识的过程中，我研制出了自己的[伏打电池](https://en.wikipedia.org/wiki/Smee_cell "英文维基百科")[^smee-cell]，并整理出《[电冶金学](https://zh.wikipedia.org/wiki/电冶金)原理》（*Elements of Electro-Metallurgy*）的素材，使之得以应用于工艺美术领域。此后，为了进一步探求诸种物理力及其相互关系，我又撰写了《物理学之源》（*Sources of Physic*）一书[^sources-of-physic]。
 

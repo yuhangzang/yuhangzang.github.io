@@ -8,7 +8,7 @@ Written by the editor.
 
 ## A father, a son and a reporter {#three-people}
 
-The man who writes “my father” is [Henry Prevost Babbage](https://en.wikipedia.org/wiki/Henry_Babbage). His father is Charles Babbage, who wrote [*Passages from the Life of a Philosopher*](/translations/babbage-passages-1864/). From Chapter 6 the speaker changes to a committee of the British Association. Its report was drawn up by Merrifield and says “we”; so even when Henry names Merrifield, the man and the committee are not the same.
+The man who writes “my father” is [Henry Prevost Babbage](https://en.wikipedia.org/wiki/Henry_Prevost_Babbage). His father is Charles Babbage, who wrote [*Passages from the Life of a Philosopher*](/translations/babbage-passages-1864/). From Chapter 6 the speaker changes to a committee of the British Association. Its report was drawn up by Merrifield and says “we”; so even when Henry names Merrifield, the man and the committee are not the same.
 
 The later paper comes first in this edition. To read in order of time, begin with the report at [Chapter 6](../report-principles/) and then come back for Henry’s answer.
 

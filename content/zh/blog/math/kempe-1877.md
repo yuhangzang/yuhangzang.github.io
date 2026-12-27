@@ -38,7 +38,7 @@ $$\langle P-O,\ Q-O\rangle = \frac{L^2-r^2}{2},\tag{2}$$
 
 ## 3. 哈特单元：少用两根杆的反平行四边形 {#hart}
 
-波塞利耶直线机构连同附加杆一共需要 7 根杆。1875 年，哈特 [[3]](#ref-3) 发现只需 4 根杆就能实现同样的圆反演，加上驱动圆周的附加杆总共只要 **5 根杆**（对应原书[第四章](/zh/translations/kempe-straight-line-1877/four-bars/)）。如[图 3(a)](#fig-3) 所示，取两组等长杆 \(AB=CD=a\)、\(AD=CB=b\) 交叉连接成[反平行四边形](https://en.wikipedia.org/wiki/Antiparallelogram "英文维基百科")（哈特称其为反演器，[Hart’s inversor](https://en.wikipedia.org/wiki/Hart%27s_inversor "英文维基百科")），再在四根杆上按同一比例 \(t:(1-t)\) 取四个分点（为免与铰链 \(C\) 重名，下面把该杆上的分点记作 \(C'\)，四点依次为 \(O,C',P,O'\)）。
+波塞利耶直线机构连同附加杆一共需要 7 根杆。1875 年，哈特 [[3]](#ref-3) 发现只需 4 根杆就能实现同样的圆反演，加上驱动圆周的附加杆总共只要 **5 根杆**（对应原书[第四章](/zh/translations/kempe-straight-line-1877/four-bars/)）。如[图 3(a)](#fig-3) 所示，取两组等长杆 \(AB=CD=a\)、\(AD=CB=b\) 交叉连接成[反平行四边形](https://zh.wikipedia.org/wiki/反平行四邊形)（哈特称其为反演器，[Hart’s inversor](https://zh.wikipedia.org/wiki/哈特倒置器)），再在四根杆上按同一比例 \(t:(1-t)\) 取四个分点（为免与铰链 \(C\) 重名，下面把该杆上的分点记作 \(C'\)，四点依次为 \(O,C',P,O'\)）。
 
 沿用同样的向量内积推演，可以严格证明哈特单元的三条性质（机器验证证明见[附录 B](#hart-code)）：
 1. **四点恒共线**：对任意实数比例 \(t\)（甚至分点落在杆的延长线上时），\(O,C',P,O'\) 始终共线；

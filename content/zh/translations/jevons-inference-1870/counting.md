@@ -12,11 +12,11 @@ aliases: ["/translation/jevons/ch01/"]
 
 **1**　从最古的时候起，人动脑筋就要借助器物。想一想，这件事颇有意思。“计算”（calculation）这个词，立刻叫人记起古人拿小石子来记数。[^calculus] 据说希腊文的“数”（ἀριθμός），也出自石子或实物记号这一类想法。[^demorgan] 早在[亚里士多德](https://zh.wikipedia.org/wiki/亚里士多德)的时代，就有人注意到十进制通行之广，并把它归因于扳指头数数。最现成的算术器具，就是人的手。它的形状无疑反过来影响了头脑，把我们的数制塑成了现在的样子。若凭好坏来挑，我们本不会选中它。
 
-**2**　很早也就有了专门的器械，用来帮助计算。希腊人和罗马人惯用[算盘](https://zh.wikipedia.org/wiki/算盘)，也叫算板。最便利的一种是个长方框子，横穿许多铁丝，每根铁丝上有十颗可以滑动的珠子。算盘仿佛供给了无穷多的手指，一排排依次记下更高的单位，什么数都表示得出来。俄国人今天还在用算盘，叫作 [schoty](https://en.wikipedia.org/wiki/Abacus#Russian_abacus "英文维基百科")。中国人从不可考的年代起，就用着一种几乎一模一样的器具，叫作[算盘](https://zh.wikipedia.org/wiki/算盘)。[^suanpan]
+**2**　很早也就有了专门的器械，用来帮助计算。希腊人和罗马人惯用[算盘](https://zh.wikipedia.org/wiki/算盘)，也叫算板。最便利的一种是个长方框子，横穿许多铁丝，每根铁丝上有十颗可以滑动的珠子。算盘仿佛供给了无穷多的手指，一排排依次记下更高的单位，什么数都表示得出来。俄国人今天还在用算盘，叫作 [schoty](https://en.wikipedia.org/wiki/Abacus#Russia "英文维基百科")。中国人从不可考的年代起，就用着一种几乎一模一样的器具，叫作[算盘](https://zh.wikipedia.org/wiki/算盘)。[^suanpan]
 
 **3**　阿拉伯数制传进欧洲以后，写下来的记号便利得多，算盘大体上就被取代了。可是数学家都很清楚，他们的学问无论怎样进步，总需要有形的记号随着一同发展，好替记忆减负，给思想引路。技艺和科学每走一步，几乎都带出某种帮助计算或表示结果的器械。天文钟、机械天球仪、[行星仪](https://zh.wikipedia.org/wiki/太阳系仪)、[计算尺](https://zh.wikipedia.org/wiki/计算尺)等等，都可算在内。有一种巧妙的小棒，用发明人的名字叫作[纳皮尔的骨头](https://zh.wikipedia.org/wiki/納皮爾的骨頭)。这位著名的数学家还造过“乘法速查匣”（Promptuarium Multiplicationis）[^napier]。人总想用有形的器具，这两件都是有趣的例子。
 
-**4**　早在十七世纪，已有机器真正做起算术来了。[帕斯卡](https://zh.wikipedia.org/wiki/布莱兹·帕斯卡)的[算术机](https://zh.wikipedia.org/wiki/滾輪式加法器)造于 1642 至 1645 年，不愧是那位大天才的发明。此后伍斯特侯爵、塞缪尔·莫兰爵士、[莱布尼茨](https://zh.wikipedia.org/wiki/戈特弗里德·莱布尼茨)[^leibniz]、格斯滕、[朔伊茨](https://en.wikipedia.org/wiki/Per_Georg_Scheutz "英文维基百科")、唐金等人，或提出设计，或造出机器，各有什么特点，这里不必细究。值得一提的是，科尔马的[托马斯](https://en.wikipedia.org/wiki/Charles_Xavier_Thomas "英文维基百科")先生新近制造了一种[算术机](https://zh.wikipedia.org/wiki/湯瑪斯四則運算器)，结构十分完善，价钱又很公道。商业、工程等方面的计算常常用它，而且合算。
+**4**　早在十七世纪，已有机器真正做起算术来了。[帕斯卡](https://zh.wikipedia.org/wiki/布莱斯·帕斯卡)的[算术机](https://zh.wikipedia.org/wiki/滾輪式加法器)造于 1642 至 1645 年，不愧是那位大天才的发明。此后伍斯特侯爵、塞缪尔·莫兰爵士、[莱布尼茨](https://zh.wikipedia.org/wiki/戈特弗里德·莱布尼茨)[^leibniz]、格斯滕、[朔伊茨](https://en.wikipedia.org/wiki/Per_Georg_Scheutz "英文维基百科")、唐金等人，或提出设计，或造出机器，各有什么特点，这里不必细究。值得一提的是，科尔马的[托马斯](https://en.wikipedia.org/wiki/Charles_Xavier_Thomas "英文维基百科")先生新近制造了一种[算术机](https://zh.wikipedia.org/wiki/湯瑪斯四則運算器)，结构十分完善，价钱又很公道。商业、工程等方面的计算常常用它，而且合算。
 
 **5**　机械计算上最大的一步，留给了巴贝奇先生的深邃天才。他把差分法的原理做进一架机器。从此，自动的机械竟能算出最繁复的数学用表。[^almanack] 后来他又设计[分析机](../../menabrea-lovelace-1843/)，表明有形的机械，至少在理论上，能在数学的一切部门里同最熟练的数学家一较高下。这样看来，心灵似乎能把自己最高的几种本领印到物质上去，在一架毫无知觉的机器的轮子和杠杆里，造出自己的对手来。
 

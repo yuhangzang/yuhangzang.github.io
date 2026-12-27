@@ -40,7 +40,7 @@ aliases: ["/translation/torres-quevedo/ch07/"]
 
 至少凭我手里的办法，单靠机械，眼前的困难似乎无从克服。说得更确切些，我研究计算机之初，心思全用在机械的解法上，那时我的看法也和一般人一样。机械计算这个问题，若像本文这样，就它的全部范围来考察，我当时不信它有解。
 
-引我走上这条新路的，是对[遥控器 Telekino](https://en.wikipedia.org/wiki/Leonardo_Torres_Quevedo#Remote_control "英文维基百科")的研究。
+引我走上这条新路的，是对[遥控器 Telekino](https://en.wikipedia.org/wiki/Leonardo_Torres_Quevedo#The_Telekino "英文维基百科")的研究。
 
 Telekino 说到底是一架自动机，执行[无线电报](https://zh.wikipedia.org/wiki/无线电报)送给它的命令。再者，要把命令解释明白，时时照着人所希望的那样行动，它须顾到好几种情形。它同外界的交往也就相当复杂。
 

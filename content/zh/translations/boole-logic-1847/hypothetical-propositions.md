@@ -22,7 +22,7 @@ aliases: ["/translation/boole/ch06/"]
    > 如果 \(A\) 是 \(B\)，那么 \(C\) 是 \(D\)；
    > 而 \(C\) 不是 \(D\)，因此 \(A\) 不是 \(B\)。
 
-[二难推理](https://en.wikipedia.org/wiki/Constructive_dilemma "英文维基百科")是一种复合条件三段论，其大前提包含若干前件，而小前提是一个选言命题。
+[二难推理](https://en.wikipedia.org/wiki/Dilemma#In_logic "英文维基百科")是一种复合条件三段论，其大前提包含若干前件，而小前提是一个选言命题。
 
 ## 假言论域与命题的选择符号 {#hypothetical-universe}
 

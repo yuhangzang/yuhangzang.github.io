@@ -57,7 +57,7 @@ A certain time is required for the preparation of “Chain,” but that done all
 
 **43.** Another plan for carriage has also been contrived and drawn. It is obvious that there is no necessity, when there are many successive additions, to make the carriages immediately follow each addition. The additions may be made one after the other, and the carriages having been warned or even actually made on a separate wheel in each place as they arise, can all be made in one lot afterwards; more machinery is required, but the saving of time is very considerable. This plan has been called “Hoarding Carriage,” and thoroughly worked out.
 
-**44.** It is interesting to note that Hoarding Carriage is seen in the little machine of Sir [Samuel Moreland](https://en.wikipedia.org/wiki/Samuel_Morland) invented in 1666, and probably existed in that of [Pascal](https://en.wikipedia.org/wiki/Pascaline) still earlier.
+**44.** It is interesting to note that Hoarding Carriage is seen in the little machine of Sir [Samuel Moreland](https://en.wikipedia.org/wiki/Samuel_Morland) invented in 1666, and probably existed in that of [Pascal](https://en.wikipedia.org/wiki/Blaise_Pascal) still earlier.
 
 **45.** Now it may happen in addition that two or more numbers being added together, there may not be room at the top of the column for the left hand figure of the result. This would usually happen from an oversight in preparing or arranging the cards when space should be left; but it might so happen that the calculation led, as mathematical problems sometimes do, through infinity. In either case a bell would be rung and the engine stopped; or if the contingency had been anticipated by the mathematician, fresh directive cards previously prepared might be brought into play.
 

@@ -11,7 +11,7 @@ aliases: ["/translation/boole/preface/"]
 
 1847 年初，苏格兰哲学家[威廉·汉密顿爵士](https://en.wikipedia.org/wiki/Sir_William_Hamilton,_9th_Baronet "英文维基百科")（注意不是发明四元数的爱尔兰数学家[威廉·罗恩·哈密顿](https://zh.wikipedia.org/wiki/威廉·哈密頓)）与数学家[奥古斯都·德·摩根](https://zh.wikipedia.org/wiki/奧古斯塔斯·德摩根)因“谓项量化”的优先权爆发公开论战。这场争论勾起了[乔治·布尔](https://zh.wikipedia.org/wiki/乔治·布尔)少年时期“用数学方法重构逻辑”的念头，他在数周内写成这本八十二页的小册子，并于 1847 年 11 月在剑桥和伦敦出版——巧合的是，它几乎与德·摩根的《形式逻辑》同一天面世。
 
-七年后，布尔将这套体系扩充为长篇巨著《[思维规律的研究](https://zh.wikipedia.org/wiki/思维规律)》（*An Investigation of the Laws of Thought*，1854）。但 1847 年这本小书更为凝练锋利，首次给出了[布尔代数](https://zh.wikipedia.org/wiki/布尔代数)的核心公理 \(x^2 = x\)、布尔展开定理 \(f(x) = f(1)x + f(0)(1-x)\)，以及用代数消元统一处理三段论与命题逻辑的完整方案。
+七年后，布尔将这套体系扩充为长篇巨著《[思维规律的研究](https://en.wikipedia.org/wiki/The_Laws_of_Thought "英文维基百科")》（*An Investigation of the Laws of Thought*，1854）。但 1847 年这本小书更为凝练锋利，首次给出了[布尔代数](https://zh.wikipedia.org/wiki/逻辑代数)的核心公理 \(x^2 = x\)、布尔展开定理 \(f(x) = f(1)x + f(0)(1-x)\)，以及用代数消元统一处理三段论与命题逻辑的完整方案。
 
 ## 术语与记号说明 {#terms}
 

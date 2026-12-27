@@ -8,7 +8,7 @@ weight: 5
 
 ## 1. 跨越七十五年的两条路线：各步推导依赖哪些代数条件？ {#background}
 
-在已知相机内参的[两视图五点相对位姿问题](https://zh.wikipedia.org/wiki/对极几何)中，历史上有两条相隔 75 年的经典代数路线：1913 年，克鲁帕（E. Kruppa）在[《从两幅已知内参的透视图测定三维物体》](/zh/translations/kruppa-1913/) [[1]](#ref-1) 中对核点做倒数变换 \(x=\Phi(u)\)，将问题归结为平面上两条六次曲线 \(A=0,B=0\) 求交；1988 年，德马聚尔（M. Demazure）[[2]](#ref-2) 则绕开核点与坐标三角形，直接研究 \(3\times3\) [本质矩阵](https://en.wikipedia.org/wiki/Essential_matrix "英文维基百科") \(E\) 所满足的行列式与九个三次方程，严格证明一般情形恰有 10 对候选解（20 组相机位姿）。
+在已知相机内参的[两视图五点相对位姿问题](https://en.wikipedia.org/wiki/Eight-point_algorithm#Using_fewer_than_eight_points "英文维基百科")中，历史上有两条相隔 75 年的经典代数路线：1913 年，克鲁帕（E. Kruppa）在[《从两幅已知内参的透视图测定三维物体》](/zh/translations/kruppa-1913/) [[1]](#ref-1) 中对核点做倒数变换 \(x=\Phi(u)\)，将问题归结为平面上两条六次曲线 \(A=0,B=0\) 求交；1988 年，德马聚尔（M. Demazure）[[2]](#ref-2) 则绕开核点与坐标三角形，直接研究 \(3\times3\) [本质矩阵](https://en.wikipedia.org/wiki/Essential_matrix "英文维基百科") \(E\) 所满足的行列式与九个三次方程，严格证明一般情形恰有 10 对候选解（20 组相机位姿）。
 
 在姊妹篇[《克鲁帕五点问题新解》](/zh/blog/math/kruppa-1913/)中，我们发现克鲁帕方程中的三个二次式 \(M,N,C\) 恰好组成同一个 \(2\times2\) [Gram 矩阵](https://zh.wikipedia.org/wiki/格拉姆矩阵)，既直接解释了福热拉（O. Faugeras）和梅班克（S. Maybank）[[3]](#ref-3) 用符号软件找出的“假解 \(c\) 处恒定相切”现象，又把两条六次式 \(A,B\) 直接嵌进了德马聚尔三次方程。但纸面推导默认实数或复数域、默认相机标架可逆、默认核点不落在坐标三角形边上。一旦把整条推导搬进交互式定理证明器 [Lean 4](https://lean-lang.org/) 做[形式化验证](https://zh.wikipedia.org/wiki/形式化验证)，一个核心的代数结构问题便显现出来：
 

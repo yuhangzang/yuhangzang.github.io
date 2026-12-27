@@ -8,7 +8,7 @@ Written by the editor.
 
 ## From instructions to data {#instructions-to-data}
 
-Punched cards came from the loom. [Jacquard](https://en.wikipedia.org/wiki/Jacquard_machine) used them to say which warp threads to lift. [Babbage](/translations/henry-babbage-analytical-engine-1888/carry/) borrowed them to direct his Analytical Engine, with the order of operations on one set and places in the store on another. Both kinds of card carry orders.
+Punched cards came from the loom. [Jacquard](https://en.wikipedia.org/wiki/Joseph_Marie_Jacquard) used them to say which warp threads to lift. [Babbage](/translations/henry-babbage-analytical-engine-1888/carry/) borrowed them to direct his Analytical Engine, with the order of operations on one set and places in the store on another. Both kinds of card carry orders.
 
 Hollerith’s cards carry facts. There is one card for each person, and the places of the holes say whether the person is a man or a woman, how old, and born where. The machine always does the same thing. What changes is the card put into it.
 

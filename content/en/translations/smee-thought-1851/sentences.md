@@ -25,7 +25,7 @@ In this case we have three degrees of perfection in the specification of these w
 
 When the meaning of any word is under dispute, it must be unravelled by other words, till the disputants have the same ideas for the same words.
 
-**(37)** [Naturalists](https://en.wikipedia.org/wiki/Taxonomy_(biology)) use, in some respects, a similar mode of describing different animals; as when they divide them into individuals, species, genera, orders, classes, etc.; and [chemists](https://en.wikipedia.org/wiki/Chemical_formula) more accurately note the composition of substances by symbols in an analogous manner.
+**(37)** [Naturalists](https://en.wikipedia.org/wiki/Natural_history) use, in some respects, a similar mode of describing different animals; as when they divide them into individuals, species, genera, orders, classes, etc.; and [chemists](https://en.wikipedia.org/wiki/Chemist) more accurately note the composition of substances by symbols in an analogous manner.
 
 **(38)** When arranging substantives into their relative position, we should bear in mind any word which is appended to them to limit their signification, such as the adjective; for instance, if I speak of “a man,” “a white man,” “a happy white man,” I have three different degrees of limitation in the three different cases.
 

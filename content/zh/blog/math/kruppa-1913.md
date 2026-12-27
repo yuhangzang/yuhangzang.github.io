@@ -9,7 +9,7 @@ aliases: ["/translations/simulations/kruppa-1913/"]
 
 ## 1. 克鲁帕五点问题与相切悬案 {#background}
 
-[计算机视觉](https://zh.wikipedia.org/wiki/计算机视觉)里的克鲁帕（Kruppa）五点问题问的是：如[图 1](#fig-1) 所示，用[内参](https://en.wikipedia.org/wiki/Camera_resectioning "英文维基百科")已知的相机在不同位置拍下两张照片 \(I_1, I_2\)，只要标出空间中 5 个点在 \(I_1, I_2\) 上的[对应位置](https://zh.wikipedia.org/wiki/图像匹配问题)，如何反推出两台相机之间的相对旋转和平移方向？它是[运动恢复结构（SfM）](https://zh.wikipedia.org/wiki/运动推断结构)与视觉 [SLAM](https://zh.wikipedia.org/wiki/即時定位與地圖構建) 中估计两视图相对位姿的最小解基础。
+计算机视觉里的克鲁帕（Kruppa）[五点问题](https://en.wikipedia.org/wiki/Eight-point_algorithm#Using_fewer_than_eight_points "英文维基百科")问的是：如[图 1](#fig-1) 所示，用[内参](https://en.wikipedia.org/wiki/Camera_resectioning "英文维基百科")已知的相机在不同位置拍下两张照片 \(I_1, I_2\)，只要标出空间中 5 个点在 \(I_1, I_2\) 上的[对应位置](https://zh.wikipedia.org/wiki/图像匹配问题)，如何反推出两台相机之间的相对旋转和平移方向？它是[运动恢复结构（SfM）](https://zh.wikipedia.org/wiki/运动推断结构)与视觉 [SLAM](https://zh.wikipedia.org/wiki/即時定位與地圖構建) 中估计两视图相对位姿的最小解基础。
 
 {{< fig num="1" src="/imgs/translation/kruppa/five-point.svg" caption="五点问题示意图：已知空间中 5 个点在两张照片 I₁, I₂ 上的对应像点 a–e 与 a′–e′，求两台相机之间的相对旋转 R 与平移方向 t；光心连线 O₁O₂ 穿过 I₁, I₂ 得到的交点 x、x′ 即核点。" alt="图 1　两台相机光心 O1 与 O2 拍摄空间中的五个点 A、B、C、D、E，在两张照片 I1 与 I2 上分别投影为 a 至 e 与 a′ 至 e′，基线 O1O2 穿过两张照片得到核点 x 与 x′。" />}}
 

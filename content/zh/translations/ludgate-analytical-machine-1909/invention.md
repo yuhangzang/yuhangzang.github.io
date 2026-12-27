@@ -40,7 +40,7 @@ aliases: ["/translation/ludgate/ch01/"]
 
 [^eighty]: {{< t-note "eighty" >}}　巴贝奇在 1834 年开始构思分析机，到 1909 年是七十五年。
 [^alive]: {{< t-note "alive" >}}　其实还有一位。巴贝奇的小儿子[亨利](../../henry-babbage-analytical-engine-1888/)此时八十四岁，1888 年还讲过[仓库和磨坊怎样动作](../../henry-babbage-analytical-engine-1888/carry/)，次年出版了父亲的文集。1910 年 1 月，他又当众展示了磨坊的一部分。
-[^own]: {{< t-note "own" >}}　第一句是意大利天文学家[普拉纳](https://en.wikipedia.org/wiki/Giovanni_Antonio_Amedeo_Plana "英文维基百科")的话，由[巴贝奇在自传里转述](https://www.gutenberg.org/cache/epub/57532/pg57532-images.html#p129)，其余三句出自洛夫莱斯的注释。
+[^own]: {{< t-note "own" >}}　第一句是意大利天文学家[普拉纳](https://en.wikipedia.org/wiki/Giovanni_Plana "英文维基百科")的话，由[巴贝奇在自传里转述](https://www.gutenberg.org/cache/epub/57532/pg57532-images.html#p129)，其余三句出自洛夫莱斯的注释。
 [^p129]: 原注　C. 巴贝奇《一个哲学家的生涯片段》，第 129 页。
 [^s691]: 原注　R. 泰勒《科学论文集》，1843 年，第 3 卷第 691 页。{{< t-note "s691" >}}　见本丛书《分析机概论》[译者注 A](../../menabrea-lovelace-1843/note-a/#one-function)。
 [^s694]: 原注　R. 泰勒《科学论文集》，1843 年，第 3 卷第 694 页。{{< t-note "s694" >}}　见[“运算的科学”](../../menabrea-lovelace-1843/note-a/#science-of-operations)。

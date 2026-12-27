@@ -62,5 +62,5 @@ aliases: ["/translation/mental-labour/ch01/"]
 [^lowest]: {{< t-note "lowest" >}}　原文是 one of the lowest operations of human intellect。二十年后，巴贝奇的分析机要接过的已不止最低的一层。[洛夫莱斯](../../menabrea-lovelace-1843/note-g-limits/#no-pretensions)仍提醒读者，机器只能做我们知道怎样命令它做的事。
 [^recursive]: {{< t-note "recursive" >}}　下文第六章的原注给出了一例。那里的数列靠前面各项的个位数字推出后面的项，便很难写成普通的公式。巴贝奇由此走向了分析机，他把这叫作“[机器吃自己的尾巴](../../henry-babbage-analytical-engine-1888/problem/)”。
 [^typecheck]: {{< t-note "typecheck" >}}　赫尔曼·霍勒里斯多年后也有类似的查错法，用一根[铁丝穿过整摞卡片](../../hollerith-tabulation-1889/punched-cards/)，放错的一张会挡住它。
-[^euler]: {{< t-note "euler" >}}　这是[欧拉](https://zh.wikipedia.org/wiki/莱昂哈德·欧拉)发现的有名公式。x 从 0 到 39，算出来的全是素数。
+[^euler]: {{< t-note "euler" >}}　这是[欧拉](https://zh.wikipedia.org/wiki/萊昂哈德·歐拉)发现的有名公式。x 从 0 到 39，算出来的全是素数。
 [^digital]: {{< t-note "digital" >}}　轮子只许停在整格上，偏了一点便推回去。数字机器所以能一步步算下去而不走样，靠的正是这个道理。

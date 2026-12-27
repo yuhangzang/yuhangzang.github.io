@@ -136,7 +136,7 @@ aliases: ["/translation/helmholtz-vision/ch05/"]
 
 [^sign]: {{< t-note "sign" >}}　这是全篇最有名的论点。地图上用红点表示火车站，火车站并不红，但同样的红点永远表示火车站，点和点的位置关系也对得上，地图就能用。
 [^moon]: {{< t-note "moon" >}}　这个数偏低。今天的数值约为四十万倍。
-[^adelson]: {{< t-note "adelson" >}}　现在流传很广的[棋盘阴影错觉](https://zh.wikipedia.org/wiki/棋盘阴影错觉)演示的就是这件事：阴影里的“白格”同亮处的“黑格”其实是一样的灰，怎么看也不像。照明的颜色怎样被扣掉，可以看[冯·克里斯的系数定律](../../hering-light-sense-1878/coefficient-law/#coefficients)。
+[^adelson]: {{< t-note "adelson" >}}　现在流传很广的[棋盘阴影错觉](https://zh.wikipedia.org/wiki/棋盤陰影錯覺)演示的就是这件事：阴影里的“白格”同亮处的“黑格”其实是一样的灰，怎么看也不像。照明的颜色怎样被扣掉，可以看[冯·克里斯的系数定律](../../hering-light-sense-1878/coefficient-law/#coefficients)。
 [^purkinje]: {{< t-note "purkinje" >}}　今天叫[浦肯野效应](https://zh.wikipedia.org/wiki/薄暮現象)。暗处改由视杆工作，视杆对蓝绿光最敏感，对红光几乎没有反应。
 [^veil]: 原注　一整套相应的实验，见我的《生理光学手册》第 398 至 400、410 至 411 页。
 [^harmony]: {{< t-note "harmony" >}}　“预定和谐”是[莱布尼茨](../../leibniz-binary-1703/)的说法：心灵和身体像两只事先校准的钟，互不相干，却永远走得一致。后面第六章起，亥姆霍兹还会拿它作靶子。

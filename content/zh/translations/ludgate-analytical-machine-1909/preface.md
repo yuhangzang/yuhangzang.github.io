@@ -12,7 +12,7 @@ aliases: ["/translation/ludgate/preface/"]
 
 [珀西·卢德盖特](https://en.wikipedia.org/wiki/Percy_Ludgate "英文维基百科")生于 1883 年，发表这篇论文时二十五岁。他白天在都柏林当职员，雇主大概是一位粮商，晚上设计机器，后来才学了会计。替他宣读论文的是物理学家[阿瑟·康韦](https://en.wikipedia.org/wiki/Arthur_W._Conway "英文维基百科")，文中致谢的 C. V. 博伊斯也是物理学家，以测量万有引力常数闻名。
 
-五年后，卢德盖特又为纪念[纳皮尔](https://zh.wikipedia.org/wiki/约翰·纳皮尔)对数三百周年的文集写了一篇介绍自动计算机的文章。1922 年他因肺炎去世，年仅三十九岁。同一时期在另一头重新想起分析机的，是西班牙的[托雷斯·克维多](../../torres-quevedo-automatics-1914/)。两人看来互不相识。
+五年后，卢德盖特又为纪念[纳皮尔](https://zh.wikipedia.org/wiki/約翰·納皮爾)对数三百周年的文集写了一篇介绍自动计算机的文章。1922 年他因肺炎去世，年仅三十九岁。同一时期在另一头重新想起分析机的，是西班牙的[托雷斯·克维多](../../torres-quevedo-automatics-1914/)。两人看来互不相识。
 
 ## 两台分析机，对着看 {#compare}
 

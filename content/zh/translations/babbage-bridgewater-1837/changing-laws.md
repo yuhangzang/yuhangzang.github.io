@@ -66,7 +66,7 @@ aliases: ["/translation/bridgewater/ch01/"]
 
 10,000　30,000　60,000　100,000　150,000 ……
 
-其实这就是[三角形数](https://zh.wikipedia.org/wiki/三角形数)的数列[^triangle]，每项乘以 10,000。
+其实这就是[三角形数](https://zh.wikipedia.org/wiki/三角形數)的数列[^triangle]，每项乘以 10,000。
 
 {{< section-link "新规律也会失效" >}}
 ## 新规律也会失效 {#new-laws}
@@ -83,4 +83,4 @@ aliases: ["/translation/bridgewater/ch01/"]
 [^noteb]: 原注　读者可在附录 B 找到这台机器的简短说明。{{< t-note "noteb" >}}　见[第五章](../machines-and-laplace/)。
 [^lardner]: {{< t-note "lardner" >}}　拉德纳三年前在《爱丁堡评论》的文章里[先公布了这个数列](../../lardner-calculating-engine-1834/changing-laws/)。
 [^triangle]: 原注　1、3、6、10、15、21、28 等数，是把自然数列的各项依次相加得到的，即 1 = 1，1 + 2 = 3，1 + 2 + 3 = 6，1 + 2 + 3 + 4 = 10，等等。它们叫作三角形数，因为同任何一项相应的若干个点，总能排成三角形。<br>{{< t-note "triangle" >}}　巴贝奇还让[三只会敲钟的钟](../../babbage-mental-labour-1822/clocks/#clocks)敲出过平方数，道理也是逐项相加。
-[^halting]: {{< t-note "halting" >}}　巴贝奇在这里碰到了一件后来才弄清楚的事。知道一台机器的全部构造，也未必有捷径预知它在很远的将来会做什么，有时只能让它一步步走到那里。1936 年，[图灵](https://zh.wikipedia.org/wiki/停机问题)证明了，这样的问题没有通用的解法。
+[^halting]: {{< t-note "halting" >}}　巴贝奇在这里碰到了一件后来才弄清楚的事。知道一台机器的全部构造，也未必有捷径预知它在很远的将来会做什么，有时只能让它一步步走到那里。1936 年，[图灵](https://zh.wikipedia.org/wiki/艾伦·图灵)证明了，[这样的问题](https://zh.wikipedia.org/wiki/停机问题)没有通用的解法。

@@ -9,7 +9,7 @@ body_class: "ac-numbered-equations"
 
 ## 1. 朗伯白纸反照率实验与表格里的两处疑点 {#problem}
 
-[反照率](https://zh.wikipedia.org/wiki/%E5%8F%8D%E7%85%A7%E7%8E%87)（*albedo*）衡量漫反射表面将入射光反射出去的比例，是[光度学](https://zh.wikipedia.org/wiki/%E5%85%89%E5%BA%A6%E5%AD%A6)、行星科学与计算机图形学中最基础的物理量之一。1760 年，瑞士裔数学家与物理学家约翰·海因里希·朗伯（Johann Heinrich Lambert）在奥格斯堡出版的《光度学》[[1]](#ref-1)中首次引入这一术语，并在第三部分第二章（§§732–751，中译本见[《白有多白》](/zh/translations/lambert-photometria-1760/albedo/) [[4]](#ref-4)）设计「实验二十六」测定普通白纸的反照率：他在[第 747 节](/zh/translations/lambert-photometria-1760/albedo/#sec-747)列出 11 组实测距离与对应的反照率，随后在[第 748 节](/zh/translations/lambert-photometria-1760/albedo/#sec-748)取平均得到 \(0.4102\)。
+[反照率](https://zh.wikipedia.org/wiki/反照率)（*albedo*）衡量漫反射表面将入射光反射出去的比例，是[光度学](https://zh.wikipedia.org/wiki/%E5%85%89%E5%BA%A6%E5%AD%A6)、行星科学与计算机图形学中最基础的物理量之一。1760 年，瑞士裔数学家与物理学家约翰·海因里希·朗伯（Johann Heinrich Lambert）在奥格斯堡出版的《光度学》[[1]](#ref-1)中首次引入这一术语，并在第三部分第二章（§§732–751，中译本见[《白有多白》](/zh/translations/lambert-photometria-1760/albedo/) [[4]](#ref-4)）设计「实验二十六」测定普通白纸的反照率：他在[第 747 节](/zh/translations/lambert-photometria-1760/albedo/#sec-747)列出 11 组实测距离与对应的反照率，随后在[第 748 节](/zh/translations/lambert-photometria-1760/albedo/#sec-748)取平均得到 \(0.4102\)。
 
 对照底本扫描并把 11 行原始距离逐行代回朗伯自己的计算式后，冒出了两处单靠顺译文字无法绕开的疑点：第一，第 1 行的直照距离 \(LD\) 在 1760 年拉丁文初版印作 \(65\) 巴黎寸，在 1892 年通行德译本 [[2]](#ref-2)中却印作 \(68\) 巴黎寸；第二，其余 10 行的公式复算值与原表表值之差都不超过 \(0.0014\)，唯独第 8 行偏低达 \(0.0858\)。下面从实验光路出发，逐行核查这一表格的异文与偏差来源。
 
@@ -22,7 +22,7 @@ body_class: "ac-numbered-equations"
 
 {{< fig num="1" src="/imgs/translation/lambert/albedo-apparatus.svg" caption="朗伯《光度学》实验二十六（§§732–747）单烛双光路反照率测定装置。调节距离使透镜所成像 F 与蜡烛直照处 D 目视等亮，即可消去未知的蜡烛绝对发光强度。" alt="图 1　朗伯实验二十六双光路示意图：同一支蜡烛 L 分别照亮待测白纸 G（经凸透镜 C 成像于 F）与比亮屏直照处 D，调至 F 与 D 目视等亮。" />}}
 
-实验时调节各段距离，直到像点 \(F\) 与直照点 \(D\) 目视等亮（长度均以 18 世纪常用的巴黎寸计量，1 巴黎寸约合 \(27.07\ \text{mm}\)）。按[平方反比定律](https://zh.wikipedia.org/wiki/%E5%B9%B3%E6%96%B9%E5%8F%8D%E6%AF%94%E5%AE%9A%E5%BE%8B)列出两处照度相等的条件并略去小角度斜射修正项，便得白纸反照率 \(A\) 的近似公式：
+实验时调节各段距离，直到像点 \(F\) 与直照点 \(D\) 目视等亮（长度均以 18 世纪常用的巴黎寸计量，1 巴黎寸约合 \(27.07\ \text{mm}\)）。按[平方反比定律](https://zh.wikipedia.org/wiki/平方反比定律)列出两处照度相等的条件并略去小角度斜射修正项，便得白纸反照率 \(A\) 的近似公式：
 
 $$A \approx \frac{LG^2 \cdot CF^2}{LD^2 \cdot AC^2 \cdot \kappa} = \frac{6}{5}\left(\frac{LG \cdot CF}{0.93\,LD}\right)^2.$$
 
