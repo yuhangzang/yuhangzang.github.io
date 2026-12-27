@@ -8,10 +8,10 @@ aliases: ["/translation/marquand-peirce/"]
 <img class="ac-book-cover" src="/imgs/translation/marquand-peirce/cover.svg" alt="" width="1280" height="720">
 
 - **作者**　艾伦·马昆德（Allan Marquand）、查尔斯·桑德斯·皮尔士（Charles Sanders Peirce）
-- **译者**　{{< translator >}}
 - **原题**　*A New Logical Machine*；*Logical Machines*
 - **底本**　《美国艺术与科学院院刊》第 21 卷，第 303–307 页；《美国心理学杂志》第 1 卷，1887 年 11 月，第 165–170 页
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 一根红柏木的门柱，原是普林斯顿最老那座宅院围栏上的。1881 年冬天，它被锯开刨平，做成了一架会推理的机器。
 

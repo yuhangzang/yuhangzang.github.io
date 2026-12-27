@@ -8,11 +8,11 @@ aliases: ["/translation/marey/"]
 <img class="ac-book-cover" src="/imgs/translation/marey/cover.svg" alt="" width="1280" height="720">
 
 - **作者**　[艾蒂安-朱尔·马雷](https://zh.wikipedia.org/wiki/艾蒂安-朱尔·马雷)（Étienne-Jules Marey）
-- **译者**　{{< translator >}}
 - **原题**　*Le Mouvement*
 - **底本**　巴黎 G. 马松书店，1894 年
 - **篇幅**　选译，原书十八章，这里取其中六章，分作七章
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 奔马的四只蹄子，会不会有一刻全部离地？人看了几千年的马，还是说不清。
 

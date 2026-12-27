@@ -8,11 +8,11 @@ book_byline: "Joseph Plateau, trans. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/plateau/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [Joseph Plateau](https://en.wikipedia.org/wiki/Joseph_Plateau)
-- **Translator**: {{< translator >}}
 - **Original titles**: *Sur un nouveau genre d’illusions d’optique*; *Sur quelques phénomènes de vision*
 - **Source edition**: *Correspondance mathématique et physique*, vol. 7, Brussels, 1832
 - **Scope**: Two short papers, translated complete
 - **Chinese edition**: [《一种新的光学错觉》](/zh/translations/plateau-optical-illusion-1833/)
+- **Translator**: {{< translator >}}
 
 In January 1833 Joseph Plateau, a thirty-one-year-old teacher of physics, wrote four pages in Brussels.
 

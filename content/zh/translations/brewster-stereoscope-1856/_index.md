@@ -8,11 +8,11 @@ aliases: ["/translation/brewster/"]
 <img class="ac-book-cover" src="/imgs/translation/brewster/cover.svg" alt="" width="1280" height="720">
 
 - **作者**　[大卫·布儒斯特](https://zh.wikipedia.org/wiki/大卫·布儒斯特)爵士（Sir David Brewster）
-- **译者**　{{< translator >}}
 - **原题**　*The Stereoscope; Its History, Theory, and Construction, with Its Application to the Fine and Useful Arts and to Education*
 - **底本**　伦敦约翰·默里书店，1856 年
 - **篇幅**　选译，原书十七章，这里取引言和其中七章的主要部分
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 [惠斯通](../wheatstone-vision-1838/)1838 年造出立体镜，用了两面镜子。它有四十多厘米长，摆在桌上，要自己动手画图来看。
 

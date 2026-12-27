@@ -9,11 +9,11 @@ aliases: ["/translation/kruppa/"]
 
 - **作者**　[埃尔温·克鲁帕](https://de.wikipedia.org/wiki/Erwin_Kruppa "德文维基百科")（Erwin Kruppa）
 - **附录作者**　[圭多·豪克](https://de.wikipedia.org/wiki/Guido_Hauck "德文维基百科")（Guido Hauck）、[塞巴斯蒂安·芬斯特瓦尔德](https://en.wikipedia.org/wiki/Sebastian_Finsterwalder "英文维基百科")（Sebastian Finsterwalder）
-- **译者**　{{< translator >}}
 - **原题**　*Zur Ermittlung eines Objektes aus zwei Perspektiven mit innerer Orientierung*
 - **底本**　维也纳《帝国科学院会议报告》数学与自然科学部，第 122 卷 IIa 分册，1913 年 12 月，第 1939–1948 页
 - **篇幅**　克鲁帕一文全译，豪克、芬斯特瓦尔德两文选译
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 绕着一座雕像走两步，拍两张照片。照片是平的，雕像的深浅丢了。凭两张照片，能把这深浅算回来吗？
 

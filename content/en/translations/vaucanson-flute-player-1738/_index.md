@@ -9,10 +9,10 @@ book_byline: "Jacques de Vaucanson, trans. J. T. Desaguliers, ed. Yuhang Zang"
 
 - **Author**: [Jacques de Vaucanson](https://en.wikipedia.org/wiki/Jacques_de_Vaucanson)
 - **English translation**: [John Theophilus Desaguliers](https://en.wikipedia.org/wiki/John_Theophilus_Desaguliers), 1742
-- **Editor**: {{< translator >}}
 - **Original title**: *Le Mécanisme du fluteur automate, présenté à Messieurs de l’Académie Royale des Sciences*, Paris, 1738
 - **Source edition**: *An Account of the Mechanism of an Automaton, or Image Playing on the German-Flute*, London, 1742
 - **Chinese edition**: [《自动长笛演奏者的机械装置》](/zh/translations/vaucanson-flute-player-1738/)
+- **Editor**: {{< translator >}}
 
 A wooden figure the size of a man sits on a stone with a flute at its lips. Its fingers rise and fall, and it plays twelve tunes. The sound does not come from a musical box. Inside the figure are bellows, lips, a tongue and seven moving fingers, and it is really playing the flute.
 

@@ -8,10 +8,10 @@ book_byline: "Percy E. Ludgate, ed. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/ludgate/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [Percy E. Ludgate](https://en.wikipedia.org/wiki/Percy_Ludgate) (1883–1922)
-- **Editor**: {{< translator >}}
 - **First published**: *Scientific Proceedings of the Royal Dublin Society*, vol. 12, no. 9 (1909), pp. 77–91
 - **Text**: complete, in the original English
 - **Chinese edition**: [《论一种拟议中的分析机》](/zh/translations/ludgate-analytical-machine-1909/)
+- **Editor**: {{< translator >}}
 
 After [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) died, his Analytical Engine slipped out of memory. Then, in 1909, a paper was read in Dublin by a man who had spent six years designing a machine of the same power, and who had not known at first that Babbage had ever tried.
 

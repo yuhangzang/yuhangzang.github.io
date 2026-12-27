@@ -9,9 +9,9 @@ book_byline: "L. F. Menabrea, trans. with notes by Ada Lovelace, ed. Yuhang Zang
 
 - **Author**: [L. F. Menabrea](https://en.wikipedia.org/wiki/Luigi_Federico_Menabrea) (Luigi Federico Menabrea, 1809–1896)
 - **English translation and notes**: [Ada Lovelace](https://en.wikipedia.org/wiki/Ada_Lovelace) (Augusta Ada King, Countess of Lovelace, 1815–1852)
-- **Editor**: {{< translator >}}
 - **Source edition**: *Sketch of the Analytical Engine invented by Charles Babbage, Esq.*, in *Scientific Memoirs*, vol. III, London, 1843
 - **Chinese edition**: [《分析机概论》](/zh/translations/menabrea-lovelace-1843/)
+- **Editor**: {{< translator >}}
 
 Babbage designed a machine that would calculate by itself, following orders on cards, but he never built it. Menabrea heard him explain it and wrote this account. Ada Lovelace translated it into English and added seven notes, about three times as long as the paper itself.
 

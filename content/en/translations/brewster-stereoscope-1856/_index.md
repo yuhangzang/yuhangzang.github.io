@@ -8,10 +8,10 @@ book_byline: "Sir David Brewster, ed. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/brewster/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [Sir David Brewster](https://en.wikipedia.org/wiki/David_Brewster) (1781–1868)
-- **Editor**: {{< translator >}}
 - **First published**: *The Stereoscope; Its History, Theory, and Construction, with Its Application to the Fine and Useful Arts and to Education*, London: John Murray, 1856
 - **Text**: selected, in the original English: the Introduction and the main parts of seven of the seventeen chapters
 - **Chinese edition**: [《立体镜》](/zh/translations/brewster-stereoscope-1856/)
+- **Editor**: {{< translator >}}
 
 [Wheatstone](/translations/wheatstone-vision-1838/) made his stereoscope in 1838 with two mirrors. It was more than sixteen inches long, stood on a table, and you had to draw your own pictures for it.
 

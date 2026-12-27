@@ -9,11 +9,11 @@ aliases: ["/translation/hering-kries/"]
 
 - **作者**　[埃瓦尔德·赫林](https://zh.wikipedia.org/wiki/爱华德·赫林)（Ewald Hering）
 - **附录作者**　[约翰内斯·冯·克里斯](https://en.wikipedia.org/wiki/Johannes_von_Kries "英文维基百科")（Johannes von Kries）
-- **译者**　{{< translator >}}
 - **原题**　*Zur Lehre vom Lichtsinne*
 - **底本**　维也纳，卡尔·格罗尔德之子书店，1878 年
 - **篇幅**　赫林部分取自十九节，有的只述大意。冯·克里斯两文选译，1905 年一文取“系数定律”前后几节
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 有发黄的红，有发蓝的红。有发黄的绿，有发蓝的绿。那么，发红的绿是什么样子？
 

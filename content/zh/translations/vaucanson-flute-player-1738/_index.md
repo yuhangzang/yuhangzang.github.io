@@ -9,9 +9,9 @@ aliases: ["/translation/vaucanson/"]
 <img class="ac-book-cover" src="/imgs/translation/vaucanson/cover.svg" alt="" width="1280" height="720">
 
 - **作者**：雅克·德·沃康松（Jacques de Vaucanson，1709—1782）
-- **译者**：{{< translator >}}
 - **底本**：*Le Mécanisme du fluteur automate, présenté à Messieurs de l'Académie Royale des Sciences*，巴黎，1738
 - **英文版**　{{< english-edition >}}
+- **译者**：{{< translator >}}
 
 一尊真人大小的木像坐在石头上，嘴唇贴着长笛，手指起落，吹出十二支曲子。笛声不是八音盒发出来的：木像里有风箱、嘴唇、舌头和七根会动的手指，它真的在吹笛子。
 

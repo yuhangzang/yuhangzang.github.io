@@ -8,10 +8,10 @@ book_byline: "Charles Babbage, ed. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/bridgewater/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) (1791–1871)
-- **Editor**: {{< translator >}}
 - **First published**: *The Ninth Bridgewater Treatise. A Fragment*, London, 1837; text of the second edition, John Murray, 1838
 - **Text**: selected, in the original English: three chapters of fifteen and two of the appendices
 - **Chinese edition**: [《第九篇布里奇沃特论文》](/zh/translations/babbage-bridgewater-1837/)
+- **Editor**: {{< translator >}}
 
 The Earl of Bridgewater left eight thousand pounds for books that would prove the existence of a Creator from the contrivances of nature. Eight were written. Babbage was not invited, and wrote a ninth.
 

@@ -8,10 +8,10 @@ book_byline: "Charles Wheatstone, ed. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/wheatstone/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [Charles Wheatstone](https://en.wikipedia.org/wiki/Charles_Wheatstone) (1802–1875)
-- **Editor**: {{< translator >}}
 - **First published**: *Philosophical Transactions of the Royal Society of London*, vol. 128 (1838), pp. 371–394, and vol. 142 (1852), pp. 1–17
 - **Text**: both papers complete, in the original English
 - **Chinese edition**: [《视觉生理学贡献》](/zh/translations/wheatstone-vision-1838/)
+- **Editor**: {{< translator >}}
 
 Our eyes are a few centimetres apart and do not see the same picture. Anyone can check this, and yet before Wheatstone hardly anyone had said so. With two mirrors he sent one line drawing to each eye, and the flat drawings stood up in relief. He called the instrument a stereoscope.
 

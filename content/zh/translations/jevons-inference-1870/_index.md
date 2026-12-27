@@ -8,10 +8,10 @@ aliases: ["/translation/jevons/"]
 <img class="ac-book-cover" src="/imgs/translation/jevons/cover.svg" alt="" width="1280" height="720">
 
 - **作者**　威廉·斯坦利·杰文斯（William Stanley Jevons）
-- **译者**　{{< translator >}}
 - **原题**　*On the Mechanical Performance of Logical Inference*
 - **底本**　《皇家学会哲学汇刊》第 160 卷，1870 年，第 497–518 页，附图版三幅
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 算账早就有机器帮忙，推理却一直没有。杰文斯说，这怪不得工匠，要怪就怪逻辑学本身。两千年来它只备下几个零散的样式，没有一套可以从头做到尾的办法。
 

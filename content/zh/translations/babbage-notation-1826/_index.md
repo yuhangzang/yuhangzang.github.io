@@ -8,9 +8,9 @@ aliases: ["/translation/mechanical-notation/"]
 <img class="ac-book-cover" src="/imgs/translation/mechanical-notation/cover.svg" alt="" width="1280" height="720">
 
 - **作者**：查尔斯·巴贝奇（Charles Babbage，1791—1871）
-- **译者**：{{< translator >}}
 - **底本**：“On a Method of Expressing by Signs the Action of Machinery”，《皇家学会哲学汇刊》第 116 卷，伦敦，1826
 - **英文版**　{{< english-edition >}}
+- **译者**：{{< translator >}}
 
 一座钟有四十多个零件，此刻哪个在动，哪个停着？巴贝奇建造计算机器时，被这个问题难住了：图纸只能画出一个瞬间。
 

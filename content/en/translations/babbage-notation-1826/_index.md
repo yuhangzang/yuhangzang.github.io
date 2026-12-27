@@ -8,10 +8,10 @@ book_byline: "Charles Babbage, ed. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/mechanical-notation/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [Charles Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) (1791–1871)
-- **Editor**: {{< translator >}}
 - **First published**: *Philosophical Transactions of the Royal Society of London*, vol. 116, 1826, pp. 250–265
 - **Text**: complete, in the original English
 - **Chinese edition**: [《用符号表示机器动作的方法》](/zh/translations/babbage-notation-1826/)
+- **Editor**: {{< translator >}}
 
 A clock has more than forty parts. Which of them are moving at this moment, and which are at rest? The question held Babbage up when he was building his calculating engine, because a drawing can show only one moment.
 

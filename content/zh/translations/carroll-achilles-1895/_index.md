@@ -8,11 +8,11 @@ aliases: ["/translation/carroll/"]
 <img class="ac-book-cover" src="/imgs/translation/carroll/cover.svg" alt="" width="1280" height="720">
 
 - **作者**　[刘易斯·卡罗尔](https://zh.wikipedia.org/wiki/路易斯·卡罗)（Lewis Carroll）
-- **译者**　{{< translator >}}
 - **原题**　*What the Tortoise Said to Achilles*，*Symbolic Logic. Part I: Elementary*
 - **底本**　《心智》1895 年 4 月号，伦敦麦克米伦公司《符号逻辑》第四版，1897 年
 - **篇幅**　第一章为全文，第二至第六章为《符号逻辑》选译
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 乌龟说，前提我都承认，“前提若真，结论必真”这句话我却不承认。请你用逻辑逼我接受结论。
 

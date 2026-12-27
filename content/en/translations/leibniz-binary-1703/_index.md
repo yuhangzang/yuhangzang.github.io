@@ -8,10 +8,10 @@ book_byline: "Gottfried Wilhelm Leibniz, trans. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/leibniz/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [Gottfried Wilhelm Leibniz](https://en.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz)
-- **Translator**: {{< translator >}}
 - **Original titles**: *Explication de l’arithmétique binaire* (1703, French); *Brevis descriptio machinae arithmeticae* (1710, Latin)
 - **Source edition**: Leibniz, *Opera omnia*, ed. Louis Dutens, vol. 3, 1768, pp. 390–394 and 413–415
 - **Chinese edition**: [《零与一》](/zh/translations/leibniz-binary-1703/)
+- **Translator**: {{< translator >}}
 
 Two old ideas stand behind the computers of today. One is to write numbers with 0 and 1. The other is to let a machine do the sum. Leibniz had both ideas, and even worked out how to put them together.
 

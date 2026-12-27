@@ -9,11 +9,11 @@ book_byline: "Ewald Hering, trans. Yuhang Zang"
 
 - **Author**: [Ewald Hering](https://en.wikipedia.org/wiki/Ewald_Hering)
 - **Author of the added texts**: [Johannes von Kries](https://en.wikipedia.org/wiki/Johannes_von_Kries)
-- **Translator**: {{< translator >}}
 - **Original title**: *Zur Lehre vom Lichtsinne*
 - **Source edition**: Vienna, Carl Gerold’s Sohn, 1878
 - **Scope**: Hering: from nineteen sections, some only in outline. Von Kries: selections from both texts; of the 1905 text, the pages on either side of the “coefficient law”
 - **Chinese edition**: [《论光觉》](/zh/translations/hering-light-sense-1878/)
+- **Translator**: {{< translator >}}
 
 There are yellowish reds and bluish reds. There are yellowish greens and bluish greens. So what does a reddish green look like?
 

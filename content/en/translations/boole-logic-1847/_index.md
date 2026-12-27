@@ -8,10 +8,10 @@ book_byline: "George Boole, ed. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/boole/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [George Boole](https://en.wikipedia.org/wiki/George_Boole) (1815–1864)
-- **Editor**: {{< translator >}}
 - **First published**: *The Mathematical Analysis of Logic, Being an Essay towards a Calculus of Deductive Reasoning*, Cambridge: Macmillan, Barclay, & Macmillan; London: George Bell, 1847
 - **Text**: complete, in the original English
 - **Chinese edition**: [《逻辑的数学分析》](/zh/translations/boole-logic-1847/)
+- **Editor**: {{< translator >}}
 
 In the autumn of 1847 a schoolmaster in Lincoln, who had taught himself mathematics, brought out a book of eighty-two pages that he had written in a few weeks. It changed a science two thousand years old, and a century later its algebra was at work in every digital computer.
 

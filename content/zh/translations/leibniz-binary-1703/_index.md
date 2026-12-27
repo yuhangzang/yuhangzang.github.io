@@ -8,10 +8,10 @@ aliases: ["/translation/leibniz/"]
 <img class="ac-book-cover" src="/imgs/translation/leibniz/cover.svg" alt="" width="1280" height="720">
 
 - **作者**　[戈特弗里德·威廉·莱布尼茨](https://zh.wikipedia.org/wiki/戈特弗里德·莱布尼茨)（Gottfried Wilhelm Leibniz）
-- **译者**　{{< translator >}}
 - **原题**　*Explication de l'arithmétique binaire*（1703，法文）　*Brevis descriptio machinae arithmeticae*（1710，拉丁文）
 - **底本**　迪唐编《莱布尼茨全集》第 3 卷，1768 年，第 390–394、413–415 页
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 今天的计算机有两个老祖宗的念头，一个是用 0 和 1 写数，一个是让机器去算。三百多年前，莱布尼茨就想过怎样把这两个念头合在一起。
 

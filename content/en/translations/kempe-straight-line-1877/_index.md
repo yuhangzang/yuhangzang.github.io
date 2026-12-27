@@ -8,10 +8,10 @@ book_byline: "A. B. Kempe, ed. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/kempe/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [A. B. Kempe](https://en.wikipedia.org/wiki/Alfred_Kempe) (1849–1922)
-- **Editor**: {{< translator >}}
 - **First published**: *How to Draw a Straight Line. A Lecture on Linkages*, Nature Series, London: Macmillan and Co., 1877
 - **Text**: complete, in the original English
 - **Chinese edition**: [《怎样画一条直线》](/zh/translations/kempe-straight-line-1877/)
+- **Editor**: {{< translator >}}
 
 Pin one end of a strip of card, put a pencil through the other, turn it once, and there is a fairly true circle. You did not need a circle to begin with.
 

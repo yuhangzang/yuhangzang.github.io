@@ -8,10 +8,10 @@ aliases: ["/translation/kempe/"]
 <img class="ac-book-cover" src="/imgs/translation/kempe/cover.svg" alt="" width="1280" height="720">
 
 - **作者**　[A. B. 肯普](https://en.wikipedia.org/wiki/Alfred_Kempe "英文维基百科")（Alfred Bray Kempe）
-- **译者**　{{< translator >}}
 - **原题**　*How to Draw a Straight Line. A Lecture on Linkages*
 - **底本**　伦敦麦克米伦公司，《自然丛书》，1877 年
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 拿一根图钉钉住纸板的一头，另一头插支铅笔，转一圈，就是一个相当准确的圆。你用不着先有一个圆。
 

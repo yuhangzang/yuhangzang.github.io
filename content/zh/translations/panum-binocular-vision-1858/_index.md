@@ -8,11 +8,11 @@ aliases: ["/translation/panum/"]
 <img class="ac-book-cover" src="/imgs/translation/panum/cover.svg" alt="" width="1280" height="720">
 
 - **作者**　[彼得·卢兹维·帕努姆](https://en.wikipedia.org/wiki/Peter_Ludvig_Panum "英文维基百科")（Peter Ludvig Panum）
-- **译者**　{{< translator >}}
 - **原题**　*Physiologische Untersuchungen über das Sehen mit zwei Augen*
 - **底本**　基尔，施韦尔斯书店，1858 年
 - **篇幅**　选译，融合与深度两章为主，另取引言、双眼轮廓的几节和全书结论
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 伸出一根手指，盯着它看，再留心远处的窗框。窗框变成了两个。
 

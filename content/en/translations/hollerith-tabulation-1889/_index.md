@@ -8,10 +8,10 @@ book_byline: "Herman Hollerith, ed. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/hollerith/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [Herman Hollerith](https://en.wikipedia.org/wiki/Herman_Hollerith) (1860–1929)
-- **Editor**: {{< translator >}}
 - **First published**: *The School of Mines Quarterly* (Columbia College), vol. 10, no. 3, 1889, pp. 238–256
 - **Text**: complete, in the original English, from the author’s own offprint
 - **Chinese edition**: [《一种电动制表系统》](/zh/translations/hollerith-tabulation-1889/)
+- **Editor**: {{< translator >}}
 
 The United States census of 1880 asked about fifty million people, and the answers were counted by hand, in tally-marks in little squares. It took more than seven years to finish, more or less. Some questions were put to everyone and the answers never left the cupboard, because there was no money to count them.
 

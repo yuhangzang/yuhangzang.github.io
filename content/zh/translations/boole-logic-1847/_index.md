@@ -8,9 +8,9 @@ aliases: ["/translation/boole/"]
 <img class="ac-book-cover" src="/imgs/translation/boole/cover.svg" alt="" width="1280" height="720">
 
 - **作者**：乔治·布尔（George Boole，1815—1864）
-- **译者**：{{< translator >}}
 - **底本**：*The Mathematical Analysis of Logic, Being an Essay towards a Calculus of Deductive Reasoning*，剑桥 Macmillan, Barclay, & Macmillan / 伦敦 George Bell，1847
 - **英文版**　{{< english-edition >}}
+- **译者**：{{< translator >}}
 
 1847 年秋天，一位在林肯郡开办私塾的自学数学家，在几周内写就了这本八十二页的小书。它改变了逻辑学两千年来的面貌，也为一个世纪后的电子计算机埋下了真正的代数基石。
 

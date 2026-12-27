@@ -9,11 +9,11 @@ book_byline: "Erwin Kruppa, trans. Yuhang Zang"
 
 - **Author**: [Erwin Kruppa](https://de.wikipedia.org/wiki/Erwin_Kruppa "Wikipedia, in German")
 - **Authors of the added texts**: [Guido Hauck](https://de.wikipedia.org/wiki/Guido_Hauck "Wikipedia, in German"), [Sebastian Finsterwalder](https://en.wikipedia.org/wiki/Sebastian_Finsterwalder)
-- **Translator**: {{< translator >}}
 - **Original title**: *Zur Ermittlung eines Objektes aus zwei Perspektiven mit innerer Orientierung*
 - **Source edition**: Vienna, *Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften*, mathematical and natural sciences class, vol. 122, section IIa, December 1913, pp. 1939–1948
 - **Scope**: Kruppa’s paper complete; selections from Hauck and Finsterwalder
 - **Chinese edition**: [《从两幅已知内参的透视图测定三维物体》](/zh/translations/kruppa-1913/)
+- **Translator**: {{< translator >}}
 
 Walk two steps round a statue and take two photographs. The photographs are flat, and the depth of the statue is gone. Can it be worked out again from the two pictures?
 

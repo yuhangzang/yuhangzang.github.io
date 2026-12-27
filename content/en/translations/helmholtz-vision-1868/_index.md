@@ -9,11 +9,11 @@ book_byline: "Hermann von Helmholtz, trans. P. H. Pye-Smith, ed. Yuhang Zang"
 
 - **Author**: [Hermann von Helmholtz](https://en.wikipedia.org/wiki/Hermann_von_Helmholtz)
 - **English translation**: [Philip Henry Pye-Smith](https://en.wikipedia.org/wiki/Philip_Henry_Pye-Smith), 1873
-- **Editor**: {{< translator >}}
 - **Original title**: *Die neueren Fortschritte in der Theorie des Sehens*, 1868
 - **Source edition**: *Popular Lectures on Scientific Subjects*, translated by E. Atkinson and others, London, Longmans, Green, 1873
 - **Extent**: complete
 - **Chinese edition**: [《视觉理论的新进展》](/zh/translations/helmholtz-vision-1868/)
+- **Editor**: {{< translator >}}
 
 The eye had always passed for the masterpiece of creation. Helmholtz treats it as an instrument, puts it on the bench and inspects the goods.
 

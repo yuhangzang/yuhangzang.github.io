@@ -8,10 +8,10 @@ book_byline: "Leonardo Torres y Quevedo, trans. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/torres-quevedo/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [Leonardo Torres y Quevedo](https://en.wikipedia.org/wiki/Leonardo_Torres_Quevedo)
-- **Translator**: {{< translator >}}
 - **Original title**: *Ensayos sobre Automática. Su definición. Extensión teórica de sus aplicaciones*
 - **Source edition**: *Revista de la Real Academia de Ciencias Exactas, Físicas y Naturales*, Madrid, vol. 12, January 1914, pp. 391–419, with a folding plate
 - **Chinese edition**: [《自动学论集》](/zh/translations/torres-quevedo-automatics-1914/)
+- **Translator**: {{< translator >}}
 
 First make a machine that moves when it is told to. Then make it see for itself which case it is faced with, and pick out the order that ought to be carried out. What has to be added between the one and the other?
 

@@ -9,11 +9,11 @@ aliases: ["/translation/lambert/"]
 
 - **作者**　[约翰·海因里希·朗伯](https://zh.wikipedia.org/wiki/约翰·海因里希·朗伯)（Johann Heinrich Lambert）
 - **附录作者**　[皮埃尔·布格](https://zh.wikipedia.org/wiki/皮埃尔·布格)（Pierre Bouguer）
-- **译者**　{{< translator >}}
 - **原题**　*Photometria sive de mensura et gradibus luminis, colorum et umbrae*
 - **底本**　奥格斯堡，埃伯哈德·克莱特遗孀书店，1760 年。布格一书为巴黎，克洛德·容贝尔书店，1729 年
 - **篇幅**　两书均为选译，取照度、余弦定律、漫反射和反照率的核心部分
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 找一面白墙，正着看，斜着看，走近看，走远看。它总是一样亮。
 

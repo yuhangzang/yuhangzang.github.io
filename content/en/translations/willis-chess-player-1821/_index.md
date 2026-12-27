@@ -8,10 +8,10 @@ book_byline: "Robert Willis, ed. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/willis/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [Robert Willis](https://en.wikipedia.org/wiki/Robert_Willis_(engineer)) (1800–1875)
-- **Editor**: {{< translator >}}
 - **First published**: *An Attempt to Analyse the Automaton Chess Player, of Mr. de Kempelen*, London: J. Booth, 1821
 - **Text**: complete, in the original English
 - **Chinese edition**: [《自动下棋机解析》](/zh/translations/willis-chess-player-1821/)
+- **Editor**: {{< translator >}}
 
 A wooden figure in a turban sits behind a chest, puts out its left hand, takes up the chess men and plays against visitors, and it often wins. Before the game the exhibiter opens one door after another and holds up a candle. There is nothing inside but wheels.
 

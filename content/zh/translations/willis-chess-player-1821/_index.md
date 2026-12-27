@@ -8,9 +8,9 @@ aliases: ["/translation/willis/"]
 <img class="ac-book-cover" src="/imgs/translation/willis/cover.svg" alt="" width="1280" height="720">
 
 - **作者**：罗伯特·威利斯（Robert Willis，1800—1875）
-- **译者**：{{< translator >}}
 - **底本**：*An Attempt to Analyse the Automaton Chess Player, of Mr. de Kempelen*，伦敦，1821
 - **英文版**　{{< english-edition >}}
+- **译者**：{{< translator >}}
 
 一个头缠布巾的木头人坐在柜子后面，伸出左手，拿起棋子，和来客下棋，而且常常赢。开局之前，展出者会打开一扇扇柜门，举着蜡烛让人看：里面只有齿轮。
 

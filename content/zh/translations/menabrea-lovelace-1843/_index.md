@@ -9,9 +9,9 @@ aliases: ["/translation/analytical-engine/"]
 
 - **作者**：L. F. 梅纳布雷亚（Luigi Federico Menabrea，1809—1896）
 - **英译与注释**：艾达·洛夫莱斯（Augusta Ada King, Countess of Lovelace，1815—1852）
-- **译者**：{{< translator >}}
 - **底本**：*Sketch of the Analytical Engine invented by Charles Babbage, Esq.*，载《科学论文集》（*Scientific Memoirs*）第三卷，伦敦，1843
 - **英文版**　{{< english-edition >}}
+- **译者**：{{< translator >}}
 
 巴贝奇设计了一台能按卡片上的命令自动计算的机器，却始终没有造出来。梅纳布雷亚听过他的讲解，写下这篇介绍；艾达·洛夫莱斯把它译成英文，又加上七条注释，篇幅约为原文的三倍。
 

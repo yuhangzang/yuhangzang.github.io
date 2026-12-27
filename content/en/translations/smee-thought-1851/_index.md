@@ -8,10 +8,10 @@ book_byline: "Alfred Smee, ed. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/smee/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [Alfred Smee](https://en.wikipedia.org/wiki/Alfred_Smee) (1818–1877)
-- **Editor**: {{< translator >}}
 - **First published**: *The Process of Thought Adapted to Words and Language. Together with a Description of the Relational and Differential Machines*, London: Longman, Brown, Green, and Longmans, 1851
 - **Text**: complete, in the original English
 - **Chinese edition**: [《思维的过程》](/zh/translations/smee-thought-1851/)
+- **Editor**: {{< translator >}}
 
 Alfred Smee was a surgeon who had invented an electric battery, and in 1851 he published this small, odd book. Every idea in the head, he says, is a combination of nerve fibres. If words are set out in a tree that doubles at each level, and the tree is then built of hinged parts, a machine can store knowledge, draw conclusions, and tell whether two statements contradict each other.
 

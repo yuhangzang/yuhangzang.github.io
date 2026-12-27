@@ -8,9 +8,9 @@ aliases: ["/translation/lardner/"]
 <img class="ac-book-cover" src="/imgs/translation/lardner/cover.svg" alt="" width="1280" height="720">
 
 - **作者**：狄奥尼修斯·拉德纳（Dionysius Lardner，1793—1859）
-- **译者**：{{< translator >}}
 - **底本**：“Babbage’s Calculating Engine”，《爱丁堡评论》第 59 卷第 120 期，第 263—327 页，1834 年 7 月
 - **英文版**　{{< english-edition >}}
+- **译者**：{{< translator >}}
 
 [巴贝奇](https://zh.wikipedia.org/wiki/查尔斯·巴贝奇)的[差分机](https://zh.wikipedia.org/wiki/差分機)轰动了整个欧洲，但很少有人真正明白，一堆齿轮怎么能算出对数表，还把结果直接压印到铜版上。1834 年夏天，科学普及作家[狄奥尼修斯·拉德纳](https://en.wikipedia.org/wiki/Dionysius_Lardner "英文维基百科")在《[爱丁堡评论](https://en.wikipedia.org/wiki/Edinburgh_Review "英文维基百科")》发表了这篇长文，成了同时代关于差分机最详尽、流传最广的介绍。
 

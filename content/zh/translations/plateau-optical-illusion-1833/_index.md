@@ -8,11 +8,11 @@ aliases: ["/translation/plateau/"]
 <img class="ac-book-cover" src="/imgs/translation/plateau/cover.svg" alt="" width="1280" height="720">
 
 - **作者**　[约瑟夫·普拉托](https://zh.wikipedia.org/wiki/约瑟夫·普拉托)（Joseph Plateau）
-- **译者**　{{< translator >}}
 - **原题**　*Sur un nouveau genre d'illusions d'optique*；*Sur quelques phénomènes de vision*
 - **底本**　《数学与物理通讯》（*Correspondance mathématique et physique*）第七卷，布鲁塞尔，1832 年
 - **篇幅**　两篇短文，全译
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 1833 年 1 月，三十一岁的物理教师普拉托在布鲁塞尔写了四页纸。
 

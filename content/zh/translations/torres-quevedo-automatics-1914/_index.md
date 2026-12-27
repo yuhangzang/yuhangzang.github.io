@@ -8,10 +8,10 @@ aliases: ["/translation/torres-quevedo/"]
 <img class="ac-book-cover" src="/imgs/translation/torres-quevedo/cover.svg" alt="" width="1280" height="720">
 
 - **作者**　莱奥纳多·托雷斯·克维多（Leonardo Torres y Quevedo）
-- **译者**　{{< translator >}}
 - **原题**　*Ensayos sobre Automática. Su definición. Extensión teórica de sus aplicaciones*
 - **底本**　马德里皇家精确科学、物理及自然科学院院刊第 12 卷，1914 年 1 月，第 391–419 页，附折页
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 先让一架机器接到命令就动。再让它看清眼前是哪一种情形，自己挑出该执行的那道命令。两者之间需要多添些什么？
 

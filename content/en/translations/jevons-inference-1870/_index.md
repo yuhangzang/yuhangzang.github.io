@@ -8,10 +8,10 @@ book_byline: "William Stanley Jevons, ed. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/jevons/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [William Stanley Jevons](https://en.wikipedia.org/wiki/William_Stanley_Jevons) (1835–1882)
-- **Editor**: {{< translator >}}
 - **First published**: *Philosophical Transactions of the Royal Society of London*, vol. 160, 1870, pp. 497–518, with three plates
 - **Text**: complete, in the original English
 - **Chinese edition**: [《论逻辑推理的机械实现》](/zh/translations/jevons-inference-1870/)
+- **Editor**: {{< translator >}}
 
 Sums had been done by machine for two centuries, and reasoning never. Jevons says the fault lay not with the instrument makers but with logic itself. In two thousand years it had collected a few separate forms and no method that would work from beginning to end.
 

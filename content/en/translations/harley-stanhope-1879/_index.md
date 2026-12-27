@@ -8,10 +8,10 @@ book_byline: "Robert Harley, ed. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/harley/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [Robert Harley](https://en.wikipedia.org/wiki/Robert_Harley_(mathematician)) (1828–1910)
-- **Editor**: {{< translator >}}
 - **First published**: *Mind*, vol. 4, no. 14, April 1879, pp. 192–210
 - **Text**: complete, in the original English
 - **Chinese edition**: [《斯坦诺普演示器》](/zh/translations/harley-stanhope-1879/)
+- **Editor**: {{< translator >}}
 
 Of ten trees seven are above ninety feet high, and six belong to Mr. North. How many tall trees has Mr. North?
 

@@ -9,11 +9,11 @@ book_byline: "Étienne-Jules Marey, trans. Eric Pritchard, ed. Yuhang Zang"
 
 - **Author**: [Étienne-Jules Marey](https://en.wikipedia.org/wiki/%C3%89tienne-Jules_Marey)
 - **English translation**: Eric Pritchard, 1895
-- **Editor**: {{< translator >}}
 - **Original title**: *Le Mouvement*, Paris, G. Masson, 1894
 - **Source edition**: *Movement*, London, William Heinemann, and New York, D. Appleton, 1895
 - **Extent**: selections; six of the eighteen chapters, arranged here as seven
 - **Chinese edition**: [《运动》](/zh/translations/marey-movement-1894/)
+- **Editor**: {{< translator >}}
 
 Is there a moment when a galloping horse has all four feet off the ground? People had watched horses for thousands of years and still could not say.
 

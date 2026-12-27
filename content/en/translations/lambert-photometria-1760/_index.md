@@ -9,11 +9,11 @@ book_byline: "J. H. Lambert, trans. Yuhang Zang"
 
 - **Author**: [Johann Heinrich Lambert](https://en.wikipedia.org/wiki/Johann_Heinrich_Lambert)
 - **Author of the added text**: [Pierre Bouguer](https://en.wikipedia.org/wiki/Pierre_Bouguer)
-- **Translator**: {{< translator >}}
 - **Original title**: *Photometria sive de mensura et gradibus luminis, colorum et umbrae*
 - **Source edition**: Augsburg, widow of Eberhard Klett, 1760. Bouguer: Paris, Claude Jombert, 1729
 - **Scope**: Selections from both books: the central parts on illumination, the cosine law, diffuse reflection and albedo
 - **Chinese edition**: [《光度学》](/zh/translations/lambert-photometria-1760/)
+- **Translator**: {{< translator >}}
 
 Find a white wall. Look at it straight on, look at it from the side, walk up to it, walk away. It is always equally bright.
 

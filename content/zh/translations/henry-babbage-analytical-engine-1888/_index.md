@@ -8,10 +8,10 @@ aliases: ["/translation/henry-babbage/"]
 <img class="ac-book-cover" src="/imgs/translation/henry-babbage/cover.svg" alt="" width="1280" height="720">
 
 - **作者**　亨利·P. 巴贝奇（Henry P. Babbage）
-- **译者**　{{< translator >}}
 - **原题**　*The Analytical Engine*
 - **底本**　1888 年英国科学促进会巴斯年会讲演，附 C. W. 梅里菲尔德执笔的 1878 年委员会报告
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 先有一份不肯推荐的报告，十年后才有这篇答辩。
 

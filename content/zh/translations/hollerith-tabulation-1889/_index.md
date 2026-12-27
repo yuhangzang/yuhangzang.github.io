@@ -8,10 +8,10 @@ aliases: ["/translation/hollerith/"]
 <img class="ac-book-cover" src="/imgs/translation/hollerith/cover.svg" alt="" width="1280" height="720">
 
 - **作者**　赫尔曼·霍勒里斯（Herman Hollerith），又译何乐礼
-- **译者**　{{< translator >}}
 - **原题**　*An Electric Tabulating System*
 - **底本**　哥伦比亚大学《矿业学院季刊》第 10 卷第 3 期，1889 年，第 238–256 页，作者自印本
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 1880 年美国普查，五千万人的资料靠手工在小方格里画道道来统计，花了七年多才大致做完。有些问题问了每一个人，答案却始终锁在柜子里，因为没有钱把它们数出来。
 

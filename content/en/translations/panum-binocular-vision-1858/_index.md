@@ -8,11 +8,11 @@ book_byline: "Peter Ludvig Panum, trans. Yuhang Zang"
 <img class="ac-book-cover" src="/imgs/translation/panum/cover-en.svg" alt="" width="1280" height="720">
 
 - **Author**: [Peter Ludvig Panum](https://en.wikipedia.org/wiki/Peter_Ludvig_Panum) (1820–1885)
-- **Translator**: {{< translator >}}
 - **Original title**: *Physiologische Untersuchungen über das Sehen mit zwei Augen*
 - **Source edition**: Kiel, Schwers’sche Buchhandlung, 1858
 - **Scope**: Selected translation focusing on the chapters on binocular fusion and depth perception, together with the Introduction, sections on binocular contours, Conclusion, and Résumé
 - **Chinese edition**: [《双眼视觉生理研究》](/zh/translations/panum-binocular-vision-1858/)
+- **Translator**: {{< translator >}}
 
 Hold up a finger, fixate on it, and notice the window frame behind it. The window frame splits in two.
 

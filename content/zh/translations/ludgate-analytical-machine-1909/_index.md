@@ -8,10 +8,10 @@ aliases: ["/translation/ludgate/"]
 <img class="ac-book-cover" src="/imgs/translation/ludgate/cover.svg" alt="" width="1280" height="720">
 
 - **作者**　珀西·E. 卢德盖特（Percy E. Ludgate）
-- **译者**　{{< translator >}}
 - **原题**　*On a Proposed Analytical Machine*
 - **底本**　《皇家都柏林学会科学会刊》第 12 卷，1909 年，第 77–91 页
 - **英文版**　{{< english-edition >}}
+- **译者**　{{< translator >}}
 
 [巴贝奇](../menabrea-lovelace-1843/)死后，分析机渐渐没有人提起。1909 年，都柏林忽然有人宣读论文，说自己花了六年工夫，设计了一台同样什么都能算的机器，而且起初根本不知道巴贝奇做过这件事。
 
