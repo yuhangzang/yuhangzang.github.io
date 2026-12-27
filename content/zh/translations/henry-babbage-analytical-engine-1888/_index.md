@@ -11,6 +11,7 @@ aliases: ["/translation/henry-babbage/"]
 - **译者**　{{< translator >}}
 - **原题**　*The Analytical Engine*
 - **底本**　1888 年英国科学促进会巴斯年会讲演，附 C. W. 梅里菲尔德执笔的 1878 年委员会报告
+- **英文版**　{{< english-edition >}}
 
 先有一份不肯推荐的报告，十年后才有这篇答辩。
 

@@ -11,6 +11,7 @@ aliases: ["/translation/venn/"]
 - **译者**　{{< translator >}}
 - **原题**　*On the Diagrammatic and Mechanical Representation of Propositions and Reasonings*
 - **底本**　《伦敦、爱丁堡和都柏林哲学杂志与科学杂志》第五辑第 10 卷第 59 期，1880 年 7 月，第 1–18 页
+- **英文版**　{{< english-edition >}}
 
 “凡 X 都是 Y。”若把一个小圆画在大圆里，就顺带说了一件题目没交代的事。大圆里留出了一圈，仿佛我们知道有些 Y 不是 X。
 

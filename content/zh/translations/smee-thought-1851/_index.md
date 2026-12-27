@@ -10,6 +10,7 @@ aliases: ["/translation/smee/"]
 - **作者**：阿尔弗雷德·史密（Alfred Smee，1818—1877）
 - **译者**：{{< translator >}}
 - **底本**：*The Process of Thought Adapted to Words and Language. Together with a Description of the Relational and Differential Machines*，伦敦 Longman, Brown, Green, and Longmans，1851
+- **英文版**　{{< english-edition >}}
 
 1851 年，英国外科医生兼电学发明家[阿尔弗雷德·史密](https://en.wikipedia.org/wiki/Alfred_Smee "英文维基百科")出版了这本奇特而富有远见的小书。在他看来，头脑中的一切观念都是神经纤维的组合；如果把词语按二分树状的“几何级数”编排起来，再把关系刻到机械零件上，机器就能存放知识、施行归纳与演绎，还能比对两项陈述是否自相矛盾。
 

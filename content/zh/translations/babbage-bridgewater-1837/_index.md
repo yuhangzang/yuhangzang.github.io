@@ -12,6 +12,7 @@ aliases: ["/translation/bridgewater/"]
 - **原题**　*The Ninth Bridgewater Treatise. A Fragment*
 - **底本**　第二版，伦敦约翰·默里出版社，1838 年
 - **篇幅**　选译。原书十五章，另有附录十四篇，这里译出三章和两篇附录
+- **英文版**　{{< english-edition >}}
 
 布里奇沃特伯爵留下八千英镑，请人写书，从自然界的精巧来证明造物主的存在。书一共写了八部。巴贝奇没有受到邀请，自己写了第九部。
 

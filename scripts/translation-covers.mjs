@@ -14,35 +14,54 @@ const fonts = 'Georgia, Times New Roman, Songti SC, STSong, Noto Serif CJK SC, S
 const editions = {
     vaucanson: { color: '#29453e', lines: ['自动长笛演奏者的','机械装置'],
         original: ['Le Mécanisme du fluteur automate'], caption: '长笛与镶铜片的滚筒' },
-    willis: { color: '#642e36', original: ['An Attempt to Analyse','the Automaton Chess Player'], caption: '下棋木像与暗柜' },
+    willis: { color: '#642e36', original: ['An Attempt to Analyse','the Automaton Chess Player'], caption: '下棋木像与暗柜',
+        enLines: ['An Attempt to Analyse','the Automaton','Chess Player'], enSource: ['London: J. Booth, 1821'], enCaption: 'The Player & Its Hidden Chest' },
     'mechanical-notation': { color: '#213d55', lines: ['用符号表示','机器动作的方法'],
-        original: ['On a Method of Expressing by Signs','the Action of Machinery'], caption: '八日钟的机械记号' },
-    lardner: { color: '#5d4128', original: ['Babbage’s Calculating Engine'], caption: '差分机的数字盘' },
+        original: ['On a Method of Expressing by Signs','the Action of Machinery'], caption: '八日钟的机械记号',
+        enLines: ['On a Method of','Expressing by Signs','the Action of Machinery'], enSource: ['Philosophical Transactions','of the Royal Society, vol. 116'], enCaption: 'The Eight-Day Clock in Signs' },
+    lardner: { color: '#5d4128', original: ['Babbage’s Calculating Engine'], caption: '差分机的数字盘',
+        enLines: ['Babbage’s','Calculating Engine'], enSource: ['Edinburgh Review, vol. 59, no. 120'], enCaption: 'Dials of the Difference Engine' },
     'analytical-engine': { color: '#433955', original: ['Sketch of the Analytical Engine'], caption: '数柱与穿孔卡' },
-    boole: { color: '#174947', original: ['The Mathematical Analysis of Logic'], caption: '论域与选择符号' },
-    smee: { color: '#5e3431', sub: '附关系机与差异机说明', original: ['The Process of Thought','Adapted to Words and Language'], caption: '关系机的二分排列' },
+    boole: { color: '#174947', original: ['The Mathematical Analysis of Logic'], caption: '论域与选择符号',
+        enLines: ['The Mathematical','Analysis of Logic'], enSource: ['Cambridge: Macmillan, Barclay,','& Macmillan, 1847'], enCaption: 'Universe & Elective Symbols' },
+    smee: { color: '#5e3431', sub: '附关系机与差异机说明', original: ['The Process of Thought','Adapted to Words and Language'], caption: '关系机的二分排列',
+        enLines: ['The Process of Thought','Adapted to Words','and Language'], enSource: ['London: Longman, Brown, Green,','and Longmans, 1851'], enCaption: 'The Relational Machine' },
     babbage: { color: '#2e3f37', lines: ['一个哲学家的','生涯片段'],
-        original: ['Passages from the Life','of a Philosopher'], caption: '差分机的传动轮系' },
-    harley: { color: '#4e303d', sub: '一架做逻辑运算的仪器', original: ['The Stanhope Demonstrator'], caption: '灰片与红片' },
+        original: ['Passages from the Life','of a Philosopher'], caption: '差分机的传动轮系',
+        enLines: ['Passages from the Life','of a Philosopher'], enSource: ['London: Longman, Green, Longman,','Roberts, & Green, 1864'], enCaption: 'Wheels of the Difference Engine' },
+    harley: { color: '#4e303d', sub: '一架做逻辑运算的仪器', original: ['The Stanhope Demonstrator'], caption: '灰片与红片',
+        enLines: ['The Stanhope','Demonstrator'], enSource: ['Mind, vol. 4, no. 14'], enCaption: 'Grey Card & Red Card' },
     venn: { color: '#153e42', lines: ['论命题与推理的','图解和机械表示'],
-        original: ['On the Diagrammatic and Mechanical','Representation of Propositions','and Reasonings'], caption: '五个词项的三十二格' },
+        original: ['On the Diagrammatic and Mechanical','Representation of Propositions','and Reasonings'], caption: '五个词项的三十二格',
+        enLines: ['On the Diagrammatic and','Mechanical Representation of','Propositions and Reasonings'], enSource: ['Philosophical Magazine,','5th series, vol. 10'], enCaption: 'Thirty-Two Cells for Five Terms' },
     'henry-babbage': { color: '#25374d', sub: '附一八七八年委员会报告',
-        original: ['The Analytical Engine','with the Committee’s Report of 1878'], caption: '双凸轮与链节' },
+        original: ['The Analytical Engine','with the Committee’s Report of 1878'], caption: '双凸轮与链节',
+        enLines: ['The Analytical Engine'], enSource: ['with the Committee’s Report of 1878'], enCaption: 'Double Cam & Links' },
     'torres-quevedo': { color: '#622f26', sub: '自动学的定义及其应用的理论范围',
         original: ['Ensayos sobre Automática','Su definición. Extensión teórica','de sus aplicaciones'], caption: '滚筒的十六拍' },
-    wheatstone: { color: '#253974', year: '1838 · 1852', original: ['Contributions to the Physiology','of Vision'], caption: '立体镜与双眼视差' },
+    wheatstone: { color: '#253974', year: '1838 · 1852', original: ['Contributions to the Physiology','of Vision'], caption: '立体镜与双眼视差',
+        enLines: ['Contributions to the','Physiology of Vision'], enSource: ['Philosophical Transactions','of the Royal Society'], enCaption: 'Stereoscope & Disparity' },
     jevons: { color: '#4b3522', lines: ['论逻辑推理的','机械实现'],
-        original: ['On the Mechanical Performance','of Logical Inference'], caption: '逻辑琴的窗口与键盘' },
+        original: ['On the Mechanical Performance','of Logical Inference'], caption: '逻辑琴的窗口与键盘',
+        enLines: ['On the Mechanical','Performance of','Logical Inference'], enSource: ['Philosophical Transactions','of the Royal Society, vol. 160'], enCaption: 'The Logical Piano' },
     'marquand-peirce': { color: '#2b3e2f', lines: ['一种新逻辑机','与逻辑机器'], year: '1885 · 1887',
-        original: ['A New Logical Machine','Logical Machines'], caption: '十六根指针与十个键' },
-    hollerith: { color: '#263c4a', sub: '一八九〇年人口普查的机器', original: ['An Electric Tabulating System'], caption: '穿孔卡与计数器' },
-    ludgate: { color: '#3f2f4a', lines: ['论一种拟议中的','分析机'], original: ['On a Proposed Analytical Machine'], caption: '梭子与字杆' },
+        original: ['A New Logical Machine','Logical Machines'], caption: '十六根指针与十个键',
+        enLines: ['A New Logical Machine','Logical Machines'], enSource: ['Proceedings of the American Academy','American Journal of Psychology'], enCaption: 'Sixteen Pointers, Ten Keys' },
+    hollerith: { color: '#263c4a', sub: '一八九〇年人口普查的机器', original: ['An Electric Tabulating System'], caption: '穿孔卡与计数器',
+        enLines: ['An Electric','Tabulating System'], enSource: ['The School of Mines Quarterly,','Columbia College, vol. 10'], enCaption: 'Punched Card & Counters' },
+    ludgate: { color: '#3f2f4a', lines: ['论一种拟议中的','分析机'], original: ['On a Proposed Analytical Machine'], caption: '梭子与字杆',
+        enLines: ['On a Proposed','Analytical Machine'], enSource: ['Scientific Proceedings of the','Royal Dublin Society, vol. 12'], enCaption: 'Shuttle & Type' },
     leibniz: { color: '#5f2c2a', sub: '附算术机器简述', original: ['Explication de l’arithmétique binaire','Machina arithmetica'], caption: '八卦与二进制' },
-    'mental-labour': { color: '#234541', sub: '附致戴维爵士的信', original: ['On the Division of Mental Labour','A Letter to Sir Humphry Davy'], caption: '普罗尼的三组人' },
-    bridgewater: { color: '#1f4050', lines: ['第九篇','布里奇沃特论文'], original: ['The Ninth Bridgewater Treatise','A Fragment'], caption: '水面的波纹' },
-    kempe: { color: '#4c3a26', sub: '一次关于连杆的演讲', original: ['How to Draw a Straight Line'], caption: '波塞利耶连杆' },
-    carroll: { color: '#512b45', lines: ['乌龟对阿基里斯','说了什么'], year: '1895 · 1896', original: ['What the Tortoise Said to Achilles','Symbolic Logic'], caption: '三字图与红灰子' },
-    brewster: { color: '#1c4b5c', sub: '历史、理论与构造', original: ['The Stereoscope'], caption: '透镜立体镜与双眼图' },
+    'mental-labour': { color: '#234541', sub: '附致戴维爵士的信', original: ['On the Division of Mental Labour','A Letter to Sir Humphry Davy'], caption: '普罗尼的三组人',
+        enLines: ['The Division of','Mental Labour'], enSource: ['with the Letter to','Sir Humphry Davy, 1822'], enCaption: 'Prony’s Three Sections' },
+    bridgewater: { color: '#1f4050', lines: ['第九篇','布里奇沃特论文'], original: ['The Ninth Bridgewater Treatise','A Fragment'], caption: '水面的波纹',
+        enLines: ['The Ninth','Bridgewater Treatise'], enSource: ['A Fragment','London: John Murray, 1837'], enCaption: 'Ripples on the Water' },
+    kempe: { color: '#4c3a26', sub: '一次关于连杆的演讲', original: ['How to Draw a Straight Line'], caption: '波塞利耶连杆',
+        enLines: ['How to Draw','a Straight Line'], enSource: ['A Lecture on Linkages','London: Macmillan and Co., 1877'], enCaption: 'Peaucellier’s Linkage' },
+    carroll: { color: '#512b45', lines: ['乌龟对阿基里斯','说了什么'], year: '1895 · 1896', original: ['What the Tortoise Said to Achilles','Symbolic Logic'], caption: '三字图与红灰子',
+        enLines: ['What the Tortoise','Said to Achilles'], enSource: ['with Selections from','Symbolic Logic'], enCaption: 'Diagram & Counters' },
+    brewster: { color: '#1c4b5c', sub: '历史、理论与构造', original: ['The Stereoscope'], caption: '透镜立体镜与双眼图',
+        enLines: ['The Stereoscope'], enSource: ['Its History, Theory, and Construction','London: John Murray, 1856'], enCaption: 'Lenticular Stereoscope' },
     'helmholtz-vision': { color: '#2b2f66', original: ['Die neueren Fortschritte','in der Theorie des Sehens'], caption: '眼睛与视网膜' },
     marey: { color: '#1d3a44', original: ['Le Mouvement'], caption: '连续照片与步态谱' },
     plateau: { color: '#3b2a5e', sub: '附偶生颜色理论', original: ['Sur un nouveau genre','d’illusions d’optique'], caption: '诡盘上的舞者' },
@@ -276,9 +295,10 @@ export function renderCoverEn(id) {
     const thread = threads.find(t => t.id === book.thread).en.title;
     const optics = book.thread === 'seeing-the-world';
     const foil = optics ? '#c2e4fb' : '#ebcf92', cream = optics ? '#f5faff' : '#fff4dc';
-    const caption = edition.enCaption || edition.caption;
+    const caption = edition.enCaption;
     const lines = edition.enLines || [book.en.title];
     const year = edition.year || String(book.originalYear);
+    const wide = optics && edition.year; // the longer thread name leaves no room for two years in full size
     const badge = optics
         ? path('M-26 0Q0 -32 26 0Q0 32 -26 0Z', foil, 2.8) + circle(0, 0, 11, 'none', foil, 2.4) + circle(0, 0, 6, foil, 'none')
         : gear(0, 0, 22, 12, foil, edition.color, true);
@@ -286,16 +306,18 @@ export function renderCoverEn(id) {
     const words = (x, y, s, n, c = cream, attrs = '') => text(x, y, s, n, c, align + ' ' + attrs);
     const top = group(116, 119, badge)
         + words(156, 129, thread, 23, foil, 'letter-spacing="1.2" font-weight="600"')
-        + path(`M${Math.min(515, 166 + thread.length * 14.5)} 119H552`, foil, 1.35)
-        + text(662, 130, year, 35, foil, 'text-anchor="end" letter-spacing="3"');
+        + (wide ? '' : path(`M${Math.min(515, 166 + thread.length * 14.5)} 119H${edition.year ? 440 : 552}`, foil, 1.35))
+        + text(662, wide ? 128 : 130, year, wide ? 25 : 35, foil, 'text-anchor="end" letter-spacing="3"');
     const titleSize = Math.min(46, Math.floor(1080 / Math.max(...lines.map(s => s.length))));
-    const title = lines.map((s, i) => words(92, lines.length === 2 ? 250 + i * 62 : 292, s, titleSize, cream,
+    const title = lines.map((s, i) => words(92, lines.length === 3 ? 220 + i * 60 : lines.length === 2 ? 250 + i * 62 : 292, s, titleSize, cream,
         'font-weight="bold" letter-spacing=".3"')).join('');
-    const y = edition.original.length === 3 ? 404 : edition.original.length === 2 ? 415 : 430;
-    const foreign = edition.original.map((s, i) => words(95, y + i * 38, s, s.length >= 34 ? 29 : 31, foil, 'font-style="italic"')).join('');
+    // A reprint already carries its original title, so the line below names where it first appeared.
+    const reprint = book.enEdition === 'original', source = reprint ? edition.enSource : edition.original;
+    const y = source.length === 3 ? 404 : source.length === 2 ? 415 : 430;
+    const foreign = source.map((s, i) => words(95, y + i * 38, s, s.length >= 34 ? 29 : 31, foil, 'font-style="italic"')).join('');
     const authorLine = book.en.author.split(' · ')[0];
     const rule = path('M96 525H168M188 525H260', foil, 1.6) + path('M172 525l6 -6l6 6l-6 6Z', 'none', 0, foil);
-    const typeGroup = top + title + foreign + rule + words(94, 579, authorLine, 30) + words(94, 622, `Translated by ${profile.en.name}`, 26, foil);
+    const typeGroup = top + title + foreign + rule + words(94, 579, authorLine, 30) + words(94, 622, `${reprint ? 'Edited and annotated' : 'Translated'} by ${profile.en.name}`, 26, foil);
     const line = optics ? '#587695' : '#96713a';
     const plateRule = optics ? '#799abb' : '#b49964';
     const edge = 'M-223 -260H223L244 -239V239L223 260H-223L-244 239V-239Z';

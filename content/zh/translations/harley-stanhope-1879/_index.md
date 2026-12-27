@@ -11,6 +11,7 @@ aliases: ["/translation/harley/"]
 - **译者**　{{< translator >}}
 - **原题**　*The Stanhope Demonstrator*
 - **底本**　《心灵》（Mind）第 4 卷第 14 期，1879 年 4 月，第 192–210 页
+- **英文版**　{{< english-edition >}}
 
 十棵树里，七棵高过九十英尺，六棵属于诺思先生。诺思先生究竟有几棵这么高的树？
 

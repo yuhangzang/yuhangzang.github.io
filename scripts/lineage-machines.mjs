@@ -141,22 +141,23 @@ function hollerith() {
     save('relays',660,410,'三路出身触点，每路再分男女，通向六只计数器',c);
 }
 
-function ludgate() {
-    const save=volume('ludgate');
+function ludgate(en=false) {
+    const save=volume(en?'ludgate/en':'ludgate'), t=(zh,s)=>en?s:zh;
     const box=(x,y,w,h,s,sub='',fill=pale)=>rect(x,y,w,h,fill,ink,1.8,6)+text(x+w/2,y+h/2+(sub?-3:6),s,18)+(sub?text(x+w/2,y+h/2+20,sub,14,teal):'');
-    save('plan',720,360,'算式纸发令，数从梭子盒经指数尺到磨坊，再写回梭子',
-        rect(26,20,668,56,'#f6ecd0',ink,1.8)+repeat(26,i=>[0,1,2].map(j=>(i*7+j*5)%4<2?dot(168+i*20,34+j*14,3,ink):'').join(''))+text(88,54,'算式纸',18)
-        +box(36,140,150,78,'外梭子盒','96 只梭子')+box(36,250,150,78,'内梭子盒','96 只梭子')+box(292,180,150,100,'指数尺','查指数，相加')+box(540,180,150,100,'磨坊','加，进位')
+    save('plan',720,360,t('算式纸发令，数从梭子盒经指数尺到磨坊，再写回梭子','The formula-paper gives the orders; numbers pass from the shuttle-boxes through the index to the mill and back to a shuttle'),
+        rect(26,20,668,56,'#f6ecd0',ink,1.8)+repeat(26,i=>[0,1,2].map(j=>(i*7+j*5)%4<2?dot(172+i*20,34+j*14,3,ink):'').join(''))+text(en?96:88,54,t('算式纸','Formula-paper'),t(18,17))
+        +box(36,140,150,78,t('外梭子盒','Outer box'))+box(36,250,150,78,t('内梭子盒','Inner box'))+text(111,350,t('两盒共 192 只梭子','192 shuttles in all'),14,teal)
+        +box(292,180,150,100,t('指数尺','Index'),t('查指数，相加','index numbers added'))+box(540,180,150,100,t('磨坊','Mill'),t('加，进位','adds and carries'))
         +arrow(186,180,290,214,ink,2.4)+arrow(186,288,290,248,ink,2.4)+arrow(442,230,538,230,ink,2.4)
-        +path('M615 280V342H210V310',teal,2.2)+arrow(210,310,188,300,teal,2.2)+text(420,334,'结果写回梭子',15,teal)
-        +[[111,138],[367,178],[615,178]].map(([x,y])=>line(x,76,x,y-6,red,1.8,dash)+path(`M${x-6} ${y-10}L${x} ${y}L${x+6} ${y-10}`,red,1.8)).join('')+text(238,120,'命令',15,red)
-        +text(238,184,'乘数',15)+text(238,294,'被乘数',15));
+        +path('M615 280V342H210V310',teal,2.2)+arrow(210,310,188,300,teal,2.2)+text(420,334,t('结果写回梭子','result written back to a shuttle'),15,teal)
+        +[[111,138],[367,178],[615,178]].map(([x,y])=>line(x,76,x,y-6,red,1.8,dash)+path(`M${x-6} ${y-10}L${x} ${y}L${x+6} ${y-10}`,red,1.8)).join('')+text(238,120,t('命令','orders'),15,red)
+        +text(238,t(184,178),t('被乘数','multiplicand'),15)+text(238,294,t('乘数','multiplier'),15));
     const digits=[...'0000000008132'].map(Number), rods=['+',...digits];
-    save('shuttle',720,260,'一只梭子，字杆伸出的长短就是数字',
+    save('shuttle',720,260,t('一只梭子，字杆伸出的长短就是数字','A shuttle: how far each rod protrudes gives its digit'),
         path('M20 130Q50 64 116 58H604Q670 64 700 130Q670 196 604 202H116Q50 196 20 130Z',ink,2.2,'#e0c58e')
         +rods.map((d,i)=>{const x=112+i*37;const e=i?d*8:14;return rect(x,96-e,20,96+e,i?'#cfd6d6':'#b26a57',ink,1.3)+line(x,96,x+20,96,ink,1)
             +text(x+10,i?88-e:74,d,18,i&&d?red:i?grey:ink,bold);}).join('')
-        +line(100,96,632,96,ink,1.2,dash)+text(122,230,'符号杆',15)+text(545,230,'8　1　3　2',18,red,bold)+arrow(664,96,664,32,teal,2)+text(676,58,'伸出',14,teal,left)+text(676,78,'即数',14,teal,left));
+        +line(100,96,632,96,ink,1.2,dash)+text(122,230,t('符号杆','sign rod'),15)+text(545,230,t('8　1　3　2','8 1 3 2'),18,red,bold)+arrow(664,96,664,32,teal,2)+text(676,58,t('伸出','length'),14,teal,left)+text(676,78,t('即数','= digit'),14,teal,left));
     const idx=[0,50,0,1,7,2,23,8,33,3,14], ix=d=>idx[d+1], multiplicand=[8,1,3,2], cell=20;
     let art='';
     multiplicand.forEach((d,k)=>{
@@ -167,8 +168,8 @@ function ludgate() {
     });
     [72,9,27,18].forEach((v,i)=>assert.equal(multiplicand[i]*9,v));
     assert.deepEqual(multiplicand.map(d=>ix(d)+14),[17,14,21,15]);
-    save('slides',720,350,'四位数的指数各加 14，和就是乘积的号码',
-        text(360,26,'9 的指数是 14，一次加到四根滑杆上',16,teal)+art+line(70,322,540,322,ink,1.4)+repeat(24,i=>line(70+i*20,322,70+i*20,i%5?316:310,ink,1.2)+(i%5===0?text(70+i*20,342,i,14):'')));
+    save('slides',720,350,t('四位数的指数各加 14，和就是乘积的号码','14 is added to the index number of each of four digits; each sum is the index number of a product'),
+        text(360,26,t('9 的指数是 14，一次加到四根滑杆上','The index number of 9 is 14, added to all four slides at once'),16,teal)+art+line(70,322,540,322,ink,1.4)+repeat(24,i=>line(70+i*20,322,70+i*20,i%5?316:310,ink,1.2)+(i%5===0?text(70+i*20,342,i,14):'')));
 }
 
 function leibniz() {
@@ -303,4 +304,4 @@ function carroll() {
     save('family',760,190,'从四格到六十四格',[2,3,4,5,6].map((n,k)=>group(82+k*149,82,b(n)+text(0,88,2**n+' 格',17))).join(''));
 }
 
-leibniz(); labour(); bridgewater(); jevons(); marquand(); hollerith(); carroll(); ludgate();
+leibniz(); labour(); bridgewater(); jevons(); marquand(); hollerith(); carroll(); ludgate(); ludgate(true);

@@ -1195,6 +1195,10 @@
       "url": "/zh/translations/brewster-stereoscope-1856/",
       "tocUrl": "/zh/translations/brewster-stereoscope-1856/toc/",
       "cover": "/imgs/translation/brewster/cover.svg",
+      "enUrl": "/translations/brewster-stereoscope-1856/",
+      "enTocUrl": "/translations/brewster-stereoscope-1856/toc/",
+      "enCover": "/imgs/translation/brewster/cover-en.svg",
+      "enEdition": "original",
       "original": "The Stereoscope: Its History, Theory, and Construction (selections)",
       "originalYear": 1856,
       "zh": {
@@ -1208,7 +1212,7 @@
       },
       "en": {
         "title": "The Stereoscope",
-        "author": "David Brewster · Chinese translation by Yuhang Zang",
+        "author": "Sir David Brewster · Edited and annotated by Yuhang Zang",
         "summary": "Wheatstone built the first stereoscope from two mirrors; Brewster cut a lens in half, put it in a small box, and half a million were sold. Selections on the instrument, the wallpaper that floats in mid-air, photographic ghosts, and a long quarrel over priority.",
         "tags": [
           "Binocular vision",
@@ -1218,57 +1222,74 @@
       "groups": [
         {
           "title": "谁先想到的",
+          "titleEn": "Who Thought of It First",
           "chapters": [
             {
               "n": 1,
               "title": "第三种深浅",
+              "titleEn": "A Third Kind of Depth",
               "en": "Introduction",
+              "locatorEn": "Introduction",
               "slug": "binocular-depth"
             },
             {
               "n": 2,
               "title": "欧几里得早就知道？",
+              "titleEn": "Did Euclid Know Already?",
               "en": "From Euclid to Leonardo",
+              "locatorEn": "Chapter I",
               "slug": "euclid"
             },
             {
               "n": 3,
               "title": "伦敦没人肯做，巴黎排起长队",
+              "titleEn": "No One in London Would Make It; Paris Queued",
               "en": "The Lenticular Stereoscope Goes to Paris",
+              "locatorEn": "Chapter I",
               "slug": "reception"
             }
           ]
         },
         {
           "title": "小木匣",
+          "titleEn": "The Small Wooden Box",
           "chapters": [
             {
               "n": 4,
               "title": "把一片透镜切成两半",
+              "titleEn": "Cutting a Lens in Two",
               "en": "The Lenticular Stereoscope",
+              "locatorEn": "Chapter IV",
               "slug": "lenses"
             }
           ]
         },
         {
           "title": "眼睛的把戏",
+          "titleEn": "Tricks of the Eyes",
           "chapters": [
             {
               "n": 5,
               "title": "两个圆圈变成一座圆台",
+              "titleEn": "Two Circles Make a Cone",
               "en": "The Theory of Stereoscopic Vision",
+              "locatorEn": "Chapter V",
               "slug": "truncated-cone"
             },
             {
               "n": 6,
               "title": "墙纸浮到了半空中",
+              "titleEn": "The Wallpaper Hangs in Mid-Air",
               "en": "The Suspended Wall",
+              "locatorEn": "Chapter VI",
               "slug": "wallpaper"
             },
             {
               "n": 7,
               "title": "教室、鬼魂和沙滩上的脚印",
+              "titleEn": "Lessons, Ghosts, Footprints",
               "en": "Lessons, Ghosts, Footprints",
+              "locatorEn": "Chapters XIII, XIV and XVI",
               "slug": "applications"
             }
           ]
@@ -1285,14 +1306,16 @@
             "year": 1856,
             "title": "立体镜",
             "original": "The Stereoscope: Its History, Theory, and Construction",
-            "scope": "选译"
+            "scope": "选译",
+            "titleEn": "The Stereoscope: Its History, Theory, and Construction"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -1304,6 +1327,10 @@
       "url": "/zh/translations/carroll-achilles-1895/",
       "tocUrl": "/zh/translations/carroll-achilles-1895/toc/",
       "cover": "/imgs/translation/carroll/cover.svg",
+      "enUrl": "/translations/carroll-achilles-1895/",
+      "enTocUrl": "/translations/carroll-achilles-1895/toc/",
+      "enCover": "/imgs/translation/carroll/cover-en.svg",
+      "enEdition": "original",
       "original": "What the Tortoise Said to Achilles; Symbolic Logic, Part I (selections)",
       "originalYear": 1895,
       "zh": {
@@ -1317,8 +1344,8 @@
       },
       "en": {
         "title": "What the Tortoise Said to Achilles, with Selections from Symbolic Logic",
-        "author": "Lewis Carroll · Chinese translation by Yuhang Zang",
-        "summary": "The author of Alice spent his last years teaching children logic. Here is the whole of the Tortoise's infinite regress, followed by selections from Symbolic Logic: the board and counters, the cats who understand French, and ten premisses that end with a kangaroo.",
+        "author": "Lewis Carroll · Edited and annotated by Yuhang Zang",
+        "summary": "The author of Alice spent his last years teaching children logic. Here is the whole of the Tortoise’s infinite regress, followed by selections from Symbolic Logic: the board and counters, the cats who understand French, and ten premisses that end with a kangaroo.",
         "tags": [
           "Logic",
           "Diagrams"
@@ -1327,11 +1354,14 @@
       "groups": [
         {
           "title": "一场跑不完的赛跑",
+          "titleEn": "A Race That Never Ends",
           "chapters": [
             {
               "n": 1,
               "title": "乌龟对阿基里斯说了什么",
+              "titleEn": "What the Tortoise Said to Achilles",
               "en": "What the Tortoise Said to Achilles",
+              "locatorEn": "Mind, pp. 278–280",
               "slug": "tortoise",
               "source": "carroll-achilles-1895"
             }
@@ -1339,32 +1369,41 @@
         },
         {
           "title": "棋盘上的推理",
+          "titleEn": "Reasoning on a Board",
           "chapters": [
             {
               "n": 2,
               "title": "四条规则",
+              "titleEn": "Four Rules",
               "en": "To Learners",
+              "locatorEn": "To Learners",
               "slug": "rules",
               "source": "carroll-symbolic-logic-1896"
             },
             {
               "n": 3,
               "title": "一张桌子，四堆书",
+              "titleEn": "One Table, Four Piles of Books",
               "en": "The Biliteral Diagram",
+              "locatorEn": "Book III",
               "slug": "books",
               "source": "carroll-symbolic-logic-1896"
             },
             {
               "n": 4,
               "title": "有些小鸡懂法语",
+              "titleEn": "Some Chickens Understand French",
               "en": "Problems in Syllogisms",
+              "locatorEn": "Books IV and V",
               "slug": "syllogisms",
               "source": "carroll-symbolic-logic-1896"
             },
             {
               "n": 5,
               "title": "十句话推出一只袋鼠",
+              "titleEn": "Ten Sentences and a Kangaroo",
               "en": "Soriteses",
+              "locatorEn": "Books VII and VIII",
               "slug": "sorites",
               "source": "carroll-symbolic-logic-1896"
             }
@@ -1372,11 +1411,14 @@
         },
         {
           "title": "同维恩比一比",
+          "titleEn": "Compared with Venn",
           "chapters": [
             {
               "n": 6,
               "title": "维恩先生的圈外还有一片荒野",
+              "titleEn": "The Wilderness Outside Mr. Venn’s Circles",
               "en": "Euler, Venn, and My Method",
+              "locatorEn": "Appendix",
               "slug": "venn",
               "source": "carroll-symbolic-logic-1896"
             }
@@ -1394,7 +1436,8 @@
             "year": 1895,
             "title": "乌龟对阿基里斯说了什么",
             "original": "What the Tortoise Said to Achilles",
-            "scope": "全译"
+            "scope": "全译",
+            "titleEn": "What the Tortoise Said to Achilles"
           },
           {
             "id": "carroll-symbolic-logic-1896",
@@ -1404,14 +1447,16 @@
             "year": 1896,
             "title": "符号逻辑",
             "original": "Symbolic Logic. Part I: Elementary",
-            "scope": "选译"
+            "scope": "选译",
+            "titleEn": "Symbolic Logic"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ],
         "primary": "carroll-achilles-1895"
@@ -1424,6 +1469,10 @@
       "url": "/zh/translations/kempe-straight-line-1877/",
       "tocUrl": "/zh/translations/kempe-straight-line-1877/toc/",
       "cover": "/imgs/translation/kempe/cover.svg",
+      "enUrl": "/translations/kempe-straight-line-1877/",
+      "enTocUrl": "/translations/kempe-straight-line-1877/toc/",
+      "enCover": "/imgs/translation/kempe/cover-en.svg",
+      "enEdition": "original",
       "original": "How to Draw a Straight Line: A Lecture on Linkages",
       "originalYear": 1877,
       "zh": {
@@ -1437,8 +1486,8 @@
       },
       "en": {
         "title": "How to Draw a Straight Line",
-        "author": "A. B. Kempe · Chinese translation by Yuhang Zang",
-        "summary": "A circle needs only a pin and a pencil, but a straight line needs a ruler, and where does the ruler get its edge? From Watt to Peaucellier, eighty years of jointed rods. Kempe's 1877 lecture in full, with all 34 figures redrawn.",
+        "author": "A. B. Kempe · Edited and annotated by Yuhang Zang",
+        "summary": "A circle needs only a pin and a pencil, but a straight line needs a ruler, and where does the ruler get its edge? From Watt to Peaucellier, eighty years of jointed rods. Kempe’s 1877 lecture in full, with all 34 figures redrawn.",
         "tags": [
           "Linkages",
           "Geometry"
@@ -1447,22 +1496,26 @@
       "groups": [
         {
           "title": "直尺从哪里来",
+          "titleEn": "Where Rulers Come From",
           "chapters": [
             {
               "n": 1,
               "title": "画圆容易画线难",
+              "titleEn": "A Circle Is Easy, a Line Is Hard",
               "en": "Circles are easy",
               "slug": "circles"
             },
             {
               "n": 2,
               "title": "瓦特差一点就画直了",
+              "titleEn": "Watt Almost Drew a Straight Line",
               "en": "Watt, Roberts, Tchebicheff",
               "slug": "watt"
             },
             {
               "n": 3,
               "title": "一位军官的七根杆",
+              "titleEn": "An Officer’s Seven Links",
               "en": "Peaucellier's cell",
               "slug": "peaucellier"
             }
@@ -1470,22 +1523,26 @@
         },
         {
           "title": "杆子的把戏",
+          "titleEn": "What Rods Can Do",
           "chapters": [
             {
               "n": 4,
               "title": "四根杆就够，还能转弯",
+              "titleEn": "Four Links Will Do, and They Can Turn a Corner",
               "en": "Hart and Sylvester",
               "slug": "four-bars"
             },
             {
               "n": 5,
               "title": "风筝叠风筝，桌面走直线",
+              "titleEn": "Kite upon Kite, and a Table That Glides",
               "en": "Kites, rulers and tables",
               "slug": "straight-line-motion"
             },
             {
               "n": 6,
               "title": "把一个角分成三份",
+              "titleEn": "Cutting an Angle in Three",
               "en": "Reversors and trisection",
               "slug": "trisection"
             }
@@ -1510,7 +1567,8 @@
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -1522,6 +1580,10 @@
       "url": "/zh/translations/babbage-bridgewater-1837/",
       "tocUrl": "/zh/translations/babbage-bridgewater-1837/toc/",
       "cover": "/imgs/translation/bridgewater/cover.svg",
+      "enUrl": "/translations/babbage-bridgewater-1837/",
+      "enTocUrl": "/translations/babbage-bridgewater-1837/toc/",
+      "enCover": "/imgs/translation/bridgewater/cover-en.svg",
+      "enEdition": "original",
       "original": "The Ninth Bridgewater Treatise: A Fragment",
       "originalYear": 1837,
       "zh": {
@@ -1536,8 +1598,8 @@
       },
       "en": {
         "title": "The Ninth Bridgewater Treatise",
-        "author": "Charles Babbage · Chinese translation by Yuhang Zang",
-        "summary": "A machine counts faithfully to 100,000,001, and then the next number is wrong. Babbage's point is that no law was broken: the exception was there from the start. And the air, he adds, is one vast library of everything ever said. Selections: chapters II, VIII and IX with two appendix notes.",
+        "author": "Charles Babbage · Edited and annotated by Yuhang Zang",
+        "summary": "An engine counts to a hundred million and one, and the next number breaks the rule. Babbage says no law was broken: the exception was programmed from the start. He adds that the air is a library holding every word ever spoken. Selections.",
         "tags": [
           "Difference Engine",
           "Laws of nature",
@@ -1547,40 +1609,52 @@
       "groups": [
         {
           "title": "数到一亿以后",
+          "titleEn": "Past a Hundred Million",
           "chapters": [
             {
               "n": 1,
               "title": "数到一亿零一，规律变了",
+              "titleEn": "A Hundred Million and One, and the Law Changes",
               "en": "Chapter II, first part",
+              "locatorEn": "Chapter II, first part",
               "slug": "changing-laws"
             },
             {
               "n": 2,
               "title": "不必再伸手的设计者",
+              "titleEn": "A Designer Who Need Not Reach In Again",
               "en": "Chapter II, second part",
+              "locatorEn": "Chapter II, second part",
               "slug": "design"
             },
             {
               "n": 3,
               "title": "例外，早就写在规律里",
+              "titleEn": "The Exception Was in the Law All Along",
               "en": "Chapter VIII",
+              "locatorEn": "Chapter VIII",
               "slug": "exceptions"
             }
           ]
         },
         {
           "title": "空气是一座图书馆",
+          "titleEn": "The Air Is a Library",
           "chapters": [
             {
               "n": 4,
               "title": "空气是一座图书馆",
+              "titleEn": "The Air Is a Library",
               "en": "Chapter IX",
+              "locatorEn": "Chapter IX",
               "slug": "library-of-air"
             },
             {
               "n": 5,
               "title": "两篇附录，机器与拉普拉斯",
+              "titleEn": "Two Appendices: the Engine and Laplace",
               "en": "Appendix, Notes B and C",
+              "locatorEn": "Appendix, Notes B and C",
               "slug": "machines-and-laplace"
             }
           ]
@@ -1597,14 +1671,16 @@
             "year": 1837,
             "title": "第九篇布里奇沃特论文",
             "original": "The Ninth Bridgewater Treatise: A Fragment",
-            "scope": "选译"
+            "scope": "选译",
+            "titleEn": "The Ninth Bridgewater Treatise: A Fragment"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -1616,6 +1692,10 @@
       "url": "/zh/translations/babbage-mental-labour-1822/",
       "tocUrl": "/zh/translations/babbage-mental-labour-1822/toc/",
       "cover": "/imgs/translation/mental-labour/cover.svg",
+      "enUrl": "/translations/babbage-mental-labour-1822/",
+      "enTocUrl": "/translations/babbage-mental-labour-1822/toc/",
+      "enCover": "/imgs/translation/mental-labour/cover-en.svg",
+      "enEdition": "original",
       "original": "A Letter to Sir Humphry Davy; On the Economy of Machinery and Manufactures (chapters XIX, XX)",
       "originalYear": 1822,
       "zh": {
@@ -1630,8 +1710,8 @@
       },
       "en": {
         "title": "The Division of Mental Labour",
-        "author": "Charles Babbage · Chinese translation by Yuhang Zang",
-        "summary": "In 1822 Babbage told the President of the Royal Society that a machine could take over one of the lowest operations of human intellect. Ten years later he went from pin-making to Prony's logarithm factory to show how thinking is divided until a machine can do the last share. The Davy letter in full, with chapters XIX (abridged) and XX of the Economy of Machinery.",
+        "author": "Charles Babbage · Edited and annotated by Yuhang Zang",
+        "summary": "In 1822 Babbage told the President of the Royal Society that a machine could take over one of the lowest operations of human intellect. Ten years later he went from pin-making to Prony’s logarithm factory to show how thinking is divided until a machine can do the last share. The Davy letter in full, with Chapters XIX (abridged) and XX of the Economy of Machinery.",
         "tags": [
           "Difference Engine",
           "Division of labour",
@@ -1641,10 +1721,12 @@
       "groups": [
         {
           "title": "写给戴维的信",
+          "titleEn": "The Letter to Davy",
           "chapters": [
             {
               "n": 1,
               "title": "替下智力最低级的劳作",
+              "titleEn": "One of the Lowest Operations of Intellect",
               "en": "One of the lowest operations of intellect",
               "slug": "davy-letter",
               "source": "babbage-davy-1822"
@@ -1652,6 +1734,7 @@
             {
               "n": 2,
               "title": "九十六个人，减到十二个",
+              "titleEn": "From Ninety-Six to Twelve",
               "en": "From ninety-six to twelve",
               "slug": "computation",
               "source": "babbage-davy-1822"
@@ -1660,32 +1743,41 @@
         },
         {
           "title": "从别针到对数",
+          "titleEn": "From Pins to Logarithms",
           "chapters": [
             {
               "n": 3,
               "title": "做针的人，不必样样都会",
+              "titleEn": "No Need to Master Every Operation",
               "en": "§§217–225　Why labour is divided",
+              "locatorEn": "§§ 217–225",
               "slug": "pin-makers",
               "source": "babbage-machinery-1832"
             },
             {
               "n": 4,
               "title": "一磅别针，十个人",
+              "titleEn": "A Pound of Pins, Ten Persons",
               "en": "§§226–240　The Babbage principle",
+              "locatorEn": "§§ 226–240",
               "slug": "pin-costs",
               "source": "babbage-machinery-1832"
             },
             {
               "n": 5,
               "title": "像做别针一样做对数",
+              "titleEn": "Making Logarithms like Pins",
               "en": "§§241–246　Prony's logarithm factory",
+              "locatorEn": "§§ 241–246",
               "slug": "logarithms",
               "source": "babbage-machinery-1832"
             },
             {
               "n": 6,
               "title": "三只钟，敲出平方数",
+              "titleEn": "Three Clocks Strike the Squares",
               "en": "§§247–252　Three clocks",
+              "locatorEn": "§§ 247–252",
               "slug": "clocks",
               "source": "babbage-machinery-1832"
             }
@@ -1703,7 +1795,8 @@
             "year": 1822,
             "title": "致汉弗莱·戴维爵士的信",
             "original": "A Letter to Sir Humphry Davy, Bart.",
-            "scope": "全译"
+            "scope": "全译",
+            "titleEn": "A Letter to Sir Humphry Davy, Bart."
           },
           {
             "id": "babbage-machinery-1832",
@@ -1713,14 +1806,16 @@
             "year": 1832,
             "title": "机器与制造业经济论",
             "original": "On the Economy of Machinery and Manufactures",
-            "scope": "选译"
+            "scope": "选译",
+            "titleEn": "On the Economy of Machinery and Manufactures"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -1832,12 +1927,16 @@
       "url": "/zh/translations/ludgate-analytical-machine-1909/",
       "tocUrl": "/zh/translations/ludgate-analytical-machine-1909/toc/",
       "cover": "/imgs/translation/ludgate/cover.svg",
+      "enUrl": "/translations/ludgate-analytical-machine-1909/",
+      "enTocUrl": "/translations/ludgate-analytical-machine-1909/toc/",
+      "enCover": "/imgs/translation/ludgate/cover-en.svg",
+      "enEdition": "original",
       "original": "On a Proposed Analytical Machine",
       "originalYear": 1909,
       "zh": {
         "title": "论一种拟议中的分析机",
         "author": "珀西·E. 卢德盖特 著 · 臧宇航 译",
-        "summary": "巴贝奇去世三十八年后，都柏林一位审计员独自设计出第二台分析机。数存在梭子里，算式写在穿孔纸上，乘法靠一套自编的指数，一次加法就查出积来。",
+        "summary": "巴贝奇去世三十八年后，都柏林一位年轻职员独自设计出第二台分析机。数存在梭子里，算式写在穿孔纸上，乘法靠一套自编的指数，一次加法就查出积来。",
         "tags": [
           "分析机",
           "计算机史"
@@ -1845,8 +1944,8 @@
       },
       "en": {
         "title": "On a Proposed Analytical Machine",
-        "author": "Percy E. Ludgate · Chinese translation by Yuhang Zang",
-        "summary": "Thirty-eight years after Babbage's death a Dublin auditor designed a second analytical engine on his own: numbers in shuttles, formulas on perforated paper, and multiplication by a set of index numbers of his invention. The 1909 paper in full.",
+        "author": "Percy E. Ludgate · Edited and annotated by Yuhang Zang",
+        "summary": "Thirty-eight years after Babbage's death a young Dublin clerk designed a second analytical engine on his own: numbers in shuttles, formulas on perforated paper, and multiplication by a set of index numbers of his invention. The 1909 paper in full.",
         "tags": [
           "Analytical Engine",
           "History of computing"
@@ -1855,45 +1954,58 @@
       "groups": [
         {
           "title": "第二台分析机",
+          "titleEn": "The Second Analytical Engine",
           "chapters": [
             {
               "n": 1,
               "title": "六年，独自一人",
+              "titleEn": "Six Years, Alone",
               "en": "Six years' work",
+              "locatorEn": "pp. 77–78",
               "slug": "invention"
             },
             {
               "n": 2,
               "title": "一卷纸，既管运算又管取数",
+              "titleEn": "One Roll of Paper for Both Jobs",
               "en": "The formula-paper",
+              "locatorEn": "pp. 78–80",
               "slug": "formula-paper"
             }
           ]
         },
         {
           "title": "梭子与指数",
+          "titleEn": "Shuttles and Index Numbers",
           "chapters": [
             {
               "n": 3,
               "title": "给每个数字编一个号",
+              "titleEn": "A Number for Every Digit",
               "en": "The shuttles and the index numbers",
+              "locatorEn": "pp. 80–84",
               "slug": "index-numbers"
             },
             {
               "n": 4,
               "title": "9247 乘 8132，机器怎样算",
+              "titleEn": "9247 Times 8132, Step by Step",
               "en": "A worked example",
+              "locatorEn": "pp. 84–88",
               "slug": "multiplication"
             }
           ]
         },
         {
           "title": "怎样使用它",
+          "titleEn": "Using the Machine",
           "chapters": [
             {
               "n": 5,
               "title": "教会它一次，它就记住了",
+              "titleEn": "Shown Once, It Remembers",
               "en": "Key-boards, speed and scope",
+              "locatorEn": "pp. 88–91",
               "slug": "programming"
             }
           ]
@@ -1910,13 +2022,15 @@
             "year": 1909,
             "title": "论一种拟议中的分析机",
             "original": "On a Proposed Analytical Machine",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "On a Proposed Analytical Machine"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
+            "titleEn": "Editor’s Introduction",
             "kind": "essay"
           }
         ]
@@ -1929,6 +2043,10 @@
       "url": "/zh/translations/hollerith-tabulation-1889/",
       "tocUrl": "/zh/translations/hollerith-tabulation-1889/toc/",
       "cover": "/imgs/translation/hollerith/cover.svg",
+      "enUrl": "/translations/hollerith-tabulation-1889/",
+      "enTocUrl": "/translations/hollerith-tabulation-1889/toc/",
+      "enCover": "/imgs/translation/hollerith/cover-en.svg",
+      "enEdition": "original",
       "original": "An Electric Tabulating System",
       "originalYear": 1889,
       "zh": {
@@ -1942,7 +2060,7 @@
       },
       "en": {
         "title": "An Electric Tabulating System",
-        "author": "Herman Hollerith · Chinese translation by Yuhang Zang",
+        "author": "Herman Hollerith · Edited and annotated by Yuhang Zang",
         "summary": "How do you count sixty million people in time? Hollerith turns each person into holes in a card; a pin drops through, a circuit closes, a counter advances and a sorting lid springs open. The 1889 paper in full.",
         "tags": [
           "Punched cards",
@@ -1952,40 +2070,52 @@
       "groups": [
         {
           "title": "数不过来的国家",
+          "titleEn": "A Nation Too Large to Count",
           "chapters": [
             {
               "n": 1,
               "title": "五千万人，一道一道地画",
+              "titleEn": "Fifty Million People in Tally-Marks",
               "en": "The census and its cost",
+              "locatorEn": "pp. 239–241",
               "slug": "census"
             },
             {
               "n": 2,
               "title": "底片曝光了，却没有冲洗",
+              "titleEn": "Exposed but Never Developed",
               "en": "Facts gathered but never compiled",
+              "locatorEn": "pp. 241–244",
               "slug": "statistics"
             }
           ]
         },
         {
           "title": "孔、针和电路",
+          "titleEn": "Holes, Pins and Circuits",
           "chapters": [
             {
               "n": 3,
               "title": "一个人，一张卡片",
+              "titleEn": "One Person, One Card",
               "en": "Cards and punches",
+              "locatorEn": "pp. 244–251",
               "slug": "punched-cards"
             },
             {
               "n": 4,
               "title": "针穿过孔，落进水银",
+              "titleEn": "A Pin Drops into Mercury",
               "en": "The press, the counters and the sorting-box",
+              "locatorEn": "pp. 251–253",
               "slug": "electric-reader"
             },
             {
               "n": 5,
               "title": "几个条件，一起数",
+              "titleEn": "Several Conditions at Once",
               "en": "Relays, combinations, time and accuracy",
+              "locatorEn": "pp. 253–256",
               "slug": "combinations"
             }
           ]
@@ -2002,14 +2132,16 @@
             "year": 1889,
             "title": "一种电动制表系统",
             "original": "An Electric Tabulating System",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "An Electric Tabulating System"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -2021,6 +2153,10 @@
       "url": "/zh/translations/marquand-peirce-logic-1885/",
       "tocUrl": "/zh/translations/marquand-peirce-logic-1885/toc/",
       "cover": "/imgs/translation/marquand-peirce/cover.svg",
+      "enUrl": "/translations/marquand-peirce-logic-1885/",
+      "enTocUrl": "/translations/marquand-peirce-logic-1885/toc/",
+      "enCover": "/imgs/translation/marquand-peirce/cover-en.svg",
+      "enEdition": "original",
       "original": "A New Logical Machine; Logical Machines",
       "originalYear": 1885,
       "zh": {
@@ -2034,7 +2170,7 @@
       },
       "en": {
         "title": "A New Logical Machine; Logical Machines",
-        "author": "Allan Marquand and Charles S. Peirce · Chinese translation by Yuhang Zang",
+        "author": "Allan Marquand and Charles S. Peirce · Edited and annotated by Yuhang Zang",
         "summary": "Marquand reduces the logic machine to sixteen pointers in a square and ten keys; Peirce then asks how much of thinking a machine could ever be made to do. Two short papers of 1885 and 1887 in one volume.",
         "tags": [
           "Logic machines",
@@ -2044,18 +2180,23 @@
       "groups": [
         {
           "title": "马昆德《一种新逻辑机》",
+          "titleEn": "Marquand, “A New Logical Machine”",
           "chapters": [
             {
               "n": 1,
               "title": "一根红柏木柱",
+              "titleEn": "A Red-Cedar Post",
               "en": "Marquand: construction of the machine",
+              "locatorEn": "pp. 303–304",
               "slug": "logical-machine",
               "source": "marquand-logic-1885"
             },
             {
               "n": 2,
               "title": "四个女孩，谁在家",
+              "titleEn": "Four Girls at School",
               "en": "Marquand: solving problems",
+              "locatorEn": "pp. 304–307",
               "slug": "four-girls",
               "source": "marquand-logic-1885"
             }
@@ -2063,25 +2204,32 @@
         },
         {
           "title": "皮尔士《逻辑机器》",
+          "titleEn": "Peirce, “Logical Machines”",
           "chapters": [
             {
               "n": 3,
               "title": "推理能不能摇出来",
+              "titleEn": "Can Reasoning Be Cranked Out?",
               "en": "Peirce: the machines of Jevons and Marquand compared",
+              "locatorEn": "pp. 165–168",
               "slug": "reasoning",
               "source": "peirce-logic-1887"
             },
             {
               "n": 4,
               "title": "一切机器都是推理机",
+              "titleEn": "Every Machine Is a Reasoning Machine",
               "en": "Peirce: the secret of reasoning machines, and their impotence",
+              "locatorEn": "pp. 168–169",
               "slug": "machines-as-reasoners",
               "source": "peirce-logic-1887"
             },
             {
               "n": 5,
               "title": "从手摇织机到提花机",
+              "titleEn": "From Hand-Loom to Jacquard Loom",
               "en": "Peirce: a six-letter machine and the logic of relations",
+              "locatorEn": "p. 170",
               "slug": "jacquard",
               "source": "peirce-logic-1887"
             }
@@ -2099,7 +2247,8 @@
             "year": 1885,
             "title": "一种新逻辑机",
             "original": "A New Logical Machine",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "A New Logical Machine"
           },
           {
             "id": "peirce-logic-1887",
@@ -2109,14 +2258,16 @@
             "year": 1887,
             "title": "逻辑机器",
             "original": "Logical Machines",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "Logical Machines"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -2128,6 +2279,10 @@
       "url": "/zh/translations/jevons-inference-1870/",
       "tocUrl": "/zh/translations/jevons-inference-1870/toc/",
       "cover": "/imgs/translation/jevons/cover.svg",
+      "enUrl": "/translations/jevons-inference-1870/",
+      "enTocUrl": "/translations/jevons-inference-1870/toc/",
+      "enCover": "/imgs/translation/jevons/cover-en.svg",
+      "enEdition": "original",
       "original": "On the Mechanical Performance of Logical Inference",
       "originalYear": 1870,
       "zh": {
@@ -2141,7 +2296,7 @@
       },
       "en": {
         "title": "On the Mechanical Performance of Logical Inference",
-        "author": "William Stanley Jevons · Chinese translation by Yuhang Zang",
+        "author": "William Stanley Jevons · Edited and annotated by Yuhang Zang",
         "summary": "Twenty-one keys and sixteen pairs of rods: play a premise on the keyboard and every combination that contradicts it drops out of sight. Jevons's full account of the 'logical piano', with an instrument you can play.",
         "tags": [
           "Logic machines",
@@ -2151,63 +2306,82 @@
       "groups": [
         {
           "title": "从石子到推理机",
+          "titleEn": "From Pebbles to a Reasoning Machine",
           "chapters": [
             {
               "n": 1,
               "title": "从石子到差分机",
+              "titleEn": "From Pebbles to the Difference Engine",
               "en": "§§ 1–7. Mechanical aids to calculation, and none for logic",
+              "locatorEn": "§§ 1–7",
               "slug": "counting"
             },
             {
               "n": 2,
               "title": "布尔看见了全局",
+              "titleEn": "Boole Saw the Whole Problem",
               "en": "§§ 8–12. What Boole achieved, and how he obscured it",
+              "locatorEn": "§§ 8–12",
               "slug": "boole"
             }
           ]
         },
         {
           "title": "不用机器怎样推",
+          "titleEn": "How to Reason without the Machine",
           "chapters": [
             {
               "n": 3,
               "title": "三条规律就够了",
+              "titleEn": "Three Laws Are Enough",
               "en": "§§ 13–19. The Laws of Thought and the indirect method",
+              "locatorEn": "§§ 13–19",
               "slug": "laws"
             },
             {
               "n": 4,
               "title": "石板和算盘",
+              "titleEn": "The Slate and the Abacus",
               "en": "§§ 20–22. The Logical Abecedarium, Slate and Abacus",
+              "locatorEn": "§§ 20–22",
               "slug": "abacus"
             },
             {
               "n": 5,
               "title": "升一升，降一降",
+              "titleEn": "Up a Step, Down a Step",
               "en": "§§ 23–31. Classification by raising and lowering",
+              "locatorEn": "§§ 23–31",
               "slug": "raising-and-lowering"
             }
           ]
         },
         {
           "title": "把推理交给木杆",
+          "titleEn": "Handing Reasoning to the Rods",
           "chapters": [
             {
               "n": 6,
               "title": "十六对木杆，二百七十二枚钉",
+              "titleEn": "Sixteen Pairs of Rods, 272 Pins",
               "en": "§§ 32–41. Construction of the machine",
+              "locatorEn": "§§ 32–41",
               "slug": "mechanism"
             },
             {
               "n": 7,
               "title": "在琴键上推理",
+              "titleEn": "Reasoning at a Keyboard",
               "en": "§§ 42–50. Playing propositions on the keys",
+              "locatorEn": "§§ 42–50",
               "slug": "logic-piano"
             },
             {
               "n": 8,
               "title": "布尔的一道难题",
+              "titleEn": "A Hard Problem from Boole",
               "en": "§§ 51–56 and Note. Boole's problem, and what the machine is for",
+              "locatorEn": "§§ 51–56 and Note",
               "slug": "example"
             }
           ]
@@ -2224,14 +2398,16 @@
             "year": 1870,
             "title": "论逻辑推理的机械实现",
             "original": "On the Mechanical Performance of Logical Inference",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "On the Mechanical Performance of Logical Inference"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -2352,6 +2528,10 @@
       "url": "/zh/translations/henry-babbage-analytical-engine-1888/",
       "tocUrl": "/zh/translations/henry-babbage-analytical-engine-1888/toc/",
       "cover": "/imgs/translation/henry-babbage/cover.svg",
+      "enUrl": "/translations/henry-babbage-analytical-engine-1888/",
+      "enTocUrl": "/translations/henry-babbage-analytical-engine-1888/toc/",
+      "enCover": "/imgs/translation/henry-babbage/cover-en.svg",
+      "enEdition": "original",
       "original": "The Analytical Engine",
       "originalYear": 1888,
       "zh": {
@@ -2365,7 +2545,7 @@
       },
       "en": {
         "title": "The Analytical Engine",
-        "author": "Henry P. Babbage · Chinese translation by Yuhang Zang",
+        "author": "Henry P. Babbage · Edited and annotated by Yuhang Zang",
         "summary": "Henry Babbage’s 1888 reply to the British Association, with its 1878 committee report in full. Both follow the same expression through the engine, card by card.",
         "tags": [
           "Analytical Engine",
@@ -2375,39 +2555,50 @@
       "groups": [
         {
           "title": "亨利·巴贝奇的讲演（1888）",
+          "titleEn": "Henry Babbage’s Paper (1888)",
           "chapters": [
             {
               "n": 1,
               "title": "怎样把题交给机器",
+              "titleEn": "How to Put a Question to the Engine",
               "en": "Setting the question",
+              "locatorEn": "Sections 1–18",
               "slug": "problem",
               "source": "henry-babbage-analytical-engine-1888"
             },
             {
               "n": 2,
               "title": "一道算式，三串卡片",
+              "titleEn": "One Expression, Three Strings of Cards",
               "en": "Three trains of cards",
+              "locatorEn": "Sections 19–28",
               "slug": "cards",
               "source": "henry-babbage-analytical-engine-1888"
             },
             {
               "n": 3,
               "title": "九后面还是九",
+              "titleEn": "After Nine, Another Nine",
               "en": "The store, the mill and anticipating carriage",
+              "locatorEn": "Sections 29–46",
               "slug": "carry",
               "source": "henry-babbage-analytical-engine-1888"
             },
             {
               "n": 4,
               "title": "除法非试不可吗",
+              "titleEn": "Must Division Be Done by Trial?",
               "en": "Is division tentative?",
+              "locatorEn": "Sections 47–61",
               "slug": "division",
               "source": "henry-babbage-analytical-engine-1888"
             },
             {
               "n": 5,
               "title": "谁会出钱造它",
+              "titleEn": "Who Will Pay for It?",
               "en": "Who would build it?",
+              "locatorEn": "Sections 62–69",
               "slug": "funding",
               "source": "henry-babbage-analytical-engine-1888"
             }
@@ -2415,39 +2606,50 @@
         },
         {
           "title": "附录　委员会报告（1878）",
+          "titleEn": "Appendix: The Committee’s Report (1878)",
           "chapters": [
             {
               "n": 6,
               "title": "附录　计算机的一般原理",
+              "titleEn": "Appendix: General Principles of Calculating Engines",
               "en": "Report I. Principles of calculating engines",
+              "locatorEn": "Section I, Notes 1 and 2",
               "slug": "report-principles",
               "source": "merrifield-report-1878"
             },
             {
               "n": 7,
               "title": "附录　分析机的特点和能力",
+              "titleEn": "Appendix: Characteristics and Capability of the Engine",
               "en": "Report II–III. Features and capability",
+              "locatorEn": "Sections II and III, Note 3",
               "slug": "report-capabilities",
               "source": "merrifield-report-1878"
             },
             {
               "n": 8,
               "title": "附录　图纸、造价和寿命",
+              "titleEn": "Appendix: Drawings, Cost and Durability",
               "en": "Report IV–VI. Design, cost and durability",
+              "locatorEn": "Sections IV–VI",
               "slug": "report-cost",
               "source": "merrifield-report-1878"
             },
             {
               "n": 9,
               "title": "附录　分析机可能的用途",
+              "titleEn": "Appendix: Probable Uses of the Engine",
               "en": "Report VII. Probable uses",
+              "locatorEn": "Section VII",
               "slug": "report-applications",
               "source": "merrifield-report-1878"
             },
             {
               "n": 10,
               "title": "附录　改造方案和十二条结论",
+              "titleEn": "Appendix: Modifications and Twelve Conclusions",
               "en": "Report VIII–IX. Modifications and conclusions",
+              "locatorEn": "Sections VIII and IX",
               "slug": "report-conclusions",
               "source": "merrifield-report-1878"
             }
@@ -2465,7 +2667,8 @@
             "year": 1888,
             "title": "分析机",
             "original": "The Analytical Engine",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "The Analytical Engine"
           },
           {
             "id": "merrifield-report-1878",
@@ -2474,14 +2677,17 @@
             ],
             "year": 1878,
             "title": "分析机委员会报告",
-            "scope": "中译"
+            "original": "Report of the Committee on the Analytical Engine",
+            "scope": "中译",
+            "titleEn": "Report of the Committee on the Analytical Engine"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ],
         "primary": "henry-babbage-analytical-engine-1888"
@@ -2494,6 +2700,10 @@
       "url": "/zh/translations/venn-diagrams-1880/",
       "tocUrl": "/zh/translations/venn-diagrams-1880/toc/",
       "cover": "/imgs/translation/venn/cover.svg",
+      "enUrl": "/translations/venn-diagrams-1880/",
+      "enTocUrl": "/translations/venn-diagrams-1880/toc/",
+      "enCover": "/imgs/translation/venn/cover-en.svg",
+      "enEdition": "original",
       "original": "On the Diagrammatic and Mechanical Representation of Propositions and Reasonings",
       "originalYear": 1880,
       "zh": {
@@ -2507,7 +2717,7 @@
       },
       "en": {
         "title": "On the Diagrammatic and Mechanical Representation of Propositions and Reasonings",
-        "author": "John Venn · Chinese translation by Yuhang Zang",
+        "author": "John Venn · Edited and annotated by Yuhang Zang",
         "summary": "Venn explains how to draw what we do not know, how shading encodes a denial, and how to turn a four-term diagram into a machine with sixteen falling plugs.",
         "tags": [
           "Venn diagrams",
@@ -2517,40 +2727,52 @@
       "groups": [
         {
           "title": "怎样画图",
+          "titleEn": "How to Draw the Figure",
           "chapters": [
             {
               "n": 1,
               "title": "圆把话说得太满",
+              "titleEn": "What the Circles Take for Granted",
               "en": "What the circles take for granted",
+              "locatorEn": "pp. 1–4",
               "slug": "circles"
             },
             {
               "n": 2,
               "title": "先把所有可能画出来",
+              "titleEn": "A Framework for Every Combination",
               "en": "A framework for every combination",
+              "locatorEn": "pp. 4–9",
               "slug": "possibilities"
             }
           ]
         },
         {
           "title": "命题、推理与机械",
+          "titleEn": "Propositions, Reasoning and Machinery",
           "chapters": [
             {
               "n": 3,
               "title": "涂掉哪一格",
+              "titleEn": "Shading Out the Impossible",
               "en": "Shading out the impossible",
+              "locatorEn": "pp. 9–12",
               "slug": "propositions"
             },
             {
               "n": 4,
               "title": "看哪些格子还空着",
+              "titleEn": "Reading Off the Result",
               "en": "Reading off the result",
+              "locatorEn": "pp. 12–15",
               "slug": "inference"
             },
             {
               "n": 5,
               "title": "我造的两架逻辑机",
+              "titleEn": "Two Machines of My Own",
               "en": "Two machines for logical diagrams",
+              "locatorEn": "pp. 15–18",
               "slug": "machines"
             }
           ]
@@ -2567,14 +2789,16 @@
             "year": 1880,
             "title": "论命题与推理的图解和机械表示",
             "original": "On the Diagrammatic and Mechanical Representation of Propositions and Reasonings",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "On the Diagrammatic and Mechanical Representation of Propositions and Reasonings"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -2586,6 +2810,10 @@
       "url": "/zh/translations/harley-stanhope-1879/",
       "tocUrl": "/zh/translations/harley-stanhope-1879/toc/",
       "cover": "/imgs/translation/harley/cover.svg",
+      "enUrl": "/translations/harley-stanhope-1879/",
+      "enTocUrl": "/translations/harley-stanhope-1879/toc/",
+      "enCover": "/imgs/translation/harley/cover-en.svg",
+      "enEdition": "original",
       "original": "The Stanhope Demonstrator",
       "originalYear": 1879,
       "zh": {
@@ -2599,7 +2827,7 @@
       },
       "en": {
         "title": "The Stanhope Demonstrator",
-        "author": "Robert Harley · Chinese translation by Yuhang Zang",
+        "author": "Robert Harley · Edited and annotated by Yuhang Zang",
         "summary": "Harley reconstructs Earl Stanhope’s logic from his manuscripts and a surviving instrument. Ten worked problems, a table of syllogisms and a working model of the slides.",
         "tags": [
           "Logic machines",
@@ -2609,46 +2837,60 @@
       "groups": [
         {
           "title": "伯爵的遗稿",
+          "titleEn": "The Earl’s Papers",
           "chapters": [
             {
               "n": 1,
               "title": "迟了六十年的发明",
+              "titleEn": "An Invention Sixty Years Late",
               "en": "An invention kept secret",
+              "locatorEn": "pp. 192–196",
               "slug": "invention"
             },
             {
               "n": 2,
               "title": "两种说法，同一些东西",
+              "titleEn": "Two Descriptions of the Same Things",
               "en": "Two descriptions of the same things",
+              "locatorEn": "pp. 196–199",
               "slug": "terms"
             },
             {
               "n": 3,
               "title": "五幅画能推出什么",
+              "titleEn": "What Five Pictures Prove",
               "en": "Five pictures and a rule",
+              "locatorEn": "pp. 199–202",
               "slug": "drawings"
             }
           ]
         },
         {
           "title": "演示器的用法",
+          "titleEn": "Using the Demonstrator",
           "chapters": [
             {
               "n": 4,
               "title": "两块滑片，一扇方窗",
+              "titleEn": "Two Slides, One Square Window",
               "en": "Two slides and a square opening",
+              "locatorEn": "pp. 202–204",
               "slug": "slides"
             },
             {
               "n": 5,
               "title": "十道例题",
+              "titleEn": "Ten Worked Examples",
               "en": "Ten worked examples",
+              "locatorEn": "pp. 204–208",
               "slug": "examples"
             },
             {
               "n": 6,
               "title": "附表　三十六式",
+              "titleEn": "Appendix: the Thirty-Six Forms",
               "en": "Appendix: the thirty-six forms",
+              "locatorEn": "pp. 209–210",
               "slug": "table"
             }
           ]
@@ -2665,14 +2907,16 @@
             "year": 1879,
             "title": "斯坦诺普演示器",
             "original": "The Stanhope Demonstrator",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "The Stanhope Demonstrator"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -2684,6 +2928,10 @@
       "url": "/zh/translations/smee-thought-1851/",
       "tocUrl": "/zh/translations/smee-thought-1851/toc/",
       "cover": "/imgs/translation/smee/cover.svg",
+      "enUrl": "/translations/smee-thought-1851/",
+      "enTocUrl": "/translations/smee-thought-1851/toc/",
+      "enCover": "/imgs/translation/smee/cover-en.svg",
+      "enEdition": "original",
       "original": "The Process of Thought Adapted to Words and Language",
       "originalYear": 1851,
       "zh": {
@@ -2697,8 +2945,8 @@
       },
       "en": {
         "title": "The Process of Thought Adapted to Words and Language",
-        "author": "Alfred Smee · Chinese translation by Yuhang Zang",
-        "summary": "Alfred Smee’s 1851 treatise connecting nerve combinations, language, and reasoning, featuring his Relational and Differential Machines. In Chinese, translated from the public-domain original, with every diagram redrawn and an interactive machine simulator.",
+        "author": "Alfred Smee · Edited and annotated by Yuhang Zang",
+        "summary": "Smee, a surgeon and inventor, breaks ideas down into combinations of nerve fibres and goes on to design two early reasoning machines, one of hinged leaves and one of sliding pins. Every figure is redrawn, with working models of both.",
         "tags": [
           "Logic machines",
           "History of computing"
@@ -2707,69 +2955,90 @@
       "groups": [
         {
           "title": "思维与语言",
+          "titleEn": "Thought and Language",
           "chapters": [
             {
               "n": 1,
               "title": "序言与思维的自然过程",
+              "titleEn": "Preface, and the Natural Process of Thought",
               "en": "Preface and the natural process of thought",
+              "locatorEn": "Preface; Chapter I",
               "slug": "natural-thought"
             },
             {
               "n": 2,
               "title": "词语与语言",
+              "titleEn": "Words and Language",
               "en": "On words and language",
+              "locatorEn": "Chapter II",
               "slug": "words"
             },
             {
               "n": 3,
               "title": "句子的分解",
+              "titleEn": "Resolution of a Sentence",
               "en": "Resolution of a sentence",
+              "locatorEn": "Chapter III",
               "slug": "sentences"
             }
           ]
         },
         {
           "title": "推理与思维机器",
+          "titleEn": "Reasoning and Machines",
           "chapters": [
             {
               "n": 4,
               "title": "归纳",
+              "titleEn": "Induction",
               "en": "On induction",
+              "locatorEn": "Chapter IV",
               "slug": "induction"
             },
             {
               "n": 5,
               "title": "演绎与思维定律",
+              "titleEn": "Deduction and the Laws of Thought",
               "en": "Deduction and the laws of thought",
+              "locatorEn": "Chapters V–VI",
               "slug": "deduction"
             },
             {
               "n": 6,
               "title": "关系机与差异机",
+              "titleEn": "The Relational and Differential Machines",
               "en": "The relational and differential machines",
+              "locatorEn": "Chapter VII",
               "slug": "machines"
             }
           ]
         },
         {
           "title": "公式、证据与诡辩",
+          "titleEn": "Formulae, Evidence and Quibbles",
           "chapters": [
             {
               "n": 7,
               "title": "代数公式与代词“我”的价值",
+              "titleEn": "Algebraic Formulae, and the Value of the Pronoun “I”",
               "en": "Algebraic formulae and the pronoun I",
+              "locatorEn": "Chapters VIII–IX",
               "slug": "algebra"
             },
             {
               "n": 8,
               "title": "证据与证词",
+              "titleEn": "Evidence and Testimony",
               "en": "On evidence and testimony",
+              "locatorEn": "Chapter X",
               "slug": "testimony"
             },
             {
               "n": 9,
               "title": "逻辑，或诡辩的艺术",
+              "titleEn": "Logic, or the Art of Quibbling",
               "en": "On logic or the art of quibbling",
+              "locatorEn": "Chapter XI",
               "slug": "sophistry"
             }
           ]
@@ -2786,14 +3055,16 @@
             "year": 1851,
             "title": "思维的过程",
             "original": "The Process of Thought Adapted to Words and Language",
-            "scope": "全译"
+            "scope": "全译",
+            "titleEn": "The Process of Thought Adapted to Words and Language"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -2805,6 +3076,10 @@
       "url": "/zh/translations/boole-logic-1847/",
       "tocUrl": "/zh/translations/boole-logic-1847/toc/",
       "cover": "/imgs/translation/boole/cover.svg",
+      "enUrl": "/translations/boole-logic-1847/",
+      "enTocUrl": "/translations/boole-logic-1847/toc/",
+      "enCover": "/imgs/translation/boole/cover-en.svg",
+      "enEdition": "original",
       "original": "The Mathematical Analysis of Logic",
       "originalYear": 1847,
       "zh": {
@@ -2818,8 +3093,8 @@
       },
       "en": {
         "title": "The Mathematical Analysis of Logic",
-        "author": "George Boole · Chinese translation by Yuhang Zang",
-        "summary": "Boole’s 1847 founding essay of symbolic logic, turning categorical syllogisms and hypothetical propositions into algebra governed by x² = x, with the expansion theorem and general equation solver. In Chinese, with redrawn diagrams and an interactive syllogism solver.",
+        "author": "George Boole · Edited and annotated by Yuhang Zang",
+        "summary": "Boole’s first book on logic, of 1847: syllogisms and hypothetical propositions as algebra under the law x² = x, with the expansion theorem and a general way to solve logical equations. With diagrams and an interactive syllogism solver.",
         "tags": [
           "Boolean algebra",
           "Mathematical logic"
@@ -2828,69 +3103,90 @@
       "groups": [
         {
           "title": "原理与直言命题",
+          "titleEn": "Principles, and Categorical Propositions",
           "chapters": [
             {
               "n": 1,
               "title": "序言与导论",
+              "titleEn": "Preface and Introduction",
               "en": "Preface and introduction",
+              "locatorEn": "Preface; Introduction",
               "slug": "introduction"
             },
             {
               "n": 2,
               "title": "第一原理",
+              "titleEn": "First Principles",
               "en": "First principles",
+              "locatorEn": "First Principles",
               "slug": "principles"
             },
             {
               "n": 3,
               "title": "表达与解释",
+              "titleEn": "Of Expression and Interpretation",
               "en": "Of expression and interpretation",
+              "locatorEn": "Of Expression and Interpretation",
               "slug": "expression"
             },
             {
               "n": 4,
               "title": "命题的换位",
+              "titleEn": "Of the Conversion of Propositions",
               "en": "Of the conversion of propositions",
+              "locatorEn": "Of the Conversion of Propositions",
               "slug": "conversion"
             }
           ]
         },
         {
           "title": "三段论与假言推理",
+          "titleEn": "Syllogisms and Hypotheticals",
           "chapters": [
             {
               "n": 5,
               "title": "三段论",
+              "titleEn": "Of Syllogisms",
               "en": "Of syllogisms",
+              "locatorEn": "Of Syllogisms",
               "slug": "syllogisms"
             },
             {
               "n": 6,
               "title": "假言命题",
+              "titleEn": "Of Hypotheticals",
               "en": "Of hypotheticals",
+              "locatorEn": "Of Hypotheticals",
               "slug": "hypothetical-propositions"
             }
           ]
         },
         {
           "title": "一般演算理论",
+          "titleEn": "The General Calculus",
           "chapters": [
             {
               "n": 7,
               "title": "选择函数的性质",
+              "titleEn": "Properties of Elective Functions",
               "en": "Properties of elective functions",
+              "locatorEn": "Properties of Elective Functions",
               "slug": "elective-functions"
             },
             {
               "n": 8,
               "title": "选择方程的解法",
+              "titleEn": "Of the Solution of Elective Equations",
               "en": "Of the solution of elective equations",
+              "locatorEn": "Of the Solution of Elective Equations",
               "slug": "equations"
             },
             {
               "n": 9,
               "title": "后记",
+              "titleEn": "Postscript",
               "en": "Postscript",
+              "locatorEn": "Postscript",
               "slug": "postscript"
             }
           ]
@@ -2907,14 +3203,16 @@
             "year": 1847,
             "title": "逻辑的数学分析",
             "original": "The Mathematical Analysis of Logic",
-            "scope": "全译"
+            "scope": "全译",
+            "titleEn": "The Mathematical Analysis of Logic"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -2926,6 +3224,10 @@
       "url": "/zh/translations/lardner-calculating-engine-1834/",
       "tocUrl": "/zh/translations/lardner-calculating-engine-1834/toc/",
       "cover": "/imgs/translation/lardner/cover.svg",
+      "enUrl": "/translations/lardner-calculating-engine-1834/",
+      "enTocUrl": "/translations/lardner-calculating-engine-1834/toc/",
+      "enCover": "/imgs/translation/lardner/cover-en.svg",
+      "enEdition": "original",
       "original": "Babbage’s Calculating Engine",
       "originalYear": 1834,
       "zh": {
@@ -2939,8 +3241,8 @@
       },
       "en": {
         "title": "Babbage’s Calculating Engine",
-        "author": "Dionysius Lardner · Chinese translation by Yuhang Zang",
-        "summary": "Lardner’s celebrated 1834 Edinburgh Review exposition of Babbage’s Difference Engine—from error-ridden tables and Prony’s division of labour to the four-stroke dial mechanism, stereotyping, and discontinuous laws. In Chinese, with redrawn plates and an interactive simulator.",
+        "author": "Dionysius Lardner · Edited and annotated by Yuhang Zang",
+        "summary": "Lardner’s article of 1834, the fullest account of Babbage’s Difference Engine written in its time: tables and their errors, the method of differences, adding and carrying, printing in copper. With a working model.",
         "tags": [
           "Difference Engine",
           "History of computing"
@@ -2949,69 +3251,90 @@
       "groups": [
         {
           "title": "为什么需要计算机器",
+          "titleEn": "Why Build a Calculating Machine",
           "chapters": [
             {
               "n": 1,
               "title": "一台为科学而造的机器",
+              "titleEn": "A Machine Built for Science",
               "en": "A machine built for science",
+              "locatorEn": "pp. 263–267",
               "slug": "scientific-machine"
             },
             {
               "n": 2,
               "title": "人类为何需要数表",
+              "titleEn": "Why Tables Matter",
               "en": "Why numerical tables matter",
+              "locatorEn": "pp. 267–274",
               "slug": "tables"
             },
             {
               "n": 3,
               "title": "普罗尼的分工与数表里的错误",
+              "titleEn": "Prony’s Division of Labour, and the Errors of Tables",
               "en": "Prony and the errors of tables",
+              "locatorEn": "pp. 274–283",
               "slug": "prony"
             }
           ]
         },
         {
           "title": "原理与机械结构",
+          "titleEn": "How It Works",
           "chapters": [
             {
               "n": 4,
               "title": "差分法：把一切计算化为加法",
+              "titleEn": "The Method of Differences: Everything by Addition",
               "en": "The method of differences",
+              "locatorEn": "pp. 283–289",
               "slug": "differences"
             },
             {
               "n": 5,
               "title": "数字盘、加法与进位机构",
+              "titleEn": "Dials, Adding and Carrying",
               "en": "Dials, adding, and carrying",
+              "locatorEn": "pp. 290–302",
               "slug": "carry"
             },
             {
               "n": 6,
               "title": "自动压印铜版与整机结构",
+              "titleEn": "Printing the Results, and the Whole Machine",
               "en": "Stereotyping and the full machine",
+              "locatorEn": "pp. 302–308",
               "slug": "printing"
             }
           ]
         },
         {
           "title": "延伸、记号与历史",
+          "titleEn": "Further Powers, Notation and History",
           "chapters": [
             {
               "n": 7,
               "title": "超越恒定差分：会改换规律的机器",
+              "titleEn": "Beyond Constant Differences: A Machine That Changes Its Law",
               "en": "Beyond constant differences",
+              "locatorEn": "pp. 308–312",
               "slug": "changing-laws"
             },
             {
               "n": 8,
               "title": "机械记号与精密制造",
+              "titleEn": "The Mechanical Notation, and Better Tools",
               "en": "Mechanical notation and machine tools",
+              "locatorEn": "pp. 312–320",
               "slug": "notation"
             },
             {
               "n": 9,
               "title": "前人的计算器与工程的现状",
+              "titleEn": "Earlier Machines, and the Present State of the Work",
               "en": "Earlier machines and present state",
+              "locatorEn": "pp. 320–327",
               "slug": "predecessors"
             }
           ]
@@ -3028,14 +3351,16 @@
             "year": 1834,
             "title": "巴贝奇的计算机器",
             "original": "Babbage’s Calculating Engine",
-            "scope": "全译"
+            "scope": "全译",
+            "titleEn": "Babbage’s Calculating Engine"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -3047,6 +3372,10 @@
       "url": "/zh/translations/babbage-notation-1826/",
       "tocUrl": "/zh/translations/babbage-notation-1826/toc/",
       "cover": "/imgs/translation/mechanical-notation/cover.svg",
+      "enUrl": "/translations/babbage-notation-1826/",
+      "enTocUrl": "/translations/babbage-notation-1826/toc/",
+      "enCover": "/imgs/translation/mechanical-notation/cover-en.svg",
+      "enEdition": "original",
       "original": "On a Method of Expressing by Signs the Action of Machinery",
       "originalYear": 1826,
       "zh": {
@@ -3060,7 +3389,7 @@
       },
       "en": {
         "title": "On a Method of Expressing by Signs the Action of Machinery",
-        "author": "Charles Babbage · Chinese translation by Yuhang Zang",
+        "author": "Charles Babbage · Edited and annotated by Yuhang Zang",
         "summary": "Babbage’s 1826 notation for showing what every part of a machine is doing at every moment, worked out for a striking clock and a hydraulic ram. In Chinese, translated from the public-domain original, with every plate redrawn.",
         "tags": [
           "Mechanical notation",
@@ -3070,52 +3399,68 @@
       "groups": [
         {
           "title": "记号",
+          "titleEn": "The Notation",
           "chapters": [
             {
               "n": 1,
               "title": "图纸说不清的事",
+              "titleEn": "What Drawings Cannot Show",
               "en": "What drawings cannot show",
+              "locatorEn": "pp. 250–251",
               "slug": "drawings"
             },
             {
               "n": 2,
               "title": "给每个零件一条线",
+              "titleEn": "A Line for Every Part",
               "en": "A line for every part",
+              "locatorEn": "pp. 251–253",
               "slug": "parts"
             },
             {
               "n": 3,
               "title": "五种箭头",
+              "titleEn": "Five Kinds of Arrow",
               "en": "Five kinds of arrow",
+              "locatorEn": "pp. 253–255",
               "slug": "arrows"
             },
             {
               "n": 4,
               "title": "调整",
+              "titleEn": "Adjustments",
               "en": "Adjustments",
+              "locatorEn": "pp. 255–258",
               "slug": "adjustment"
             },
             {
               "n": 5,
               "title": "画出每一刻的动作",
+              "titleEn": "Drawing Every Moment",
               "en": "Drawing motion through time",
+              "locatorEn": "pp. 258–261",
               "slug": "timing"
             }
           ]
         },
         {
           "title": "两个例子",
+          "titleEn": "Two Examples",
           "chapters": [
             {
               "n": 6,
               "title": "八日钟",
+              "titleEn": "The Eight Day Clock",
               "en": "The eight-day clock",
+              "locatorEn": "pp. 261–264, Plates VII–IX",
               "slug": "clock"
             },
             {
               "n": 7,
               "title": "水锤泵",
+              "titleEn": "The Hydraulic Ram",
               "en": "The hydraulic ram",
+              "locatorEn": "pp. 264–265, Plate X",
               "slug": "hydraulic-ram"
             }
           ]
@@ -3132,14 +3477,16 @@
             "year": 1826,
             "title": "用符号表示机器动作的方法",
             "original": "On a Method of Expressing by Signs the Action of Machinery",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "On a Method of Expressing by Signs the Action of Machinery"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -3151,6 +3498,10 @@
       "url": "/zh/translations/willis-chess-player-1821/",
       "tocUrl": "/zh/translations/willis-chess-player-1821/toc/",
       "cover": "/imgs/translation/willis/cover.svg",
+      "enUrl": "/translations/willis-chess-player-1821/",
+      "enTocUrl": "/translations/willis-chess-player-1821/toc/",
+      "enCover": "/imgs/translation/willis/cover-en.svg",
+      "enEdition": "original",
       "original": "An Attempt to Analyse the Automaton Chess Player",
       "originalYear": 1821,
       "zh": {
@@ -3164,8 +3515,8 @@
       },
       "en": {
         "title": "An Attempt to Analyse the Automaton Chess Player",
-        "author": "Robert Willis · Chinese translation by Yuhang Zang",
-        "summary": "Willis’s 1821 argument that the famous chess-playing Turk hid a human player, with his account of how it could be done and 38 knight’s tours. In Chinese, translated from the public-domain original, with every figure redrawn.",
+        "author": "Robert Willis · Edited and annotated by Yuhang Zang",
+        "summary": "Willis’s 1821 argument that the famous chess-playing Turk hid a human player, with his account of how it could be done and 38 knight’s tours. Every figure is redrawn.",
         "tags": [
           "Automata",
           "Chess"
@@ -3174,57 +3525,74 @@
       "groups": [
         {
           "title": "推理",
+          "titleEn": "The Argument",
           "chapters": [
             {
               "n": 1,
               "title": "一台会下棋的机器",
+              "titleEn": "A Machine That Plays Chess",
               "en": "The exhibition",
+              "locatorEn": "pp. 5–8",
               "slug": "automaton"
             },
             {
               "n": 2,
               "title": "三类自动机",
+              "titleEn": "Three Classes of Automata",
               "en": "Three classes of automata",
+              "locatorEn": "pp. 9–15",
               "slug": "classification"
             },
             {
               "n": 3,
               "title": "齿轮真的在转吗",
+              "titleEn": "Does the Machinery Move?",
               "en": "Does the machinery move?",
+              "locatorEn": "pp. 15–22",
               "slug": "gears"
             }
           ]
         },
         {
           "title": "解法",
+          "titleEn": "The Solution",
           "chapters": [
             {
               "n": 4,
               "title": "柜子里的地方",
+              "titleEn": "Room inside the Chest",
               "en": "Room inside the chest",
+              "locatorEn": "pp. 22–24",
               "slug": "cabinet"
             },
             {
               "n": 5,
               "title": "每扇门为什么那样开",
+              "titleEn": "Why Each Door Opens as It Does",
               "en": "The hidden player’s three positions",
+              "locatorEn": "pp. 24–33",
               "slug": "doors"
             },
             {
               "n": 6,
               "title": "图版说明",
+              "titleEn": "Explanation of the Plates",
               "en": "Explanation of the plates",
+              "locatorEn": "pp. 35–36",
               "slug": "plates"
             }
           ]
         },
         {
           "title": "附录",
+          "titleEn": "Appendix",
           "chapters": [
             {
               "n": 7,
               "title": "骑士走遍棋盘",
+              "titleEn": "The Knight’s Move over the Chess Board",
               "en": "The knight’s move over the chess board",
+              "locatorEn": "pp. 37–40",
               "slug": "knights-tour"
             }
           ]
@@ -3241,14 +3609,16 @@
             "year": 1821,
             "title": "自动下棋机解析",
             "original": "An Attempt to Analyse the Automaton Chess Player",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "An Attempt to Analyse the Automaton Chess Player"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Introduction"
           }
         ]
       }
@@ -3414,6 +3784,10 @@
       "url": "/zh/translations/babbage-passages-1864/",
       "tocUrl": "/zh/translations/babbage-passages-1864/toc/",
       "cover": "/imgs/translation/babbage/cover.svg",
+      "enUrl": "/translations/babbage-passages-1864/",
+      "enTocUrl": "/translations/babbage-passages-1864/toc/",
+      "enCover": "/imgs/translation/babbage/cover-en.svg",
+      "enEdition": "original",
       "original": "Passages from the Life of a Philosopher",
       "originalYear": 1864,
       "zh": {
@@ -3427,8 +3801,8 @@
       },
       "en": {
         "title": "Passages from the Life of a Philosopher",
-        "author": "Charles Babbage · Chinese translation by Yuhang Zang",
-        "summary": "The 1864 memoir of computing pioneer Charles Babbage, on the Difference and Analytical Engines, Cambridge, railways, lock-picking and street musicians. In Chinese, translated from the public-domain first edition.",
+        "author": "Charles Babbage · Edited and annotated by Yuhang Zang",
+        "summary": "The memoir of the computing pioneer Charles Babbage, 1864: how the Difference and Analytical Engines came about, and also childhood, Cambridge, railways, lock-picking, elections and a long war with street musicians.",
         "tags": [
           "History of computing",
           "Memoir"
@@ -3437,28 +3811,33 @@
       "groups": [
         {
           "title": "少年与求学",
+          "titleEn": "Early Years and Education",
           "chapters": [
             {
               "n": 1,
               "title": "我的祖先",
+              "titleEn": "My Ancestors",
               "en": "My Ancestors",
               "slug": "ancestry"
             },
             {
               "n": 2,
               "title": "童年",
+              "titleEn": "Childhood",
               "en": "Childhood",
               "slug": "childhood"
             },
             {
               "n": 3,
               "title": "少年",
+              "titleEn": "Boyhood",
               "en": "Boyhood",
               "slug": "boyhood"
             },
             {
               "n": 4,
               "title": "剑桥",
+              "titleEn": "Cambridge",
               "en": "Cambridge",
               "slug": "cambridge"
             }
@@ -3466,40 +3845,47 @@
         },
         {
           "title": "计算机器",
+          "titleEn": "Calculating Machines",
           "chapters": [
             {
               "n": 5,
               "title": "差分机一号",
+              "titleEn": "Difference Engine No. 1",
               "en": "Difference Engine No. 1",
               "slug": "difference-engine"
             },
             {
               "n": 6,
               "title": "关于差分机的陈述",
+              "titleEn": "Statement relative to the Difference Engine",
               "en": "Statement relative to the Difference Engine",
               "slug": "statement"
             },
             {
               "n": 7,
               "title": "差分机二号",
+              "titleEn": "Difference Engine No. 2",
               "en": "Difference Engine No. 2",
               "slug": "second-engine"
             },
             {
               "n": 8,
               "title": "论分析机",
+              "titleEn": "Of the Analytical Engine",
               "en": "Of the Analytical Engine",
               "slug": "analytical-engine"
             },
             {
               "n": 9,
               "title": "论机械记号",
+              "titleEn": "Of the Mechanical Notation",
               "en": "Of the Mechanical Notation",
               "slug": "notation"
             },
             {
               "n": 10,
               "title": "1862 年博览会",
+              "titleEn": "The Exhibition of 1862",
               "en": "The Exhibition of 1862",
               "slug": "exhibition"
             }
@@ -3507,28 +3893,33 @@
         },
         {
           "title": "人物回忆",
+          "titleEn": "Recollections of Men",
           "chapters": [
             {
               "n": 11,
               "title": "已故的亲王",
+              "titleEn": "The late Prince Consort",
               "en": "The late Prince Consort",
               "slug": "prince-albert"
             },
             {
               "n": 12,
               "title": "回忆惠灵顿公爵",
+              "titleEn": "Recollections of the Duke of Wellington",
               "en": "Recollections of the Duke of Wellington",
               "slug": "wellington"
             },
             {
               "n": 13,
               "title": "回忆沃拉斯顿、戴维与罗杰斯",
+              "titleEn": "Recollections of Wollaston, Davy, and Rogers",
               "en": "Recollections of Wollaston, Davy, and Rogers",
               "slug": "wollaston-davy-rogers"
             },
             {
               "n": 14,
               "title": "回忆拉普拉斯、毕奥与洪堡",
+              "titleEn": "Recollections of Laplace, Biot, and Humboldt",
               "en": "Recollections of Laplace, Biot, and Humboldt",
               "slug": "laplace-biot-humboldt"
             }
@@ -3536,64 +3927,75 @@
         },
         {
           "title": "亲身经历",
+          "titleEn": "Experiences",
           "chapters": [
             {
               "n": 15,
               "title": "水中历险",
+              "titleEn": "Experience by Water",
               "en": "Experience by Water",
               "slug": "water"
             },
             {
               "n": 16,
               "title": "火中历险",
+              "titleEn": "Experience by Fire",
               "en": "Experience by Fire",
               "slug": "fire"
             },
             {
               "n": 17,
               "title": "与工人相处",
+              "titleEn": "Experience amongst Workmen",
               "en": "Experience amongst Workmen",
               "slug": "workmen"
             },
             {
               "n": 18,
               "title": "撬锁与破译",
+              "titleEn": "Picking Locks and Deciphering",
               "en": "Picking Locks and Deciphering",
               "slug": "locks"
             },
             {
               "n": 19,
               "title": "圣吉尔斯见闻",
+              "titleEn": "Experience in St. Giles’s",
               "en": "Experience in St. Giles’s",
               "slug": "st-giles"
             },
             {
               "n": 20,
               "title": "剧院经历",
+              "titleEn": "Theatrical Experience",
               "en": "Theatrical Experience",
               "slug": "theatre"
             },
             {
               "n": 21,
               "title": "竞选经历",
+              "titleEn": "Electioneering Experience",
               "en": "Electioneering Experience",
               "slug": "elections"
             },
             {
               "n": 22,
               "title": "一出新余兴剧的一幕",
+              "titleEn": "Scene from a New After-Piece",
               "en": "Scene from a New After-Piece",
               "slug": "interlude"
             },
             {
               "n": 23,
               "title": "宫廷经历（一）",
+              "titleEn": "Experience at Courts (I)",
               "en": "Experience at Courts",
               "slug": "court-life"
             },
             {
               "n": 24,
               "title": "宫廷经历（二）",
+              "titleEn": "Experience at Courts (II)",
               "en": "Experience at Courts",
               "slug": "court-encounters"
             }
@@ -3601,28 +4003,33 @@
         },
         {
           "title": "铁路、街头与旅途",
+          "titleEn": "Railways, Streets and Travel",
           "chapters": [
             {
               "n": 25,
               "title": "铁路",
+              "titleEn": "Railways",
               "en": "Railways",
               "slug": "railways"
             },
             {
               "n": 26,
               "title": "街头滋扰",
+              "titleEn": "Street Nuisances",
               "en": "Street Nuisances",
               "slug": "street-nuisances"
             },
             {
               "n": 27,
               "title": "机智",
+              "titleEn": "Wit",
               "en": "Wit",
               "slug": "wit"
             },
             {
               "n": 28,
               "title": "给旅行者的建议",
+              "titleEn": "Hints for Travellers",
               "en": "Hints for Travellers",
               "slug": "travel"
             }
@@ -3630,22 +4037,26 @@
         },
         {
           "title": "信仰与幻象",
+          "titleEn": "Belief and Vision",
           "chapters": [
             {
               "n": 29,
               "title": "奇迹",
+              "titleEn": "Miracles",
               "en": "Miracles",
               "slug": "miracles"
             },
             {
               "n": 30,
               "title": "宗教",
+              "titleEn": "Religion",
               "en": "Religion",
               "slug": "religion"
             },
             {
               "n": 31,
               "title": "一个幻象",
+              "titleEn": "A Vision",
               "en": "A Vision",
               "slug": "vision"
             }
@@ -3653,34 +4064,40 @@
         },
         {
           "title": "贡献与回顾",
+          "titleEn": "Contributions and Retrospect",
           "chapters": [
             {
               "n": 32,
               "title": "往事杂忆",
+              "titleEn": "Various Reminiscences",
               "en": "Various Reminiscences",
               "slug": "recollections"
             },
             {
               "n": 33,
               "title": "作者对人类知识的贡献",
+              "titleEn": "The Author’s Contributions to Human Knowledge",
               "en": "The Author’s Contributions to Human Knowledge",
               "slug": "contributions"
             },
             {
               "n": 34,
               "title": "作者对人类知识的更多贡献",
+              "titleEn": "The Author’s further Contributions to Human Knowledge",
               "en": "The Author’s further Contributions to Human Knowledge",
               "slug": "further-contributions"
             },
             {
               "n": 35,
               "title": "科学的成果",
+              "titleEn": "Results of Science",
               "en": "Results of Science",
               "slug": "science"
             },
             {
               "n": 36,
               "title": "愉快的回忆",
+              "titleEn": "Agreeable Recollections",
               "en": "Agreeable Recollections",
               "slug": "memories"
             }
@@ -3698,19 +4115,22 @@
             "year": 1864,
             "title": "一个哲学家的生涯片段",
             "original": "Passages from the Life of a Philosopher",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "Passages from the Life of a Philosopher"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "献词与序言",
-            "kind": "chapter"
+            "kind": "chapter",
+            "titleEn": "Dedication and Preface"
           },
           {
             "slug": "appendix",
             "title": "附录",
-            "kind": "chapter"
+            "kind": "chapter",
+            "titleEn": "Appendix"
           }
         ]
       }
@@ -3721,6 +4141,10 @@
       "url": "/zh/translations/wheatstone-vision-1838/",
       "tocUrl": "/zh/translations/wheatstone-vision-1838/toc/",
       "cover": "/imgs/translation/wheatstone/cover.svg",
+      "enUrl": "/translations/wheatstone-vision-1838/",
+      "enTocUrl": "/translations/wheatstone-vision-1838/toc/",
+      "enCover": "/imgs/translation/wheatstone/cover-en.svg",
+      "enEdition": "original",
       "original": "Contributions to the Physiology of Vision",
       "originalYear": 1838,
       "zh": {
@@ -3734,8 +4158,8 @@
       },
       "en": {
         "title": "Contributions to the Physiology of Vision",
-        "author": "Charles Wheatstone · Chinese translation by Yuhang Zang",
-        "summary": "The two papers, of 1838 and 1852, in which Charles Wheatstone explained stereoscopic vision and introduced the stereoscope and the pseudoscope. In Chinese, translated from the public-domain originals, with redrawn figures and animated light paths.",
+        "author": "Charles Wheatstone · Edited and annotated by Yuhang Zang",
+        "summary": "The two papers, of 1838 and 1852, in which Charles Wheatstone explained stereoscopic vision and introduced the stereoscope and the pseudoscope. With redrawn figures and animated light paths.",
         "tags": [
           "Vision science",
           "Papers"
@@ -3744,53 +4168,68 @@
       "groups": [
         {
           "title": "1838 年：第一篇",
+          "titleEn": "1838: The First Paper",
           "chapters": [
             {
               "n": 1,
               "title": "两只眼睛看到的不一样",
+              "titleEn": "Two Eyes See Two Pictures",
               "en": "Two dissimilar projections (§ 1)",
+              "locatorEn": "§ 1",
               "slug": "binocular-images",
               "source": "wheatstone-binocular-vision-1838"
             },
             {
               "n": 2,
               "title": "把两幅图合成一个物体",
+              "titleEn": "One Object out of Two Pictures",
               "en": "Uniting two pictures (§ 2)",
+              "locatorEn": "§ 2",
               "slug": "fusion",
               "source": "wheatstone-binocular-vision-1838"
             },
             {
               "n": 3,
               "title": "立体镜",
+              "titleEn": "The Stereoscope",
               "en": "The stereoscope (§§ 3–4)",
+              "locatorEn": "§§ 3–4",
               "slug": "stereoscope",
               "source": "wheatstone-binocular-vision-1838"
             },
             {
               "n": 4,
               "title": "左右对调之后",
+              "titleEn": "Left and Right Exchanged",
               "en": "The converse figure (§§ 5–8)",
+              "locatorEn": "§§ 5–8",
               "slug": "reversed-images",
               "source": "wheatstone-binocular-vision-1838"
             },
             {
               "n": 5,
               "title": "一只眼睛怎样看出立体",
+              "titleEn": "Relief Seen with One Eye",
               "en": "Relief with a single eye (§§ 9–11)",
+              "locatorEn": "§§ 9–11",
               "slug": "monocular-depth",
               "source": "wheatstone-binocular-vision-1838"
             },
             {
               "n": 6,
               "title": "对应点并不可靠",
+              "titleEn": "Corresponding Points Are Not Enough",
               "en": "Corresponding points (§§ 12–14)",
+              "locatorEn": "§§ 12–14",
               "slug": "corresponding-points",
               "source": "wheatstone-binocular-vision-1838"
             },
             {
               "n": 7,
               "title": "两只眼睛为什么只看到一个",
+              "titleEn": "Why Two Eyes See One Object",
               "en": "Theories of single vision (§§ 15–16)",
+              "locatorEn": "§§ 15–16",
               "slug": "single-vision",
               "source": "wheatstone-binocular-vision-1838"
             }
@@ -3798,39 +4237,50 @@
         },
         {
           "title": "1852 年：第二篇",
+          "titleEn": "1852: The Second Paper",
           "chapters": [
             {
               "n": 8,
               "title": "像没有变大，为什么看上去大了",
+              "titleEn": "Why It Looks Larger When the Picture Does Not",
               "en": "Convergence and perceived magnitude (§ 17)",
+              "locatorEn": "§ 17",
               "slug": "apparent-size",
               "source": "wheatstone-vision-1852"
             },
             {
               "n": 9,
               "title": "新的立体镜，新的照相术",
+              "titleEn": "New Stereoscopes, and the New Art of Photography",
               "en": "New stereoscopes and photography (§§ 18–19)",
+              "locatorEn": "§§ 18–19",
               "slug": "photography",
               "source": "wheatstone-vision-1852"
             },
             {
               "n": 10,
               "title": "立体感太强或太弱",
+              "titleEn": "Too Much Relief, or Too Little",
               "en": "Mismatched projections (§§ 20–21)",
+              "locatorEn": "§§ 20–21",
               "slug": "exaggerated-depth",
               "source": "wheatstone-vision-1852"
             },
             {
               "n": 11,
               "title": "凹凸反转的规律",
+              "titleEn": "The Rules of Converted Relief",
               "en": "Conversions of relief (§ 22)",
+              "locatorEn": "§ 22",
               "slug": "relief",
               "source": "wheatstone-vision-1852"
             },
             {
               "n": 12,
               "title": "拟视镜里的颠倒世界",
+              "titleEn": "The World Turned Back to Front by the Pseudoscope",
               "en": "The pseudoscope (§§ 23–24)",
+              "locatorEn": "§§ 23–24",
               "slug": "pseudoscope",
               "source": "wheatstone-vision-1852"
             }
@@ -3848,7 +4298,8 @@
             "year": 1838,
             "title": "视觉生理学贡献（第一篇）",
             "original": "Contributions to the Physiology of Vision, Part I",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "Contributions to the Physiology of Vision, Part the First"
           },
           {
             "id": "wheatstone-vision-1852",
@@ -3858,14 +4309,16 @@
             "year": 1852,
             "title": "视觉生理学贡献（第二篇）",
             "original": "Contributions to the Physiology of Vision, Part II",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "Contributions to the Physiology of Vision, Part the Second"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "看图说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "How to Look at the Figures"
           }
         ]
       }

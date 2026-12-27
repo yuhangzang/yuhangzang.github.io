@@ -11,6 +11,7 @@ aliases: ["/translation/wheatstone/"]
 - **作者**：查尔斯·惠斯通（Charles Wheatstone，1802—1875）
 - **译者**：{{< translator >}}
 - **底本**：*Contributions to the Physiology of Vision*，第一篇载《皇家学会哲学汇刊》第 128 卷（1838），第二篇载第 142 卷（1852）
+- **英文版**　{{< english-edition >}}
 
 两只眼睛隔着几厘米，看到的画面并不相同。这件事人人都能验证，在惠斯通之前却几乎无人提起。他用两面镜子把两幅线条图分别送进左右眼，平面的图画就立了起来。他把这件仪器叫作立体镜。
 

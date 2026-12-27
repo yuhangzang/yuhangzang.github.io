@@ -11,6 +11,7 @@ aliases: ["/translation/mental-labour/"]
 - **译者**　{{< translator >}}
 - **原题**　*A Letter to Sir Humphry Davy, Bart.*（1822）　*On the Economy of Machinery and Manufactures*（1832）
 - **篇幅**　选译。信为全文，第二十章为全文，第十九章略去制针工序的细节
+- **英文版**　{{< english-edition >}}
 
 机器能思考吗？巴贝奇绕开了这个问题。他换了一种问法，一桩要动脑筋的大工程，能不能像做别针那样，拆成许多简单的小活？
 
