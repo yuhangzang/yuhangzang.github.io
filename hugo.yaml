@@ -92,30 +92,22 @@ languages:
           weight: 30
           params:
             icon: fa-solid fa-pen-nib
-        - identifier: blog-tool-image-order
+        - identifier: blog-math
           parent: blog
-          name: Parallel Tool Image Order
-          url: https://huggingface.co/blog/yuhangzang/tool-image-order
+          name: Math & Proofs
+          url: /blog/math/
           weight: 31
           params:
-            icon: fa-solid fa-shuffle
-            description: Why out-of-order tool results drop VLM accuracy 100% → 0%
-        - identifier: blog-qwen4-vs-inkling2
+            icon: fa-solid fa-square-root-variable
+            description: Proofs, Lean 4 formalizations & algorithms
+        - identifier: blog-multimodal
           parent: blog
-          name: Qwen4 vs. Inkling 2 Image Processors
-          url: https://huggingface.co/blog/yuhangzang/qwen4-vs-inkling2-image-processors
+          name: Multimodal Notes
+          url: /blog/#multimodal-notes
           weight: 32
           params:
-            icon: fa-solid fa-crop-simple
-            description: Stretch-to-grid vs. pad-to-grid & GUI grounding
-        - identifier: blog-code-mode
-          parent: blog
-          name: Code Mode Empirical Study
-          url: https://huggingface.co/blog/yuhangzang/code-mode-empirical-study
-          weight: 33
-          params:
-            icon: fa-solid fa-chart-column
-            description: Why 71.3% of Codex exec calls run one tool
+            icon: fa-solid fa-layer-group
+            description: Multimodal LLMs, agents & empirical studies
         - identifier: translation
           name: Translations
           url: /translations/
@@ -147,27 +139,11 @@ languages:
           params:
             icon: fa-solid fa-file-lines
             description: "2 notes · Collation and recalculation"
-        - identifier: translation-formalization
-          parent: translation
-          name: "Formalized Theorems"
-          url: /translations/formalization/
-          weight: 4
-          params:
-            icon: fa-solid fa-square-check
-            description: "1 entry · Lean 4 machine-checked proofs"
-        - identifier: translation-simulations
-          parent: translation
-          name: "Executable Classics"
-          url: /translations/simulations/
-          weight: 5
-          params:
-            icon: fa-solid fa-code
-            description: "1 entry · Symbolic and numerical reproductions"
         - identifier: translation-all
           parent: translation
           name: "All Books"
           url: /translations/all/
-          weight: 6
+          weight: 4
           params:
             icon: fa-solid fa-table-list
             description: "Search by title, author, period or tag"
@@ -255,30 +231,22 @@ languages:
           weight: 30
           params:
             icon: fa-solid fa-pen-nib
-        - identifier: blog-tool-image-order
+        - identifier: blog-math
           parent: blog
-          name: 并行读图乱序错配实测
-          url: /zh/blog/#tool-image-order
+          name: 数理笔记
+          url: /zh/blog/math/
           weight: 31
           params:
-            icon: fa-solid fa-shuffle
-            description: 为什么并行工具乱序会让开源多模态准确率从 100% 跌到 0%
-        - identifier: blog-qwen4-vs-inkling2
+            icon: fa-solid fa-square-root-variable
+            description: 数学推导、Lean 4 形式化与算法验证
+        - identifier: blog-multimodal
           parent: blog
-          name: Qwen4 与 Inkling 2 图像处理器对比
-          url: /zh/blog/#qwen4-vs-inkling2-image-processors
+          name: 多模态笔记
+          url: /zh/blog/#multimodal-notes
           weight: 32
           params:
-            icon: fa-solid fa-crop-simple
-            description: 拉伸对齐 vs. 填充对齐与 GUI 定位实测
-        - identifier: blog-code-mode
-          parent: blog
-          name: Code Mode 实证研究
-          url: /zh/blog/#code-mode-empirical-study
-          weight: 33
-          params:
-            icon: fa-solid fa-chart-column
-            description: 为什么 71.3% 的 Codex exec 只调用一个工具
+            icon: fa-solid fa-layer-group
+            description: 多模态大模型、Agent 与系统实证
         - identifier: translation
           name: 译丛
           url: /zh/translations/
@@ -310,27 +278,11 @@ languages:
           params:
             icon: fa-solid fa-file-lines
             description: "2 篇 · 底本比勘与数值复算"
-        - identifier: translation-formalization
-          parent: translation
-          name: "定理形式化"
-          url: /zh/translations/formalization/
-          weight: 4
-          params:
-            icon: fa-solid fa-square-check
-            description: "1 篇 · Lean 4 机器验证证明"
-        - identifier: translation-simulations
-          parent: translation
-          name: "算法代码复现"
-          url: /zh/translations/simulations/
-          weight: 5
-          params:
-            icon: fa-solid fa-code
-            description: "1 篇 · Python 复现算法"
         - identifier: translation-all
           parent: translation
           name: "全部书目"
           url: /zh/translations/all/
-          weight: 6
+          weight: 4
           params:
             icon: fa-solid fa-table-list
             description: "按书名、作者、年代和标签查找"
@@ -353,6 +305,21 @@ cascade:
           create_project_issue: false
   - target:
       path: /translations/*/**
+    type: book
+    params:
+      repo: *bookRepo
+  - target:
+      path: /blog/math
+      kind: section
+    type: book
+    params:
+      sidebar_root_for: self
+      sidebar_root_menu: false
+      simple_list: true
+      no_list: true
+      repo: *bookRepo
+  - target:
+      path: /blog/math/**
     type: book
     params:
       repo: *bookRepo

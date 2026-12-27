@@ -1,9 +1,9 @@
 ---
 title: "肯普连杆定理群的形式化：从直线机构到三等分角"
 linkTitle: "肯普连杆定理群的形式化"
-weight: 100
-book_number: "F001"
 body_class: "ac-numbered-equations"
+weight: 20
+aliases: ["/translations/formalization/kempe-1877/"]
 ---
 
 ## 1. 百年直线难题与形式化的意外发现 {#background}

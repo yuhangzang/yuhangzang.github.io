@@ -1,4 +1,4 @@
-// Copies the declarations that the formalization and simulation pages show with
+// Copies the declarations that the Math & Proofs pages (/blog/math/) show with
 // {{< source-code >}} from the companion repositories into data/companion_code.json.
 // Run `npm run sync:code` after a companion repository changes.
 import assert from 'node:assert/strict';
@@ -6,11 +6,11 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const pages = {
     'kempe-1877': {
-        section: 'formalization', repo: 'yuhangzang/classics-lean4', language: 'lean4', dir: 'ClassicsLean4/Kempe1877/',
+        path: 'blog/math', repo: 'yuhangzang/classics-lean4', language: 'lean4', dir: 'ClassicsLean4/Kempe1877/',
         files: ['Statements.lean', 'Main.lean', 'Examples.lean', 'Trisector.lean']
     },
     'kruppa-1913': {
-        section: 'simulations', repo: 'yuhangzang/classics-sim', language: 'python', dir: '',
+        path: 'blog/math', repo: 'yuhangzang/classics-sim', language: 'python', dir: '',
         files: ['equations.py', 'sextics.py', 'essential.py'].map(f => 'classics_sim/kruppa1913/' + f)
             .concat('tests/test_kruppa1913.py', 'tests/test_kruppa1913_equations.py')
     }
@@ -45,10 +45,10 @@ export function extract(source, name) {
 
 if (import.meta.main) {
     const data = {};
-    for (const [slug, { section, repo, language, dir, files }] of Object.entries(pages)) {
+    for (const [slug, { path: dirPath, repo, language, dir, files }] of Object.entries(pages)) {
         const names = new Set();
         for (const lang of ['zh', 'en']) {
-            usedNames(await readFile(`content/${lang}/translations/${section}/${slug}.md`, 'utf8')).forEach(n => names.add(n));
+            usedNames(await readFile(`content/${lang}/${dirPath}/${slug}.md`, 'utf8')).forEach(n => names.add(n));
         }
         const { sha } = await (await get(`https://api.github.com/repos/${repo}/commits/main`)).json();
         const sources = await Promise.all(files.map(async file =>

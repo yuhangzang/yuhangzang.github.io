@@ -156,7 +156,8 @@ const foil = '#ebcf92', cream = '#fff4dc';
 const words = (x, y, s, n, c = cream, attrs = '') => text(x, y, s, n, c, 'text-anchor="start" ' + attrs);
 
 function studyCover(isEn, {color, line, rule, badge, caption, margin, drawing, offset, title, foreign, label,
-    optics = false, captionY = 218, size = isEn ? 20 : 22, spacing = isEn ? 1 : 2}) {
+    optics = false, captionY = 218, size = isEn ? 20 : 22, spacing = isEn ? 1 : 2,
+    eyebrow = isEn ? 'Beyond the Text' : '译本之外', eyebrowRuleX = isEn ? 392 : 297}) {
     const edge = 'M-223 -260H223L244 -239V239L223 260H-223L-244 239V-239Z';
     const plate = group(950, 360,
         group(3, 6, path(edge, 'none', 0, '#0003')) + path(edge, foil, 2, 'url(#stock)')
@@ -170,12 +171,12 @@ function studyCover(isEn, {color, line, rule, badge, caption, margin, drawing, o
         + text(1, captionY, caption, size, line, `letter-spacing="${spacing}" font-weight="600"`));
     const top = isEn
         ? group(116, 119, badge)
-            + words(156, 129, 'Beyond the Text', 24, foil, 'letter-spacing="1.4" font-weight="600"')
-            + path('M392 119H552', foil, 1.35)
+            + words(156, 129, eyebrow, 24, foil, 'letter-spacing="1.4" font-weight="600"')
+            + path(`M${eyebrowRuleX} 119H552`, foil, 1.35)
             + text(662, 130, date.slice(0, 4), 35, foil, 'text-anchor="end" letter-spacing="3"')
         : group(116, 119, badge)
-            + words(156, 129, '译本之外', 28, foil, 'letter-spacing="4" font-weight="600"')
-            + path('M297 119H521', foil, 1.35)
+            + words(156, 129, eyebrow, 28, foil, 'letter-spacing="4" font-weight="600"')
+            + path(`M${eyebrowRuleX} 119H521`, foil, 1.35)
             + text(662, 130, date.slice(0, 4), 35, foil, 'text-anchor="end" letter-spacing="3"');
     const ruleMid = path('M96 525H168M188 525H260', foil, 1.6) + path('M172 525l6 -6l6 6l-6 6Z', 'none', 0, foil);
     const credits = words(94, 588, isEn ? profile.en.name : profile.zh.name, isEn ? 32 : 35);
@@ -231,78 +232,43 @@ function renderNotesCoverBase(isEn) {
 export const renderNotesCover = () => renderNotesCoverBase(false);
 export const renderNotesCoverEn = () => renderNotesCoverBase(true);
 
-function renderFormalizationCoverBase(isEn) {
+function renderMathCoverBase(isEn) {
     const color = '#1f3047';
     const line = '#4b6c92', rule = '#7c96b4', accent = '#b54a3a';
-    const caption = isEn ? 'Lean 4 · Machine-Checked' : 'Lean 4 机器验证证明';
-    const margin = isEn ? Math.min(182, Math.round(caption.length * 5.6) + 16) : caption.length * 10 + 18;
+    const caption = isEn ? 'Proofs · Lean 4 · Python' : '证明 · 形式化 · 算法';
+    const margin = Math.min(182, Math.round(caption.length * (isEn ? 5.8 : 11.5)) + 18);
     const drawing =
-        path('M136 -160V140', accent, 2.2)
-        + circle(-72, 0, 68, 'none', rule, 1.8)
-        + path('M-140 0H154', rule, 1.2)
-        + path('M-140 0L66 -72L136 0L66 72Z', line, 2.8, 'none')
-        + path('M66 -72L-4 0L66 72', line, 2.8, 'none')
-        + path('M-72 0L-4 0', accent, 2.2)
-        + [[-140, 0], [-72, 0], [-4, 0], [66, -72], [66, 72]].map(([x, y]) =>
-            circle(x, y, 5.5, '#fffdf6', line, 2.1)).join('')
-        + circle(136, 0, 6.5, accent, '#fffdf6', 2)
-        + rect(-164, 108, 22, 22, accent, 'none')
-        + text(-126, 126, 'Q.E.D.', 18, line, 'text-anchor="start" letter-spacing="2" font-weight="600"');
-    const badge = rect(-16, -16, 32, 32, 'none', foil, 2.2) + path('M-8 1L-2 8L10 -7', foil, 2.6);
+        path('M-164 12H164M0 -146V138', rule, 1.1)
+        + path('M-142 104C-106 -18 -58 -110 0 -110C58 -110 106 -18 142 104', accent, 2.5, 'none')
+        + path('M-136 44C-90 -64 -48 -110 0 -110C48 -110 90 -64 136 44', line, 2.5, 'none')
+        + path('M-112 -110H112', accent, 1.5)
+        + circle(-64, 52, 48, 'none', rule, 1.5)
+        + path('M-112 52L48 6L108 52L48 98Z', line, 2.1, 'none')
+        + path('M48 6L-16 52L48 98', line, 2.1, 'none')
+        + [[-112, 52], [-16, 52], [48, 6], [48, 98]].map(([x, y]) =>
+            circle(x, y, 4.5, '#fffdf6', line, 1.9)).join('')
+        + circle(0, -110, 6.2, accent, '#fffdf6', 2)
+        + circle(108, 52, 5.5, accent, '#fffdf6', 1.8)
+        + rect(-164, 118, 18, 18, accent, 'none')
+        + text(-134, 134, 'Q.E.D.', 17, line, 'text-anchor="start" letter-spacing="2" font-weight="600"');
+    const badge = rect(-16, -16, 32, 32, 'none', foil, 2.2) + path('M-9 2L-3 8L9 -7', foil, 2.4);
     const title = isEn
-        ? words(90, 250, 'Formalized', 68, cream, 'font-weight="bold" letter-spacing=".5"')
-            + words(90, 324, 'Theorems', 68, cream, 'font-weight="bold" letter-spacing=".5"')
-        : words(90, 266, '定理形式化', 92, cream, 'font-weight="bold" letter-spacing=".8"')
-            + words(94, 342, 'Lean 4 机器验证经典定理', 38, cream, 'font-weight="600" letter-spacing="1"');
+        ? words(90, 264, 'Math & Proofs', 68, cream, 'font-weight="bold" letter-spacing=".5"')
+            + words(94, 336, 'Proofs, Formalizations & Algorithms', 28, cream, 'font-weight="600" letter-spacing=".4"')
+        : words(90, 266, '数理笔记', 96, cream, 'font-weight="bold" letter-spacing="1"')
+            + words(94, 342, '数学推导、形式化证明与算法', 36, cream, 'font-weight="600" letter-spacing="1"');
     const foreign = isEn
-        ? words(95, 418, 'Lean 4 & Mathlib4 Proofs', 31, foil, 'font-style="italic"')
-            + words(95, 458, 'for Classics of Science & Geometry', 29, foil, 'font-style="italic"')
-        : words(95, 424, 'Formalized Theorems in Lean 4', 32, foil, 'font-style="italic"')
-            + words(95, 464, 'Machine-Checked on Mathlib4', 30, foil, 'font-style="italic"');
-    const label = escape(isEn ? 'Formalized Theorems cover, Lean 4 Machine-Checked Proofs' : '《定理形式化》封面，Lean 4 机器验证证明');
-    return studyCover(isEn, {color, line, rule, badge, caption, margin, drawing, offset: -18, optics: true, title, foreign, label});
+        ? words(95, 418, 'Geometry, Machine-Checked Proofs', 30, foil, 'font-style="italic"')
+            + words(95, 458, '& Exact Symbolic Computations', 30, foil, 'font-style="italic"')
+        : words(95, 424, 'Math, Proofs & Algorithms', 32, foil, 'font-style="italic"')
+            + words(95, 464, 'Lean 4 Formalizations & Exact Computations', 28, foil, 'font-style="italic"');
+    const label = escape(isEn ? 'Math and Proofs cover, Proofs, Lean 4 and Python' : '《数理笔记》封面，数学推导、形式化证明与算法');
+    return studyCover(isEn, {color, line, rule, badge, caption, margin, drawing, offset: -14, optics: true, title, foreign, label,
+        eyebrow: isEn ? 'Blog' : '博客', eyebrowRuleX: isEn ? 236 : 244});
 }
 
-export const renderFormalizationCover = () => renderFormalizationCoverBase(false);
-export const renderFormalizationCoverEn = () => renderFormalizationCoverBase(true);
-
-function renderSimulationsCoverBase(isEn) {
-    const color = '#462229';
-    const line = '#7a453c', rule = '#b08b6a', accent = '#b0483a', ink = '#2d4a68';
-    const caption = isEn ? 'Exact Symbolic & Numerical' : '符号复算与算法复现';
-    const margin = Math.min(182, Math.round(caption.length * (isEn ? 5.6 : 11.5)) + 20);
-    const drawing =
-        path('M-168 0H168M0 -150V145', rule, 1.1)
-        + path('M-135 88L135 88L0 -118Z', rule, 1.6, 'none')
-        + path('M-150 96C-118 -20 -68 -118 0 -118C68 -118 118 -12 146 96', accent, 2.6, 'none')
-        + path('M-142 36C-96 -74 -52 -118 0 -118C52 -118 96 -74 142 36', ink, 2.6, 'none')
-        + path('M-112 -118H112', accent, 1.5)
-        + path('M-135 88Q0 142 135 88', rule, 1.8, 'none')
-        + [[-82, -62], [82, -62], [-108, -10], [108, -10], [-126, 26], [126, 26]].map(([x, y]) =>
-            circle(x, y, 4.2, '#fffdf6', ink, 1.9)).join('')
-        + circle(-135, 88, 5.5, '#fffdf6', line, 2)
-        + circle(135, 88, 5.5, '#fffdf6', line, 2)
-        + circle(0, -118, 6.8, accent, '#fffdf6', 2)
-        + text(-166, -134, 'A ∩ B', 19, ink, 'text-anchor="start" font-style="italic" font-weight="600"')
-        + text(166, -134, '36 = 26 + 10', 17, accent, 'text-anchor="end" font-weight="600"')
-        + text(0, -134, 'c', 20, accent, 'font-style="italic" font-weight="700"');
-    const badge = rect(-17, -15, 34, 30, 'none', foil, 2.2) + path('M-8 -5L0 1L-8 7M2 7H10', foil, 2.2);
-    const title = isEn
-        ? words(90, 250, 'Executable', 68, cream, 'font-weight="bold" letter-spacing=".5"')
-            + words(90, 324, 'Classics', 68, cream, 'font-weight="bold" letter-spacing=".5"')
-        : words(90, 266, '算法代码复现', 76, cream, 'font-weight="bold" letter-spacing=".8"')
-            + words(94, 342, 'Python 复现算法', 36, cream, 'font-weight="600" letter-spacing="1"');
-    const foreign = isEn
-        ? words(95, 418, 'Symbolic & Numerical Reproductions', 30, foil, 'font-style="italic"')
-            + words(95, 458, 'of Classic Vision & Computing Algorithms', 28, foil, 'font-style="italic"')
-        : words(95, 424, 'Executable Classics & Symbolic Audits', 31, foil, 'font-style="italic"')
-            + words(95, 464, 'Exact Equations from Primary Sources', 29, foil, 'font-style="italic"');
-    const label = escape(isEn ? 'Executable Classics cover, Symbolic and Numerical Reproductions' : '《算法代码复现》封面，Python 复现算法');
-    return studyCover(isEn, {color, line, rule, badge, caption, margin, drawing, offset: -14, title, foreign, label});
-}
-
-export const renderSimulationsCover = () => renderSimulationsCoverBase(false);
-export const renderSimulationsCoverEn = () => renderSimulationsCoverBase(true);
+export const renderMathCover = () => renderMathCoverBase(false);
+export const renderMathCoverEn = () => renderMathCoverBase(true);
 
 export function renderCoverEn(id) {
     const book = byId.get(id), edition = editions[id];
@@ -358,8 +324,7 @@ ${frame(edition.color, foil)}
 
 export const studyCovers = {
     notes: [renderNotesCover, renderNotesCoverEn],
-    formalization: [renderFormalizationCover, renderFormalizationCoverEn],
-    simulations: [renderSimulationsCover, renderSimulationsCoverEn]
+    math: [renderMathCover, renderMathCoverEn]
 };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

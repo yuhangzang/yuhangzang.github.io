@@ -30,7 +30,7 @@ test('Shelves, groups and tags must match the books', () => {
     const change = (list, id, fields) => list.map(item => item.id === id ? { ...item, ...fields } : item);
     const grouped = books.find(book => book.group), [thread] = threads, [book] = books;
     validateTranslations(translations);
-    assert.throws(() => validateTranslations({ threads: change(threads, thread.id, { id: 'formalization' }), books }), /share the address/);
+    assert.throws(() => validateTranslations({ threads: change(threads, thread.id, { id: 'notes' }), books }), /share the address/);
     assert.throws(() => validateTranslations({ threads, books: change(books, grouped.id, { group: 'unknown' }) }), /Unknown group/);
     assert.throws(() => validateTranslations({ threads: change(threads, thread.id, { featured: thread.featured.slice(1) }), books }), /three featured/);
     assert.throws(() => validateTranslations({ threads, books: change(books, book.id, { id: 'all' }) }), /share the address all/);

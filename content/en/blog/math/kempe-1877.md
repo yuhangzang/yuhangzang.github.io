@@ -1,9 +1,9 @@
 ---
 title: "Formalizing Kempe’s Linkage Theorems: From Straight-Line Mechanisms to Angle Trisection"
 linkTitle: "Formalizing Kempe’s Linkage Theorems"
-weight: 100
-book_number: "F001"
 body_class: "ac-numbered-equations"
+weight: 20
+aliases: ["/translations/formalization/kempe-1877/"]
 ---
 
 ## 1. The Straight-Line Problem and What Formalization Uncovers {#background}

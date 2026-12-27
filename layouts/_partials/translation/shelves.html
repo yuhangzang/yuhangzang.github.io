@@ -3,7 +3,7 @@
 {{- $books := hugo.Data.translations.books -}}
 {{- $catalog := relLangURL "translations/all/" -}}
 {{- $meta := hugo.Data.translation_meta -}}
-{{- $series := where (index $meta.research.series $lang) "size" "gt" 0 -}}
+{{- $series := where (where (index $meta.research.series $lang) "section" "translations") "size" "gt" 0 -}}
 <div class="ac-canvas">
   <div class="ac-canvas__glow" aria-hidden="true"></div>
   <div class="ac-shell">

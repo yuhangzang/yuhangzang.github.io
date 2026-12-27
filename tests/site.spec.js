@@ -25,7 +25,7 @@ async function expectImageLoaded(locator) {
 
 async function expectHighlights(page, prefix) {
     await expect(page.locator('.ac-social-row .ac-email-link')).toHaveAttribute('href', email);
-    for (const path of ['translations/', 'translations/formalization/', 'translations/simulations/']) {
+    for (const path of ['translations/', 'blog/math/']) {
         await expect(page.locator(`#translations a[href="${prefix}${path}"]`)).toBeVisible();
     }
 
@@ -895,10 +895,9 @@ test('Old translation addresses keep their query and section when they redirect'
     await expect(page).toHaveURL('/translations/all/?q=boole');
 });
 
-test('Formalization and simulation pages have working links and fit narrow viewports', async ({ page }) => {
-    for (const prefix of ['/zh/translations/', '/translations/']) {
-        await page.goto(prefix + 'formalization/kempe-1877/');
-        await expect(page.locator('h3[id^="k"]')).toHaveCount(9);
+test('Math & Proofs pages have working links and fit narrow viewports', async ({ page }) => {
+    for (const prefix of ['/zh/blog/math/', '/blog/math/']) {
+        await page.goto(prefix + 'kempe-1877/');
         expect(await page.locator('.ac-source .td-code').count()).toBeGreaterThan(20);
         const broken = await page.locator('.td-content a[href^="#"]').evaluateAll(links =>
             links.map(a => a.hash.slice(1)).filter(id => id && !document.getElementById(decodeURIComponent(id))));
@@ -910,8 +909,8 @@ test('Formalization and simulation pages have working links and fit narrow viewp
     await fold.locator('summary').click();
     await expect(fold.locator('.td-code')).toBeVisible();
 
-    for (const prefix of ['/zh/translations/', '/translations/']) {
-        await page.goto(prefix + 'simulations/kruppa-1913/');
+    for (const prefix of ['/zh/blog/math/', '/blog/math/']) {
+        await page.goto(prefix + 'kruppa-1913/');
         const broken = await page.locator('.td-content a[href^="#"]').evaluateAll(links =>
             links.map(a => a.hash.slice(1)).filter(id => id && !document.getElementById(decodeURIComponent(id))));
         expect(broken).toEqual([]);

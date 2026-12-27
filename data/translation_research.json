@@ -21,26 +21,40 @@
       "change": "辨析透镜立体镜与双黑筒两组实验记录、德文原句句读界限及视网膜视差换算。"
     }
   ],
-  "formalizations": [
-    {
-      "slug": "kempe-1877",
-      "code": "F001",
-      "date": "2026-12-26",
-      "category": "Lean 4 / Mathlib4",
-      "work": "肯普《怎样画一条直线》（1877）",
-      "workUrl": "/zh/translations/kempe-straight-line-1877/",
-      "repo": "https://github.com/yuhangzang/classics-lean4"
-    }
-  ],
-  "simulations": [
+  "math": [
     {
       "slug": "kruppa-1913",
-      "code": "S001",
       "date": "2026-12-26",
-      "category": "SymPy / Python",
       "work": "克鲁帕《从两幅已知内参的透视图测定三维物体》（1913）",
       "workUrl": "/zh/translations/kruppa-1913/",
-      "repo": "https://github.com/yuhangzang/classics-sim"
+      "repo": "https://github.com/yuhangzang/classics-sim",
+      "cover": "/imgs/translation/kruppa/five-point.svg",
+      "enCover": "/imgs/translation/kruppa/five-point-en.svg",
+      "zh": {
+        "tags": ["多视图几何", "代数证明", "Python"],
+        "summary": "用同一个 2×2 Gram 矩阵统一解释克鲁帕五点问题两条六次曲线的恒定相切并推出本质矩阵三次方程，附有理数域精确认证与 1990 年表 1 独立复算。"
+      },
+      "en": {
+        "tags": ["Multi-View Geometry", "Algebraic Proofs", "Python"],
+        "summary": "A single 2×2 Gram matrix explains why Kruppa’s two sextics stay tangent at a spurious vertex and yields the cubic essential-matrix equation, backed by exact rational verification."
+      }
+    },
+    {
+      "slug": "kempe-1877",
+      "date": "2026-12-26",
+      "work": "肯普《怎样画一条直线》（1877）",
+      "workUrl": "/zh/translations/kempe-straight-line-1877/",
+      "repo": "https://github.com/yuhangzang/classics-lean4",
+      "cover": "/imgs/translation/kempe/inversion-overview.svg",
+      "enCover": "/imgs/translation/kempe/inversion-overview-en.svg",
+      "zh": {
+        "tags": ["定理形式化", "Lean 4", "平面几何"],
+        "summary": "在 Lean 4 / Mathlib4 中完成波塞利耶连杆、哈特反演器与肯普三等分角器九条定理的机器证明，并为原书靠插图默示的四条隐含前提构造反例。"
+      },
+      "en": {
+        "tags": ["Formalization", "Lean 4", "Plane Geometry"],
+        "summary": "Machine-checked Lean 4 / Mathlib4 proofs of nine theorems on Peaucellier’s linkage, Hart’s inversor, and Kempe’s angle trisector, plus verified counterexamples for four implicit hypotheses."
+      }
     }
   ]
 }

@@ -96,7 +96,7 @@ P'E:EA=AD:DP.
 
 [^n5]: 原注　见《皇家研究所会刊》，1874 年。
 [^n6]: 原注　论文全文载于剑桥《数学信使》，1875 年，第 4 卷，第 82–116 页，其中有许多关于这个题目数学方面的宝贵材料。
-[^hart-lean]: {{< t-note "hart-lean" >}}　仅由四根杆长与非平行四边形条件推出的哈特反演器及五杆直线定理 Lean 4 / Mathlib4 机器证明，见[定理形式化 F001](/zh/translations/formalization/kempe-1877/#hart)（[`Hart.lean`](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Hart.lean)）。
+[^hart-lean]: {{< t-note "hart-lean" >}}　仅由四根杆长与非平行四边形条件推出的哈特反演器及五杆直线定理 Lean 4 / Mathlib4 机器证明，见[数理笔记 · 肯普连杆定理群的形式化](/zh/blog/math/kempe-1877/#hart)（[`Hart.lean`](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Hart.lean)）。
 [^ratio]: {{< t-note "ratio" >}}　原文如此。照图中相似三角形推算，CP′ : CP 应等于 P′E : EA，仍是常数，不影响下面的结论。
 [^n7]: 原注　径向条同横动条对调，就把瓦特平行运动机构变成“蚱蜢式”平行运动机构。同样的变换还表明，固定“风筝”一条所成的装置画出的曲线，同固定反平行四边形一条所成的装置画出的一样。这很有意思，说明三条机构的描线，即那条六次曲线，分解为一个圆和一条四次曲线的情形，其实只有一种。
 [^n8]: 原注　关于它和下面所讲装置的完整说明，见《自然》第 12 卷第 168 页和第 214 页。

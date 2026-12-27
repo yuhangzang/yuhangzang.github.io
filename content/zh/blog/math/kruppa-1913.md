@@ -1,9 +1,9 @@
 ---
 title: "克鲁帕五点问题新解：从六次曲线相切到本质矩阵"
 linkTitle: "克鲁帕五点问题新解"
-weight: 100
-book_number: "S001"
 body_class: "ac-numbered-equations"
+weight: 10
+aliases: ["/translations/simulations/kruppa-1913/"]
 ---
 
 ## 1. 克鲁帕五点问题与相切悬案 {#background}

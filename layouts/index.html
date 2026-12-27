@@ -30,13 +30,12 @@
           <div id="translations">
             <div class="ac-focus-label">{{ if $isZh }}公益翻译{{ else }}Volunteer translation{{ end }}</div>
             {{- $library := relLangURL "translations/" }}
-            {{- $proofs := relLangURL "translations/formalization/" }}
-            {{- $code := relLangURL "translations/simulations/" }}
+            {{- $math := relLangURL "blog/math/" }}
             {{- if $isZh }}
-            <p>我喜欢做<a href="{{ $library }}">公益翻译</a>，也会为部分译作配上 <a href="{{ $proofs }}">Lean&nbsp;4 形式化证明</a>和<a href="{{ $code }}">算法复现代码</a>。</p>
+            <p>我喜欢做<a href="{{ $library }}">公益翻译</a>，也会在<a href="{{ $math }}">数理笔记</a>中继续做数学推导、Lean&nbsp;4 形式化证明与算法代码验证。</p>
             <p>如果你在找译本，欢迎来信告诉我书名或篇名，以及希望译成的语言。</p>
             {{- else }}
-            <p>I enjoy <a href="{{ $library }}">translating scientific classics</a> as a volunteer, sometimes adding <a href="{{ $proofs }}">Lean&nbsp;4 proofs</a> or <a href="{{ $code }}">runnable code</a>.</p>
+            <p>I enjoy <a href="{{ $library }}">translating scientific classics</a> as a volunteer, and write <a href="{{ $math }}">math &amp; proof notes</a> with Lean&nbsp;4 formalizations and runnable code.</p>
             <p>Looking for a translation? Email me the book or paper title and your preferred language.</p>
             {{- end }}
           </div>

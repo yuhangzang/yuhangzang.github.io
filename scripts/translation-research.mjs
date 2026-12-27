@@ -20,29 +20,29 @@ export function lambertRows(source) {
 }
 
 export const researchSeries = [
-    { id: 'notes', key: 'notes', code: 'N', prefix: 'study-', label: 'Textual Note', icon: 'fa-solid fa-file-lines',
+    { id: 'notes', section: 'translations', key: 'notes', code: 'N', prefix: 'study-', label: 'Textual Note', icon: 'fa-solid fa-file-lines',
         zh: '底本比勘与数值复算', en: 'Collation and recalculation' },
-    { id: 'formalization', key: 'formalizations', code: 'F', prefix: 'formal-', label: 'Formalized Theorem', icon: 'fa-solid fa-square-check',
-        zh: 'Lean 4 机器验证证明', en: 'Lean 4 machine-checked proofs' },
-    { id: 'simulations', key: 'simulations', code: 'S', prefix: 'sim-', label: 'Executable Classic', icon: 'fa-solid fa-code',
-        zh: 'Python 复现算法', en: 'Symbolic and numerical reproductions' }
+    { id: 'math', section: 'blog', key: 'math', prefix: 'math-', label: 'Math & Proofs', icon: 'fa-solid fa-square-root-variable',
+        zh: '数学推导、Lean 4 形式化与算法验证', en: 'Proofs, Lean 4 formalizations & algorithms' }
 ];
 
 const field = (src, key) => src.match(new RegExp('^' + key + ': "(.+)"$', 'm'))[1];
 const optField = (src, key) => src.match(new RegExp('^' + key + ': "(.+)"$', 'm'))?.[1] || '';
 const months = ['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
-const newest = (a, b) => b.date.localeCompare(a.date) || Number(b.code.slice(1)) - Number(a.code.slice(1));
+const codeNum = c => c ? Number(c.slice(1)) : 0;
+const newest = (a, b) => b.date.localeCompare(a.date) || codeNum(b.code) - codeNum(a.code);
 
 function studyPage(entry, series, lang, content, version, credit) {
     const owner = credit.owners[lang];
     const isZh = lang === 'zh';
     const { slug, code, date } = entry;
     const title = field(content, 'title'), description = optField(content, 'description');
-    assert.equal(field(content, 'book_number'), code, slug);
+    if (code) assert.equal(field(content, 'book_number'), code, slug);
     const id = (isZh ? '' : 'en-') + series.prefix + slug;
     const url = series.url + slug + '/', URL = siteURL + url;
     const name = credit[lang], language = isZh ? 'zh-CN' : 'en';
-    const label = (isZh ? series.title : series.label) + ' ' + code;
+    const baseLabel = isZh ? series.title : series.label;
+    const label = code ? `${baseLabel} ${code}` : baseLabel;
     const parts = date.split('-').map(Number);
     const [year, month, day] = parts;
     const csl = {id, type:'article', title, author:[owner], issued:{'date-parts':[parts]},
@@ -63,7 +63,11 @@ function studyPage(entry, series, lang, content, version, credit) {
         name:title,headline:title,...(description ? {abstract:description} : {}),version,inLanguage:language,datePublished:date,
         author:[{'@type':'Person','@id':personID,name,alternateName:isZh ? credit.en : credit.zh,sameAs:credit.orcid}]
     });
-    return {...entry, kind:'study', lang, url, title, description, citeBox, bookURL:url, owner, csl, text, schema, tags,
+    const loc = entry[lang] || {};
+    const cardCover = isZh ? (entry.cover || '') : (entry.enCover || entry.cover || '');
+    return {...entry, kind:'study', lang, url, title, description,
+        cardCover, cardTags: loc.tags || [], cardSummary: loc.summary || description,
+        citeBox, bookURL:url, owner, csl, text, schema, tags,
         exportBase:'/data/translations/'+id};
 }
 
@@ -83,15 +87,22 @@ export async function addResearch(directory, books, library) {
         for (const {code, date, workUrl, slug} of entries) {
             assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug), slug);
             assert.equal(new Date(date).toISOString().slice(0,10), date);
-            assert(code.startsWith(spec.code) && /^[A-Z]\d{3,}$/.test(code) && !codes.has(code), code);
-            codes.add(code);
-            assert(pages[workUrl], `Unknown workUrl ${workUrl}`);
+            if (spec.code) {
+                assert(code && code.startsWith(spec.code) && /^[A-Z]\d{3,}$/.test(code) && !codes.has(code), code);
+                codes.add(code);
+            }
+            if (workUrl) assert(pages[workUrl], `Unknown workUrl ${workUrl}`);
+        }
+        for (const entry of entries) {
+            for (const c of [entry.cover, entry.enCover].filter(Boolean)) {
+                assert(existsSync(path.join(directory, 'static', c)), `Missing card cover ${c}`);
+            }
         }
         for (const lang of ['zh', 'en']) {
             const isZh = lang === 'zh';
-            const base = `content/${lang}/translations/${spec.id}/`;
+            const base = `content/${lang}/${spec.section}/${spec.id}/`;
             const title = field(await source(base + '_index.md'), 'title');
-            const url = (isZh ? '/zh' : '') + '/translations/' + spec.id + '/';
+            const url = (isZh ? '/zh' : '') + `/${spec.section}/${spec.id}/`;
             const items = [];
             for (const entry of entries) {
                 const file = base + entry.slug + '.md';
@@ -100,15 +111,17 @@ export async function addResearch(directory, books, library) {
                 assert(!pages[study.url], study.url);
                 pages[study.url] = study;
                 items.push(study.url);
-                const bookURL = pages[entry.workUrl].bookURL;
-                const volume = pages[isZh ? bookURL : englishEditions.get(bookURL)];
-                if (volume) (volume.related ??= []).push({series:title, url:study.url});
+                if (entry.workUrl) {
+                    const bookURL = pages[entry.workUrl].bookURL;
+                    const volume = pages[isZh ? bookURL : englishEditions.get(bookURL)];
+                    if (volume) (volume.related ??= []).push({series:title, url:study.url});
+                }
             }
             const n = items.length;
             const unit = spec.id === 'notes' ? (n === 1 ? 'note' : 'notes') : (n === 1 ? 'entry' : 'entries');
             const cover = '/imgs/translation/' + spec.id + (isZh ? '/cover.svg' : '/cover-en.svg');
             const repos = [...new Set(items.map(u => pages[u].repo).filter(Boolean))];
-            series[lang].push({id:spec.id, icon:spec.icon, url, title, cover, repos, items, size:n,
+            series[lang].push({id:spec.id, section:spec.section, icon:spec.icon, url, title, cover, repos, items, size:n,
                 count:isZh ? `${n} 篇` : `${n} ${unit}`, description:spec[lang]});
         }
     }

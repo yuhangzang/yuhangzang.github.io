@@ -22,7 +22,7 @@ const catalogue = {
 export function validateTranslations({ threads, books }) {
     const byId = new Map(books.map(book => [book.id, book])), threadIds = new Set(threads.map(thread => thread.id));
     if (byId.size !== books.length) throw new Error('Duplicate book id');
-    const used = new Set([catalogue.id, ...researchSeries.map(s => s.id)]);
+    const used = new Set([catalogue.id, ...researchSeries.filter(s => s.section === 'translations').map(s => s.id)]);
     for (const {id} of [...threads, ...books]) {
         if (used.has(id)) throw new Error(`Two translation pages share the address ${id}`);
         used.add(id);
@@ -52,7 +52,7 @@ export function updateMenu(config, translations, series) {
     validateTranslations(translations);
     const { threads, books } = translations;
     for (const lang of ['en', 'zh']) {
-        const studies = series[lang].filter(s => s.size);
+        const studies = series[lang].filter(s => s.section === 'translations' && s.size);
         const block = new RegExp(`^( *)# BEGIN translation threads \\(${lang}\\).*\\n[\\s\\S]*?^ *# END translation threads \\(${lang}\\)$`, 'm');
         if (!block.test(config)) throw new Error(`hugo.yaml has no translation threads block for ${lang}`);
         config = config.replace(block, (_, indent) => [

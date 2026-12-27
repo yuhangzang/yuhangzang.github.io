@@ -26,7 +26,7 @@ export function translationLibrary({books, contributors}, profile, zh) {
     const orcid = `https://orcid.org/${profile.identifiers.orcid}`;
     const translator = {...person({...owner,zh:profile.name}), '@id':personID, name:zh, sameAs:orcid};
     const cslName = ({given,family}) => ({family,given});
-    const sourceIds = new Set(['all', ...researchSeries.map(s => s.id), ...books.map(b => b.thread)]);
+    const sourceIds = new Set(['all', ...researchSeries.filter(s => s.section === 'translations').map(s => s.id), ...books.map(b => b.thread)]);
     for (const b of books) {
         const {year, works:sources, primary} = b.edition;
         const main = sources.find(w => w.id === primary);

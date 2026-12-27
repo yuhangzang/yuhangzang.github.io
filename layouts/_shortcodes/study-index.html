@@ -13,5 +13,5 @@
 
 {{ range $series.items -}}
 {{- $entry := index $meta.pages . -}}
-- [{{ $entry.code }} · {{ $entry.title | htmlEscape | safeHTML }}]({{ . }}){{ if $zh }}（{{ $entry.date }}）{{ else }} ({{ $entry.date }}){{ end }}
+- [{{ with $entry.code }}{{ . }} · {{ end }}{{ $entry.title | htmlEscape | safeHTML }}]({{ . }}){{ if $zh }}（{{ $entry.date }}）{{ else }} ({{ $entry.date }}){{ end }}
 {{ end -}}

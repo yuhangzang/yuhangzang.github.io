@@ -74,4 +74,4 @@ OA^2-AP^2=On^2-Pn^2=(On-Pn)(On+Pn)=OC\cdot OP.
 
 如果不用同样大小的“风筝”和“矛头”，风筝仍同前面一样，矛头却只取原来的一半大，而角度保持相同，两个图形的高的乘积就等于从前的一半，仍旧不变。现在我不把一个图形的杆重叠在另一个上，而如图十那样，把两个图形的短杆首尾相接。然后，同前面的情形一样，把各杆相接处的铰链固定，便得到一个单元，再用一根附加杆，就能画出直线。巴黎国立工艺博物馆在借展上展出了采用这种单元的模型，做工精美绝伦，**铅笔仿佛沿着直线游过去**。
 
-[^inversion]: {{< t-note "inversion" >}}　OC 同 OP 的乘积不变，在几何里叫作[反演](https://zh.wikipedia.org/wiki/反演)。反演把过 O 点的圆变成直线，所以一根画圆的杆经过单元一转换，就画出了直线。本节正、负两类波塞利耶单元的 Lean 4 / Mathlib4 机器证明见[定理形式化 F001](/zh/translations/formalization/kempe-1877/#peaucellier)（[`Peaucellier.lean`](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Peaucellier.lean)）。
+[^inversion]: {{< t-note "inversion" >}}　OC 同 OP 的乘积不变，在几何里叫作[反演](https://zh.wikipedia.org/wiki/反演)。反演把过 O 点的圆变成直线，所以一根画圆的杆经过单元一转换，就画出了直线。本节正、负两类波塞利耶单元的 Lean 4 / Mathlib4 机器证明见[数理笔记 · 肯普连杆定理群的形式化](/zh/blog/math/kempe-1877/#peaucellier)（[`Peaucellier.lean`](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Peaucellier.lean)）。

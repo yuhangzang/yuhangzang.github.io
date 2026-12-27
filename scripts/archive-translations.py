@@ -42,7 +42,7 @@ for filename in ["translations.json", "translation_research.json"]:
 collect("README.txt", f"""译丛校勘记 · 中文译丛
 {meta['zh']}（{meta['en']}）译注。{meta['orcid']}
 v{edition['version']} · {edition['date']}
-zh/translations 与 translations 分别收录中文、英文各卷正文与版权说明，其下 notes、formalization、simulations 收录校勘记、定理形式化与算法复现。
+zh/translations 与 translations 分别收录中文、英文各卷正文、版权说明与校勘记（notes），zh/blog/math 与 blog/math 收录数理笔记。
 正文中的导航、参考文献和交互演示链接指向在线页面。各卷使用条件见各自的 copyright/index.md。
 """)
 collect("SHA256SUMS", "".join(f"{hashlib.sha256(files[n]).hexdigest()}  {n}\n" for n in sorted(files)))

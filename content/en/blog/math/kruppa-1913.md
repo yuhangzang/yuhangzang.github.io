@@ -1,9 +1,9 @@
 ---
 title: "Kruppa’s Five-Point Problem Revisited: From Tangent Sextics to the Essential Matrix"
 linkTitle: "Kruppa’s Five-Point Problem Revisited"
-weight: 100
-book_number: "S001"
 body_class: "ac-numbered-equations"
+weight: 10
+aliases: ["/translations/simulations/kruppa-1913/"]
 ---
 
 ## 1. Kruppa’s Five-Point Problem and the Tangency Puzzle {#background}

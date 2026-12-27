@@ -7,103 +7,164 @@
 {{- $posts := hugo.Data.blogs.posts -}}
 {{- $pubData := hugo.Data.publications -}}
 {{- $profile := hugo.Data.profile -}}
+{{- $meta := hugo.Data.translation_meta -}}
+{{- $mathSeries := index (where (index $meta.research.series $lang) "id" "math") 0 -}}
 
 <div class="ac-canvas">
   <div class="ac-canvas__glow" aria-hidden="true"></div>
   <div class="ac-shell">
     <div class="ac-eyebrow-rule" aria-hidden="true">
-      <span>{{ if $isZh }}技术写作{{ else }}TECHNICAL WRITING{{ end }}</span>
+      <span>{{ if $isZh }}技术与研究写作{{ else }}RESEARCH &amp; TECHNICAL WRITING{{ end }}</span>
       <i></i>
     </div>
     <header class="ac-page-header">
       <div class="ac-page-header-main">
         <h1 class="ac-page-title">{{ if $isZh }}博客{{ else }}Blog{{ end }}</h1>
-      <p class="ac-page-lead">
-        {{ if $isZh }}收录发表在小红书与 Hugging Face Blog 等平台的实证研究与技术文章，点击卡片打开小红书笔记，亦可通过底部链接直达永久英文原文或小红书主页。{{ else }}Empirical studies and engineering notes on multimodal agents and harnesses. Click any card to read the full post.{{ end }}
-      </p>
-    </div>
-    <div class="ac-page-header-actions">
-      <a href="https://huggingface.co/{{ $pubData.author.identifiers.huggingface }}" target="_blank" rel="noopener noreferrer" class="ac-btn ac-btn-ghost">
-        <img src="/imgs/huggingface.svg" alt="" class="ac-pill-logo" width="18" height="18" aria-hidden="true">
-        <span>Hugging Face</span>
-      </a>
-      {{- with $profile.xiaohongshu }}
-      <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="ac-btn ac-btn-ghost">
-        <img src="/imgs/xiaohongshu.svg" alt="" class="ac-pill-logo" width="15" height="15" aria-hidden="true">
-        <span>{{ if $isZh }}小红书{{ else }}RedNote{{ end }}</span>
-      </a>
-      {{- end }}
-    </div>
-  </header>
+      </div>
+    </header>
 
-  <div class="ac-blog-grid">
-    {{- range $posts }}
-      {{- $loc := index . $lang -}}
-      {{- $url := $loc.url | default .url -}}
-      {{- $platform := $loc.platform | default .platform -}}
-      {{- $cover := $loc.cover | default .cover -}}
-      {{- $tags := $loc.tags | default .tags -}}
-      {{- $author := $loc.author | default (index $profile $lang).name -}}
-      <article class="ac-blog-card" id="{{ .id }}">
-        {{- with $cover }}
-        <div class="ac-blog-card__media">
-          <img class="ac-blog-card__image" src="{{ . }}" alt="{{ $loc.title }}" width="1280" height="720" loading="lazy" decoding="async">
-        </div>
+    {{- with $mathSeries }}
+    <section class="ac-blog-section" id="math-notes" aria-labelledby="math-notes-heading">
+      <div class="ac-shelf-head">
+        <h2 id="math-notes-heading" class="ac-section-title">{{ .title }}</h2>
+        <a class="ac-more-link" href="{{ .url }}">{{ if $isZh }}进入文集（{{ .count }}）{{ else }}Open notebook ({{ .count }}){{ end }} →</a>
+      </div>
+      <div class="ac-blog-grid">
+        {{- range .items }}
+          {{- $entry := index $meta.pages . }}
+          <article class="ac-blog-card" id="{{ $entry.slug }}">
+            {{- with $entry.cardCover }}
+            <div class="ac-blog-card__media ac-blog-card__media--math">
+              <img class="ac-blog-card__image ac-blog-card__image--math" src="{{ . }}" alt="{{ $entry.title }}" width="740" height="312" loading="lazy" decoding="async">
+            </div>
+            {{- end }}
+
+            <div class="ac-blog-card__body">
+              <h3 class="ac-blog-card-title">
+                <a class="ac-blog-card__link" href="{{ $entry.url }}">{{ $entry.title }}</a>
+              </h3>
+
+              <p class="ac-blog-card__meta">
+                <time datetime="{{ $entry.date }}">{{ $entry.date }}</time>
+                <span class="ac-blog-card__sep" aria-hidden="true">·</span>
+                <span>{{ index $meta $lang }}</span>
+              </p>
+
+              {{- with $entry.cardTags }}
+              <ul class="ac-blog-card__tags" aria-label="{{ if $isZh }}文章标签{{ else }}Post tags{{ end }}">
+                {{- range . }}
+                <li class="ac-blog-tag">
+                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                  <span>{{ . }}</span>
+                </li>
+                {{- end }}
+              </ul>
+              {{- end }}
+
+              {{- with $entry.cardSummary }}
+              <p class="ac-blog-card-summary">{{ . }}</p>
+              {{- end }}
+
+              {{- with $entry.repo }}
+              <div class="ac-blog-card__actions">
+                <a class="ac-blog-card__alt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  <span>{{ strings.TrimPrefix "https://github.com/" . }}</span>
+                </a>
+              </div>
+              {{- end }}
+            </div>
+          </article>
         {{- end }}
+      </div>
+    </section>
+    {{- end }}
 
-        <div class="ac-blog-card__body">
-          <h2 class="ac-blog-card-title">
-            <a class="ac-blog-card__link" href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $loc.title }}&#8288;<i class="fa-solid fa-arrow-up-right-from-square ac-blog-card__ext" aria-hidden="true"></i></a>
-          </h2>
-
-          <p class="ac-blog-card__meta">
-            <time datetime="{{ .date }}">{{ .date }}</time>
-            <span class="ac-blog-card__sep" aria-hidden="true">·</span>
-            <span>{{ $author }}</span>
-            {{- with .readingMinutes }}
-            <span class="ac-blog-card__sep" aria-hidden="true">·</span>
-            <span>{{ if $isZh }}{{ . }} 分钟{{ else }}{{ . }} min{{ end }}</span>
-            {{- end }}
-            {{- with $platform }}
-            <span class="ac-blog-card__sep" aria-hidden="true">·</span>
-            <span>{{ replace . "Hugging Face Blog" "HF Blog" }}</span>
-            {{- end }}
-          </p>
-
-          {{- with $tags }}
-          <ul class="ac-blog-card__tags" aria-label="{{ if $isZh }}文章标签{{ else }}Post tags{{ end }}">
-            {{- range . }}
-            <li class="ac-blog-tag">
-              <i class="fa-solid fa-tag" aria-hidden="true"></i>
-              <span>{{ . }}</span>
-            </li>
-            {{- end }}
-          </ul>
-          {{- end }}
-
-          {{- with $loc.summary }}
-          <p class="ac-blog-card-summary">{{ . }}</p>
-          {{- end }}
-
-          {{- if and $loc.url (ne $loc.url .url) }}
-          <div class="ac-blog-card__actions">
-            <a class="ac-blog-card__alt-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-              <img src="/imgs/huggingface.svg" alt="" class="ac-pill-logo" width="15" height="15" aria-hidden="true">
-              <span>{{ if $isZh }}HF Blog 英文原文{{ else }}HF Blog{{ end }}</span>
-            </a>
-            {{- with $profile.xiaohongshu }}
-            <span class="ac-blog-card__sep" aria-hidden="true">·</span>
-            <a class="ac-blog-card__alt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
-              <img src="/imgs/xiaohongshu.svg" alt="" class="ac-pill-logo" width="14" height="14" aria-hidden="true">
-              <span>{{ if $isZh }}小红书主页{{ else }}RedNote Profile{{ end }}</span>
-            </a>
-            {{- end }}
-          </div>
+    <section class="ac-blog-section" id="multimodal-notes" aria-labelledby="multimodal-notes-heading">
+      <div class="ac-shelf-head">
+        <h2 id="multimodal-notes-heading" class="ac-section-title">{{ if $isZh }}多模态笔记{{ else }}Multimodal Notes{{ end }}</h2>
+        <div class="ac-page-header-actions">
+          <a href="https://huggingface.co/{{ $pubData.author.identifiers.huggingface }}" target="_blank" rel="noopener noreferrer" class="ac-btn ac-btn-ghost">
+            <img src="/imgs/huggingface.svg" alt="" class="ac-pill-logo" width="18" height="18" aria-hidden="true">
+            <span>Hugging Face</span>
+          </a>
+          {{- with $profile.xiaohongshu }}
+          <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="ac-btn ac-btn-ghost">
+            <img src="/imgs/xiaohongshu.svg" alt="" class="ac-pill-logo" width="15" height="15" aria-hidden="true">
+            <span>{{ if $isZh }}小红书{{ else }}RedNote{{ end }}</span>
+          </a>
           {{- end }}
         </div>
-      </article>
-    {{- end }}
-  </div>
+      </div>
+      <div class="ac-blog-grid">
+        {{- range $posts }}
+          {{- $loc := index . $lang -}}
+          {{- $url := $loc.url | default .url -}}
+          {{- $platform := $loc.platform | default .platform -}}
+          {{- $cover := $loc.cover | default .cover -}}
+          {{- $tags := $loc.tags | default .tags -}}
+          {{- $author := $loc.author | default (index $profile $lang).name -}}
+          <article class="ac-blog-card" id="{{ .id }}">
+            {{- with $cover }}
+            <div class="ac-blog-card__media">
+              <img class="ac-blog-card__image" src="{{ . }}" alt="{{ $loc.title }}" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+            {{- end }}
+
+            <div class="ac-blog-card__body">
+              <h3 class="ac-blog-card-title">
+                <a class="ac-blog-card__link" href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $loc.title }}&#8288;<i class="fa-solid fa-arrow-up-right-from-square ac-blog-card__ext" aria-hidden="true"></i></a>
+              </h3>
+
+              <p class="ac-blog-card__meta">
+                <time datetime="{{ .date }}">{{ .date }}</time>
+                <span class="ac-blog-card__sep" aria-hidden="true">·</span>
+                <span>{{ $author }}</span>
+                {{- with .readingMinutes }}
+                <span class="ac-blog-card__sep" aria-hidden="true">·</span>
+                <span>{{ if $isZh }}{{ . }} 分钟{{ else }}{{ . }} min{{ end }}</span>
+                {{- end }}
+                {{- with $platform }}
+                <span class="ac-blog-card__sep" aria-hidden="true">·</span>
+                <span>{{ replace . "Hugging Face Blog" "HF Blog" }}</span>
+                {{- end }}
+              </p>
+
+              {{- with $tags }}
+              <ul class="ac-blog-card__tags" aria-label="{{ if $isZh }}文章标签{{ else }}Post tags{{ end }}">
+                {{- range . }}
+                <li class="ac-blog-tag">
+                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                  <span>{{ . }}</span>
+                </li>
+                {{- end }}
+              </ul>
+              {{- end }}
+
+              {{- with $loc.summary }}
+              <p class="ac-blog-card-summary">{{ . }}</p>
+              {{- end }}
+
+              {{- if and $loc.url (ne $loc.url .url) }}
+              <div class="ac-blog-card__actions">
+                <a class="ac-blog-card__alt-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+                  <img src="/imgs/huggingface.svg" alt="" class="ac-pill-logo" width="15" height="15" aria-hidden="true">
+                  <span>{{ if $isZh }}HF Blog 英文原文{{ else }}HF Blog{{ end }}</span>
+                </a>
+                {{- with $profile.xiaohongshu }}
+                <span class="ac-blog-card__sep" aria-hidden="true">·</span>
+                <a class="ac-blog-card__alt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+                  <img src="/imgs/xiaohongshu.svg" alt="" class="ac-pill-logo" width="14" height="14" aria-hidden="true">
+                  <span>{{ if $isZh }}小红书主页{{ else }}RedNote Profile{{ end }}</span>
+                </a>
+                {{- end }}
+              </div>
+              {{- end }}
+            </div>
+          </article>
+        {{- end }}
+      </div>
+    </section>
   </div>
 </div>
 {{ end -}}
