@@ -551,4 +551,23 @@ import { formatCount, githubClient, hfMetrics, SCHOLAR_URL } from './metrics.js'
       observer.observe(el);
     }
   })();
+
+  // Auto-open folded <details> blocks (such as #code-Plane) when targeted by a hash link.
+  (() => {
+    const openFoldTarget = raw => {
+      if (!raw) return;
+      let el = document.getElementById(raw);
+      if (!el) {
+        try { el = document.getElementById(decodeURIComponent(raw)); } catch { return; }
+      }
+      const fold = el && (el.matches('details') ? el : el.closest('details'));
+      if (fold && !fold.open) fold.open = true;
+    };
+    if (location.hash.length > 1) openFoldTarget(location.hash.slice(1));
+    window.addEventListener('hashchange', () => openFoldTarget(location.hash.slice(1)));
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link && link.hash.length > 1) openFoldTarget(link.hash.slice(1));
+    });
+  })();
 })();

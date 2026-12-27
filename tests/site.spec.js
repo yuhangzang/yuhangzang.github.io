@@ -925,10 +925,13 @@ test('Math & Proofs pages have working links and fit narrow viewports', async ({
         await expect(page.locator('#code-PeaucellierCollinear > summary')).toContainText(labels[1]);
         await expect(page.locator('#code-peaucellier_collinear > summary')).toContainText(labels[2]);
     }
-    const fold = page.locator('.ac-source__fold').first();
+    const fold = page.locator('#code-PeaucellierCell');
     await expect(fold.locator('.td-code')).toBeHidden();
     await fold.locator('summary').click();
     await expect(fold.locator('.td-code')).toBeVisible();
+    await expect(page.locator('#code-Plane .td-code')).toBeHidden();
+    await fold.locator('pre a[href="#code-Plane"]').first().click();
+    await expect(page.locator('#code-Plane .td-code')).toBeVisible();
 
     for (const prefix of ['/zh/blog/math/', '/blog/math/']) {
         await page.goto(prefix + 'kruppa-1913/');
