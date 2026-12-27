@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 312" width="740" height="312" role="img" aria-label="双联对照图：(a) 杆长 17 与 10 的波塞利耶直线机构，OC=9、OP=21、乘积 189；(b) 去掉 C≠P 前提后菱形压扁使 C 与 P 重合，乘积变为 81" font-family="Georgia,Songti SC,STSong,Noto Serif CJK SC,serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="740" height="312" fill="#fbf8ef"/>
+<text x="188" y="24" font-size="14.5" fill="#302e28" font-weight="600" text-anchor="middle">(a) 正常波塞利耶单元（L=17, r=10）</text>
+<text x="552" y="24" font-size="14.5" fill="#a63426" font-weight="600" text-anchor="middle">(b) 去掉 C ≠ P：菱形压扁反例</text>
+<rect x="20" y="38" width="336" height="236" rx="4" fill="#fffdf4" stroke="#cfc5b0" stroke-width="1.3"/>
+<rect x="384" y="38" width="336" height="236" rx="4" fill="#fffdf4" stroke="#d8b9b0" stroke-width="1.3"/>
+<text x="188" y="296" font-size="13" fill="#544b42" text-anchor="middle">附加杆 QC=OQ 迫使 C 走圆 ⇒ P 沿竖直线移动</text>
+<text x="552" y="296" font-size="13" fill="#544b42" text-anchor="middle">未排除 C=P 时，公式 OC·OP = L²−r² 直接失效</text>
+<circle cx="106.4" cy="162.0" r="50.4" fill="#e6f0ef" fill-opacity="0.35" stroke="#2d5a6b" stroke-width="1.3" stroke-dasharray="4,3"/>
+<line x1="291.2" y1="68" x2="291.2" y2="248" stroke="#a63426" stroke-width="2.1" stroke-dasharray="6,3"/>
+<line x1="56.0" y1="162.0" x2="291.2" y2="162.0" stroke="#b9a88a" stroke-width="1.2" stroke-dasharray="3,3"/>
+<polygon points="224.0,82.0 156.8,162.0 224.0,242.0 291.2,162.0" fill="#e3cf9b" fill-opacity="0.22" stroke="none"/>
+<line x1="56.0" y1="162.0" x2="224.0" y2="82.0" stroke="#2d5a6b" stroke-width="2.3"/>
+<line x1="56.0" y1="162.0" x2="224.0" y2="242.0" stroke="#2d5a6b" stroke-width="2.3"/>
+<line x1="224.0" y1="82.0" x2="156.8" y2="162.0" stroke="#a63426" stroke-width="2.1"/>
+<line x1="224.0" y1="242.0" x2="156.8" y2="162.0" stroke="#a63426" stroke-width="2.1"/>
+<line x1="224.0" y1="82.0" x2="291.2" y2="162.0" stroke="#a63426" stroke-width="2.1"/>
+<line x1="224.0" y1="242.0" x2="291.2" y2="162.0" stroke="#a63426" stroke-width="2.1"/>
+<line x1="106.4" y1="162.0" x2="156.8" y2="162.0" stroke="#302e28" stroke-width="1.8"/>
+<circle cx="56.0" cy="162.0" r="4.4" fill="#302e28" stroke="#fffdf4" stroke-width="1.3"/>
+<text x="43.0" y="167.0" font-size="13" fill="#302e28" font-style="italic" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">O</text>
+<circle cx="106.4" cy="162.0" r="3.8" fill="#2d5a6b" stroke="#fffdf4" stroke-width="1.3"/>
+<text x="106.4" y="179.0" font-size="13" fill="#2d5a6b" font-style="italic" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">Q</text>
+<circle cx="224.0" cy="82.0" r="3.8" fill="#302e28" stroke="#fffdf4" stroke-width="1.3"/>
+<text x="226.0" y="72.0" font-size="13" fill="#302e28" font-style="italic" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">A</text>
+<circle cx="224.0" cy="242.0" r="3.8" fill="#302e28" stroke="#fffdf4" stroke-width="1.3"/>
+<text x="226.0" y="259.0" font-size="13" fill="#302e28" font-style="italic" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">B</text>
+<circle cx="156.8" cy="162.0" r="4.4" fill="#2d5a6b" stroke="#fffdf4" stroke-width="1.3"/>
+<text x="156.8" y="151.0" font-size="13" fill="#2d5a6b" font-style="italic" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">C</text>
+<circle cx="291.2" cy="162.0" r="4.4" fill="#a63426" stroke="#fffdf4" stroke-width="1.3"/>
+<text x="305.2" y="167.0" font-size="13" fill="#a63426" font-style="italic" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">P</text>
+<text x="122" y="106" font-size="11.5" fill="#2d5a6b" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">17</text>
+<text x="268" y="114" font-size="11.5" fill="#a63426" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">10</text>
+<text x="294" y="262" font-size="11" fill="#a63426" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">直线轨迹</text>
+<text x="188" y="58" font-size="12" fill="#302e28" font-weight="600" text-anchor="middle">OC = 9，OP = 21 ⇒ OC·OP = 189 = 17²−10²</text>
+<line x1="442.0" y1="162.0" x2="602.8" y2="162.0" stroke="#cfc5b0" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="442.0" y1="162.0" x2="610.0" y2="82.0" stroke="#2d5a6b" stroke-width="2.3"/>
+<line x1="442.0" y1="162.0" x2="610.0" y2="242.0" stroke="#2d5a6b" stroke-width="2.3"/>
+<line x1="610.0" y1="82.0" x2="542.8" y2="162.0" stroke="#a63426" stroke-width="4.4" stroke-opacity="0.28"/>
+<line x1="610.0" y1="82.0" x2="542.8" y2="162.0" stroke="#a63426" stroke-width="2.0"/>
+<line x1="610.0" y1="242.0" x2="542.8" y2="162.0" stroke="#a63426" stroke-width="4.4" stroke-opacity="0.28"/>
+<line x1="610.0" y1="242.0" x2="542.8" y2="162.0" stroke="#a63426" stroke-width="2.0"/>
+<circle cx="542.8" cy="162.0" r="9.5" fill="none" stroke="#a63426" stroke-width="1.5" stroke-dasharray="3,2"/>
+<circle cx="442.0" cy="162.0" r="3.9" fill="#302e28" stroke="#fffdf4" stroke-width="1.3"/>
+<text x="429.0" y="167.0" font-size="13" fill="#302e28" font-style="italic" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">O</text>
+<circle cx="610.0" cy="82.0" r="3.9" fill="#302e28" stroke="#fffdf4" stroke-width="1.3"/>
+<text x="614.0" y="72.0" font-size="13" fill="#302e28" font-style="italic" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">A</text>
+<circle cx="610.0" cy="242.0" r="3.9" fill="#302e28" stroke="#fffdf4" stroke-width="1.3"/>
+<text x="623.0" y="247.0" font-size="13" fill="#302e28" font-style="italic" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">B</text>
+<circle cx="542.8" cy="162.0" r="4.6" fill="#a63426" stroke="#fffdf4" stroke-width="1.3"/>
+<text x="576.8" y="167.0" font-size="13" fill="#a63426" font-style="italic" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">C = P</text>
+<text x="506" y="106" font-size="11.5" fill="#2d5a6b" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">17</text>
+<text x="564" y="114" font-size="11.5" fill="#a63426" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">10</text>
+<text x="648" y="188" font-size="10.8" fill="#a63426" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">A-C-B 与 A-P-B 重叠</text>
+<text x="488" y="258" font-size="11.5" fill="#7a6352" text-anchor="middle">所有杆长仍严格为 17 与 10</text>
+<text x="552" y="58" font-size="12" fill="#a63426" font-weight="600" text-anchor="middle">C = P = (9, 0) ⇒ OC·OP = 9×9 = 81 ≠ 189</text>
+</svg>

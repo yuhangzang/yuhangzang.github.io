@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 316" width="740" height="316" role="img" aria-label="Two-panel residual chart: (a) recalculation residuals for all eleven rows of Lambert 1760 §747 showing ten rows within plus/minus 0.0014 and row 8 at -0.0858; (b) residual magnitude comparison for row 1 (LD=65 vs 68) and row 8 (LG=8 vs 9)" font-family="Georgia,Songti SC,STSong,Noto Serif CJK SC,serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="740" height="316" fill="#fbf8ef"/>
+<text x="188" y="24" font-size="14.2" fill="#302e28" font-weight="600" text-anchor="middle">(a) Residuals across all 11 rows (1760)</text>
+<text x="552" y="24" font-size="14.2" fill="#302e28" font-weight="600" text-anchor="middle">(b) Row 1 variant vs. Row 8 conjecture</text>
+<rect x="20" y="38" width="336" height="240" rx="4" fill="#fffdf4" stroke="#cfc5b0" stroke-width="1.3"/>
+<rect x="384" y="38" width="336" height="240" rx="4" fill="#fffdf4" stroke="#cfc5b0" stroke-width="1.3"/>
+<text x="188" y="300" font-size="12.4" fill="#544b42" text-anchor="middle">Ten of eleven rows agree within ±0.0014</text>
+<text x="552" y="300" font-size="12.4" fill="#544b42" text-anchor="middle">Row 1 confirms misprint; row 8 stays open at LG=9</text>
+<line x1="68.0" y1="88.0" x2="338.0" y2="88.0" stroke="#544b42" stroke-width="1.4"/>
+<text x="62.0" y="91.5" font-size="10" fill="#544b42" text-anchor="end">0</text>
+<line x1="68.0" y1="136.0" x2="338.0" y2="136.0" stroke="#e2dac7" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="62.0" y="139.5" font-size="10" fill="#544b42" text-anchor="end">−0.03</text>
+<line x1="68.0" y1="184.0" x2="338.0" y2="184.0" stroke="#e2dac7" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="62.0" y="187.5" font-size="10" fill="#544b42" text-anchor="end">−0.06</text>
+<line x1="68.0" y1="232.0" x2="338.0" y2="232.0" stroke="#e2dac7" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="62.0" y="235.5" font-size="10" fill="#544b42" text-anchor="end">−0.09</text>
+<rect x="68.0" y="84.5" width="270.0" height="7.0" fill="#2d5a6b" fill-opacity="0.16"/>
+<text x="200" y="70" font-size="11" fill="#2d5a6b" font-weight="600" text-anchor="middle">10 normal rows within ±0.0014</text>
+<rect x="73.0" y="88.0" width="10" height="1.8" rx="1" fill="#2d5a6b"/>
+<circle cx="78.0" cy="89.8" r="2.6" fill="#2d5a6b"/>
+<text x="78.0" y="264" font-size="10.2" fill="#544b42" font-weight="400" text-anchor="middle">1</text>
+<rect x="98.0" y="88.0" width="10" height="1.8" rx="1" fill="#2d5a6b"/>
+<circle cx="103.0" cy="88.2" r="2.6" fill="#2d5a6b"/>
+<text x="103.0" y="264" font-size="10.2" fill="#544b42" font-weight="400" text-anchor="middle">2</text>
+<rect x="123.0" y="86.2" width="10" height="1.8" rx="1" fill="#2d5a6b"/>
+<circle cx="128.0" cy="87.8" r="2.6" fill="#2d5a6b"/>
+<text x="128.0" y="264" font-size="10.2" fill="#544b42" font-weight="400" text-anchor="middle">3</text>
+<rect x="148.0" y="86.2" width="10" height="1.8" rx="1" fill="#2d5a6b"/>
+<circle cx="153.0" cy="87.8" r="2.6" fill="#2d5a6b"/>
+<text x="153.0" y="264" font-size="10.2" fill="#544b42" font-weight="400" text-anchor="middle">4</text>
+<rect x="173.0" y="86.2" width="10" height="1.8" rx="1" fill="#2d5a6b"/>
+<circle cx="178.0" cy="87.8" r="2.6" fill="#2d5a6b"/>
+<text x="178.0" y="264" font-size="10.2" fill="#544b42" font-weight="400" text-anchor="middle">5</text>
+<rect x="198.0" y="88.0" width="10" height="1.8" rx="1" fill="#2d5a6b"/>
+<circle cx="203.0" cy="88.0" r="2.6" fill="#2d5a6b"/>
+<text x="203.0" y="264" font-size="10.2" fill="#544b42" font-weight="400" text-anchor="middle">6</text>
+<rect x="223.0" y="86.2" width="10" height="1.8" rx="1" fill="#2d5a6b"/>
+<circle cx="228.0" cy="87.8" r="2.6" fill="#2d5a6b"/>
+<text x="228.0" y="264" font-size="10.2" fill="#544b42" font-weight="400" text-anchor="middle">7</text>
+<rect x="246.0" y="88.0" width="14" height="137.3" rx="1.5" fill="#a63426" fill-opacity="0.88"/>
+<text x="239.0" y="176" font-size="11.2" fill="#a63426" font-weight="700" text-anchor="end" paint-order="stroke" stroke="#fffdf4" stroke-width="3.0">Row 8: −0.0858 (~60×)</text>
+<text x="253.0" y="264" font-size="10.2" fill="#a63426" font-weight="700" text-anchor="middle">8</text>
+<rect x="273.0" y="86.2" width="10" height="1.8" rx="1" fill="#2d5a6b"/>
+<circle cx="278.0" cy="87.8" r="2.6" fill="#2d5a6b"/>
+<text x="278.0" y="264" font-size="10.2" fill="#544b42" font-weight="400" text-anchor="middle">9</text>
+<rect x="298.0" y="88.0" width="10" height="1.8" rx="1" fill="#2d5a6b"/>
+<circle cx="303.0" cy="88.0" r="2.6" fill="#2d5a6b"/>
+<text x="303.0" y="264" font-size="10.2" fill="#544b42" font-weight="400" text-anchor="middle">10</text>
+<rect x="323.0" y="88.0" width="10" height="2.2" rx="1" fill="#2d5a6b"/>
+<circle cx="328.0" cy="90.2" r="2.6" fill="#2d5a6b"/>
+<text x="328.0" y="264" font-size="10.2" fill="#544b42" font-weight="400" text-anchor="middle">11</text>
+<text x="203" y="251" font-size="9.8" fill="#8b6f5c" text-anchor="middle">Row number</text>
+<line x1="468.0" y1="54" x2="468.0" y2="252" stroke="#e2dac7" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="468.0" y="266" font-size="10" fill="#544b42" text-anchor="middle">−0.08</text>
+<line x1="558.0" y1="54" x2="558.0" y2="252" stroke="#e2dac7" stroke-width="0.9" stroke-dasharray="3,3"/>
+<text x="558.0" y="266" font-size="10" fill="#544b42" text-anchor="middle">−0.04</text>
+<line x1="648.0" y1="54" x2="648.0" y2="252" stroke="#544b42" stroke-width="1.4"/>
+<text x="648.0" y="266" font-size="10" fill="#544b42" text-anchor="middle">0</text>
+<line x1="402" y1="154" x2="702" y2="154" stroke="#e2dac7" stroke-width="1.1" stroke-dasharray="4,3"/>
+<text x="404" y="70" font-size="11.2" fill="#302e28" font-weight="600" text-anchor="start">Row 1: 1760 LD = 65</text>
+<rect x="645.0" y="78" width="3.0" height="14" rx="2" fill="#2d5a6b" fill-opacity="0.88"/>
+<text x="639.0" y="89.0" font-size="10.8" fill="#2d5a6b" font-weight="700" text-anchor="end" paint-order="stroke" stroke="#fffdf4" stroke-width="3.0">−0.0011</text>
+<text x="404" y="116" font-size="11.2" fill="#302e28" font-weight="600" text-anchor="start">Row 1: 1892 LD = 68 (misprint)</text>
+<rect x="566.5" y="124" width="81.5" height="14" rx="2" fill="#c27a2c" fill-opacity="0.88"/>
+<text x="560.5" y="135.0" font-size="10.8" fill="#c27a2c" font-weight="700" text-anchor="end" paint-order="stroke" stroke="#fffdf4" stroke-width="3.0">−0.0362</text>
+<text x="404" y="174" font-size="11.2" fill="#302e28" font-weight="600" text-anchor="start">Row 8: printed LG = 8</text>
+<rect x="454.9" y="182" width="193.1" height="14" rx="2" fill="#a63426" fill-opacity="0.88"/>
+<text x="448.9" y="193.0" font-size="10.8" fill="#a63426" font-weight="700" text-anchor="end" paint-order="stroke" stroke="#fffdf4" stroke-width="3.0">−0.0858</text>
+<text x="404" y="220" font-size="11.2" fill="#302e28" font-weight="600" text-anchor="start">Row 8: if LG = 9 (still > 0.0014)</text>
+<rect x="648.0" y="228" width="5.0" height="14" rx="2" fill="#8b6f5c" fill-opacity="0.35" stroke="#8b6f5c" stroke-width="1.3" stroke-dasharray="3,2"/>
+<text x="659.0" y="239.0" font-size="10.8" fill="#8b6f5c" font-weight="700" text-anchor="start" paint-order="stroke" stroke="#fffdf4" stroke-width="3.0">+0.0022</text>
+</svg>

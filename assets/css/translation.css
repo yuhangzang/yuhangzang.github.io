@@ -16,9 +16,10 @@
   margin-top: 2.75rem;
 }
 .tr-outlier { background: #e8ac302a; font-weight: bold; }
-.tr-measures { overflow-x: auto; }
-.tr-measures :is(th,td) { text-align: right; white-space: nowrap; }
-.tr-measures caption { font-size: .86rem; caption-side: top; text-align: left; padding-bottom: .45rem; color: var(--bs-secondary-color); }
+.tr-measures { width: fit-content; max-width: 100%; margin-inline: auto; overflow-x: auto; }
+.tr-measures > table { width: auto; font-variant-numeric: tabular-nums; }
+.tr-measures :is(th,td) { text-align: right; white-space: nowrap; padding: .24rem .6rem; font-size: .88rem; line-height: 1.42; }
+.tr-measures caption { font-size: .86rem; caption-side: top; text-align: center; padding-bottom: .4rem; color: var(--bs-secondary-color); }
 .tr-cite-section {
   margin-top: 2.5rem;
   padding-top: 1.5rem;

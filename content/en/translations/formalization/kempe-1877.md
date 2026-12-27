@@ -1,198 +1,197 @@
 ---
-title: "Lean 4 Formalization of Kempe’s Straight-Line Linkages and Angle Trisector (1877)"
-linkTitle: "Kempe’s Linkages (1877)"
-description: "Nine claims from A. B. Kempe’s How to Draw a Straight Line (1877) stated and proved in Lean 4: the straight-line linkages of Peaucellier and Hart, the reversor and the angle trisector. Each claim is set beside Kempe’s words, with a note on how the two differ."
+title: "Formalizing Kempe’s Linkage Theorems: From Straight-Line Mechanisms to Angle Trisection"
+linkTitle: "Formalizing Kempe’s Linkage Theorems"
 weight: 100
 book_number: "F001"
+body_class: "ac-numbered-equations"
 ---
 
-In his 1877 lecture A. B. Kempe showed how pin-jointed bars can draw an exact straight line, and how a linkage can trisect an angle. He was speaking to an audience, and several of his assumptions appear only in the figures. This page states nine of his claims in [Lean 4](https://lean-lang.org/) and gives machine-checked proofs.
+## 1. The Straight-Line Problem and What Formalization Uncovers {#background}
 
-## How to read this page
+Without a straightedge, using only pin-jointed bars that naturally draw circles, can one draw an exact straight line? For nearly a century during the Industrial Revolution, this question stumped engineers: Watt’s steam-engine linkage produced only an approximate straight line, and many geometers suspected that an exact straight-line linkage was impossible. Furthermore, although [angle trisection](https://en.wikipedia.org/wiki/Angle_trisection) is impossible with straightedge and compass, a planar linkage can trisect any angle exactly.
 
-The order and the figure numbers are those of the book. For each claim you will find Kempe’s words, what they mean, the Lean statement, a folded proof, and a note on any difference. Names with a dotted underline in the code link to their definitions.
+In his classic 1877 lecture *How to Draw a Straight Line* [[1]](#ref-1), Alfred Bray Kempe wove Peaucellier’s seven-bar straight-line linkage, Hart’s five-bar linkage, and his own reversor and eight-bar angle trisector into a single geometric story. As shown in [Fig. 1(a)](#fig-1), both straight-line mechanisms rest on [circle inversion](https://en.wikipedia.org/wiki/Inversive_geometry): fix a center of inversion \(O\) in the plane; whenever two points \(C\) and \(P\) stay collinear with \(O\) and satisfy a constant product \(OC\cdot OP = R^2\), guiding \(C\) along a circle passing through \(O\) (\(C\ne O\)) forces the inverse point \(P\) onto an exact straight line perpendicular to the line \(OQ\) joining \(O\) to the circle’s center.
 
-Lean guarantees that a proof is correct. It cannot tell whether the statement says what Kempe meant, so a reader has to compare the two. For that reason every definition and claim is in one file without proofs, [Statements.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Statements.lean).
+{{< fig num="1" src="/imgs/translation/kempe/inversion-overview-en.svg" caption="Unifying straight-line mechanisms and the three linkages. (a) Circle inversion: as C moves on a circle through the center of inversion O, the point P satisfying OC·OP=R² stays strictly on a line perpendicular to OQ; (b) overview of the three linkages formalized in Lean 4." alt="Fig. 1. Two-panel schematic: (a) circle inversion OC·OP=R² maps a circle through O to an exact line perpendicular to OQ; (b) summary of Peaucellier's 7-bar, Hart's 5-bar, and Kempe's 6- and 8-bar linkages." />}}
 
-| | Claim | Compared with the book |
+Because Kempe addressed a live audience, several geometric conditions obvious from the diagrams were left unstated in the text. Translating nine core claims from the lecture into the interactive theorem prover [Lean 4](https://lean-lang.org/) forces every hidden assumption into the open: omit any non-degeneracy hypothesis and the proof stalls, pointing directly to a concrete geometric counterexample. Formalizing these nine theorems under Lean’s standard axioms ([Fig. 1(b)](#fig-1)) surfaced **four implicit diagram hypotheses** and caught a 150-year-old misprint on page 15 of the 1877 edition.
+
+## 2. Peaucellier’s Cell: Circle Inversion by a Rhombus {#peaucellier}
+
+In 1864, French army engineer Charles-Nicolas Peaucellier (independently rediscovered by Lipkin in 1871) invented the first exact straight-line mechanism: the [Peaucellier–Lipkin linkage](https://en.wikipedia.org/wiki/Peaucellier%E2%80%93Lipkin_linkage) [[2]](#ref-2). As illustrated in [Fig. 2(a)](#fig-2), two equal long bars \(OA=OB=L\) are pivoted to a rhombus \(ACBP\) of side length \(r\).
+
+Working directly in the two-dimensional Euclidean plane with inner products and no choice of coordinates yields three core properties (matching Chapter 3 of the lecture, with machine-checked proofs in [Appendix A](#peaucellier-code)):
+1. **Collinearity**: \(O,C,P\) always lie on one straight line;
+2. **Constant inversion product**: regardless of how the linkage opens or closes,
+$$\langle C-O,\ P-O\rangle = L^2-r^2,\qquad |OC|\cdot|OP| = |L^2-r^2|;\tag{1}$$
+because the inner product carries a sign, Eq. (1) simultaneously covers Kempe’s Fig. 9, where the long and short bars swap roles and \(O\) lies between \(C\) and \(P\) (negative inner product);
+3. **Exact straight-line locus**: adding a seventh bar \(QC\) anchored at \(Q\) with \(QC=OQ\) and \(C\ne O\) gives
+$$\langle P-O,\ Q-O\rangle = \frac{L^2-r^2}{2},\tag{2}$$
+whose right-hand side is constant, keeping \(P\) on a fixed line perpendicular to \(OQ\).
+
+{{< fig num="2" src="/imgs/translation/kempe/peaucellier-counterexample-en.svg" caption="Peaucellier’s cell and the folded-rhombus counterexample (exact coordinates from our verified examples). (a) With L=17 and r=10, OC=9 and OP=21 give OC·OP=189=17²−10², and the extra bar QC=OQ drives P along a vertical line; (b) dropping C≠P allows the rhombus to fold flat onto diagonal AB so C=P=(9,0), keeping all bar lengths intact while OC·OP drops to 81≠189." alt="Fig. 2. Two-panel comparison: (a) Peaucellier linkage with bars 17 and 10 giving OC=9, OP=21, product 189; (b) folded rhombus counterexample with C=P giving product 81." />}}
+
+**Missing hypothesis and a misprint in the book.** Kempe remarks from the figure that “from the symmetry of the construction of the cell, \(O, C, P\) all lie in the same straight line.” Writing the six bar-length equations formally exposes an immediate collapse: the same six bars can fold the rhombus flat onto a diagonal so that \(C=P\) (or \(A=B\)). As shown in [Fig. 2(b)](#fig-2), for \(L=17\) and \(r=10\) the open cell has \(OC=9,\ OP=21\) and product \(189=17^2-10^2\); allowing \(C=P=(9,0)\) preserves all six bar lengths yet yields \(9\times9=81\ne189\). A rigorous statement therefore requires \(A\ne B\) and \(C\ne P\).
+
+Line-by-line checking of page [15](https://www.gutenberg.org/files/25155/25155-page-images/p0015.png) also revealed a misprint in the original 1877 edition: the text states that the distance of the straight line from \(O\) depends on \(OA^2-OP^2\), which should be \(OA^2-AP^2\) (i.e., \(L^2-r^2\)). Because \(OP\) varies as the linkage moves, it cannot fix a stationary line; the page scan confirms the error is in the original print.
+
+## 3. Hart’s Cell: Saving Two Bars with an Antiparallelogram {#hart}
+
+Peaucellier’s mechanism uses seven bars in total. In 1875, Harry Hart [[3]](#ref-3) showed that four crossed bars suffice for circle inversion, reducing the complete straight-line mechanism to **five bars** (Chapter 4 of the lecture). As shown in [Fig. 3(a)](#fig-3), two equal pairs of bars \(AB=CD=a\) and \(AD=CB=b\) are crossed into an [antiparallelogram](https://en.wikipedia.org/wiki/Antiparallelogram) ([Hart’s inversor](https://en.wikipedia.org/wiki/Hart%27s_inversor)), and four points are marked along the four bars in the common ratio \(t:(1-t)\) (writing \(C'\) for Kempe’s point \(C\) to distinguish it from the pivot \(C\), the four points are \(O,C',P,O'\)).
+
+The same coordinate-free inner-product algebra establishes three properties (machine-checked proofs in [Appendix B](#hart-code)):
+1. **Four-point collinearity**: for any real ratio \(t\) (even beyond the pivots), \(O,C',P,O'\) are always collinear;
+2. **Four equal constant products**:
+$$|OC'|\cdot|OP| = |O'P|\cdot|O'C'| = |OC'|\cdot|C'O'| = |OP|\cdot|PO'| = \bigl|\,t(1-t)(b^2-a^2)\,\bigr|;\tag{3}$$
+whereas Kempe only asserts that each of the four products is constant, the formal derivation determines the exact shared constant and proves all four equal;
+3. **Five-bar straight-line motion**: adding the guiding bar \(QC'=OQ\) (\(C'\ne O\)) yields
+$$\langle P-O,\ Q-O\rangle = \frac{t(1-t)(b^2-a^2)}{2},\tag{4}$$
+keeping \(P\) on a fixed line perpendicular to \(OQ\).
+
+{{< fig num="3" src="/imgs/translation/kempe/hart-counterexample-en.svg" caption="Hart’s antiparallelogram and the rectangle counterexample (exact coordinates from our verified examples). (a) Crossed bars a=26, b=40 keep all four midpoints O, C′, P, O′ collinear with OC′·OP=231; (b) dropping the crossedness condition lets bars 3, 4, 3, 4 form an ordinary rectangle whose midpoints are not collinear and yield OC′·OP=25/4≠7/4." alt="Fig. 3. Two-panel comparison: (a) Hart crossed antiparallelogram with collinear midpoints; (b) uncrossed 3x4 rectangle counterexample whose midpoints form a triangle with product 25/4 instead of 7/4." />}}
+
+**Missing hypothesis.** The same four bar lengths \(AB=CD=a,\ AD=CB=b\) also assemble into an ordinary uncrossed parallelogram. As shown in [Fig. 3(b)](#fig-3), for \(a=3,\ b=4\) and midpoints \(t=1/2\), Eq. (3) predicts a product of \(\frac{1}{4}(4^2-3^2)=7/4\); removing the crossedness condition \(A+C\ne B+D\) admits a \(3\times4\) rectangle where the midpoints \(O,C',P\) form an isosceles triangle with \(|OC'|=|OP|=5/2\) and product \(25/4\ne7/4\).
+
+## 4. Reversor and Angle Trisector: Why |θ| < 60° Is Required {#trisector}
+
+Antiparallelograms do more than draw straight lines. In Chapter 6, Kempe hinged two **similar** antiparallelograms along a shared bar to build a six-bar **reversor**: holding the middle bar fixed, the two outer pointed bars turn through equal angles in opposite directions. Nesting a third, smaller similar antiparallelogram in the same way produces an eight-bar **angle trisector**, with four pointed bars radiating from one pivot at equal successive angles.
+
+Placing the common pivot at the origin of the complex plane represents each pointed bar by a nonzero complex number, so the signed angle between adjacent bars is simply the argument of their ratio (machine-checked proofs in [Appendix C](#trisector-code)). The chapter’s three main claims reduce to two concise argument identities:
+- **Equal signed turns**: writing \(z_0,z_1,z_2,z_3\) for the four pointed bars, adjacent turns are identically equal,
+$$\arg\!\left(\frac{z_1}{z_0}\right) = \arg\!\left(\frac{z_2}{z_1}\right) = \arg\!\left(\frac{z_3}{z_2}\right) = \theta;\tag{5}$$
+- **Exact angle trisection**: whenever each step satisfies \(|\theta| < \pi/3\) (i.e., \(|\theta| < 60^\circ\)), the three turns stay within \((-\pi,\pi)\) without wrapping around, so the two inner bars trisect the angle between the outer bars:
+$$\arg\!\left(\frac{z_1}{z_0}\right) = \frac{1}{3}\arg\!\left(\frac{z_3}{z_0}\right),\qquad \arg\!\left(\frac{z_2}{z_0}\right) = \frac{2}{3}\arg\!\left(\frac{z_3}{z_0}\right).\tag{6}$$
+
+{{< fig num="4" src="/imgs/translation/kempe/trisector-counterexample-en.svg" caption="Two valid configurations of the same trisector (bars 8, 4, 2, 1) with identical outer bars at 0° and −90°. (a) Step θ=−30° satisfies |θ|<60° and genuinely trisects the 90° wedge; (b) step θ=+90° still satisfies equal adjacent turns yet wraps 270° around the outside and fails to trisect the 90° angle." alt="Fig. 4. Two-panel comparison: (a) step -30 degrees trisects the 90-degree angle; (b) same bars and outer rays with step +90 degrees wrapping 270 degrees without trisecting." />}}
+
+**Two missing hypotheses.** Formalizing the reversor and trisector uncovers two subtle requirements that diagrams hide:
+1. **The smaller cell must be pinned to the larger cell’s bar**: sharing a bar between two similar antiparallelograms is not enough. Reflecting the smaller cell across the shared bar preserves similarity and the shared bar, yet reverses the sign of the second turn so the two turns become opposite rather than equal.
+2. **Each turn must satisfy \(|\theta|<60^\circ\)**: Kempe states that opening the two extreme bars to any desired angle makes the two intermediate bars trisect it. Yet the positions of the outer bars alone do not fix the inner bars. As shown in [Fig. 4](#fig-4), with Kempe’s bar ratios \(8:4:2:1\) and outer bars fixed at \(0^\circ\) and \(-90^\circ\) (\(90^\circ\) apart), at least two valid assemblies exist: taking steps of \(-30^\circ\) ([Fig. 4(a)](#fig-4)) places the inner bars at \(-30^\circ\) and \(-60^\circ\), trisecting the \(90^\circ\) angle, whereas taking steps of \(+90^\circ\) ([Fig. 4(b)](#fig-4)) places them at \(+90^\circ\) and \(180^\circ\), wrapping \(270^\circ\) the long way around while still satisfying Eq. (5). Kempe’s lecture implicitly stays on the principal branch \(|\theta|<60^\circ\) opened continuously from zero; a static geometric theorem must state this branch bound explicitly.
+
+[Table 1](#tab-1) collects all four implicit hypotheses alongside the machine-verified counterexamples proved in [`Examples.lean`](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Examples.lean).
+
+<p id="tab-1" class="ac-table-caption"><span class="td-fig-label">Table 1</span> Four diagram hypotheses left implicit in Kempe (1877) and their machine-verified counterexamples.</p>
+
+| Implicit hypothesis | Exact condition | Verified counterexample when dropped |
 |:--|:--|:--|
-| [K1](#k1) | O, C and P of Peaucellier’s cell are collinear | Two assumptions made explicit |
-| [K2](#k2) | OC·OP is constant | The same, and covers fig. 9 |
-| [K3](#k3) | P moves on a straight line | Weaker: no claim about how far |
-| [K4](#k4) | Four points of Hart’s cell are collinear | One assumption made explicit |
-| [K5](#k5) | Four products in Hart’s cell are constant | Stronger: gives the constant |
-| [K6](#k6) | Five bars also draw a line | Weaker, as in K3 |
-| [K7](#k7) | Two pointed bars turn equally in opposite directions | Positions, not velocities |
-| [K8](#k8) | Four pointed bars are at equal angles | Positions, not velocities |
-| [K9](#k9) | The inner bars trisect the angle | Range of the turn made explicit |
+| Rhombus not folded flat | \(A\ne B,\ C\ne P\) | Bars \(17, 10\) with \(C=P=(9,0)\) give \(OC\cdot OP=81\ne189\) ([Fig. 2(b)](#fig-2)) |
+| Hart’s four bars crossed | \(A+C\ne B+D\) | Bars \(3,4,3,4\) form a rectangle with \(OC'\cdot OP=25/4\ne7/4\) ([Fig. 3(b)](#fig-3)) |
+| Smaller cell pinned to larger bar | Pivot fixed on larger bar | Reflecting across the shared bar flips the second turn’s sign |
+| Principal trisection branch | Step angle \(\lvert\theta\rvert<60^\circ\) | Outer bars \(90^\circ\) apart admit \(+90^\circ\) steps wrapping \(270^\circ\) ([Fig. 4(b)](#fig-4)) |
 
-## Peaucellier’s cell {#peaucellier}
+## 5. Nine Theorems Compared with the Book {#scope}
 
-{{< fig num="7" src="/imgs/translation/kempe/fig-07.svg" caption="The skeleton of Peaucellier’s cell. (Redrawn)" alt="Fig. 7. Two long bars run from O to A and B. A, B, C and P form a rhombus, and An is perpendicular to CP." />}}
+[Table 2](#tab-2) lists all nine formalized statements in the order of Kempe’s lecture alongside how each compares with the original text (every proof uses only Lean 4’s three standard axioms).
 
-The long bars OA and OB have length L, and the rhombus ACBP has side r. The plane is two-dimensional Euclidean space, with no choice of coordinates.
+<p id="tab-2" class="ac-table-caption"><span class="td-fig-label">Table 2</span> Comparison of the nine Lean 4 theorems against Kempe (1877).</p>
 
-{{< source-code show="Plane PeaucellierCell" >}}
+| Linkage | Formal claim | Core result | Comparison with the book |
+|:--|:--|:--|:--|
+| Peaucellier cell | [`PeaucellierCollinear`](#peaucellier-code) | \(O,C,P\) collinear | Explicitly states \(A\ne B,\ C\ne P\) |
+| Peaucellier cell | [`PeaucellierProduct`](#peaucellier-code) | \(OC\cdot OP = L^2-r^2\) | Matches; signed inner product covers Fig. 9 |
+| Peaucellier cell | [`PeaucellierStraightLine`](#peaucellier-code) | \(P\) stays on line \(\perp OQ\) | Static position; arc length traced not proved |
+| Hart’s cell | [`HartCollinear`](#hart-code) | \(O,C',P,O'\) collinear | Explicitly states crossedness; holds for any \(t\in\mathbb R\) |
+| Hart’s cell | [`HartProducts`](#hart-code) | Four products equal \(\lvert t(1-t)(b^2-a^2)\rvert\) | Gives the exact shared constant and proves equality |
+| Hart’s cell | [`HartStraightLine`](#hart-code) | Five-bar straight-line locus | Static position; arc length traced not proved |
+| Reversor | [`ReversorEqualTurns`](#trisector-code) | Outer bars turn equally opposite | Compares positions rather than angular velocities |
+| Trisector | [`TrisectorEqualTurns`](#trisector-code) | Four pointed bars at equal turns | Compares signed angles; explicitly requires pinning |
+| Trisector | [`TrisectorTrisects`](#trisector-code) | Inner bars trisect outer angle | Explicitly states branch bound \(\lvert\theta\rvert<60^\circ\) |
 
-Kempe does not mention the last two lines. The same bars can also fold flat, with C on P or A on B, and these cases must be excluded.
+This formalization focuses on the static geometry of these three mechanisms. Continuous motion paths, dead points (Kempe’s note 12), reachability of arbitrary outer angles within \(|\theta|<60^\circ\), and the remaining mechanisms in the lecture (Fig. 10, large-radius circles in Fig. 17, Sylvester’s plagiograph and Quadruplane in Figs. 13–16, double-kite linkages in Figs. 18–27, and the isoklinostat in Fig. 33) are left for future extensions.
 
-### K1 · O, C and P are collinear {#k1}
+## 6. Related Work {#related-work}
 
-> from the symmetry of the construction of the cell, O, C, P, all lie in the same straight line
+**Classical theory of planar linkages.** Peaucellier [[2]](#ref-2) (1864) and Lipkin (1871) independently invented the seven-bar inversor that first solved the exact straight-line problem without a straightedge; Hart [[3]](#ref-3) (1875) reduced the mechanism from seven bars to five via a crossed antiparallelogram. In 1876, Kempe published his famous [universality theorem](https://en.wikipedia.org/wiki/Kempe%27s_universality_theorem) [[4]](#ref-4), asserting that every bounded planar algebraic curve can be traced by a linkage, and followed it with his 1877 lecture [[1]](#ref-1) surveying straight-line mechanisms and angle trisectors. Kempe’s 1876 universality proof likewise hid degenerate-configuration gaps that were resolved rigorously using algebraic geometry and topology by Kapovich and Millson [[5]](#ref-5) (2002). **Our difference** is to return to the nine foundational linkage theorems of Kempe’s 1877 lecture, state each geometric claim directly as a machine-checked proposition, and supply concrete coordinate counterexamples for all four implicit diagram hypotheses.
 
-Kempe, p. [14](https://www.gutenberg.org/files/25155/25155-page-images/p0014.png).
+**Interactive formalization of geometry.** Built on Lean 4 and Mathlib4 [[6]](#ref-6), modern proof assistants express classical Euclidean geometry cleanly in coordinate-free inner-product spaces and the complex plane. **Our difference** lies in separating statements from proofs and pairing every hypothesis with verified witnesses and counterexamples: all nine propositions live together in the proof-free file [`Statements.lean`](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Statements.lean) for direct auditing against the source text, while `Examples.lean` exhibits both concrete linkages satisfying every hypothesis and counterexamples showing that each added hypothesis is necessary.
 
-{{< source-code show="PeaucellierCollinear" fold="peaucellier_collinear" >}}
+## 7. Summary {#summary}
 
-**Difference from the book.** Kempe reads this off the figure. Here it is proved from A ≠ B and C ≠ P.
+Using Lean 4 and Mathlib4, we formalized and machine-checked nine core linkage theorems from Kempe’s 1877 lecture *How to Draw a Straight Line* covering Peaucellier’s cell, Hart’s five-bar inversor, and the eight-bar angle trisector, making explicit four diagram hypotheses with verified counterexamples and documenting a print error in the original edition.
 
-### K2 · The product OC·OP is constant {#k2}
+## 8. References {#references}
 
-> OC·OP is always constant, however far or near C and P may be to O
+<ol class="ac-references">
+<li id="ref-1">A. B. Kempe. <a href="https://www.gutenberg.org/ebooks/25155">How to Draw a Straight Line: A Lecture on Linkages</a>. London: Macmillan and Co., 1877. (<a href="https://www.gutenberg.org/files/25155/25155-page-images/">page scans</a>; <a href="/zh/translations/kempe-straight-line-1877/">Chinese translation</a>)</li>
+<li id="ref-2">C.-N. Peaucellier. Lettre au rédacteur. <em>Nouvelles Annales de Mathématiques</em>, 2e série, 3:414–415, 1864.</li>
+<li id="ref-3">H. Hart. On certain conversions of motion. <em>Messenger of Mathematics</em>, 4:82–88, 116–120, 1875.</li>
+<li id="ref-4">A. B. Kempe. <a href="https://doi.org/10.1112/plms/s1-7.1.213">On a general method of describing plane curves of the nth degree by linkwork</a>. <em>Proceedings of the London Mathematical Society</em>, s1-7(1):213–216, 1876.</li>
+<li id="ref-5">M. Kapovich and J. J. Millson. <a href="https://doi.org/10.1016/S0040-9383(01)00034-9">Universality theorems for configuration spaces of planar linkages</a>. <em>Topology</em>, 41(6):1051–1107, 2002.</li>
+<li id="ref-6">L. de Moura and S. Ullrich. <a href="https://doi.org/10.1007/978-3-030-79876-5_37">The Lean 4 theorem prover and programming language</a>. In <em>CADE-28</em>, pp. 625–635, 2021.</li>
+</ol>
 
-Kempe, p. [15](https://www.gutenberg.org/files/25155/25155-page-images/p0015.png). As a formula,
+## Appendix {#appendix}
 
-$$\langle C-O,\ P-O\rangle = L^2-r^2,\qquad |OC|\cdot|OP| = |L^2-r^2|.$$
+All reproducible Lean 4 statements, proofs, counterexamples, and figure scripts for this article are open-sourced in the [GitHub Repo](https://github.com/yuhangzang/classics-lean4/tree/main/ClassicsLean4/Kempe1877). All 28 declarations are collected below by mechanism (collapsed by default; identifiers with a dotted underline link to their definitions).
 
-{{< source-code show="PeaucellierProduct" fold="peaucellier_product" >}}
+### Appendix A. Peaucellier’s Cell in Lean 4 {#peaucellier-code}
 
-**Difference from the book.** None of substance. The inner product carries a sign, so the claim also covers fig. 9, where the long and short bars change places, O lies between C and P, and the inner product is negative.
+#### 1. Plane and Peaucellier cell definition
 
-### K3 · P moves on a straight line {#k3}
+{{< source-code fold="Plane PeaucellierCell" >}}
 
-> P will describe the straight line PM perpendicular to the line OQ
+#### 2. Collinearity of O, C, and P
 
-Kempe, p. [14](https://www.gutenberg.org/files/25155/25155-page-images/p0014.png), figs. 6 and 7. The extra bar QC is as long as OQ, so C lies on a circle through O. Then
+> From the symmetry of the construction of the cell, O, C, P, all lie in the same straight line. (p. [14](https://www.gutenberg.org/files/25155/25155-page-images/p0014.png), fig. 7)
 
-$$\langle P-O,\ Q-O\rangle = \frac{L^2-r^2}{2}.$$
+{{< source-code fold="PeaucellierCollinear peaucellier_collinear" >}}
 
-The right-hand side is constant, so P stays on one line perpendicular to OQ.
+#### 3. Constant product OC·OP
 
-{{< source-code show="PeaucellierStraightLine" fold="peaucellier_straight_line" >}}
+> Since OA and AP are constant, OC·OP is always constant, however far or near C and P may be to O. (p. [15](https://www.gutenberg.org/files/25155/25155-page-images/p0015.png))
 
-**Difference from the book.** Weaker. P never leaves the line, but how much of the line it covers is not proved.
+{{< source-code fold="PeaucellierProduct peaucellier_product" >}}
 
-**A misprint in the book.** Page [15](https://www.gutenberg.org/files/25155/25155-page-images/p0015.png) says that the distance of the line depends on OA² − OP². It should be OA² − AP². The same page has just derived OA² − AP² = OC·OP, and OP changes as the linkage moves. The [scan](https://www.gutenberg.org/files/25155/25155-page-images/p0015.png) shows OP in print.
+#### 4. Straight-line locus of P
 
-## Hart’s cell {#hart}
+> P will describe the straight line PM perpendicular to the line OQ. (p. [14](https://www.gutenberg.org/files/25155/25155-page-images/p0014.png), figs. 6–7)
 
-{{< fig num="12" src="/imgs/translation/kempe/fig-12.svg" caption="Hart’s contra-parallelogram. O, C, P and O′ stay on one line. (Redrawn)" alt="Fig. 12. Four crossed bars join the pivots a, b, c and d. The points O, C, P and O′ on the bars are collinear." />}}
+{{< source-code fold="PeaucellierStraightLine peaucellier_straight_line" >}}
 
-Kempe’s pivots a, b, c, d are A, B, C, D in the code, with AB = CD = a and AD = CB = b. One point on each bar divides it in the ratio t : (1 − t). Kempe’s point C is `C'` in the code, to keep it apart from the pivot C.
+### Appendix B. Hart’s Cell in Lean 4 {#hart-code}
 
-{{< source-code show="Antiparallelogram O P C' O'" >}}
+#### 1. Antiparallelogram and division points
 
-Uncrossed, the same four bars form an ordinary parallelogram. `not_parallelogram` excludes that case.
+{{< source-code fold="Antiparallelogram O P C' O'" >}}
 
-### K4 · O, C, P and O′ are collinear {#k4}
+#### 2. Collinearity of O, C′, P, and O′
 
-> O C P O′ lie in the same straight line
+> O, C, P, O′ lie in the same straight line. (p. [19](https://www.gutenberg.org/files/25155/25155-page-images/p0019.png), fig. 12)
 
-Kempe, p. [19](https://www.gutenberg.org/files/25155/25155-page-images/p0019.png).
+{{< source-code fold="HartCollinear hart_collinear" >}}
 
-{{< source-code show="HartCollinear" fold="hart_collinear" >}}
+#### 3. Four equal constant products
 
-**Difference from the book.** States that the cell must be crossed. The ratio t is arbitrary, and the points may lie beyond the pivots.
+> The product OC·OP is constant; similarly it may be shown that O′P·O′C is constant, as also OC·CO′ and OP·PO′. (pp. [19](https://www.gutenberg.org/files/25155/25155-page-images/p0019.png)–[20](https://www.gutenberg.org/files/25155/25155-page-images/p0020.png))
 
-### K5 · Four products are constant {#k5}
+{{< source-code fold="HartProducts hart_products" >}}
 
-> similarly it may be shown that O′P·O′C is constant, as also OC·CO′ and OP·PO′
+#### 4. Five-bar straight-line motion
 
-Kempe, pp. [19](https://www.gutenberg.org/files/25155/25155-page-images/p0019.png)–[20](https://www.gutenberg.org/files/25155/25155-page-images/p0020.png), who begins with OC·OP. All four products equal
+> We get a five-link straight line motion. (p. [20](https://www.gutenberg.org/files/25155/25155-page-images/p0020.png))
 
-$$\bigl|\,t(1-t)(b^2-a^2)\,\bigr|.$$
+{{< source-code fold="HartStraightLine hart_straight_line" >}}
 
-{{< source-code show="HartProducts" fold="hart_products" >}}
+### Appendix C. Reversor and Angle Trisector in Lean 4 {#trisector-code}
 
-**Difference from the book.** Stronger. It gives the constant and shows that the four products are equal.
+#### 1. Complex antiparallelogram, reversor, and trisector definitions
 
-### K6 · Five bars also draw a line {#k6}
+{{< source-code fold="ComplexAntiparallelogram Reversor Trisector" >}}
 
-> we get a five-link straight line motion
+#### 2. Equal opposite turns of the reversor
 
-Kempe, p. [20](https://www.gutenberg.org/files/25155/25155-page-images/p0020.png). The extra bar is fitted as in K3.
+> The pointed links rotate with equal velocity in opposite directions. (p. [40](https://www.gutenberg.org/files/25155/25155-page-images/p0040.png), figs. 30–31)
 
-{{< source-code show="HartStraightLine" fold="hart_straight_line" >}}
+{{< source-code fold="ReversorEqualTurns reversor_equal_turns" >}}
 
-**Difference from the book.** Weaker in the same way as K3.
+#### 3. Equal successive turns of the trisector
 
-## The reversor and the trisector {#trisector}
+> It has four pointed links radiating from a centre at equal angles. (p. [41](https://www.gutenberg.org/files/25155/25155-page-images/p0041.png), fig. 32)
 
-{{< fig num="32" src="/imgs/translation/kempe/fig-32.svg" caption="The trisector. When the outer bars are opened, the inner two divide the angle into three. (Redrawn)" alt="Fig. 32. Four pointed bars spread from a centre at equal angles, joined by smaller bars." />}}
+{{< source-code fold="TrisectorEqualTurns trisector_equal_turns" >}}
 
-This part uses complex numbers, with the common pivot at the origin. The angle between two bars is the argument of a quotient.
+#### 4. Exact angle trisection
 
-{{< source-code show="ComplexAntiparallelogram Reversor Trisector" >}}
+> If I open out the two extreme ones to any desired angle, you will see that the two intermediate ones will exactly trisect the angle. (pp. [41](https://www.gutenberg.org/files/25155/25155-page-images/p0041.png)–[42](https://www.gutenberg.org/files/25155/25155-page-images/p0042.png))
 
-`Reversor` is the six-bar linkage. Its two contra-parallelograms have similar sizes and share a bar (`shared`), and the smaller one is pivoted to a bar of the larger one as in the figure (`pinned`). `Trisector` adds a third cell in the same way.
-
-### K7 · Two pointed bars turn equally in opposite directions {#k7}
-
-> The pointed links rotate with equal velocity in opposite directions
-
-Kempe, p. [40](https://www.gutenberg.org/files/25155/25155-page-images/p0040.png), figs. 30 and 31.
-
-{{< source-code show="ReversorEqualTurns" fold="reversor_equal_turns" >}}
-
-**Difference from the book.** Compares the angles in each position, not the velocities.
-
-### K8 · Four pointed bars are at equal angles {#k8}
-
-> four pointed links radiating from a centre at equal angles
-
-Kempe, p. [41](https://www.gutenberg.org/files/25155/25155-page-images/p0041.png), fig. 32.
-
-{{< source-code show="TrisectorEqualTurns" fold="trisector_equal_turns" >}}
-
-**Difference from the book.** The angles are signed, so all three steps turn the same way.
-
-### K9 · Trisecting an angle {#k9}
-
-> if I open out the two extreme ones to any desired angle, you will see that the two intermediate ones will exactly trisect the angle
-
-Kempe, pp. [41](https://www.gutenberg.org/files/25155/25155-page-images/p0041.png)–[42](https://www.gutenberg.org/files/25155/25155-page-images/p0042.png).
-
-{{< source-code show="TrisectorTrisects" fold="trisector_trisects" >}}
-
-**Difference from the book.** The condition is made explicit: each turn θ must satisfy |θ| < 60°. The outer bars alone do not settle where the inner bars are. With the same bar lengths and the outer bars 90° apart, at least two positions are possible:
-
-| Each turn | Directions of the four bars | Do the inner bars trisect this 90° angle? |
-|:--|:--|:--|
-| −30° | 0°, −30°, −60°, −90° | Yes |
-| +90° | 0°, 90°, 180°, 270° | No |
-
-This does not refute Kempe. He does not say which position he means.
-
-## What happens without the assumptions
-
-These examples are proved in [Examples.lean](https://github.com/yuhangzang/classics-lean4/blob/main/ClassicsLean4/Kempe1877/Examples.lean). The same file gives actual bar lengths that meet all the assumptions, which shows that they can hold together.
-
-| Assumption dropped | What can happen |
-|:--|:--|
-| The rhombus is not folded flat (C ≠ P) | With bars 17 and 10, OC·OP can be 81 instead of 189. |
-| Hart’s cell is crossed | The bars 3, 4, 3, 4 also form a rectangle, where the product is 25/4 instead of 7/4. |
-| The smaller cell is pivoted to the larger one’s bar | Reflected in the shared bar, the smaller cell turns the opposite way. |
-| Each turn is less than 60° | See the table in K9. |
-
-## Not formalized
-
-- Motion. Each claim is about one position. Nothing here proves that the bars can move continuously from one position to another.
-- Whether every angle between the outer bars can be reached with turns below 60°.
-- The cell of fig. 10, and drawing circles of large radius (fig. 17).
-- Sylvester’s plagiograph, Quadruplane and isoklinostat, and the linkages built from the double kite.
-
-## Run it yourself
-
-```bash
-git clone https://github.com/yuhangzang/classics-lean4.git
-cd classics-lean4
-lake exe cache get && lake build
-python3 scripts/check_statements.py
-```
-
-The last command checks that the nine claims, the comparison tables and the proofs correspond, and that the proofs use only Lean’s three standard axioms.
-
-## References
-
-1. Kempe, A. B. (1877). *How to Draw a Straight Line: A Lecture on Linkages*. London: Macmillan and Co. [Project Gutenberg transcription](https://www.gutenberg.org/ebooks/25155), [page scans](https://www.gutenberg.org/files/25155/25155-page-images/). Chinese translation in this series: [《怎样画一条直线》](/zh/translations/kempe-straight-line-1877/).
-2. Hart, H. (1875). On certain conversions of motion. *Messenger of Mathematics*, 4, 82–88, 116–120.
+{{< source-code fold="TrisectorTrisects trisector_trisects" >}}

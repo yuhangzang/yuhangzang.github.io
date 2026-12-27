@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 312" width="740" height="312" role="img" aria-label="双联对照图：杆长 8、4、2、1 且外侧两杆同为 0° 与 −90° 时，(a) 每步 −30° 将 90° 角真正三等分；(b) 每步 +90° 的构型虽满足相邻等角，却不三等分该 90° 角" font-family="Georgia,Songti SC,STSong,Noto Serif CJK SC,serif" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5 z" fill="#2d5a6b"/></marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5 z" fill="#a63426"/></marker>
+</defs>
+<rect x="0" y="0" width="740" height="312" fill="#fbf8ef"/>
+<text x="188" y="24" font-size="14.5" fill="#302e28" font-weight="600" text-anchor="middle">(a) 每步 θ = −30°（|θ| &lt; 60°）：真三等分</text>
+<text x="552" y="24" font-size="14.5" fill="#a63426" font-weight="600" text-anchor="middle">(b) 每步 θ = +90°（去掉限制）：伪三等分</text>
+<rect x="20" y="38" width="336" height="236" rx="4" fill="#fffdf4" stroke="#cfc5b0" stroke-width="1.3"/>
+<rect x="384" y="38" width="336" height="236" rx="4" fill="#fffdf4" stroke="#d8b9b0" stroke-width="1.3"/>
+<text x="188" y="296" font-size="13" fill="#544b42" text-anchor="middle">三步等角之和未超 180°，中间两杆精准三等分 90°</text>
+<text x="552" y="296" font-size="13" fill="#544b42" text-anchor="middle">同样杆长、同样外侧两杆，绕远路转 270° 并不三等分</text>
+<path d="M 112.0 118.0 L 234.0 118.0 A 122 122 0 0 1 112.0 240.0 Z" fill="#e6f0ef" fill-opacity="0.45"/>
+<line x1="228.0" y1="118.0" x2="240.5" y2="61.4" stroke="#c4b59b" stroke-width="1.35"/>
+<line x1="162.2" y1="147.0" x2="240.5" y2="61.4" stroke="#c4b59b" stroke-width="1.35"/>
+<line x1="162.2" y1="147.0" x2="181.8" y2="125.6" stroke="#c4b59b" stroke-width="1.35"/>
+<line x1="126.5" y1="143.1" x2="181.8" y2="125.6" stroke="#c4b59b" stroke-width="1.35"/>
+<line x1="126.5" y1="143.1" x2="140.3" y2="138.7" stroke="#c4b59b" stroke-width="1.35"/>
+<line x1="112.0" y1="132.5" x2="140.3" y2="138.7" stroke="#c4b59b" stroke-width="1.35"/>
+<line x1="112.0" y1="118.0" x2="232.0" y2="118.0" stroke="#302e28" stroke-width="2.6"/>
+<text x="248.0" y="122.0" font-size="11.5" fill="#302e28" font-weight="600" text-anchor="middle">0°</text>
+<line x1="112.0" y1="118.0" x2="215.9" y2="178.0" stroke="#2d5a6b" stroke-width="2.2"/>
+<text x="235.0" y="193.0" font-size="11.5" fill="#2d5a6b" font-weight="600" text-anchor="middle">−30°</text>
+<line x1="112.0" y1="118.0" x2="172.0" y2="221.9" stroke="#2d5a6b" stroke-width="2.2"/>
+<text x="183.0" y="245.0" font-size="11.5" fill="#2d5a6b" font-weight="600" text-anchor="middle">−60°</text>
+<line x1="112.0" y1="118.0" x2="112.0" y2="238.0" stroke="#302e28" stroke-width="2.6"/>
+<text x="112.0" y="258.0" font-size="11.5" fill="#302e28" font-weight="600" text-anchor="middle">−90°</text>
+<path d="M 172.0 118.0 A 60.0 60.0 0 0 1 164.0 148.0" fill="none" stroke="#2d5a6b" stroke-width="1.4"/>
+<path d="M 164.0 148.0 A 60.0 60.0 0 0 1 142.0 170.0" fill="none" stroke="#2d5a6b" stroke-width="1.4"/>
+<path d="M 142.0 170.0 A 60.0 60.0 0 0 1 112.0 178.0" fill="none" stroke="#2d5a6b" stroke-width="1.4"/>
+<text x="188.0" y="140.0" font-size="10.5" fill="#2d5a6b" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">30°</text>
+<text x="167.0" y="175.0" font-size="10.5" fill="#2d5a6b" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">30°</text>
+<text x="133.0" y="196.0" font-size="10.5" fill="#2d5a6b" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">30°</text>
+<circle cx="112.0" cy="118.0" r="4.6" fill="#302e28" stroke="#fffdf4" stroke-width="1.3"/>
+<text x="98.0" y="112.0" font-size="12.5" fill="#302e28" font-style="italic" font-weight="600" text-anchor="middle">O</text>
+<text x="278" y="246" font-size="11.2" fill="#2d5a6b" font-weight="600" text-anchor="middle">中间两杆：−30° 与 −60°</text>
+<text x="278" y="263" font-size="11" fill="#544b42" text-anchor="middle">外侧两杆（夹角 90°）</text>
+<path d="M 552.0 158.0 L 638.0 158.0 A 86 86 0 0 1 552.0 244.0 Z" fill="#e6f0ef" fill-opacity="0.35"/>
+<line x1="636.0" y1="158.0" x2="602.4" y2="183.2" stroke="#d2c3a8" stroke-width="1.3"/>
+<line x1="552.0" y1="116.0" x2="602.4" y2="183.2" stroke="#d2c3a8" stroke-width="1.3"/>
+<line x1="552.0" y1="116.0" x2="564.6" y2="132.8" stroke="#d2c3a8" stroke-width="1.3"/>
+<line x1="531.0" y1="158.0" x2="564.6" y2="132.8" stroke="#d2c3a8" stroke-width="1.3"/>
+<line x1="531.0" y1="158.0" x2="539.4" y2="151.7" stroke="#d2c3a8" stroke-width="1.3"/>
+<line x1="552.0" y1="168.5" x2="539.4" y2="151.7" stroke="#d2c3a8" stroke-width="1.3"/>
+<line x1="552.0" y1="158.0" x2="638.0" y2="158.0" stroke="#302e28" stroke-width="2.6"/>
+<text x="656.0" y="162.0" font-size="11.5" fill="#302e28" font-weight="600" text-anchor="middle">0°</text>
+<line x1="552.0" y1="158.0" x2="552.0" y2="72.0" stroke="#a63426" stroke-width="2.2"/>
+<text x="552.0" y="64.0" font-size="11.5" fill="#a63426" font-weight="600" text-anchor="middle">+90°</text>
+<line x1="552.0" y1="158.0" x2="466.0" y2="158.0" stroke="#a63426" stroke-width="2.2"/>
+<text x="440.0" y="162.0" font-size="11.5" fill="#a63426" font-weight="600" text-anchor="middle">180°</text>
+<line x1="552.0" y1="158.0" x2="552.0" y2="244.0" stroke="#302e28" stroke-width="2.6"/>
+<text x="552.0" y="264.0" font-size="11.5" fill="#302e28" font-weight="600" text-anchor="middle">−90° (270°)</text>
+<path d="M 605.9 154.2 A 54.0 54.0 0 0 0 555.8 104.1" fill="none" stroke="#a63426" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<path d="M 548.2 104.1 A 54.0 54.0 0 0 0 498.1 154.2" fill="none" stroke="#a63426" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<path d="M 498.1 161.8 A 54.0 54.0 0 0 0 548.2 211.9" fill="none" stroke="#a63426" stroke-width="1.5" marker-end="url(#arr-red)"/>
+<text x="600.0" y="118.0" font-size="10.5" fill="#a63426" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">+90°</text>
+<text x="504.0" y="118.0" font-size="10.5" fill="#a63426" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">+90°</text>
+<text x="504.0" y="206.0" font-size="10.5" fill="#a63426" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">+90°</text>
+<circle cx="552.0" cy="158.0" r="4.6" fill="#302e28" stroke="#fffdf4" stroke-width="1.3"/>
+<text x="586.0" y="212.0" font-size="11" fill="#2d5a6b" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">90°</text>
+<text x="652" y="238" font-size="10.8" fill="#a63426" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#fffdf4" stroke-width="3.2">中间两杆：+90° 与 180°</text>
+</svg>

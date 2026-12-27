@@ -2110,12 +2110,19 @@ a.ac-blog-tag:hover { color: var(--bs-link-color); }
 
 .ac-blog-card__image[src$='.svg'] { object-fit: cover; }
 
-/* Book tables */
-.td-content .td-table-scroll { width: fit-content; }
-.td-content .td-table-scroll > table { width: auto; min-width: 0; font-size: 0.9rem; line-height: 1.5; }
-.td-content .td-table-scroll > table:not(.td-initial) > :not(caption) > * > :is(th, td) { padding: 0.32rem 0.8rem; overflow-wrap: break-word; }
-.td-content .td-table-scroll thead th { text-wrap-style: balance; line-height: 1.4; vertical-align: bottom; }
-.td-content .td-table-scroll thead th:not([class]) { min-width: 6.5em; }
+/* Book tables: centered and compact across all pages */
+.td-content .td-table-scroll { width: fit-content; max-width: 100%; margin: 0.4rem auto 1.15rem; }
+.td-content .td-table-scroll > table { width: auto; min-width: 0; font-size: 0.88rem; line-height: 1.45; }
+.td-content .td-table-scroll > table:not(.td-initial) > :not(caption) > * > :is(th, td) { padding: 0.26rem 0.65rem; overflow-wrap: break-word; }
+.td-content .td-table-scroll thead th { text-wrap-style: balance; line-height: 1.38; vertical-align: bottom; }
+.td-content .td-table-scroll thead th:not([class]) { min-width: 0; }
+.td-content .ac-table-caption {
+  text-align: center;
+  margin: 1.05rem auto 0.4rem;
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+  max-width: 44rem;
+}
 .td-content .ac-cell-word { white-space: nowrap; }
 @media (min-width: 640px) {
   .td-content table:not(:has(th:nth-child(7))) td.ac-cell-phrase { white-space: nowrap; }
@@ -2194,6 +2201,9 @@ a.ac-blog-tag:hover { color: var(--bs-link-color); }
 
 .td-content .ac-wide { overflow-x: auto; }
 .td-content .ac-wide img { width: 1200px; max-width: none; }
+.td-book-figure { margin-block: 1.25rem; }
+.td-book-figure figcaption { margin-block-start: 0.45rem; font-size: 0.875rem; line-height: 1.5; max-width: 44rem; margin-inline: auto; text-align: center; }
+.td-book-figure--tbl > figcaption { text-align: center; }
 .td-book-figure--fig:not(.ac-wide) img { max-height: 26rem; }
 .td-book-figure--fig.ac-figure-detail img { max-height: 38rem; }
 .td-book-figure--fig.ac-figure-sheet img { max-height: 52rem; }

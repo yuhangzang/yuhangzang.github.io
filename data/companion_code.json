@@ -1,25 +1,25 @@
 {
   "kempe-1877": {
     "repo": "yuhangzang/classics-lean4",
-    "commit": "787285dd7021d3bee16e8a2a6878d8c1a9c3e75b",
+    "commit": "b0a8615e12f300df4a5fc9d974bc9d7005b5e2ee",
     "language": "lean4",
     "items": {
       "Plane": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 20,
-        "end": 20,
+        "start": 19,
+        "end": 19,
         "code": "abbrev Plane := EuclideanSpace ℝ (Fin 2)"
       },
       "PeaucellierCell": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 26,
-        "end": 39,
+        "start": 25,
+        "end": 38,
         "code": "structure PeaucellierCell (L r : ℝ) where\n  O : Plane\n  A : Plane\n  B : Plane\n  C : Plane\n  P : Plane\n  dist_OA : dist O A = L\n  dist_OB : dist O B = L\n  dist_AC : dist A C = r\n  dist_BC : dist B C = r\n  dist_AP : dist A P = r\n  dist_BP : dist B P = r\n  ne_AB : A ≠ B\n  ne_CP : C ≠ P"
       },
       "PeaucellierCollinear": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 42,
-        "end": 43,
+        "start": 41,
+        "end": 42,
         "code": "def PeaucellierCollinear : Prop :=\n  ∀ {L r : ℝ} (cell : PeaucellierCell L r), Collinear ℝ {cell.O, cell.C, cell.P}"
       },
       "peaucellier_collinear": {
@@ -30,8 +30,8 @@
       },
       "PeaucellierProduct": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 47,
-        "end": 50,
+        "start": 46,
+        "end": 49,
         "code": "def PeaucellierProduct : Prop :=\n  ∀ {L r : ℝ} (cell : PeaucellierCell L r),\n    ⟪cell.C - cell.O, cell.P - cell.O⟫ = L ^ 2 - r ^ 2 ∧\n    dist cell.O cell.C * dist cell.O cell.P = |L ^ 2 - r ^ 2|"
       },
       "peaucellier_product": {
@@ -42,8 +42,8 @@
       },
       "PeaucellierStraightLine": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 54,
-        "end": 57,
+        "start": 53,
+        "end": 56,
         "code": "def PeaucellierStraightLine : Prop :=\n  ∀ {L r : ℝ} (cell : PeaucellierCell L r) {Q : Plane},\n    cell.C ≠ cell.O → dist Q cell.C = dist Q cell.O →\n    ⟪cell.P - cell.O, Q - cell.O⟫ = (L ^ 2 - r ^ 2) / 2"
       },
       "peaucellier_straight_line": {
@@ -54,38 +54,38 @@
       },
       "Antiparallelogram": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 65,
-        "end": 75,
+        "start": 64,
+        "end": 74,
         "code": "structure Antiparallelogram (a b : ℝ) where\n  A : Plane\n  B : Plane\n  C : Plane\n  D : Plane\n  dist_AB : dist A B = a\n  dist_CD : dist C D = a\n  dist_AD : dist A D = b\n  dist_CB : dist C B = b\n  ne_BD : B ≠ D\n  not_parallelogram : A + C ≠ B + D"
       },
       "O": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 84,
-        "end": 84,
+        "start": 83,
+        "end": 83,
         "code": "def O (t : ℝ) : Plane := (1 - t) • ap.A + t • ap.B"
       },
       "P": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 85,
-        "end": 85,
+        "start": 84,
+        "end": 84,
         "code": "def P (t : ℝ) : Plane := (1 - t) • ap.A + t • ap.D"
       },
       "C'": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 86,
-        "end": 86,
+        "start": 85,
+        "end": 85,
         "code": "def C' (t : ℝ) : Plane := (1 - t) • ap.C + t • ap.B"
       },
       "O'": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 87,
-        "end": 87,
+        "start": 86,
+        "end": 86,
         "code": "def O' (t : ℝ) : Plane := (1 - t) • ap.C + t • ap.D"
       },
       "HartCollinear": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 92,
-        "end": 94,
+        "start": 91,
+        "end": 93,
         "code": "def HartCollinear : Prop :=\n  ∀ {a b : ℝ} (ap : Antiparallelogram a b) (t : ℝ),\n    Collinear ℝ {ap.O t, ap.C' t, ap.P t, ap.O' t}"
       },
       "hart_collinear": {
@@ -96,8 +96,8 @@
       },
       "HartProducts": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 97,
-        "end": 102,
+        "start": 96,
+        "end": 101,
         "code": "def HartProducts : Prop :=\n  ∀ {a b : ℝ} (ap : Antiparallelogram a b) (t : ℝ),\n    dist (ap.O t) (ap.C' t) * dist (ap.O t) (ap.P t) = |t * (1 - t) * (b ^ 2 - a ^ 2)| ∧\n    dist (ap.O' t) (ap.P t) * dist (ap.O' t) (ap.C' t) = |t * (1 - t) * (b ^ 2 - a ^ 2)| ∧\n    dist (ap.O t) (ap.C' t) * dist (ap.C' t) (ap.O' t) = |t * (1 - t) * (b ^ 2 - a ^ 2)| ∧\n    dist (ap.O t) (ap.P t) * dist (ap.P t) (ap.O' t) = |t * (1 - t) * (b ^ 2 - a ^ 2)|"
       },
       "hart_products": {
@@ -108,8 +108,8 @@
       },
       "HartStraightLine": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 106,
-        "end": 109,
+        "start": 105,
+        "end": 108,
         "code": "def HartStraightLine : Prop :=\n  ∀ {a b : ℝ} (ap : Antiparallelogram a b) {t : ℝ} {Q : Plane},\n    ap.C' t ≠ ap.O t → dist Q (ap.C' t) = dist Q (ap.O t) →\n    ⟪ap.P t - ap.O t, Q - ap.O t⟫ = t * (1 - t) * (b ^ 2 - a ^ 2) / 2"
       },
       "hart_straight_line": {
@@ -120,26 +120,26 @@
       },
       "ComplexAntiparallelogram": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 116,
-        "end": 125,
+        "start": 115,
+        "end": 124,
         "code": "structure ComplexAntiparallelogram (a b : ℝ) where\n  A : ℂ\n  B : ℂ\n  E : ℂ\n  norm_A : ‖A‖ = a\n  norm_B : ‖B‖ = b\n  norm_EA : ‖E - A‖ = b\n  norm_EB : ‖E - B‖ = a\n  ne_AB : A ≠ B\n  not_parallelogram : E ≠ A + B"
       },
       "Reversor": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 130,
-        "end": 138,
+        "start": 129,
+        "end": 137,
         "code": "structure Reversor (a b c : ℝ) where\n  pos_a : 0 < a\n  pos_b : 0 < b\n  ne_ab : a ≠ b\n  similar : a * c = b ^ 2\n  large : ComplexAntiparallelogram a b\n  small : ComplexAntiparallelogram b c\n  shared : small.A = large.B\n  pinned : small.E = large.B + ((b ^ 2 / a ^ 2 : ℝ) : ℂ) * (large.E - large.B)"
       },
       "Trisector": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 142,
-        "end": 146,
+        "start": 141,
+        "end": 145,
         "code": "structure Trisector (a b c d : ℝ) extends Reversor a b c where\n  similar' : b * d = c ^ 2\n  third : ComplexAntiparallelogram c d\n  shared' : third.A = small.B\n  pinned' : third.E = small.B + ((c ^ 2 / b ^ 2 : ℝ) : ℂ) * (small.E - small.B)"
       },
       "ReversorEqualTurns": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 149,
-        "end": 151,
+        "start": 148,
+        "end": 150,
         "code": "def ReversorEqualTurns : Prop :=\n  ∀ {a b c : ℝ} (k : Reversor a b c),\n    (k.small.B / k.large.B).arg = (k.large.B / k.large.A).arg"
       },
       "reversor_equal_turns": {
@@ -150,8 +150,8 @@
       },
       "TrisectorEqualTurns": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 154,
-        "end": 157,
+        "start": 153,
+        "end": 156,
         "code": "def TrisectorEqualTurns : Prop :=\n  ∀ {a b c d : ℝ} (k : Trisector a b c d),\n    (k.small.B / k.large.B).arg = (k.large.B / k.large.A).arg ∧\n    (k.third.B / k.small.B).arg = (k.large.B / k.large.A).arg"
       },
       "trisector_equal_turns": {
@@ -162,8 +162,8 @@
       },
       "TrisectorTrisects": {
         "path": "ClassicsLean4/Kempe1877/Statements.lean",
-        "start": 161,
-        "end": 165,
+        "start": 160,
+        "end": 164,
         "code": "def TrisectorTrisects : Prop :=\n  ∀ {a b c d : ℝ} (k : Trisector a b c d),\n    |(k.large.B / k.large.A).arg| < Real.pi / 3 →\n    (k.large.B / k.large.A).arg = (k.third.B / k.large.A).arg / 3 ∧\n    (k.small.B / k.large.A).arg = 2 * (k.third.B / k.large.A).arg / 3"
       },
       "trisector_trisects": {
