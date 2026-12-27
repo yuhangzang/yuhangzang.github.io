@@ -1,6 +1,7 @@
 ---
 title: "肯普连杆定理群的形式化：从直线机构到三等分角"
 linkTitle: "肯普连杆定理群的形式化"
+description: "在 Lean 4 与 Mathlib4 中机器验证肯普 1877 年《怎样画一条直线》中波塞利耶连杆、哈特反演器与三等分角器的九条几何定理，并为原书靠插图默示的四条隐含前提构造坐标反例。"
 body_class: "ac-numbered-equations"
 weight: 20
 aliases: ["/translations/formalization/kempe-1877/"]

@@ -1,6 +1,7 @@
 ---
 title: "克鲁帕五点问题新解：从六次曲线相切到本质矩阵"
 linkTitle: "克鲁帕五点问题新解"
+description: "在克鲁帕 1913 年的倒数坐标下，用同一个 2×2 Gram 矩阵统一解释两条六次曲线在假解 c 处的恒定相切并推出本质矩阵三次方程，同时补上一般位置恰有十解的有理数精确认证与 1990 年表 1 的独立复算。"
 body_class: "ac-numbered-equations"
 weight: 10
 aliases: ["/translations/simulations/kruppa-1913/"]

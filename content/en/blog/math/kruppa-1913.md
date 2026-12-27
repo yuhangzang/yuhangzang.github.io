@@ -1,6 +1,7 @@
 ---
 title: "Kruppa’s Five-Point Problem Revisited: From Tangent Sextics to the Essential Matrix"
 linkTitle: "Kruppa’s Five-Point Problem Revisited"
+description: "Working in Kruppa’s 1913 reciprocal coordinates, a single 2×2 Gram matrix explains why the two sextics always stay tangent at the spurious vertex c and yields the cubic essential-matrix equation, backed by an exact rational ten-solution witness and an independent check of Faugeras and Maybank’s 1990 Table 1."
 body_class: "ac-numbered-equations"
 weight: 10
 aliases: ["/translations/simulations/kruppa-1913/"]

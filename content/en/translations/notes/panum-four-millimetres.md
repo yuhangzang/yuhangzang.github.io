@@ -1,6 +1,7 @@
 ---
 title: "Panum’s Binocular Fusion Thresholds: Apparatus, Punctuation, and Retinal Scale"
 linkTitle: "Panum’s Binocular Fusion Thresholds"
+description: "Textual collation of pp. 54–55 of Panum’s 1858 Kiel first edition separating lenticular-stereoscope and 460 mm black-tube records, fixing the German sentence boundary at 4 mm, comparing 12 mm and 17 mm reduced-eye scales, and documenting an internal cone-count discrepancy."
 weight: 100
 book_number: "N002"
 body_class: "ac-numbered-equations"

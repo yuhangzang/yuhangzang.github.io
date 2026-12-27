@@ -3,8 +3,8 @@
 {{- $entry := index hugo.Data.translation_meta.pages .RelPermalink -}}
 {{- $body := .Render "_td-content" -}}
 {{- if and $entry (eq $entry.kind "study") -}}
-  {{- $absLabel := cond $isZh "摘要：" "Abstract: " -}}
-  {{- replace $body `<div class="lead">` (printf `<div class="lead tr-abstract"><strong>%s</strong>` $absLabel) 1 | safeHTML -}}
+  {{- /* Keep front-matter description for metadata, search, and sharing without duplicating a lead box on the page. */ -}}
+  {{- replaceRE `(?s)<div class="lead">.*?</div>\s*` "" $body 1 | safeHTML -}}
   {{- with $entry.citeBox -}}
   <section class="tr-cite-section" aria-labelledby="tr-cite-heading">
     <div class="ac-bibtex-head">

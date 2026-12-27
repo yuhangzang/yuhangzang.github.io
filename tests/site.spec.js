@@ -235,14 +235,29 @@ test('Publications page defaults to Selected (first/last author) and toggles to 
     expect(errors).toEqual([]);
 });
 
-test('Blog external card index works in EN and ZH', async ({ page }) => {
+test('Blog card sections work in EN and ZH', async ({ page }) => {
     const errors = trackErrors(page);
+    const research = readJSON('data/translation_research.json');
 
     for (const lang of ['en', 'zh']) {
-        await page.goto(lang === 'zh' ? '/zh/blog/' : '/blog/');
-        await expect(page.locator('.ac-blog-card')).toHaveCount(posts.length);
+        const prefix = lang === 'zh' ? '/zh' : '';
+        await page.goto(`${prefix}/blog/`);
+
+        // Upper section: Math & Proofs on-site notebook cards
+        await expect(page.locator('#math-notes .ac-blog-card')).toHaveCount(research.math.length);
+        for (const entry of research.math) {
+            const card = page.locator(`#math-notes [id="${entry.slug}"]`);
+            const link = card.locator('.ac-blog-card-title a');
+            await expect(link).toHaveAttribute('href', `${prefix}/blog/math/${entry.slug}/`);
+            const cover = card.locator('.ac-blog-card__image');
+            await cover.scrollIntoViewIfNeeded();
+            await expectImageLoaded(cover);
+        }
+
+        // Lower section: Multimodal Notes external cards
+        await expect(page.locator('#multimodal-notes .ac-blog-card')).toHaveCount(posts.length);
         for (const post of posts) {
-            const card = page.locator(`[id="${post.id}"]`);
+            const card = page.locator(`#multimodal-notes [id="${post.id}"]`);
             const link = card.locator('.ac-blog-card-title a');
             await expect(link).toContainText(post[lang].title);
             await expect(link).toHaveAttribute('href', post[lang].url || post.url);
@@ -884,7 +899,7 @@ test('Translations keep the reading surface and page actions clean while preserv
     await expect(page.locator('.tr-cite-section .ac-bibtex-code')).toHaveText(bib);
     await page.locator('.tr-cite-section .ac-inline-copy').click();
     expect(await page.evaluate(() => window.copiedCitation)).toBe(bib);
-    await expect(page.locator('meta[name="citation_title"]')).toHaveAttribute('content', /朗伯《光度学》/);
+    await expect(page.locator('meta[name="citation_title"]')).toHaveAttribute('content', /朗伯第 747 节反照率复算/);
     expect(errors).toEqual([]);
 });
 
@@ -896,13 +911,19 @@ test('Old translation addresses keep their query and section when they redirect'
 });
 
 test('Math & Proofs pages have working links and fit narrow viewports', async ({ page }) => {
-    for (const prefix of ['/zh/blog/math/', '/blog/math/']) {
+    for (const [prefix, labels] of [
+        ['/zh/blog/math/', ['定义', '命题', '证明']],
+        ['/blog/math/', ['Definition', 'Statement', 'Proof']],
+    ]) {
         await page.goto(prefix + 'kempe-1877/');
         expect(await page.locator('.ac-source .td-code').count()).toBeGreaterThan(20);
         const broken = await page.locator('.td-content a[href^="#"]').evaluateAll(links =>
             links.map(a => a.hash.slice(1)).filter(id => id && !document.getElementById(decodeURIComponent(id))));
         expect(broken).toEqual([]);
         expect(await page.locator('.ac-source pre a').count()).toBeGreaterThan(20);
+        await expect(page.locator('#code-Plane > summary')).toContainText(labels[0]);
+        await expect(page.locator('#code-PeaucellierCollinear > summary')).toContainText(labels[1]);
+        await expect(page.locator('#code-peaucellier_collinear > summary')).toContainText(labels[2]);
     }
     const fold = page.locator('.ac-source__fold').first();
     await expect(fold.locator('.td-code')).toBeHidden();

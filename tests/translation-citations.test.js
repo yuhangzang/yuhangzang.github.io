@@ -107,6 +107,18 @@ test('Legacy book and chapter aliases also serve the original Markdown and RSS e
         }
     }
     assert(documents >= 376 && feeds >= 30, `Only ${documents} documents and ${feeds} feeds`);
+    for (const [oldFile, newFile] of [
+        ['public/zh/translations/formalization/index.md', 'public/zh/blog/math/index.md'],
+        ['public/zh/translations/formalization/index.xml', 'public/zh/blog/math/index.xml'],
+        ['public/zh/translations/formalization/kempe-1877/index.md', 'public/zh/blog/math/kempe-1877/index.md'],
+        ['public/translations/simulations/kruppa-1913/index.md', 'public/blog/math/kruppa-1913/index.md'],
+        ['public/data/translations/formal-kempe-1877.bib', 'public/data/translations/math-kempe-1877.bib'],
+        ['public/data/translations/en-sim-kruppa-1913.ris', 'public/data/translations/en-math-kruppa-1913.ris'],
+        ['public/imgs/translation/formalization/cover.svg', 'public/imgs/translation/math/cover.svg'],
+        ['public/imgs/translation/simulations/cover-en.svg', 'public/imgs/translation/math/cover-en.svg'],
+    ]) {
+        assert.equal(readFileSync(oldFile, 'utf8'), readFileSync(newFile, 'utf8'), oldFile);
+    }
 });
 
 test('Reject an ambiguous chapter, duplicate chapter path or missing author', () => {

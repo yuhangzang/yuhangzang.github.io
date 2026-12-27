@@ -22,9 +22,13 @@
 - [`{{ . }}`]({{ $url }}{{ $item.path }}#L{{ $item.start }}-L{{ $item.end }})
 {{- end }}
 {{ else -}}
-{{- /* Every declaration shown open on this page links back to its block. */ -}}
+{{- /* Every declaration shown or folded on this page links back to its block. */ -}}
 {{- $targets := slice -}}
-{{- range findRESubmatch `source-code show="([^"]*)"` $page.RawContent }}{{ $targets = $targets | append (split (index . 1) " ") }}{{ end -}}
+{{- range findRESubmatch `\{\{< source-code [^>]*>\}\}` $page.RawContent -}}
+  {{- range findRESubmatch `(?:show|fold)="([^"]*)"` (index . 0) -}}
+    {{- $targets = $targets | append (split (index . 1) " ") -}}
+  {{- end -}}
+{{- end -}}
 <div class="ac-source">
 {{- with $show }}
   <div class="ac-source__head">
@@ -36,8 +40,20 @@
   {{ partial "source-block.html" (dict "page" $page "position" $position "key" (printf "source-%d" $ordinal) "language" $set.language "code" (delimit $code "\n\n") "targets" $targets "own" $show) }}
 {{- end }}
 {{- range $i, $name := $fold }}{{ $item := index $items $name }}
-  <details class="ac-source__fold">
-    <summary>{{ if eq $set.language "lean4" }}{{ if $zh }}证明{{ else }}Proof{{ end }}{{ else if hasPrefix $name "test_" }}{{ if $zh }}测试{{ else }}Test{{ end }}{{ else }}{{ if $zh }}程序{{ else }}Program{{ end }}{{ end }} <code>{{ $name }}</code></summary>
+  {{- $label := cond $zh "程序" "Program" -}}
+  {{- if eq $set.language "lean4" -}}
+    {{- if findRE `(?m)^(?:noncomputable |private )*(?:theorem|lemma) ` $item.code -}}
+      {{- $label = cond $zh "证明" "Proof" -}}
+    {{- else if findRE `(?m)^(?:noncomputable |private )*def [^\n]*:\s*Prop\b` $item.code -}}
+      {{- $label = cond $zh "命题" "Statement" -}}
+    {{- else -}}
+      {{- $label = cond $zh "定义" "Definition" -}}
+    {{- end -}}
+  {{- else if hasPrefix $name "test_" -}}
+    {{- $label = cond $zh "测试" "Test" -}}
+  {{- end }}
+  <details id="code-{{ $name }}" class="ac-source__fold">
+    <summary>{{ $label }} <code>{{ $name }}</code></summary>
     <p><a href="{{ $url }}{{ $item.path }}#L{{ $item.start }}-L{{ $item.end }}">{{ $item.path }}</a></p>
     {{ partial "source-block.html" (dict "page" $page "position" $position "key" (printf "source-%d-%d" $ordinal $i) "language" $set.language "code" $item.code "targets" $targets "own" (slice $name)) }}
   </details>

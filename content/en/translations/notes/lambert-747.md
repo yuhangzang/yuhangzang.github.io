@@ -1,6 +1,7 @@
 ---
 title: "Recalculating Lambert’s §747 Albedo Table: Edition Collation and the Row 8 Anomaly"
 linkTitle: "Recalculating Lambert’s §747 Albedo Table"
+description: "Edition collation of the 1760 Latin first edition and Anding’s 1892 German edition with a row-by-row recalculation of all eleven trials in Lambert’s Photometria §747, confirming that Anding’s LD = 68 in row 1 is a misprint and quantifying the -0.0858 anomaly in row 8."
 weight: 110
 book_number: "N001"
 body_class: "ac-numbered-equations"

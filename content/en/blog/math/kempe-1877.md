@@ -1,6 +1,7 @@
 ---
 title: "Formalizing Kempe’s Linkage Theorems: From Straight-Line Mechanisms to Angle Trisection"
 linkTitle: "Formalizing Kempe’s Linkage Theorems"
+description: "Machine-checked Lean 4 and Mathlib4 proofs of nine linkage theorems from Kempe’s 1877 lecture How to Draw a Straight Line, covering Peaucellier’s cell, Hart’s inversor, and the angle trisector, alongside verified counterexamples for four implicit diagram hypotheses."
 body_class: "ac-numbered-equations"
 weight: 20
 aliases: ["/translations/formalization/kempe-1877/"]
