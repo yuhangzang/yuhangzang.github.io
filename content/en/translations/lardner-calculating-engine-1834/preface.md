@@ -13,7 +13,7 @@ In July 1834 [Dionysius Lardner](https://en.wikipedia.org/wiki/Dionysius_Lardner
 It is linked to several other books in this series:
 
 - **Before it.** The mechanical notation of Chapter 8 is Babbage’s paper [On a Method of Expressing by Signs the Action of Machinery](/translations/babbage-notation-1826/) (1826).
-- **After it.** Ada Lovelace, in the notes to her [Sketch of the Analytical Engine](https://www.fourmilab.ch/babbage/sketch.html) (1843), sends the reader to this article for the Difference Engine.
+- **After it.** Ada Lovelace, in the notes to her [Sketch of the Analytical Engine](/translations/menabrea-lovelace-1843/) (1843), sends the reader to this article for the Difference Engine.
 - **Beside it.** Chapter 9, on the stoppage, the fire-proof building and the money, can be read against Chapters V to VII of Babbage’s [Passages from the Life of a Philosopher](/translations/babbage-passages-1864/).
 
 ## Words and figures {#terms}

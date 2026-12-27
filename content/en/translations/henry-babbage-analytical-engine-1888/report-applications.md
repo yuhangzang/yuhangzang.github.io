@@ -17,7 +17,7 @@ Theoretically it might supersede the difference engine, *à majori*; but for rea
 
 ## Work for which differences are not suited {#beyond-differences}
 
-There would remain much work, tabular and other, for which differences are not very directly suited. Among these may be mentioned the determination of heavy series of constants and of definite functions of them, such as [Bernoulli’s numbers](https://www.fourmilab.ch/babbage/sketch.html#NoteG), \(\sum x^{-n}\), coefficients of various expansions of functions, and inversions of known expansions, solutions of simultaneous equations with large numerical coefficients and many variables, including, as a particular, but important case, the practical correction of observations by the [method of least squares](https://en.wikipedia.org/wiki/Least_squares).
+There would remain much work, tabular and other, for which differences are not very directly suited. Among these may be mentioned the determination of heavy series of constants and of definite functions of them, such as [Bernoulli’s numbers](/translations/menabrea-lovelace-1843/note-g-bernoulli/), \(\sum x^{-n}\), coefficients of various expansions of functions, and inversions of known expansions, solutions of simultaneous equations with large numerical coefficients and many variables, including, as a particular, but important case, the practical correction of observations by the [method of least squares](https://en.wikipedia.org/wiki/Least_squares).
 
 If all sorts of heavy work of this kind could be easily and quickly, as well as certainly, done, by merely selecting or punching a few Jacquard cards and turning a handle, not only much saving of labour would result, but much which is now out of human possibility would be brought within easy reach.
 

@@ -43,4 +43,4 @@ In contriving machinery, in which it is necessary that numerous wheels and lever
 [^ordinate]: {{< t-note "ordinate" >}} The indicating line is the axis, so the further the curve is from it, the greater the speed.
 [^plate]: {{< t-note "plate" >}} The original has “Plate IV.” The hydraulic ram is on Plate X, and the paper has no Plate IV, so this is corrected as a slip.
 [^eight-day]: {{< t-note "eight-day" >}} A clock that goes for eight days on one winding, so that it can be wound once a week.
-[^marey-gaits]: {{< t-note "marey-gaits" >}} Marey later recorded a horse’s four legs in much the same way, a stroke while the foot is on the ground and a gap while it is off; see [*Movement*](/zh/translations/marey-movement-1894/hoof-traces/#hoofs).
+[^marey-gaits]: {{< t-note "marey-gaits" >}} Marey later recorded a horse’s four legs in much the same way, a stroke while the foot is on the ground and a gap while it is off; see [*Movement*](/translations/marey-movement-1894/hoof-traces/#hoofs).

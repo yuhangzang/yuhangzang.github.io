@@ -22,7 +22,7 @@ Hollerith’s cards carry facts. There is one card for each person, and the plac
 | sorting-box | opens the right lid and waits for someone to drop the card in |
 | keyboard-punch | touch a place on the template and the matching place on the card is punched |
 
-Two relay contacts in a chain make an “and.” In 1914 [Torres Quevedo](/zh/translations/torres-quevedo-automatics-1914/dialogue/) used the same parts to build a machine that compares sizes and chooses its path.
+Two relay contacts in a chain make an “and.” In 1914 [Torres Quevedo](/translations/torres-quevedo-automatics-1914/dialogue/) used the same parts to build a machine that compares sizes and chooses its path.
 
 ## Words of the period {#period-terms}
 

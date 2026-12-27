@@ -10,7 +10,7 @@ Written by the editor.
 
 In 1826 [Babbage](https://en.wikipedia.org/wiki/Charles_Babbage) was building the Difference Engine. The paper appeared in the [*Philosophical Transactions of the Royal Society*](https://en.wikipedia.org/wiki/Philosophical_Transactions_of_the_Royal_Society). In [Chapter 9](/translations/babbage-passages-1864/notation/) of his *Passages from the Life of a Philosopher* he says that he had hoped to win the first Royal Medal with it, and did not.
 
-He later called these signs the “Mechanical Notation” and designed the [Analytical Engine](https://en.wikipedia.org/wiki/Analytical_engine) with them. [Chapter 8](/translations/babbage-passages-1864/analytical-engine/) of the *Passages* and the [memoir by Menabrea and Lovelace](https://www.fourmilab.ch/babbage/sketch.html) both mention it.
+He later called these signs the “Mechanical Notation” and designed the [Analytical Engine](https://en.wikipedia.org/wiki/Analytical_engine) with them. [Chapter 8](/translations/babbage-passages-1864/analytical-engine/) of the *Passages* and the [memoir by Menabrea and Lovelace](/translations/menabrea-lovelace-1843/) both mention it.
 
 ## Some clockmakers’ words {#terms}
 

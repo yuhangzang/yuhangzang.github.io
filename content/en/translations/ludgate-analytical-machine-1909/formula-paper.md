@@ -27,4 +27,4 @@ Each row of perforations across the formula-paper directs the machine in some de
 
 {{< fig num="1" src="/imgs/translation/ludgate/en/plan.svg" caption="The parts of Ludgate’s machine. The formula-paper gives the orders; numbers leave the shuttle-boxes, pass through the index and the mill, and are written back to a shuttle. (Drawn by the editor from the text)" alt="Figure 1. The formula-paper controls the shuttle-boxes, the index and the mill. Numbers run from the outer and inner shuttle-boxes to the index, then to the mill, and the result returns to the boxes." class="ac-figure-detail" />}}
 
-[^two]: {{< t-note "two" >}} The operation cards and variable cards, explained in Lovelace’s [Note B](https://www.fourmilab.ch/babbage/sketch.html#NoteB).
+[^two]: {{< t-note "two" >}} The operation cards and variable cards, explained in Lovelace’s [Note B](/translations/menabrea-lovelace-1843/note-b/#operation-and-variable-cards).

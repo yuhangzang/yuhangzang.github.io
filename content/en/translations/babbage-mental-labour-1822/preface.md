@@ -20,4 +20,4 @@ Apply it to mental work and the story changes. A mathematician’s time is too d
 
 ## Beside the other books {#other-books}
 
-[Lardner](/translations/lardner-calculating-engine-1834/prony/) and [Menabrea](https://www.fourmilab.ch/babbage/sketch.html) both tell the story of Prony; this is where they had it from. Menabrea borrowed the three clocks too. The money is English: 1 pound is 20 shillings (*s.*), 1 shilling is 12 pence (*d.*), and 1 penny is 4 farthings.
+[Lardner](/translations/lardner-calculating-engine-1834/prony/) and [Menabrea](/translations/menabrea-lovelace-1843/origins/#prony) both tell the story of Prony; this is where they had it from. Menabrea borrowed the three clocks too. The money is English: 1 pound is 20 shillings (*s.*), 1 shilling is 12 pence (*d.*), and 1 penny is 4 farthings.

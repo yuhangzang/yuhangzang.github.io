@@ -66,5 +66,5 @@ These illustrations will serve to show how readily a card can be arranged to rec
 With a little practice great expertness is secured in making such transcriptions, and a record can thus be transcribed much more readily than by writing, even if considerable provision is made for facilitating the writing by the use of abbreviations.
 
 [^miles]: {{< t-note "miles" >}} Sixty-two million cards at a hundred to the inch come to about 620,000 inches, or 9.8 miles. Hollerith says “over an inch” for a hundred, hence over ten miles.
-[^jacquard]: {{< t-note "jacquard" >}} Holes in cards already controlled the [Jacquard loom](https://en.wikipedia.org/wiki/Jacquard_machine) and were to control [Babbage’s Analytical Engine](https://www.fourmilab.ch/babbage/sketch.html). Those cards worked by pushing rods; these work by closing circuits.
+[^jacquard]: {{< t-note "jacquard" >}} Holes in cards already controlled the [Jacquard loom](https://en.wikipedia.org/wiki/Jacquard_machine) and were to control [Babbage’s Analytical Engine](/translations/menabrea-lovelace-1843/operations/#jacquard). Those cards worked by pushing rods; these work by closing circuits.
 [^pantograph]: {{< t-note "pantograph" >}} Later known as the pantograph punch. The operator looks at the large keyboard while the machine punches the small card.

@@ -20,7 +20,7 @@ In 1838 Wheatstone had suggested that “a law will someday be discovered” def
 
 Whenever nineteenth-century physiologists hit a puzzle in binocular vision, many appealed to “the mind”: double images were supposedly always present, merely ignored by attention; depth was supposedly never directly sensed, merely inferred from experience. Panum pushed back. He called such psychological explanations “elastic”—capable of stretching to fit anything while pushing the problem out of reach of experiment. He argued for asking first what the sensory organ itself does.
 
-Eight years later, [Hermann von Helmholtz](/zh/translations/helmholtz-vision-1868/) took the opposing side in his *Handbook of Physiological Optics*, defending perception as learned “unconscious inference.” [Ewald Hering](/zh/translations/hering-light-sense-1878/) later stood on Panum’s nativist side. After decades of debate, modern neuroscience proved both half right: visual cortex contains dedicated binocular disparity-selective neurons[^neuron], yet those circuits require normal binocular experience early in life to mature properly.
+Eight years later, [Hermann von Helmholtz](/translations/helmholtz-vision-1868/) took the opposing side in his *Handbook of Physiological Optics*, defending perception as learned “unconscious inference.” [Ewald Hering](/translations/hering-light-sense-1878/) later stood on Panum’s nativist side. After decades of debate, modern neuroscience proved both half right: visual cortex contains dedicated binocular disparity-selective neurons[^neuron], yet those circuits require normal binocular experience early in life to mature properly.
 
 ## Free-fusing the stereo figures {#free-fusion}
 

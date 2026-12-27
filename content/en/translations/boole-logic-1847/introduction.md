@@ -94,6 +94,6 @@ I desire here to express my conviction, that with the advance of our knowledge o
 [^epigraph]: {{< t-note "epigraph" >}} “All the sciences share with one another in the common principles. By common principles I mean those they use in order to demonstrate from them; not the things about which they demonstrate, nor what they demonstrate.” The Greek is from the *Posterior Analytics*, 77a26–28. Two accents misprinted in 1847 are corrected.
 [^hamilton-demorgan]: {{< t-note "hamilton-demorgan" >}} The Scottish philosopher Sir William Hamilton (1788–1856), not the Irish mathematician Sir William Rowan Hamilton, accused De Morgan of taking from him the “quantification of the predicate.” The quarrel ran on in print through 1847.
 [^lincoln]: {{< t-note "lincoln" >}} Boole was then keeping a school of his own in Lincoln.
-[^leibniz-characters]: {{< t-note "leibniz-characters" >}} Leibniz hoped for just the opposite: [characters that would reason](/zh/translations/leibniz-binary-1703/hexagrams/) for us.
+[^leibniz-characters]: {{< t-note "leibniz-characters" >}} Leibniz hoped for just the opposite: [characters that would reason](/translations/leibniz-binary-1703/hexagrams/) for us.
 [^jevons-machine]: {{< t-note "jevons-machine" >}} Twenty-three years later Jevons simplified the method and built [a machine that reasons by keys](/translations/jevons-inference-1870/mechanism/).
 [^melanchthon]: {{< t-note "melanchthon" >}} “Studies pass into character.” The words are Ovid’s (*Heroides* XV, 83); Melanchthon liked to quote them.

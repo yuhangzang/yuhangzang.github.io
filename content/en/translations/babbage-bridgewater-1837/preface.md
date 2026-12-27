@@ -20,4 +20,4 @@ The answer hardly needs giving. On this view the laws of nature can run unbroken
 
 The author’s purpose was religious. The text is given as he wrote it, and the notes neither defend nor answer him on that point. In the history of computing the book means something else as well. This may be the first time people sat in front of a machine and discussed programs, induction and the limits of prediction.
 
-Babbage’s autobiography ([Difference Engine](/translations/babbage-passages-1864/difference-engine/)) and [Lardner’s long article](/translations/lardner-calculating-engine-1834/changing-laws/) mention the same demonstration. Later [Lovelace](https://www.fourmilab.ch/babbage/sketch.html#NoteG) asked whether a machine can go beyond what we have given it.
+Babbage’s autobiography ([Difference Engine](/translations/babbage-passages-1864/difference-engine/)) and [Lardner’s long article](/translations/lardner-calculating-engine-1834/changing-laws/) mention the same demonstration. Later [Lovelace](/translations/menabrea-lovelace-1843/note-g-limits/#no-pretensions) asked whether a machine can go beyond what we have given it.

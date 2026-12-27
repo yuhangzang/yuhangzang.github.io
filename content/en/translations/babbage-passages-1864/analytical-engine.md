@@ -321,7 +321,7 @@ The explanation of M. Mosotti’s difficulty is this:—Mechanical means have be
 
 ## General Menabrea’s description and the Countess of Lovelace’s notes {#menabrea-lovelace}
 
-It was during these meetings that my highly valued friend, M. Menabrea, collected the materials for that lucid and admirable [description](https://www.fourmilab.ch/babbage/sketch.html) which he subsequently published in the Bibli. Univ. de Genève, t. xli. Oct. 1842.
+It was during these meetings that my highly valued friend, M. Menabrea, collected the materials for that lucid and admirable [description](/translations/menabrea-lovelace-1843/) which he subsequently published in the Bibli. Univ. de Genève, t. xli. Oct. 1842.
 
 The elementary principles on which the Analytical Engine rests were thus in the first instance brought before the public by General Menabrea.
 
@@ -394,7 +394,7 @@ Whilst all letters representing quantity should be represented by *inclined* let
 The subject of the principles and laws of notation is so important that it is desireable, before it is too late, that the scientific academies of the world should each contribute the results of their own examination and conclusions, and that some congress should assemble to discuss them. Perhaps it might be still better if each academy would draw up its own views, illustrated by examples, and have a sufficient number printed to send to all other academies.
 
 [^byron]: {{< t-note "byron" >}} From [Canto I](https://en.wikisource.org/wiki/The_Prophecy_of_Dante#Canto_I).
-[^notation-paper]: {{< t-note "notation-paper" >}} In this series as [On a Method of Expressing by Signs the Action of Machinery](/translations/babbage-notation-1826/). His son Henry returns to it in [The Analytical Engine](/translations/henry-babbage-analytical-engine-1888/funding/), and Leonardo Torres Quevedo in the [Essays on Automatics](/zh/translations/torres-quevedo-automatics-1914/electricity/).
+[^notation-paper]: {{< t-note "notation-paper" >}} In this series as [On a Method of Expressing by Signs the Action of Machinery](/translations/babbage-notation-1826/). His son Henry returns to it in [The Analytical Engine](/translations/henry-babbage-analytical-engine-1888/funding/), and Leonardo Torres Quevedo in the [Essays on Automatics](/translations/torres-quevedo-automatics-1914/electricity/).
 [^eleven]: {{< t-note "eleven" >}} Four on the left for the number, and seven on the right for the logarithm.
 [^index]: {{< t-note "index" >}} The index was below in the first form and is above in this one; so printed. The next sentence says that *n* is to vary from 0 to 99, though it varied from 0 to 999 before. Probably *m* is meant.
 [^possible]: {{< t-note "possible" >}} *Possible roots* are what we call real roots.

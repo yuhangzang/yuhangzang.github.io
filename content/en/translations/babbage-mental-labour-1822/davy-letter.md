@@ -49,7 +49,7 @@ In another trial it produced figures at the rate of forty-four in a minute. As t
 
 Of those contrivances by which the composition is to be effected, I have made many experiments and several models; the results of these leave me no reason to doubt of success, which is still further confirmed by a working model that is just finished.
 
-[^lowest]: {{< t-note "lowest" >}} Twenty years later the Analytical Engine was meant to take over more than the lowest. [Lovelace](https://www.fourmilab.ch/babbage/sketch.html#NoteG) still reminded her readers that it could do only what we know how to order it to perform.
+[^lowest]: {{< t-note "lowest" >}} Twenty years later the Analytical Engine was meant to take over more than the lowest. [Lovelace](/translations/menabrea-lovelace-1843/note-g-limits/#no-pretensions) still reminded her readers that it could do only what we know how to order it to perform.
 [^recursive]: {{< t-note "recursive" >}} Babbage’s own note in [Chapter 6](../clocks/) gives an example. A series there is continued from the units figures of the terms before it, and is hard to write as an ordinary formula. From this he went on to the Analytical Engine; he called it “[the engine eating its own tail](/translations/henry-babbage-analytical-engine-1888/problem/).”
 [^typecheck]: {{< t-note "typecheck" >}} Many years later Hollerith had a similar check. He put a [wire through the whole pack of cards](/translations/hollerith-tabulation-1889/punched-cards/), and one card out of place would stop it.
 [^euler]: {{< t-note "euler" >}} A famous formula found by [Euler](https://en.wikipedia.org/wiki/Leonhard_Euler). For every \(x\) from 0 to 39 it gives a prime.

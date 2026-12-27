@@ -9,7 +9,7 @@ book_number: "6"
 
 We desire in the first place to record our obligations to General Henry Babbage for the frank and liberal manner in which he has assisted the Committee, not only by placing at their disposal all the information within his reach, but by exhibiting and explaining to them, at no small loss of time and sacrifice of personal convenience, the machinery and papers left by his father, the late Mr. Babbage. Without the valuable aid thus kindly rendered to them by General Babbage it would have been simply impossible for the Committee to have come to any definite conclusions, or to present any useful report.
 
-We refer to the chapter in Mr. Babbage’s ‘[Passages from the Life of a Philosopher](/translations/babbage-passages-1864/analytical-engine/),’ and to [General Menabrea’s paper](https://www.fourmilab.ch/babbage/sketch.html), translated and annotated by Lady Lovelace, in the third volume of Taylor’s ‘Scientific Memoirs,’ for a general description of the Analytical Engine.
+We refer to the chapter in Mr. Babbage’s ‘[Passages from the Life of a Philosopher](/translations/babbage-passages-1864/analytical-engine/),’ and to [General Menabrea’s paper](/translations/menabrea-lovelace-1843/), translated and annotated by Lady Lovelace, in the third volume of Taylor’s ‘Scientific Memoirs,’ for a general description of the Analytical Engine.
 
 ## I. The general principles of calculating engines {#principles}
 

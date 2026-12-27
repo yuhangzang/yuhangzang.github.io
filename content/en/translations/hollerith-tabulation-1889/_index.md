@@ -15,7 +15,7 @@ book_byline: "Herman Hollerith, ed. Yuhang Zang"
 
 The United States census of 1880 asked about fifty million people, and the answers were counted by hand, in tally-marks in little squares. It took more than seven years to finish, more or less. Some questions were put to everyone and the answers never left the cupboard, because there was no money to count them.
 
-Hollerith was working at the census. If a record could be written so that a machine could read it, he thought, the thing could be done. [Babbage](https://www.fourmilab.ch/babbage/sketch.html) had used punched cards to tell a machine how to calculate. Hollerith used them to tell a machine who was there.
+Hollerith was working at the census. If a record could be written so that a machine could read it, he thought, the thing could be done. [Babbage](/translations/menabrea-lovelace-1843/) had used punched cards to tell a machine how to calculate. Hollerith used them to tell a machine who was there.
 
 A little over a year after this paper his machines had counted the census of 1890. The company he founded later became part of IBM.
 

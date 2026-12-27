@@ -14,7 +14,7 @@ They disagreed about two things.
 
 One was *who was first*. Wheatstone said that two different images in the two eyes were a new fact in the theory of vision. Brewster said that Euclid and Galen knew it long ago. Most people now think that earlier writers did see that the images differ, but that only Wheatstone said that we see solidity *because* they differ, and proved it with two flat drawings.
 
-The other was *why*. Brewster held that relief comes entirely from the axes of the eyes running quickly to and fro between near points and far ones. Wheatstone found that when the eyes are fixed on one point the relief is still there. [Dove](https://en.wikipedia.org/wiki/Heinrich_Wilhelm_Dove) settled it with an electric spark. The flash is too short for the eyes to turn, and people still saw relief. [Helmholtz’s lecture](/zh/translations/helmholtz-vision-1868/) tells this part of the story.
+The other was *why*. Brewster held that relief comes entirely from the axes of the eyes running quickly to and fro between near points and far ones. Wheatstone found that when the eyes are fixed on one point the relief is still there. [Dove](https://en.wikipedia.org/wiki/Heinrich_Wilhelm_Dove) settled it with an electric spark. The flash is too short for the eyes to turn, and people still saw relief. [Helmholtz’s lecture](/translations/helmholtz-vision-1868/) tells this part of the story.
 
 So some of what the author says most firmly in Chapters 3 and 5 is wrong. The notes point this out; the text is left alone.
 

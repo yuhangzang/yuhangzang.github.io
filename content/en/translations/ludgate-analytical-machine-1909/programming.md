@@ -54,5 +54,5 @@ In conclusion, I would observe that of the very numerous branches of pure and ap
 [^time]: Author’s note. The times given include that required for the selection of the Variables to be operated on.
 [^size]: {{< t-note "size" >}} About 66 × 61 × 51 cm.
 [^r100]: Author’s note. See Report Brit. Assoc., 1878, p. 100.
-[^s696b]: Author’s note. R. Taylor’s “Scientific Memoirs,” 1843, vol. iii., p. 696. {{< t-note "s696b" >}} From Lovelace’s [Note A](https://www.fourmilab.ch/babbage/sketch.html#NoteA).
+[^s696b]: Author’s note. R. Taylor’s “Scientific Memoirs,” 1843, vol. iii., p. 696. {{< t-note "s696b" >}} From Lovelace’s [Note A](/translations/menabrea-lovelace-1843/note-a/#two-engines-compared).
 [^r101]: Author’s note. Report Brit. Assoc., 1878, p. 101. {{< t-note "r101" >}} See the [text of the report](https://www.fourmilab.ch/babbage/baas.html).

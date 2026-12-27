@@ -182,7 +182,7 @@ The means of raising the weight may be derived either from a projection below th
 77. Table of the Relative Frequency of Occurrence of the Causes of Breaking Plate-glass Windows.—*Mech. Mag.* 24th Jan. 1857.
 78. On Remains of Human Art, mixed with the Bones of Extinct Races of Animals. [*Proceedings of Roy. Soc.*](https://doi.org/10.1098/rspl.1859.0020) 26th May, 1859.
 79. [Passages from the Life of a Philosopher](https://archive.org/details/bub_gb_2T0AAAAAQAAJ). 8vo. 1864.
-80. [In the press]. History of the Analytical Engine. 4to. It will contain Chapters V., VI., VII., and VIII., of the present Volume. Reprint of [The Translation](https://www.fourmilab.ch/babbage/sketch.html) of General Menabrea’s Sketch of the Analytical Engine invented by Charles Babbage. From the *Bibliothèque Universelle de Genève*, No. 82, Oct. 1842. Translated by the late Countess of Lovelace, with extensive Notes by the Translator.
+80. [In the press]. History of the Analytical Engine. 4to. It will contain Chapters V., VI., VII., and VIII., of the present Volume. Reprint of [The Translation](/translations/menabrea-lovelace-1843/) of General Menabrea’s Sketch of the Analytical Engine invented by Charles Babbage. From the *Bibliothèque Universelle de Genève*, No. 82, Oct. 1842. Translated by the late Countess of Lovelace, with extensive Notes by the Translator.
 
 [^brown]: {{< t-note "brown" >}} Thomas Brown, *[Inquiry into the Relation of Cause and Effect](https://archive.org/details/cu31924028937526)*.
 [^mill]: {{< t-note "mill" >}} In *[A System of Logic](https://archive.org/details/asystemlogicrat22millgoog)*, 1843.

@@ -343,7 +343,7 @@ A_{12} &= \delta_3x_3^2-\delta_{12}x_1x_2-\delta_1x_1x_3-\delta_2x_2x_3\\
 A_{22} &= \delta_{12}x_1^2+\delta_{23}x_3^2+2\delta_2x_1x_3
 \end{aligned}\tag{1}$$
 
-[Chapter 8](/zh/translations/kruppa-1913/four-equations/). Two tangents run from the epipole to the image of the absolute conic; Eq. (1) gives the points where they meet the line ab. Each δ is a second-order minor of the conic’s matrix, stored in `k` in the code.
+[Chapter 8](/translations/kruppa-1913/four-equations/). Two tangents run from the epipole to the image of the absolute conic; Eq. (1) gives the points where they meet the line ab. Each δ is a second-order minor of the conic’s matrix, stored in `k` in the code.
 
 {{< source-code fold="minors tangent_form" >}}
 
@@ -357,7 +357,7 @@ $$\frac{A_{11}}{A_{12}}\cdot\frac{x_1}{x_2}=\frac{A_{11}'}{A_{12}'}\cdot\frac{x_
 
 $$\frac{A_{22}}{A_{12}}\cdot\frac{x_2}{x_1}=\frac{A_{22}'}{A_{12}'}\cdot\frac{x_2'}{x_1'}\tag{4b}$$
 
-[Chapter 8](/zh/translations/kruppa-1913/four-equations/). Two pencils of seven rays correspond projectively. Eliminating the scale factors in Eqs. (2) and (3) leaves four equations (the second equation of (4) replaces d with e).
+[Chapter 8](/translations/kruppa-1913/four-equations/). Two pencils of seven rays correspond projectively. Eliminating the scale factors in Eqs. (2) and (3) leaves four equations (the second equation of (4) replaces d with e).
 
 {{< source-code fold="eq4 eq4a eq4b" >}}
 
@@ -369,7 +369,7 @@ $$x_1:x_2:x_3 = u_2u_3:u_3u_1:u_1u_2\tag{5}$$
 
 $$(d_1u_1-d_3u_3)(d_2'u_2'-d_3'u_3') = (d_1'u_1'-d_3'u_3')(d_2u_2-d_3u_3)\tag{6}$$
 
-[Chapter 8](/zh/translations/kruppa-1913/four-equations/). The substitution Φ simplifies all four equations once a common factor is divided out. Eqs. (6a) and (6b) follow from (4a) and (4b) and take the form of Eq. (9).
+[Chapter 8](/translations/kruppa-1913/four-equations/). The substitution Φ simplifies all four equations once a common factor is divided out. Eqs. (6a) and (6b) follow from (4a) and (4b) and take the form of Eq. (9).
 
 {{< source-code fold="phi eq6 eq6a eq6b" >}}
 
@@ -383,7 +383,7 @@ u_1':u_2':u_3' =\ &\{d_2'e_3'[du]_2[eu]_3-d_3'e_2'[du]_3[eu]_2\}\\
 :\ &\{d_1'e_2'[du]_1[eu]_2-d_2'e_1'[du]_2[eu]_1\}
 \end{aligned}\tag{7}$$
 
-[Chapter 9](/zh/translations/kruppa-1913/intersections/). Both equations (6) are linear in u′; solving them gives Σ, mapping points of image I₁ to image I₂.
+[Chapter 9](/translations/kruppa-1913/intersections/). Both equations (6) are linear in u′; solving them gives Σ, mapping points of image I₁ to image I₂.
 
 {{< source-code fold="bracket sigma" >}}
 
@@ -397,7 +397,7 @@ u_1':u_2':u_3' =\ & u_1\,[e_1d_1(e'd')_1u_1+(e_2d_1e_3'd_2'-e_1d_2e_2'd_3')u_2]\
 :\ & u_1u_2\,[e_2d_1e_1'd_2'-e_1d_2e_2'd_1']
 \end{aligned}\tag{8}$$
 
-[Chapter 9](/zh/translations/kruppa-1913/intersections/). Kruppa uses this restriction to compute the multiplicities of the curves at vertices a and b.
+[Chapter 9](/translations/kruppa-1913/intersections/). Kruppa uses this restriction to compute the multiplicities of the curves at vertices a and b.
 
 {{< source-code fold="eq8" >}}
 
@@ -407,7 +407,7 @@ u_1':u_2':u_3' =\ & u_1\,[e_1d_1(e'd')_1u_1+(e_2d_1e_3'd_2'-e_1d_2e_2'd_3')u_2]\
 
 $$MC' = M'C \quad\text{and}\quad NC' = N'C \tag{9}$$
 
-[Chapter 9](/zh/translations/kruppa-1913/intersections/). Substituting Σ into (6a) and (6b) produces two sextic curves A and B. A has a triple point at a and a simple point at b, and B the reverse; both have a simple point at c and double points at d̄, ē, and p̄.
+[Chapter 9](/translations/kruppa-1913/intersections/). Substituting Σ into (6a) and (6b) produces two sextic curves A and B. A has a triple point at a and a simple point at b, and B the reverse; both have a simple point at c and double points at d̄, ē, and p̄.
 
 {{< source-code fold="conics build_kruppa_system" >}}
 
@@ -415,7 +415,7 @@ $$MC' = M'C \quad\text{and}\quad NC' = N'C \tag{9}$$
 
 #### 7. The vertex c counts twice {#tangency-code}
 
-[Chapter 9](/zh/translations/kruppa-1913/intersections/). Expanding both curves at c shows that their linear terms cancel:
+[Chapter 9](/translations/kruppa-1913/intersections/). Expanding both curves at c shows that their linear terms cancel:
 
 $$\begin{gathered}
 A(c)=B(c)=0,\\
@@ -453,7 +453,7 @@ The common tangent is \(x=0\). Set \(y=t\) along \(A=0\). Then \(x=O(t^2)\), so 
 
 #### 8. 36 − 26 = 10 {#count-code}
 
-[Chapter 9](/zh/translations/kruppa-1913/intersections/). Two sextics meet in 36 points; Kruppa discards 25 and keeps 11, whereas modular elimination reaches the same account except at c, which counts twice (full comparison in [Fig. 5](#fig-5) and [Table 1](#tab-1)).
+[Chapter 9](/translations/kruppa-1913/intersections/). Two sextics meet in 36 points; Kruppa discards 25 and keeps 11, whereas modular elimination reaches the same account except at c, which counts twice (full comparison in [Fig. 5](#fig-5) and [Table 1](#tab-1)).
 
 {{< source-code fold="verify_resultant_decomposition_mod_p" >}}
 

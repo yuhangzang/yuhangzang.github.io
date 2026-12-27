@@ -31,7 +31,7 @@ If the inner circle is much smaller than the outer one, depth grows vague and un
 
 All of these phenomena must be intimately tied to the actual geometric relation between each retinal point and external space.
 
-As is well known, whenever a retinal point is stimulated, we refer the impression outward along a straight line extending into space to infinity. Let us use the customary term “projection line” (*Projectionslinie*). [Helmholtz](/zh/translations/helmholtz-vision-1868/) has shown that all projection lines intersect at the centre of the pupil.
+As is well known, whenever a retinal point is stimulated, we refer the impression outward along a straight line extending into space to infinity. Let us use the customary term “projection line” (*Projectionslinie*). [Helmholtz](/translations/helmholtz-vision-1868/) has shown that all projection lines intersect at the centre of the pupil.
 
 With one eye alone, projection lines fan out from the pupil and **never meet** in outer space. With two forward-facing eyes, nearly every projection line from one eye intersects every coplanar projection line from the other—and for any fixed eye position, each pair meets at exactly one point at a definite distance.
 
@@ -56,4 +56,4 @@ Even an unmatched line receives a depth of its own, though less decisively: its 
 > **A projection line from the other eye serves, as it were, as a background onto which the solitary image point is cast.**[^match]
 
 [^limiting]: {{< t-note "limiting" >}} Known today as **Panum’s limiting case**. A prominent modern account links it to occlusion: a nearer object often hides part of a background feature from one eye while leaving it visible to the other, giving the visual system a monocular occlusion cue for depth. [Nakayama and Shimojo (1990)](https://doi.org/10.1016/0042-6989(90)90161-D) named this “da Vinci stereopsis,” after Leonardo da Vinci’s diagrams of how each eye sees past the edge of a sphere.
-[^match]: {{< t-note "match" >}} Panum’s four-intersection diamond survives almost unchanged in modern textbooks as the **stereo correspondence problem**: \(n\) features in each eye generate \(n^2\) candidate intersections, only \(n\) of which are real. The photogrammetry of [Erwin Kruppa](/zh/translations/kruppa-1913/) solves the same epipolar geometry once point correspondences are given.
+[^match]: {{< t-note "match" >}} Panum’s four-intersection diamond survives almost unchanged in modern textbooks as the **stereo correspondence problem**: \(n\) features in each eye generate \(n^2\) candidate intersections, only \(n\) of which are real. The photogrammetry of [Erwin Kruppa](/translations/kruppa-1913/) solves the same epipolar geometry once point correspondences are given.
