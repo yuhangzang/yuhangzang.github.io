@@ -1,2 +1,2 @@
 {{- $credit := hugo.Data.translation_meta -}}
-{{- return (. | strings.TrimSuffix (printf " · %s 译" $credit.zh) | strings.TrimSuffix (printf " · Chinese translation by %s" $credit.en) | strings.TrimSuffix (printf " · Translated by %s" $credit.en)) -}}
+{{- return (. | strings.TrimSuffix (printf " · %s 译" $credit.zh) | strings.TrimSuffix (printf " · Chinese translation by %s" $credit.en) | strings.TrimSuffix (printf " · Translated by %s" $credit.en) | strings.TrimSuffix (printf " · Edited and annotated by %s" $credit.en)) -}}

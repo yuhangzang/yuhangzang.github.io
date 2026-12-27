@@ -109,7 +109,7 @@ languages:
             icon: fa-solid fa-layer-group
             description: Multimodal LLMs, agents & empirical studies
         - identifier: translation
-          name: Translations
+          name: Annotated Classics
           url: /translations/
           weight: 40
           params:
@@ -364,7 +364,7 @@ params:
     preset: paper
     preset_menu: [paper, slate, github, ink, news, terminal]
     dark_mode: true
-    compare: false
+    compare: true
     footer_style: slim
     section_index: cards
     blog_index: cards

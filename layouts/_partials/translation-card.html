@@ -22,7 +22,7 @@
     <div class="ac-blog-card__actions">
       <a class="ac-blog-card__alt-link" href="{{ $tocHref }}"><i class="fa-solid fa-list" aria-hidden="true"></i><span>{{ if $isZh }}完整目录{{ else if $hasEn }}Contents{{ else }}Contents (Chinese){{ end }}</span></a>
       <span class="ac-blog-card__sep" aria-hidden="true">·</span>
-      <span class="ac-translation-progress">{{ if $isZh }}已译 {{ $progress.done }} / {{ $progress.total }} 章{{ else }}{{ $progress.done }} of {{ $progress.total }} chapters translated{{ end }}</span>
+      <span class="ac-translation-progress">{{ if $isZh }}已译 {{ $progress.done }} / {{ $progress.total }} 章{{ else }}{{ $progress.done }} of {{ $progress.total }} chapters{{ if not (and $hasEn (eq $book.enEdition "original")) }} translated{{ end }}{{ end }}</span>
     </div>
     {{- end }}
   </div>

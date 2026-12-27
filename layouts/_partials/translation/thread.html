@@ -8,7 +8,7 @@
   <div class="ac-shell">
     {{- range where hugo.Data.translations.threads "id" $id }}
     {{- $thread := index . $lang }}
-    <a class="ac-back-link" href="{{ relLangURL "translations/" }}">← {{ if $isZh }}译丛{{ else }}Translations{{ end }}</a>
+    <a class="ac-back-link" href="{{ relLangURL "translations/" }}">← {{ if $isZh }}译丛{{ else }}Annotated Classics{{ end }}</a>
     <header class="ac-page-header">
       <div class="ac-page-header-main">
         <h1 class="ac-page-title">{{ $thread.title }}</h1>

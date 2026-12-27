@@ -1,10 +1,11 @@
+{{- $zh := eq .Page.Site.Language.Lang "zh" -}}
 {{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
-> 译者演示　[在网页上推一推灰片和红片]({{ .Page.Permalink }}#stanhope)
+> {{ if $zh }}译者演示　[在网页上推一推灰片和红片]{{ else }}Interactive demonstration: [push the gray and red slides on the web page]{{ end }}({{ .Page.Permalink }}#stanhope)
 {{- else -}}
 <figure class="stanhope" id="stanhope">
-  <figcaption>译者演示 · 推动灰片和红片，观察深红色的部分</figcaption>
+  <figcaption>{{ if $zh }}译者演示 · 推动灰片和红片，观察深红色的部分{{ else }}Editor’s demonstration: push the gray and red slides and watch the dark red part{{ end }}</figcaption>
   <div class="stanhope-ui">
-    <svg viewBox="0 0 260 260" width="260" role="img" aria-label="方窗中的两片及其重叠区域">
+    <svg viewBox="0 0 260 260" width="260" role="img" aria-label="{{ if $zh }}方窗中的两片及其重叠区域{{ else }}The two slides in the square window and the part where they overlap{{ end }}">
       <defs>
         <pattern id="cell" width="20" height="20" patternUnits="userSpaceOnUse" x="30" y="30">
           <path d="M0 20V0H20" fill="none" stroke="#423527" stroke-opacity=".46"/>
@@ -27,17 +28,17 @@
       </g>
     </svg>
     <div>
-      <label>插法
+      <label>{{ if $zh }}插法{{ else }}How they go in{{ end }}
         <select id="insertion">
-          <option value="lower">相向推入 · 下限</option>
-          <option value="upper">同向推入 · 上限</option>
-          <option value="chance">灰片从上插入 · 概率</option>
+          <option value="lower">{{ if $zh }}相向推入 · 下限{{ else }}From opposite sides · least{{ end }}</option>
+          <option value="upper">{{ if $zh }}同向推入 · 上限{{ else }}From the same side · greatest{{ end }}</option>
+          <option value="chance">{{ if $zh }}灰片从上插入 · 概率{{ else }}Gray from above · probability{{ end }}</option>
         </select>
       </label>
-      <label>灰片　<span>7</span><input type="range" min="0" max="10" value="7"></label>
-      <label>红片　<span>6</span><input type="range" min="0" max="10" value="6"></label>
-      <output aria-live="polite">至少 3 棵（7 + 6 − 10）</output>
-      <button type="button">回到例七</button>
+      <label>{{ if $zh }}灰片　{{ else }}Gray slide {{ end }}<span>7</span><input type="range" min="0" max="10" value="7"></label>
+      <label>{{ if $zh }}红片　{{ else }}Red slide {{ end }}<span>6</span><input type="range" min="0" max="10" value="6"></label>
+      <output aria-live="polite">{{ if $zh }}至少 3 棵（7 + 6 − 10）{{ else }}At least 3 trees (7 + 6 − 10){{ end }}</output>
+      <button type="button">{{ if $zh }}回到例七{{ else }}Back to example 7{{ end }}</button>
     </div>
   </div>
 </figure>
@@ -53,6 +54,7 @@
 <script>
 (() => {
   const root = document.getElementById('stanhope');
+  const t = (zh, en) => {{ $zh }} ? zh : en;
   const [grey, red] = root.querySelectorAll('input');
   const mode = root.querySelector('select');
   function draw(id, x, w, h) {
@@ -73,8 +75,8 @@
     draw('#joint', upper ? 0 : 10 - b, width, chance ? a : 10);
     root.querySelector('output').textContent = chance
       ? a + '/10 × ' + b + '/10 = ' + a * b + '%'
-      : upper ? '至多 ' + width + ' 棵（取两数中较小的）'
-      : '至少 ' + width + ' 棵（' + a + ' + ' + b + ' − 10' + (a + b < 10 ? '，负数取零' : '') + '）';
+      : upper ? t('至多 ' + width + ' 棵（取两数中较小的）', 'At most ' + width + (width === 1 ? ' tree' : ' trees') + ' (the smaller of the two numbers)')
+      : t('至少 ' + width + ' 棵（' + a + ' + ' + b + ' − 10' + (a + b < 10 ? '，负数取零' : '') + '）', 'At least ' + width + (width === 1 ? ' tree' : ' trees') + ' (' + a + ' + ' + b + ' − 10' + (a + b < 10 ? '; below zero counts as zero' : '') + ')');
   }
   function reset() {
     grey.value = mode.value === 'chance' ? 5 : 7;

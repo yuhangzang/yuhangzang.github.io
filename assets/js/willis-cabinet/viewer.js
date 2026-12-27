@@ -5,14 +5,15 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { buildCabinet, SIZE } from './model.js';
 
 // The exhibitor's routine (chapters 1 and 5). `state` lists what differs from a shut cabinet; `turn` is the cabinet's angle.
-export const STEPS = [
-    { title: '准备就绪', text: '所有的门都关着。人已经坐在小柜后部，抬起假后壁，上身弯进大柜。', state: { flap: 1, crate: 1, player: 1, pipe: 1 } },
-    { title: '打开 A 门，用蜡烛照', text: '小柜前后两扇门打开，隔板 I 也敞着。烛光穿过机件，观众以为里面藏不下人。', state: { A: 1, B: 1, I: 1, candle: 1, flap: 1, crate: 1, player: 1, pipe: 1 } },
-    { title: '锁上 B 门', text: '拿开蜡烛的那一刻，隔板 I 关上，B 门锁好。A 门照样敞着。', state: { A: 1, flap: 1, crate: 1, player: 1, pipe: 1 } },
-    { title: '拉开抽屉 G', text: '看样子是取棋子，其实是留出时间：人缩回小柜，坐在机件后面，再放下假后壁。', state: { A: 1, G: 1, player: 2, pipe: 1 } },
-    { title: '打开大柜', text: 'C、D 两门打开，再照一次蜡烛。大柜里只有寥寥几件机件，任人细看。', state: { A: 1, C: 1, D: 1, G: 1, player: 2, pipe: 1, candle: 1, candleX: 1 } },
-    { title: '转过柜子', text: '撩起衣服，打开躯干和大腿上的 E、F 两门。这时 B、D 两门是关着的。', state: { A: 1, C: 1, G: 1, E: 1, F: 1, robe: 1, player: 2, pipe: 1 }, turn: 1 },
-    { title: '关门，下棋', text: '人坐到箱子 L 上，头和左臂伸进木像，透过背心看棋盘。拿走烟斗，对局开始。', state: { flap: 1, player: 3 } }
+export const t = (zh, en) => document.documentElement.lang.startsWith('zh') ? zh : en;
+const STEPS = [
+    { title: t('准备就绪', 'Ready'), text: t('所有的门都关着。人已经坐在小柜后部，抬起假后壁，上身弯进大柜。', 'All the doors are shut. The player already sits at the back of the small cupboard, with the false back raised and his upper body bent into the large cupboard.'), state: { flap: 1, crate: 1, player: 1, pipe: 1 } },
+    { title: t('打开 A 门，用蜡烛照', 'Open door A and hold up a candle'), text: t('小柜前后两扇门打开，隔板 I 也敞着。烛光穿过机件，观众以为里面藏不下人。', 'The front and back doors of the small cupboard are open, and so is screen I. Candle-light shines through the machinery, and the audience concludes that nobody can be hidden there.'), state: { A: 1, B: 1, I: 1, candle: 1, flap: 1, crate: 1, player: 1, pipe: 1 } },
+    { title: t('锁上 B 门', 'Lock door B'), text: t('拿开蜡烛的那一刻，隔板 I 关上，B 门锁好。A 门照样敞着。', 'The moment the candle is taken away, screen I closes and door B is locked. Door A stays open.'), state: { A: 1, flap: 1, crate: 1, player: 1, pipe: 1 } },
+    { title: t('拉开抽屉 G', 'Pull out drawer G'), text: t('看样子是取棋子，其实是留出时间：人缩回小柜，坐在机件后面，再放下假后壁。', 'He seems to be fetching the chessmen. In fact he is giving the player time to draw back into the small cupboard, sit up behind the machinery and lower the false back.'), state: { A: 1, G: 1, player: 2, pipe: 1 } },
+    { title: t('打开大柜', 'Open the large cupboard'), text: t('C、D 两门打开，再照一次蜡烛。大柜里只有寥寥几件机件，任人细看。', 'Doors C and D are opened and the candle is held up again. There are only a few pieces of machinery in the large cupboard, and anyone may look closely.'), state: { A: 1, C: 1, D: 1, G: 1, player: 2, pipe: 1, candle: 1, candleX: 1 } },
+    { title: t('转过柜子', 'Turn the chest round'), text: t('撩起衣服，打开躯干和大腿上的 E、F 两门。这时 B、D 两门是关着的。', 'The dress is lifted, and doors E and F in the trunk and thigh are opened. Doors B and D are now shut.'), state: { A: 1, C: 1, G: 1, E: 1, F: 1, robe: 1, player: 2, pipe: 1 }, turn: 1 },
+    { title: t('关门，下棋', 'Shut the doors and play'), text: t('人坐到箱子 L 上，头和左臂伸进木像，透过背心看棋盘。拿走烟斗，对局开始。', 'The player sits on box L, with his head and left arm inside the figure, and watches the board through the waistcoat. The pipe is taken away and the game begins.'), state: { flap: 1, player: 3 } }
 ];
 const VIEWS = { front: [0, .12], side: [-Math.PI / 2, .06], back: [Math.PI, .14], top: [0, 1.45], home: [-.52, .3] };
 const CUTS = { front: { normal: [0, 0, -1], range: [-1, 29], start: 9.6 }, side: { normal: [-1, 0, 0], range: [-1, 48], start: 26 } };
@@ -81,7 +82,7 @@ export function mount(host) {
     const go = (n, instant) => {
         step = n; const s = STEPS[n], from = { ...model.state }, to = Object.fromEntries(Object.keys(from).map(k => [k, s.state[k] ?? 0])), a = away, b = s.turn ?? 0;
         if (from.candle < .02) from.candleX = to.candleX;
-        $('[data-count]').textContent = `第 ${n + 1} 步，共 ${STEPS.length} 步`; $('[data-title]').textContent = s.title; $('[data-text]').textContent = s.text;
+        $('[data-count]').textContent = t(`第 ${n + 1} 步，共 ${STEPS.length} 步`, `Step ${n + 1} of ${STEPS.length}`); $('[data-title]').textContent = s.title; $('[data-text]').textContent = s.text;
         $('[data-prev]').disabled = n === 0; $('[data-next]').disabled = n === STEPS.length - 1;
         host.querySelectorAll('[data-step]').forEach((e, i) => e.setAttribute('aria-current', i === n ? 'step' : 'false'));
         const frame = t => { for (const k in to) model.state[k] = from[k] + (to[k] - from[k]) * t; model.apply(); away = a + (b - a) * t; turning.rotation.y = away * Math.PI; cut(); };
@@ -106,7 +107,7 @@ export function mount(host) {
     });
     canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons) canvas.style.cursor = hit(e) ? 'pointer' : 'grab'; });
 
-    $('[data-steps]').replaceChildren(...STEPS.map((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.step = i; b.textContent = i + 1; b.setAttribute('aria-label', `第 ${i + 1} 步：${s.title}`); b.onclick = () => go(i); return b; }));
+    $('[data-steps]').replaceChildren(...STEPS.map((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.step = i; b.textContent = i + 1; b.setAttribute('aria-label', t(`第 ${i + 1} 步：${s.title}`, `Step ${i + 1}: ${s.title}`)); b.onclick = () => go(i); return b; }));
     $('[data-prev]').onclick = () => go(step - 1); $('[data-next]').onclick = () => go(step + 1);
     host.querySelectorAll('[data-look]').forEach(b => { b.onclick = () => setLook(b.dataset.look); });
     host.querySelectorAll('[data-view]').forEach(b => { b.onclick = () => glide(700, facing(...VIEWS[b.dataset.view])); });

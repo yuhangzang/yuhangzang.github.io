@@ -8,6 +8,7 @@ export function biblatex(item) {
     const fields = {
         author: creators(item.author).join(' and '),
         translator: item.translator && creators(item.translator).join(' and '),
+        editor: item.editor && creators(item.editor).join(' and '),
         title: item.title,
         [item.type === 'webpage' ? 'titleaddon' : 'booktitle']: item['container-title'],
         chapter: item['chapter-number'],
@@ -30,6 +31,7 @@ export function ris(item) {
         `TY  - ${type}`, `TI  - ${item.title}`,
         ...creators(item.author).map(s => `AU  - ${s}`),
         ...creators(item.translator || []).map(s => `A4  - ${s}`),
+        ...creators(item.editor || []).map(s => `ED  - ${s}`),
         item['container-title'] && `T2  - ${item['container-title']}`,
         `PY  - ${year(item.issued)}`, `LA  - ${item.language}`, `UR  - ${item.URL}`,
         item.version && `ET  - ${item.version}`,

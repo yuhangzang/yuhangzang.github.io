@@ -1,14 +1,15 @@
+{{- $zh := eq .Page.Site.Language.Lang "zh" -}}
 {{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
-> 译者演示　[在网页上按键推理]({{ .Page.Permalink }}#marquand-grid)
+> {{ if $zh }}译者演示　[在网页上按键推理]{{ else }}Interactive demonstration: [press the keys on the web page]{{ end }}({{ .Page.Permalink }}#marquand-grid)
 {{- else -}}
 <figure class="ac-lab" id="marquand-grid" hidden>
-  <figcaption><strong>译者演示　十六根指针</strong></figcaption>
+  <figcaption><strong>{{ if $zh }}译者演示　十六根指针{{ else }}Editor’s demonstration: sixteen pointers{{ end }}</strong></figcaption>
   <div class="ac-lab__split"><div data-grid class="marquand-face"></div><div>
-  <div class="ac-lab__row" data-keys role="group" aria-label="字母键"></div>
-  <div class="ac-lab__row"><button type="button" class="btn btn-sm btn-primary" data-drop>按 0，消去</button><button type="button" data-lift>0 和 1 一齐按，全部抬平</button></div>
-  <div class="ac-lab__row"><span>替你按题一</span><button type="button" data-one="Ac">A<i>c</i></button><button type="button" data-one="Bc">B<i>c</i></button><button type="button" data-one="bA"><i>b</i>A</button><button type="button" data-one="Ca">C<i>a</i></button></div>
+  <div class="ac-lab__row" data-keys role="group" aria-label="{{ if $zh }}字母键{{ else }}Letter keys{{ end }}"></div>
+  <div class="ac-lab__row"><button type="button" class="btn btn-sm btn-primary" data-drop>{{ if $zh }}按 0，消去{{ else }}Press 0 to exclude{{ end }}</button><button type="button" data-lift>{{ if $zh }}0 和 1 一齐按，全部抬平{{ else }}Press 0 and 1 together to raise all{{ end }}</button></div>
+  <div class="ac-lab__row"><span>{{ if $zh }}替你按题一{{ else }}Problem I, pressed for you{{ end }}</span><button type="button" data-one="Ac">A<i>c</i></button><button type="button" data-one="Bc">B<i>c</i></button><button type="button" data-one="bA"><i>b</i>A</button><button type="button" data-one="Ca">C<i>a</i></button></div>
   </div></div>
-  <output aria-live="polite" data-out>先按住几个字母键，再按 0。含有全部这些字母的指针就会落下。</output>
+  <output aria-live="polite" data-out>{{ if $zh }}先按住几个字母键，再按 0。含有全部这些字母的指针就会落下。{{ else }}Hold down some letter keys, then press 0. Every pointer that has all of those letters will fall.{{ end }}</output>
 </figure>
 <style>
 .marquand-face{display:grid;grid-template-columns:2.4rem repeat(4,3.2rem);gap:3px;padding:.8rem;border-radius:8px;background:#dcc290;color:#302e28;width:max-content;max-width:100%;font-family:Georgia,serif}
@@ -22,6 +23,7 @@
 <script>
 (() => {
     const root = document.getElementById('marquand-grid');
+    const t = (zh, en) => {{ $zh }} ? zh : en;
     const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
     const cols = ['AB', 'Ab', 'aB', 'ab'], rows = ['CD', 'Cd', 'cD', 'cd'], down = new Set(), held = new Set();
     const cells = rows.flatMap(r => cols.map(c => c + r)), box = {};
@@ -38,16 +40,16 @@
         $$('[data-key]').forEach(b => b.setAttribute('aria-pressed', held.has(b.dataset.key)));
         cells.forEach(w => box[w].classList.toggle('down', down.has(w)));
         const up = cells.filter(w => !down.has(w));
-        $('[data-out]').innerHTML = (say || (held.size ? '按住 ' + mark([...held].join('')) + '，等着按 0。' : '')) + ` 还立着 ${up.length} 根` + (up.length && up.length < 9 ? '：' + up.map(mark).join('，') : '') + '。'
-            + (up.join() === 'ABCD,ABCd,abcD,abcd' ? ' 多拉在不在家，另外三个都要么全在，要么全不在。' : '');
+        $('[data-out]').innerHTML = (say || (held.size ? t('按住 ' + mark([...held].join('')) + '，等着按 0。', 'Holding ' + mark([...held].join('')) + '; now press 0.') : '')) + t(` 还立着 ${up.length} 根` + (up.length && up.length < 9 ? '：' + up.map(mark).join('，') : '') + '。', ` Still standing: ${up.length}` + (up.length && up.length < 9 ? ' (' + up.map(mark).join(', ') + ')' : '') + '.')
+            + (up.join() === 'ABCD,ABCd,abcD,abcd' ? t(' 多拉在不在家，另外三个都要么全在，要么全不在。', ' Whether Dora is at home or out, the other three are all at home or all out.') : '');
     }
     function drop() {
         const hit = cells.filter(w => [...held].every(c => w.includes(c)) && !down.has(w)), word = mark([...held].join(''));
         hit.forEach(w => down.add(w)); held.clear();
-        draw((word ? `没有 ${word} 这样的东西。` : '一个字母也没按，指针全落。') + `落下 ${hit.length} 根。`);
+        draw(t((word ? `没有 ${word} 这样的东西。` : '一个字母也没按，指针全落。') + `落下 ${hit.length} 根。`, (word ? `There is no ${word}. ` : 'No letter was held, so every pointer falls. ') + `Pointers fallen: ${hit.length}.`));
     }
     $('[data-drop]').onclick = drop;
-    $('[data-lift]').onclick = () => { down.clear(); held.clear(); draw('指针全部抬平。'); };
+    $('[data-lift]').onclick = () => { down.clear(); held.clear(); draw(t('指针全部抬平。', 'All pointers raised.')); };
     $$('[data-one]').forEach(b => b.onclick = () => { held.clear(); [...b.dataset.one].forEach(c => held.add(c)); drop(); });
     draw();
     root.hidden = false;

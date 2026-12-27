@@ -1,0 +1,5 @@
+{{- /* Link to a book's English edition. Markdown links to /translations/… resolve to the Chinese page of the same path. */ -}}
+{{- $url := strings.TrimPrefix "/zh" .Page.RelPermalink -}}
+{{- $found := where hugo.Data.translations.books "enUrl" $url -}}
+{{- if not $found }}{{ errorf "No English edition at %s: %s" $url .Position }}{{ end -}}
+{{- with index $found 0 -}}<a href="{{ .enUrl }}" hreflang="en" lang="en">{{ .en.title }}</a>{{- end -}}

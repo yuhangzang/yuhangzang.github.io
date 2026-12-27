@@ -1,14 +1,15 @@
 {{- $kind := .Get 0 -}}
+{{- $zh := eq .Page.Site.Language.Lang "zh" -}}
 {{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
-> 译者演示　[在网页上逐步演算]({{ .Page.Permalink }}#worked-example)
+> {{ if $zh }}译者演示　[在网页上逐步演算]{{ else }}Interactive demonstration: [work through it on the web page]{{ end }}({{ .Page.Permalink }}#worked-example)
 {{- else -}}
 <figure class="worked-example" id="worked-example" hidden>
-  <figcaption><strong>译者演示　{{ if eq $kind "venn" }}多一笔，差一格{{ else if eq $kind "cards" }}跟着卡片算 (ab + c)d{{ else }}跟着滚筒算 ax(y − z)²{{ end }}</strong></figcaption>
+  <figcaption><strong>{{ if $zh }}译者演示　{{ if eq $kind "venn" }}多一笔，差一格{{ else if eq $kind "cards" }}跟着卡片算 (ab + c)d{{ else }}跟着滚筒算 ax(y − z)²{{ end }}{{ else }}Editor’s demonstration: {{ if eq $kind "venn" }}one stroke more, one compartment left{{ else }}work out (ab + c)d with the cards{{ end }}{{ end }}</strong></figcaption>
   {{ if eq $kind "venn" }}
   <div class="example-venn">
-    <img width="440" height="391" src="/imgs/translation/venn/test-0.svg" alt="四个词项的十六格图"/>
+    <img width="440" height="391" src="/imgs/translation/venn/test-0.svg" alt="{{ if $zh }}四个词项的十六格图{{ else }}The sixteen compartments of four terms{{ end }}"/>
     <div>
-      <label><input type="checkbox" data-original checked> 保留原刊 X 上的横线</label>
+      <label><input type="checkbox" data-original checked> {{ if $zh }}保留原刊 X 上的横线{{ else }}Keep the printed bar over X{{ end }}</label>
       <p data-rule></p>
       <p data-remaining></p>
     </div>
@@ -19,10 +20,10 @@
   {{ end }}
   <div class="example-track" aria-hidden="true"></div>
   <div class="example-actions">
-    <button type="button" data-back>上一步</button>
-    <button type="button" data-next class="btn btn-sm btn-primary">下一步</button>
-    <button type="button" data-end>到末步</button>
-    <button type="button" data-start>回到开头</button>
+    <button type="button" data-back>{{ if $zh }}上一步{{ else }}Back{{ end }}</button>
+    <button type="button" data-next class="btn btn-sm btn-primary">{{ if $zh }}下一步{{ else }}Next{{ end }}</button>
+    <button type="button" data-end>{{ if $zh }}到末步{{ else }}To the end{{ end }}</button>
+    <button type="button" data-start>{{ if $zh }}回到开头{{ else }}To the start{{ end }}</button>
   </div>
   <output aria-live="polite"></output>
 </figure>
@@ -50,6 +51,7 @@
 <script>
 (() => {
     const root = document.getElementById('worked-example');
+    const t = (zh, en) => {{ $zh }} ? zh : en;
     const find = sel => root.querySelector(sel);
     const create = (kind, parent, value = '') => {
         const el = document.createElement(kind);
@@ -65,14 +67,18 @@
         const name = i === 3 && !original ? 'no-y' : 'test-' + i;
         const img = find('img');
         img.src = '/imgs/translation/venn/' + name + '.svg';
-        find('[data-rule]').textContent = '第三条前半句读作“凡' + (original ? '非 X 而为 Y 的' : ' XY') + '都是 W 或 Z”。';
+        find('[data-rule]').textContent = t('第三条前半句读作“凡' + (original ? '非 X 而为 Y 的' : ' XY') + '都是 W 或 Z”。', 'The first half of premise 3 reads “All ' + (original ? 'Y that is not X' : 'XY') + ' is either W or Z.”');
         const left = [8,4,2,original ? 1 : 0][i];
-        img.alt = find('[data-remaining]').textContent = 'Y 的八格里，还有 ' + left + ' 格未涂。';
-        return ['先找出 Y 椭圆。圆里的八格都还没有排除。',
+        img.alt = find('[data-remaining]').textContent = t('Y 的八格里，还有 ' + left + ' 格未涂。', 'Compartments of Y still unshaded: ' + left + ' of 8.');
+        return t(['先找出 Y 椭圆。圆里的八格都还没有排除。',
             '第一条规定 X、Z 恰有一个成立。同时成立和同时不成立的格子都涂掉。',
             '第二条规定 WY 中的 X、Z 必须同真同假。和第一条合看，Y 中再不能有 W。',
             original ? '星号这一格既是 X 又是 Y，既非 Z 也非 W。它满足原刊的三条前提。试着去掉横线。'
-                     : '改读 XY 后，最后一格也被排除。此时才有维恩图上的结论，Y 为空。'][i];
+                     : '改读 XY 后，最后一格也被排除。此时才有维恩图上的结论，Y 为空。'], ['Find the Y ellipse. None of its eight compartments is excluded yet.',
+            'Premise 1 says that of X and Z exactly one holds. Shade the compartments with both and those with neither.',
+            'Premise 2 says that in WY, X and Z hold together or fail together. With premise 1, nothing in Y can now be W.',
+            original ? 'The starred compartment is X and Y but neither Z nor W. It satisfies all three premises as printed. Try taking the bar away.'
+                     : 'Read as XY, the premise excludes the last compartment too. Only now do we have the conclusion of Venn’s figure: Y is empty.'])[i];
     }
     {{ else }}
     const variables = {};
@@ -104,7 +110,7 @@
         const p=a*b, q=p+c, result=q*d;
         const stored=[a,b,c,d,p,q,result].map((v,j)=>i>=[1,2,3,4,8,12,16][j]?v:null);
         const mill=[null,null,null,null,null,a,a+' × '+b,p,null,p,p+' + '+c,q,null,d,d+' × '+q,result,null,null];
-        const step=[
+        const step=t([
             ['四张数卡备好。按“下一步”，先让四个已知数各归一柱。'],
             ['指挥卡 1　把 a 送到第一柱。',0],['指挥卡 2　把 b 送到第二柱。',1],
             ['指挥卡 3　把 c 送到第三柱。',2],['指挥卡 4　把 d 送到第四柱。',3],
@@ -115,8 +121,19 @@
             ['指挥卡 11　送入 d。',3,7],['指挥卡 12　送入 q。',5,7],
             ['运算卡 3　相乘得 p₂ = '+result+'。',7],['指挥卡 13　把最后的积记在第七柱。',6],
             ['指挥卡 14　印出 '+result+'。试换一张数卡，运算次序仍然相同。',6,8]
-        ][i];
-        states(['一 · a','二 · b','三 · c','四 · d','五 · p','六 · q','七 · p₂','磨坊','印出'],[...stored,mill[i],i===17?result:null],step.slice(1));
+        ], [
+            ['The four number cards are ready. Press “Next”, and the four given numbers go to their columns.'],
+            ['Directive card 1 takes a to column 1.',0],['Directive card 2 takes b to column 2.',1],
+            ['Directive card 3 takes c to column 3.',2],['Directive card 4 takes d to column 4.',3],
+            ['Directive card 5 brings a into the mill.',0,7],['Directive card 6 brings in b.',1,7],
+            ['Operation card 1 multiplies: p = '+p+'.',7],['Directive card 7 takes the product to column 5 of the store.',4],
+            ['Directive card 8 brings p back. The number stays in the store too.',4,7],['Directive card 9 brings in c.',2,7],
+            ['Operation card 2 adds: q = '+q+'.',7],['Directive card 10 takes the sum to column 6.',5],
+            ['Directive card 11 brings in d.',3,7],['Directive card 12 brings in q.',5,7],
+            ['Operation card 3 multiplies: p₂ = '+result+'.',7],['Directive card 13 takes the last product to column 7.',6],
+            ['Directive card 14 prints '+result+'. Try another number card: the order of operations is the same.',6,8]
+        ])[i];
+        states(t(['一 · a','二 · b','三 · c','四 · d','五 · p','六 · q','七 · p₂','磨坊','印出'], ['1 · a','2 · b','3 · c','4 · d','5 · p','6 · q','7 · p₂','mill','print']),[...stored,mill[i],i===17?result:null],step.slice(1));
         return step[0];
     }
     {{ else }}

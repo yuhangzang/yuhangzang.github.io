@@ -8,20 +8,20 @@
   <div class="ac-canvas__glow" aria-hidden="true"></div>
   <div class="ac-shell">
     <div class="ac-eyebrow-rule" aria-hidden="true">
-      <span>{{ if $isZh }}经典中译{{ else }}CLASSICS IN TRANSLATION{{ end }}</span>
+      <span>{{ if $isZh }}经典中译{{ else }}CLASSICS, ANNOTATED{{ end }}</span>
       <i></i>
     </div>
     <header class="ac-page-header">
       <div class="ac-page-header-main">
         <h1 class="ac-page-title">{{ .Title }}</h1>
         <p class="ac-page-lead">
-          {{ if $isZh }}计算机史早期文献、视觉科学奠基论文与科学技术经典。{{ partial "translation/credit.html" . }}译注。{{ else }}Classics of computing, vision and the history of science, translated into Chinese and annotated by {{ partial "translation/credit.html" . }}.{{ with where $books "enUrl" "!=" nil }} Also in English:{{ range $i, $book := . }}{{ if $i }},{{ end }} <a href="{{ $book.enUrl }}">{{ $book.en.title }}</a>{{ end }}.{{ end }}{{ end }}
+          {{ if $isZh }}计算机史早期文献、视觉科学奠基论文与科学技术经典。{{ partial "translation/credit.html" . }}译注。{{ else }}Classics of computing, vision and the history of science, translated into Chinese and annotated by {{ partial "translation/credit.html" . }}.{{ end }}
         </p>
       </div>
       <form class="ac-book-search" action="{{ $catalog }}" role="search">
         <label class="ac-search-field">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input type="search" name="q" placeholder="{{ if $isZh }}搜索书名或作者…{{ else }}Search title or author…{{ end }}" aria-label="{{ if $isZh }}搜索译丛{{ else }}Search translations{{ end }}" autocomplete="off">
+          <input type="search" name="q" placeholder="{{ if $isZh }}搜索书名或作者…{{ else }}Search title or author…{{ end }}" aria-label="{{ if $isZh }}搜索译丛{{ else }}Search books{{ end }}" autocomplete="off">
         </label>
         <a class="ac-btn ac-btn-ghost" id="ac-all-books" href="{{ $catalog }}">{{ if $isZh }}全部书目 · {{ len $books }} 本{{ else }}All {{ len $books }} books{{ end }}</a>
       </form>

@@ -1,2 +1,6 @@
-{{- $isZh := eq .Page.Site.Language.Lang "zh" -}}
-<span id="note-{{ .Get 0 }}" class="tr-note"{{ with .Get 1 }} data-note-title="{{ . }}"{{ end }}>{{ if $isZh }}译注{{ else }}Note{{ end }}</span>{{- "" -}}
+{{- $entry := index hugo.Data.translation_meta.pages .Page.RelPermalink -}}
+{{- $label := "Note:" -}}
+{{- if eq .Page.Site.Language.Lang "zh" -}}{{- $label = "译注" -}}
+{{- else if and $entry (ne $entry.kind "study") -}}{{- $label = cond $entry.reprint "Editor’s note:" "Translator’s note:" -}}
+{{- end -}}
+<span id="note-{{ .Get 0 }}" class="tr-note"{{ with .Get 1 }} data-note-title="{{ . }}"{{ end }}>{{ $label }}</span>{{- "" -}}

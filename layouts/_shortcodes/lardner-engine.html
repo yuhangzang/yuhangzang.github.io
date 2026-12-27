@@ -1,47 +1,49 @@
+{{- $zh := eq .Page.Site.Language.Lang "zh" -}}
 {{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
-> [交互演示：差分机四拍流水线模拟器，请打开网页版体验]
+{{ if $zh }}> [交互演示：差分机四拍流水线模拟器，请打开网页版体验]{{ else }}> [Interactive demonstration: the Difference Engine in four quarter-turns, on the web page]{{ end }}
 {{- else -}}
 <figure class="ac-interactive" id="lardner-engine" style="margin:1.5rem 0;padding:1rem 1.15rem;border:1px solid var(--bs-border-color,#d9cfb8);border-radius:10px;background:var(--bs-tertiary-bg,#fbf8f1);">
   <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
-    <strong style="font-size:0.98rem;">交互式差分机：亲手转动曲柄</strong>
-    <div style="display:flex;flex-wrap:wrap;gap:0.35rem;" role="group" aria-label="预设数表">
-      <button type="button" data-preset="pow5" class="btn btn-sm btn-outline-secondary" style="font-size:0.8rem;">五次方 <i>n</i><sup>5</sup>（图 1–5）</button>
-      <button type="button" data-preset="pow4" class="btn btn-sm btn-outline-secondary" style="font-size:0.8rem;">四次方 <i>n</i><sup>4</sup>（第四章）</button>
-      <button type="button" data-preset="miracle" class="btn btn-sm btn-outline-secondary" style="font-size:0.8rem;">一亿规律突变（第七章）</button>
+    <strong style="font-size:0.98rem;">{{ if $zh }}交互式差分机：亲手转动曲柄{{ else }}Editor’s demonstration: turn the handle of the Difference Engine{{ end }}</strong>
+    <div style="display:flex;flex-wrap:wrap;gap:0.35rem;" role="group" aria-label="{{ if $zh }}预设数表{{ else }}Ready-made tables{{ end }}">
+      <button type="button" data-preset="pow5" class="btn btn-sm btn-outline-secondary" style="font-size:0.8rem;">{{ if $zh }}五次方 {{ else }}Fifth powers {{ end }}<i>n</i><sup>5</sup>{{ if $zh }}（图 1–5）{{ else }} (figs. 1–5){{ end }}</button>
+      <button type="button" data-preset="pow4" class="btn btn-sm btn-outline-secondary" style="font-size:0.8rem;">{{ if $zh }}四次方 {{ else }}Fourth powers {{ end }}<i>n</i><sup>4</sup>{{ if $zh }}（第四章）{{ else }} (chapter 4){{ end }}</button>
+      <button type="button" data-preset="miracle" class="btn btn-sm btn-outline-secondary" style="font-size:0.8rem;">{{ if $zh }}一亿规律突变（第七章）{{ else }}The law that changes at 100,000,001 (chapter 7){{ end }}</button>
     </div>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.75rem;">
-    <button type="button" data-step class="btn btn-sm btn-primary" style="font-size:0.85rem;">转动 1/4 圈</button>
-    <button type="button" data-full class="btn btn-sm btn-outline-primary" style="font-size:0.85rem;">完整算出一项（4 拍）</button>
-    <button type="button" data-reset class="btn btn-sm btn-outline-secondary" style="font-size:0.85rem;">重置</button>
+    <button type="button" data-step class="btn btn-sm btn-primary" style="font-size:0.85rem;">{{ if $zh }}转动 1/4 圈{{ else }}Turn a quarter{{ end }}</button>
+    <button type="button" data-full class="btn btn-sm btn-outline-primary" style="font-size:0.85rem;">{{ if $zh }}完整算出一项（4 拍）{{ else }}Compute one term (full turn){{ end }}</button>
+    <button type="button" data-reset class="btn btn-sm btn-outline-secondary" style="font-size:0.85rem;">{{ if $zh }}重置{{ else }}Reset{{ end }}</button>
     <span data-status style="font-size:0.85rem;color:var(--bs-secondary-color,#6d5b42);margin-left:0.25rem;"></span>
   </div>
   <div style="overflow-x:auto;">
     <table style="width:100%;max-width:34rem;border-collapse:collapse;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.92rem;text-align:center;">
       <thead>
         <tr style="border-bottom:1px solid var(--bs-border-color,#d9cfb8);color:var(--bs-secondary-color,#8a6d3b);font-size:0.8rem;">
-          <th style="padding:0.25rem 0.5rem;text-align:left;">行</th>
+          <th style="padding:0.25rem 0.5rem;text-align:left;">{{ if $zh }}行{{ else }}Row{{ end }}</th>
           <th style="padding:0.25rem;">F</th><th style="padding:0.25rem;">E</th><th style="padding:0.25rem;">D</th>
           <th style="padding:0.25rem;">C</th><th style="padding:0.25rem;">B</th><th style="padding:0.25rem;">A</th>
-          <th style="padding:0.25rem 0.5rem;text-align:right;">数值</th>
+          <th style="padding:0.25rem 0.5rem;text-align:right;">{{ if $zh }}数值{{ else }}Value{{ end }}</th>
         </tr>
       </thead>
       <tbody data-grid></tbody>
     </table>
   </div>
   <div data-log style="margin-top:0.65rem;font-size:0.84rem;color:var(--bs-secondary-color,#6d5b42);"></div>
-  <figcaption style="margin-top:0.6rem;font-size:0.84rem;color:var(--bs-secondary-color,#6d5b42);">译者按第五章与第七章原理编写。点“转动 1/4 圈”可逐拍观察奇数行相加、奇数行进位（★）、偶数行相加、偶数行进位的完整流水过程；选“一亿规律突变”可亲眼看到第 100,000,001 项之后规律如何自动切换。</figcaption>
+  <figcaption style="margin-top:0.6rem;font-size:0.84rem;color:var(--bs-secondary-color,#6d5b42);">{{ if $zh }}译者按第五章与第七章原理编写。点“转动 1/4 圈”可逐拍观察奇数行相加、奇数行进位（★）、偶数行相加、偶数行进位的完整流水过程；选“一亿规律突变”可亲眼看到第 100,000,001 项之后规律如何自动切换。{{ else }}Written by the editor on the principles of chapters 5 and 7. “Turn a quarter” shows the four steps one at a time: the odd rows add, the odd rows carry (★), the even rows add, the even rows carry. In the last table you can watch the law change by itself after term 100,000,001.{{ end }}</figcaption>
 </figure>
 <script>
 (() => {
   const root = document.getElementById('lardner-engine');
   if (!root || root.dataset.init) return;
   root.dataset.init = '1';
+  const t = (zh, en) => {{ $zh }} ? zh : en;
   const LABELS = ['T', 'D¹', 'D²', 'D³', 'D⁴', 'D⁵'];
   const PRESETS = {
-    pow5: { n: 6, rows: [7776, 9031, 4380, 2550, 720, 120], desc: '原刊图 1–5 五次方表（从 6⁵ = 7,776 起）' },
-    pow4: { n: 1, rows: [1, 15, 14, 36, 24, 0], desc: '第四章四次方表（按四拍流水线错位预置：T=1, D¹=15, D²=14, D³=36, D⁴=24；首轮即可依次现出 2⁴=16 与 D²=50、D¹=65、D³=60）' },
-    miracle: { n: 99999998, rows: [99999998, 1, 0, 0, 0, 0], desc: '第七章突变实验：前 1 亿项每次加 1，触及 100,000,001 后触发二阶差分 +10,000！', mode: 'miracle' }
+    pow5: { n: 6, rows: [7776, 9031, 4380, 2550, 720, 120], desc: t('原刊图 1–5 五次方表（从 6⁵ = 7,776 起）', 'the table of fifth powers in figs. 1–5, from 6⁵ = 7,776.') },
+    pow4: { n: 1, rows: [1, 15, 14, 36, 24, 0], desc: t('第四章四次方表（按四拍流水线错位预置：T=1, D¹=15, D²=14, D³=36, D⁴=24；首轮即可依次现出 2⁴=16 与 D²=50、D¹=65、D³=60）', 'the table of fourth powers in chapter 4, set for the four quarter-turns: T = 1, D¹ = 15, D² = 14, D³ = 36, D⁴ = 24. The first turn gives 2⁴ = 16, then D² = 50, D¹ = 65 and D³ = 60.') },
+    miracle: { n: 99999998, rows: [99999998, 1, 0, 0, 0, 0], desc: t('第七章突变实验：前 1 亿项每次加 1，触及 100,000,001 后触发二阶差分 +10,000！', 'the experiment of chapter 7: each term adds 1 as far as 100,000,001, and then a second difference of 10,000 comes in.'), mode: 'miracle' }
   };
   let presetKey, phase, rows, carries, changed, nVal, history;
 
@@ -61,7 +63,7 @@
       b.classList.toggle('btn-secondary', b.dataset.preset === key);
       b.classList.toggle('btn-outline-secondary', b.dataset.preset !== key);
     });
-    render('初始状态就绪：' + p.desc);
+    render(t('初始状态就绪：', 'Ready: ') + p.desc);
   }
 
   function stepQuarter() {
@@ -70,14 +72,14 @@
       if (phase === 0) {
         rows[0] += rows[1];
         nVal += 1;
-        let msg = `表值增至 ${rows[0].toLocaleString('en-US')}`;
+        let msg = t(`表值增至 ${rows[0].toLocaleString('en-US')}`, `The table shows ${rows[0].toLocaleString('en-US')}`);
         if (rows[0] === 100000001) {
           rows[2] = 10000;
           rows[1] += rows[2];
-          msg += ' — 触发隐藏齿轮！二阶差分瞬间接入 +10,000，此后规律改换！';
+          msg += t(' — 触发隐藏齿轮！二阶差分瞬间接入 +10,000，此后规律改换！', '. The hidden wheel engages: a second difference of 10,000 comes in, and from here the law is a new one.');
         } else if (rows[0] > 100000001) {
           rows[1] += rows[2];
-          msg += `（新规律生效，下次一阶差分 D¹ = ${rows[1].toLocaleString('en-US')}）`;
+          msg += t(`（新规律生效，下次一阶差分 D¹ = ${rows[1].toLocaleString('en-US')}）`, ` (new law; the next first difference is D¹ = ${rows[1].toLocaleString('en-US')})`);
         }
         history.push(rows[0]);
         if (history.length > 7) history.shift();
@@ -97,7 +99,7 @@
         }
       }
       phase = 1;
-      render(`第 1 拍（1/4 圈）：奇数行加上偶数行（暂不进位），${carries.length} 只盘亮起 ★`);
+      render(t(`第 1 拍（1/4 圈）：奇数行加上偶数行（暂不进位），${carries.length} 只盘亮起 ★`, `First quarter: the even rows are added to the odd rows, without carrying. Dials waiting to carry (★): ${carries.length}`));
     } else if (phase === 1) {
       const pend = new Set(carries.map(([r, c]) => `${r},${c}`));
       for (let r of [0, 2, 4]) {
@@ -114,7 +116,7 @@
       history.push(fromDigs(rows[0]));
       if (history.length > 7) history.shift();
       phase = 2;
-      render(`第 2 拍（2/4 圈）：奇数行完成进位，T 现出新表值 ${fromDigs(rows[0]).toLocaleString('en-US')}（n = ${nVal}）`);
+      render(t(`第 2 拍（2/4 圈）：奇数行完成进位，T 现出新表值 ${fromDigs(rows[0]).toLocaleString('en-US')}（n = ${nVal}）`, `Second quarter: the odd rows carry, and T shows the new value ${fromDigs(rows[0]).toLocaleString('en-US')} (n = ${nVal})`));
     } else if (phase === 2) {
       carries = [];
       for (const r of [1, 3]) {
@@ -126,7 +128,7 @@
         }
       }
       phase = 3;
-      render(`第 3 拍（3/4 圈）：偶数行加上奇数行（暂不进位），${carries.length} 只盘亮起 ★`);
+      render(t(`第 3 拍（3/4 圈）：偶数行加上奇数行（暂不进位），${carries.length} 只盘亮起 ★`, `Third quarter: the odd rows are added to the even rows, without carrying. Dials waiting to carry (★): ${carries.length}`));
     } else {
       const pend = new Set(carries.map(([r, c]) => `${r},${c}`));
       for (let r of [1, 3]) {
@@ -140,7 +142,7 @@
       }
       carries = [];
       phase = 0;
-      render(`第 4 拍（4/4 圈）：偶数行进位完毕，整轮结束，准备求下一项（n = ${nVal + 1}）`);
+      render(t(`第 4 拍（4/4 圈）：偶数行进位完毕，整轮结束，准备求下一项（n = ${nVal + 1}）`, `Fourth quarter: the even rows carry. The turn is complete and the engine is ready for the next term (n = ${nVal + 1})`));
     }
   }
 
@@ -170,7 +172,7 @@
       </tr>`).join('');
     }
     root.querySelector('[data-status]').textContent = msg;
-    root.querySelector('[data-log]').textContent = '已算出的表值序列：' + history.map(v => v.toLocaleString('en-US')).join('  →  ');
+    root.querySelector('[data-log]').textContent = t('已算出的表值序列：', 'Values so far: ') + history.map(v => v.toLocaleString('en-US')).join('  →  ');
   }
 
   root.querySelector('[data-step]').addEventListener('click', stepQuarter);

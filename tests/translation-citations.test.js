@@ -34,6 +34,19 @@ test('Canonical volume, work and chapter addresses agree with every downloadable
         if (page.kind === 'essay') {
             assert.equal(schema.author[0].name, isEn ? author.name : nameZh);
             assert(!schema.translator);
+        } else if (page.reprint) {
+            // A text written in English is edited here, not translated.
+            assert.equal(schema.editor.sameAs, 'https://orcid.org/' + author.identifiers.orcid);
+            assert.deepEqual(page.csl.editor, [{ family: 'Zang', given: 'Yuhang' }]);
+            assert(!schema.translator && !schema.translationOfWork && !page.csl.translator && schema.exampleOfWork.length, page.url);
+            assert(page.text.includes('ed. Yuhang Zang') && !/translat/i.test(page.csl.note), page.url);
+            if (page.kind === 'chapter') {
+                const n = page.csl['chapter-number'];
+                const label = n ? `Chapter ${n}: ${page.title}` : page.title;
+                assert(page.text.includes(`). ${label}, in ${page.volume},`), page.url);
+            }
+            assert(readFileSync(`public${page.exportBase}.bib`, 'utf8').includes('editor = {Zang, Yuhang}'), page.url);
+            assert(readFileSync(`public${page.exportBase}.ris`, 'utf8').includes('ED  - Zang, Yuhang'), page.url);
         } else {
             assert.equal(schema.translator.sameAs,'https://orcid.org/'+author.identifiers.orcid);
             assert.deepEqual(page.csl.translator, isEn ? [{family:'Zang',given:'Yuhang'}] : [{family:'臧',given:'宇航'}]);

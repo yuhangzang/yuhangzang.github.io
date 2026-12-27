@@ -1,17 +1,18 @@
+{{- $zh := eq .Page.Site.Language.Lang "zh" -}}
 {{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
-> 译者演示　[在网页上弹琴键]({{ .Page.Permalink }}#logic-piano)
+> {{ if $zh }}译者演示　[在网页上弹琴键]{{ else }}Interactive demonstration: [play the keys on the web page]{{ end }}({{ .Page.Permalink }}#logic-piano)
 {{- else -}}
 <figure class="ac-lab" id="logic-piano" hidden>
-  <figcaption><strong>译者演示　在逻辑琴上弹一句</strong></figcaption>
+  <figcaption><strong>{{ if $zh }}译者演示　在逻辑琴上弹一句{{ else }}Editor’s demonstration: play a sentence on the logical piano{{ end }}</strong></figcaption>
   <div class="ac-lab__scroll"><div class="piano-window" data-window aria-hidden="true"></div>
-  <div class="piano-keys" data-keys role="group" aria-label="二十一个键"></div></div>
-  <div class="ac-lab__row"><span>替你弹</span>
-    <button type="button" data-play="sA c pB .">A 是 B</button>
-    <button type="button" data-play="sB c pC .">B 是 C</button>
-    <button type="button" data-play="sA sB c pC pD .">AB 是 CD</button>
-    <button type="button" data-play="sA so sB c pC .">A 或 B 是 C</button>
+  <div class="piano-keys" data-keys role="group" aria-label="{{ if $zh }}二十一个键{{ else }}Twenty-one keys{{ end }}"></div></div>
+  <div class="ac-lab__row"><span>{{ if $zh }}替你弹{{ else }}Play for me{{ end }}</span>
+    <button type="button" data-play="sA c pB .">{{ if $zh }}A 是 B{{ else }}A is B{{ end }}</button>
+    <button type="button" data-play="sB c pC .">{{ if $zh }}B 是 C{{ else }}B is C{{ end }}</button>
+    <button type="button" data-play="sA sB c pC pD .">{{ if $zh }}AB 是 CD{{ else }}AB is CD{{ end }}</button>
+    <button type="button" data-play="sA so sB c pC .">{{ if $zh }}A 或 B 是 C{{ else }}A or B is C{{ end }}</button>
   </div>
-  <output aria-live="polite" data-out>四条缝里是十六种组合。按“终了”随时重来。</output>
+  <output aria-live="polite" data-out>{{ if $zh }}四条缝里是十六种组合。按“终了”随时重来。{{ else }}The four slits show the sixteen combinations. Press “Finis” at any time to start again.{{ end }}</output>
 </figure>
 <style>
 .piano-window{display:grid;grid-template-columns:repeat(16,1fr);gap:.4rem 1px;background:#d8bc86;border-radius:6px 6px 0 0;padding:.8rem;min-width:32rem;color:#2e2a25;font-family:Georgia,serif}
@@ -26,11 +27,12 @@
 <script>
 (() => {
     const root = document.getElementById('logic-piano');
+    const t = (zh, en) => {{ $zh }} ? zh : en;
     const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
     const combos = Array.from({ length: 16 }, (_, i) => [...'ABCD'].map((c, j) => i >> (3 - j) & 1 ? c.toLowerCase() : c));
     // Each rod stands in one of the four positions of section 39.
     let rods = Array(16).fill(1), timer, done = [];
-    const names = { c: '是', '.': '句点', f: '终了', so: '或（主）', po: '或（谓）' };
+    const names = t({ c: '是', '.': '句点', f: '终了', so: '或（主）', po: '或（谓）' }, { c: 'is', '.': 'full stop', f: 'finis', so: 'or (subject)', po: 'or (predicate)' });
     const name = k => names[k] || k[1];
     const swap = map => { rods = rods.map(p => map[p] || p); };
     function press(k) {
@@ -53,8 +55,8 @@
     order.forEach(k => {
         const b = document.createElement('button');
         b.type = 'button'; b.dataset.key = k;
-        b.textContent = { f: '终了', so: '或', po: '或', c: '是', '.': '句点' }[k] || k[1];
-        b.setAttribute('aria-label', (k[0] === 's' ? '主语键 ' : k[0] === 'p' ? '谓语键 ' : '') + b.textContent);
+        b.textContent = t({ f: '终了', so: '或', po: '或', c: '是', '.': '句点' }, { f: 'Finis', so: 'or', po: 'or', c: 'is', '.': 'Stop' })[k] || k[1];
+        b.setAttribute('aria-label', (k[0] === 's' ? t('主语键 ', 'subject key ') : k[0] === 'p' ? t('谓语键 ', 'predicate key ') : '') + b.textContent);
         if (/^[sp][a-d]$/.test(k)) b.className = 'low';
         if (k.length === 1 || k[1] === 'o') b.classList.add('op');
         b.onclick = () => { clearTimeout(timer); press(k); };
@@ -63,10 +65,10 @@
     function draw(k) {
         cells.forEach(([el, i]) => { el.classList.toggle('gone', rods[i] !== 1); });
         const left = combos.filter((_, i) => rods[i] === 1).map(c => c.join('')), n = p => rods.filter(x => x === p).length;
-        const tail = k === 'f' ? '木杆全部回到原位，十六种组合都在。'
-            : k === '.' ? `这句话印好了。留下 ${left.length} 种，排除了 ${n(4)} 种。`
-            : `窗口里剩 ${left.length} 种，第二位置 ${n(2)} 根，第三位置 ${n(3)} 根，第四位置 ${n(4)} 根。`;
-        $('[data-out]').textContent = (done.length ? '按过　' + done.slice(-14).join(' ') + '　→　' : '') + tail + (left.length && left.length < 9 ? '　' + left.join('，') : '');
+        const tail = k === 'f' ? t('木杆全部回到原位，十六种组合都在。', 'All the rods are back in place and all sixteen combinations are there.')
+            : k === '.' ? t(`这句话印好了。留下 ${left.length} 种，排除了 ${n(4)} 种。`, `The proposition is impressed. Combinations left: ${left.length}; excluded: ${n(4)}.`)
+            : t(`窗口里剩 ${left.length} 种，第二位置 ${n(2)} 根，第三位置 ${n(3)} 根，第四位置 ${n(4)} 根。`, `In the window: ${left.length}. In the second position: ${n(2)}; third: ${n(3)}; fourth: ${n(4)}.`);
+        $('[data-out]').textContent = (done.length ? t('按过　' + done.slice(-14).join(' ') + '　→　', 'Pressed: ' + done.slice(-14).join(' ') + ' → ') : '') + tail + (left.length && left.length < 9 ? t('　' + left.join('，'), ' ' + left.join(', ')) : '');
         if (k) { const b = $(`[data-key="${k}"]`); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 260); }
     }
     $$('[data-play]').forEach(b => b.onclick = () => {
