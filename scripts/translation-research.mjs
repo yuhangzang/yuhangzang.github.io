@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { biblatex } from '../assets/js/translation-formats.js';
 import { personID, siteURL, structuredJSON } from './render-paper.mjs';
 
 // Read the numbers from the published transcription. Do not silently substitute
@@ -28,7 +27,6 @@ export const researchSeries = [
 
 const field = (src, key) => src.match(new RegExp('^' + key + ': "(.+)"$', 'm'))[1];
 const optField = (src, key) => src.match(new RegExp('^' + key + ': "(.+)"$', 'm'))?.[1] || '';
-const months = ['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
 const codeNum = c => c ? Number(c.slice(1)) : 0;
 const newest = (a, b) => b.date.localeCompare(a.date) || codeNum(b.code) - codeNum(a.code);
 
@@ -44,17 +42,10 @@ function studyPage(entry, series, lang, content, version, credit) {
     const baseLabel = isZh ? series.title : series.label;
     const label = code ? `${baseLabel} ${code}` : baseLabel;
     const parts = date.split('-').map(Number);
-    const [year, month, day] = parts;
     const csl = {id, type:'article', title, author:[owner], issued:{'date-parts':[parts]},
         language, URL, ...(description ? {abstract:description} : {}), version, note:label + (isZh ? '。' : '.')};
     const text = isZh ? `${name}（${date}）。〈${title}〉，${label}，v${version}。 ${URL}`
         : `${name} (${date}). ${title}, ${label}. ${URL}`;
-    const citeBox = {
-        author: name,
-        dateEn: `${months[month - 1]} ${day}, ${year}`,
-        displayTitle: isZh ? '《' + title.replaceAll('《','〈').replaceAll('》','〉') + '》' : title,
-        url: URL, bibtex: biblatex(csl)
-    };
     const tags = [['citation_title',title],['citation_author',owner.family+', '+owner.given],['citation_author_orcid',credit.orcid],
         ['citation_publication_date',date.replaceAll('-','/')],['citation_language',language],['citation_public_url',URL],
         ['DC.creator',name],['DC.type','Text'],['DC.identifier',URL]];
@@ -67,7 +58,7 @@ function studyPage(entry, series, lang, content, version, credit) {
     const cardCover = isZh ? (entry.cover || '') : (entry.enCover || entry.cover || '');
     return {...entry, kind:'study', lang, url, title, description,
         cardCover, cardTags: loc.tags || [], cardSummary: loc.summary || description,
-        citeBox, bookURL:url, owner, csl, text, schema, tags,
+        bookURL:url, owner, csl, text, schema, tags,
         exportBase:'/data/translations/'+id};
 }
 

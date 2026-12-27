@@ -115,7 +115,10 @@ test('Every exported citation has a known type and the language of its page', ()
     for (const [url, page] of Object.entries(all)) {
         const bib = readFileSync(`public${page.exportBase}.bib`, 'utf8');
         if (page.kind === 'study') {
-            assert.equal(page.citeBox.bibtex, bib.trimEnd(), url);
+            assert.equal(bib.trimEnd(), biblatex(page.csl), url);
+            const html = readFileSync(`public${url}index.html`, 'utf8');
+            assert.doesNotMatch(html, /tr-cite-section|tr-cite-heading|引用本文|Cite this note/, url);
+            assert.match(html, /name="?citation_title"?/, url);
             assert(bib.includes(`date = {${page.date}}`), url);
             assert(bib.includes(`version = {${page.csl.version}}`), url);
         }

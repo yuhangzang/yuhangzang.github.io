@@ -888,10 +888,14 @@ test('Demonstrations in the volumes on sight and motion respond', async ({ page 
 test('Translations keep the reading surface and page actions clean while preserving academic metadata and notes', async ({ page }) => {
     const volume = '/zh/translations/lambert-photometria-1760/';
     const errors = trackErrors(page);
-    await page.addInitScript(() => {
-        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async text => { window.copiedCitation = text; } } });
-    });
+    for (const path of ['/translations/menabrea-lovelace-1843/', '/translations/leibniz-binary-1703/']) {
+        await page.goto(path);
+        await expect(page.locator('.td-content a.tr-translator')).toHaveCSS('font-weight', '400');
+    }
     await page.goto(volume);
+    const credit = page.locator('.td-content li:has(> .tr-translator)');
+    await expect(credit.getByRole('link')).toHaveCSS('font-weight', '400');
+    await expect(credit.locator('strong')).toHaveCSS('font-weight', '400');
     const toggle = page.locator('[data-td-page-actions-toggle]');
     await expect(page.locator('.td-content [data-cite-open]')).toHaveCount(0);
     await expect(page.locator('.td-page-actions__primary')).toHaveCount(0);
@@ -921,12 +925,7 @@ test('Translations keep the reading surface and page actions clean while preserv
     await page.locator('.td-content a[href$="lambert-747/"]').click();
     await expect(page).toHaveURL('/zh/translations/notes/lambert-747/');
     await expect(page.locator('[data-cite-open]')).toHaveCount(0);
-    await expect(page.locator('.tr-cite-section')).toBeVisible();
-    const bib = readFileSync('public/data/translations/study-lambert-747.bib', 'utf8').trimEnd();
-    expect(bib).toContain('@online{study-lambert-747,');
-    await expect(page.locator('.tr-cite-section .ac-bibtex-code')).toHaveText(bib);
-    await page.locator('.tr-cite-section .ac-inline-copy').click();
-    expect(await page.evaluate(() => window.copiedCitation)).toBe(bib);
+    await expect(page.locator('.tr-cite-section, #tr-cite-heading')).toHaveCount(0);
     await expect(page.locator('meta[name="citation_title"]')).toHaveAttribute('content', /朗伯第 747 节反照率复算/);
     expect(errors).toEqual([]);
 });

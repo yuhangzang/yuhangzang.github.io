@@ -156,11 +156,9 @@ function lettering(book, edition, thread, foil, cream, optics) {
         +(sub?words(94,342,sub,Math.min(45,Math.floor(560/sub.length)),cream,'font-weight="600" letter-spacing="1"'):'');
     const y=original.length===3 ? 404 : original.length===2 ? 415 : 430;
     const foreign=original.map((s,i)=>words(95,y+i*40,s,s.length>=34?31:34,foil,'font-style="italic"')).join('');
-    const credits = book.zh.author.split(' · ');
-    const translator = credits.pop();
-    const by = credits.join('　');
+    const by = book.zh.author.split(' · ').filter(s => s !== `${profile.zh.name} 译`).join('　');
     const rule = path('M96 525H168M188 525H260',foil,1.6)+path('M172 525l6 -6l6 6l-6 6Z','none',0,foil);
-    return top+title+foreign+rule+words(94,579,by,33)+words(94,625,translator,33);
+    return top+title+foreign+rule+words(94,588,by,33);
 }
 
 export function renderCover(id) {
@@ -327,11 +325,11 @@ export function renderCoverEn(id) {
     const foreign = source.map((s, i) => words(95, y + i * 38, s, s.length >= 34 ? 29 : 31, foil, 'font-style="italic"')).join('');
     // An earlier translator goes in the small line under the author, and long names are set smaller.
     const [, authorLine, , earlier] = book.en.author.split(' · ')[0].match(/^(.*?)(, (translated .*))?$/);
-    const credit = earlier ? `${earlier[0].toUpperCase()}${earlier.slice(1)} · Edited by ${profile.en.name}`
-        : `${reprint ? 'Edited and annotated' : 'Translated'} by ${profile.en.name}`;
-    const fit = (s, n) => Math.min(n, Math.floor(1200 / s.length));
+    const credit = earlier ? earlier[0].toUpperCase() + earlier.slice(1) : '';
     const rule = path('M96 525H168M188 525H260', foil, 1.6) + path('M172 525l6 -6l6 6l-6 6Z', 'none', 0, foil);
-    const typeGroup = top + title + foreign + rule + words(94, 579, authorLine, fit(authorLine, 30)) + words(94, 622, credit, fit(credit, 26), foil);
+    const typeGroup = top + title + foreign + rule
+        + words(94, credit ? 579 : 588, authorLine, Math.min(30, Math.floor(1200 / authorLine.length)))
+        + (credit ? words(94, 622, credit, 26, foil) : '');
     const line = optics ? '#587695' : '#96713a';
     const plateRule = optics ? '#799abb' : '#b49964';
     const edge = 'M-223 -260H223L244 -239V239L223 260H-223L-244 239V-239Z';
