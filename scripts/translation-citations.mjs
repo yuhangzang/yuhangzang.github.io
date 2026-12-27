@@ -42,6 +42,11 @@ export function translationLibrary({books, contributors}, profile, zh) {
             sourceIds.add(w.id);
             assert(w.title && w.authors.length && w.authors.every(k=>contributors[k]), w.id);
             assert([w.year].flat().every(Number.isInteger) && assigned(w).length, w.id);
+            if (w.enTranslation) {
+                const {by, year: published} = w.enTranslation;
+                assert(b.enEdition === 'original' && w.titleEn && Object.hasOwn(contributors, by), w.id);
+                assert(Number.isInteger(published) && published <= year && published >= Math.min(...[w.year].flat()), w.id);
+            }
         }
         sourceIds.add(base);
         const sourceURL = w => root + w.id + '/';
@@ -143,7 +148,8 @@ export function translationLibrary({books, contributors}, profile, zh) {
             add(b.url+extra.slug+'/',extra.kind,extra.title,extra.kind === 'essay' ? [] : sources,extra);
         }
         // Optional English edition sharing the same volume & chapter slugs under /translations/<slug>/.
-        // enEdition "original" reprints a text written in English, so its owner is the editor, not a translator.
+        // In a reprint the site owner edits an existing English text. The translator
+        // belongs to the individual work, since a volume can also contain original notes.
         assert([undefined,'original'].includes(b.enEdition) && (b.enUrl || !b.enEdition), b.id + ' enEdition');
         if (b.enUrl) {
             const reprint = b.enEdition === 'original';
@@ -164,11 +170,17 @@ export function translationLibrary({books, contributors}, profile, zh) {
                 const number = section?.n;
                 const location = number ? `Chapter ${number}: ${title}` : title;
                 const enAuthor = essay ? profile.name : authors.map(display).join(', ');
+                const translation = single?.enTranslation;
+                const historical = translation && contributors[translation.by];
+                const editionCredit = historical
+                    ? `English translation by ${display(historical)} (${translation.year})`
+                    : 'Original English text';
                 const identifier = 'en-' + url.slice(enRoot.length, -1).replaceAll('/', '-');
                 const csl = {
                     type, id: `zang-${year}-${identifier}`, title,
                     author: essay ? [enOwner] : authors.map(cslName),
                     ...(!essay && {[reprint ? 'editor' : 'translator']: [enOwner]}),
+                    ...(historical && {translator: [cslName(historical)]}),
                     ...((chapter || essay) && {'container-title': enVolumeTitle}),
                     ...(number && {'chapter-number': String(number)}),
                     ...(single?.original && !reprint && {'original-title': single.original}),
@@ -176,9 +188,9 @@ export function translationLibrary({books, contributors}, profile, zh) {
                     issued: date(year), language: 'en', URL: urlAbs,
                     note: essay
                         ? `${title} to the ${reprint ? 'annotated English edition' : 'English translation'} of ${enVolumeTitle}.`
-                        : reprint ? `Original English text, edited and annotated by ${profile.name}.` : `English translation and notes by ${profile.name}.`
+                        : reprint ? `${editionCredit}, edited and annotated by ${profile.name}.` : `English translation and notes by ${profile.name}.`
                 };
-                const role = reprint ? 'ed.' : 'trans.';
+                const role = historical ? `trans. ${display(historical)} (${translation.year}), ed.` : reprint ? 'ed.' : 'trans.';
                 const text = essay
                     ? `${profile.name} (${year}). ${title}, in ${enVolumeTitle}.`
                     : chapter
@@ -189,7 +201,10 @@ export function translationLibrary({books, contributors}, profile, zh) {
                     '@id': urlAbs + '#text', url: urlAbs, name: essay ? `${enVolumeTitle}: ${title}` : title,
                     mainEntityOfPage: urlAbs, datePublished: String(year), inLanguage: 'en',
                     author: essay ? [enTranslator] : authors.map(person),
-                    ...(!essay && {[reprint ? 'editor' : 'translator']: enTranslator,
+                    ...(historical ? {
+                        editor: enTranslator, translator: person(historical),
+                        exampleOfWork: [original({...single, original: single.titleEn, year: translation.year}, contributors)]
+                    } : !essay && {[reprint ? 'editor' : 'translator']: enTranslator,
                         [reprint ? 'exampleOfWork' : 'translationOfWork']: credited.map(w => original(w, contributors))}),
                     ...(number && {position: number}),
                     ...(!volume && {isPartOf: {'@type':'Book', '@id': siteURL + b.enUrl + '#text', name: enVolumeTitle}})
@@ -201,6 +216,7 @@ export function translationLibrary({books, contributors}, profile, zh) {
                     ...csl.author.map(p => ['citation_author', `${p.family}, ${p.given}`]),
                     ...(essay ? [['citation_author_orcid', orcid]] : reprint ? [['DC.contributor', `${profile.name} (Editor)`]]
                         : [['DC.contributor', `${profile.name} (Translator)`], ['Z.translators', `${enOwner.family}, ${enOwner.given}`]]),
+                    ...(historical ? [['DC.contributor', `${display(historical)} (Translator)`], ['Z.translators', `${historical.family}, ${historical.given}`]] : []),
                     ...(chapter ? [['citation_inbook_title', enVolumeTitle]] : [])
                 ];
                 pages[url] = {

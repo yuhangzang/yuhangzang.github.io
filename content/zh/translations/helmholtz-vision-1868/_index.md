@@ -12,6 +12,7 @@ aliases: ["/translation/helmholtz-vision/"]
 - **原题**　*Die neueren Fortschritte in der Theorie des Sehens*
 - **底本**　《演讲与讲话集》（*Vorträge und Reden*）第四版第一卷，不伦瑞克菲韦格书店，1896 年
 - **篇幅**　全译
+- **英文版**　{{< english-edition >}}
 
 眼睛一向被当作造物的杰作。亥姆霍兹把它当成一台仪器，拿到桌上验货。
 

@@ -13,6 +13,7 @@ aliases: ["/translation/kruppa/"]
 - **原题**　*Zur Ermittlung eines Objektes aus zwei Perspektiven mit innerer Orientierung*
 - **底本**　维也纳《帝国科学院会议报告》数学与自然科学部，第 122 卷 IIa 分册，1913 年 12 月，第 1939–1948 页
 - **篇幅**　克鲁帕一文全译，豪克、芬斯特瓦尔德两文选译
+- **英文版**　{{< english-edition >}}
 
 绕着一座雕像走两步，拍两张照片。照片是平的，雕像的深浅丢了。凭两张照片，能把这深浅算回来吗？
 

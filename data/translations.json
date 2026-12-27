@@ -50,6 +50,16 @@
       "given": "Étienne-Jules",
       "family": "Marey"
     },
+    "pritchard": {
+      "zh": "埃里克·普里查德",
+      "given": "Eric",
+      "family": "Pritchard"
+    },
+    "pye-smith": {
+      "zh": "菲利普·亨利·派-史密斯",
+      "given": "Philip Henry",
+      "family": "Pye-Smith"
+    },
     "helmholtz": {
       "zh": "赫尔曼·冯·亥姆霍兹",
       "given": "Hermann",
@@ -251,6 +261,9 @@
       "url": "/zh/translations/kruppa-1913/",
       "tocUrl": "/zh/translations/kruppa-1913/toc/",
       "cover": "/imgs/translation/kruppa/cover.svg",
+      "enUrl": "/translations/kruppa-1913/",
+      "enTocUrl": "/translations/kruppa-1913/toc/",
+      "enCover": "/imgs/translation/kruppa/cover-en.svg",
       "original": "Zur Ermittlung eines Objektes aus zwei Perspektiven mit innerer Orientierung",
       "originalYear": 1913,
       "zh": {
@@ -265,8 +278,8 @@
       },
       "en": {
         "title": "Determining an Object from Two Perspectives with Known Inner Orientation",
-        "author": "Erwin Kruppa, with Guido Hauck and Sebastian Finsterwalder · Chinese translation by Yuhang Zang",
-        "summary": "Given two calibrated views and five matching points, what camera poses and shapes are possible, up to scale? Kruppa's ten pages of 1913 are the first solution of the five-point problem; with selections from his forerunners Hauck (1883) and Finsterwalder (1899).",
+        "author": "Erwin Kruppa, with Guido Hauck and Sebastian Finsterwalder · Translated by Yuhang Zang",
+        "summary": "You know the inner orientation of a camera, photograph the same thing twice and recognise five points in both pictures. How many arrangements are possible, and what shape do the five points make? Kruppa answered in ten pages in 1913. With selections from two forerunners, Hauck and Finsterwalder.",
         "tags": [
           "Computer vision",
           "Photogrammetry",
@@ -276,25 +289,32 @@
       "groups": [
         {
           "title": "豪克：三幅图的关系（1883，选译）",
+          "titleEn": "Hauck: How Three Pictures Are Related (1883, selections)",
           "chapters": [
             {
               "n": 1,
               "title": "两幅图里藏着第三幅",
+              "titleEn": "A Third Picture Hidden in Two",
               "en": "Hauck § 1: from two projections to a third",
+              "locatorEn": "Hauck § 1",
               "slug": "third-view",
               "source": "hauck-perspective-1883"
             },
             {
               "n": 2,
               "title": "核点",
+              "titleEn": "The Epipoles",
               "en": "Hauck § 2: the Kernpunkte",
+              "locatorEn": "Hauck § 2",
               "slug": "epipoles",
               "source": "hauck-perspective-1883"
             },
             {
               "n": 3,
               "title": "三个核点对",
+              "titleEn": "Three Pairs of Epipoles",
               "en": "Hauck § 3: the fundamental construction",
+              "locatorEn": "Hauck § 3",
               "slug": "epipolar-pairs",
               "source": "hauck-perspective-1883"
             }
@@ -302,25 +322,32 @@
         },
         {
           "title": "芬斯特瓦尔德：几张照片才够（1899，选译）",
+          "titleEn": "Finsterwalder: How Many Photographs Are Enough? (1899, selections)",
           "chapters": [
             {
               "n": 4,
               "title": "照片能告诉我们什么",
+              "titleEn": "What Photographs Can Tell Us",
               "en": "Finsterwalder §§ 1–10: definitions and epipoles",
+              "locatorEn": "Finsterwalder §§ 1, 5–10",
               "slug": "photogrammetry",
               "source": "finsterwalder-photogrammetry-1899"
             },
             {
               "n": 5,
               "title": "不标定，要几张",
+              "titleEn": "Uncalibrated: How Many Are Needed?",
               "en": "Finsterwalder §§ 11–14: uncalibrated reconstruction",
+              "locatorEn": "Finsterwalder §§ 11–14",
               "slug": "uncalibrated-views",
               "source": "finsterwalder-photogrammetry-1899"
             },
             {
               "n": 6,
               "title": "知道内参，两张就够",
+              "titleEn": "With Known Inner Orientation, Two Are Enough",
               "en": "Finsterwalder §§ 15, 17–18: calibrated views, symmetry and mirrors",
+              "locatorEn": "Finsterwalder §§ 15, 17, 18",
               "slug": "camera-pose",
               "source": "finsterwalder-photogrammetry-1899"
             }
@@ -328,32 +355,41 @@
         },
         {
           "title": "克鲁帕：五个点就够（1913，全译）",
+          "titleEn": "Kruppa: Five Points Are Enough (1913, complete)",
           "chapters": [
             {
               "n": 7,
               "title": "五个点",
+              "titleEn": "Five Points",
               "en": "Kruppa: the two theorems",
+              "locatorEn": "Kruppa, the two theorems",
               "slug": "five-points",
               "source": "kruppa-1913"
             },
             {
               "n": 8,
               "title": "四个方程",
+              "titleEn": "Four Equations",
               "en": "Kruppa: the four equations",
+              "locatorEn": "Kruppa, equations (1)–(6)",
               "slug": "four-equations",
               "source": "kruppa-1913"
             },
             {
               "n": 9,
               "title": "三十六减二十五",
+              "titleEn": "Thirty-Six Minus Twenty-Five",
               "en": "Kruppa: counting the solutions",
+              "locatorEn": "Kruppa, equations (7)–(9)",
               "slug": "intersections",
               "source": "kruppa-1913"
             },
             {
               "n": 10,
               "title": "摆回原位",
+              "titleEn": "Putting Them Back in Place",
               "en": "Kruppa: orientation, theorem 2, and remarks",
+              "locatorEn": "Kruppa, orientation and Theorem 2",
               "slug": "reconstruction",
               "source": "kruppa-1913"
             }
@@ -371,7 +407,9 @@
             "year": 1913,
             "title": "从两幅已知内参的透视图测定三维物体",
             "original": "Zur Ermittlung eines Objektes aus zwei Perspektiven mit innerer Orientierung",
-            "scope": "全译"
+            "scope": "全译",
+            "titleEn": "Determining an Object from Two Perspectives with Known Inner Orientation",
+            "scopeEn": "complete"
           },
           {
             "id": "hauck-perspective-1883",
@@ -381,7 +419,9 @@
             "year": 1883,
             "title": "透视与摄影测量的新作图法",
             "original": "Neue Constructionen der Perspective und Photogrammetrie",
-            "scope": "选译"
+            "scope": "选译",
+            "titleEn": "New Constructions in Perspective and Photogrammetry",
+            "scopeEn": "selections"
           },
           {
             "id": "finsterwalder-photogrammetry-1899",
@@ -391,14 +431,17 @@
             "year": 1899,
             "title": "摄影测量学的几何基础",
             "original": "Die geometrischen Grundlagen der Photogrammetrie",
-            "scope": "选译"
+            "scope": "选译",
+            "titleEn": "The Geometrical Foundations of Photogrammetry",
+            "scopeEn": "selections"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Translator’s Note"
           }
         ],
         "primary": "kruppa-1913"
@@ -410,6 +453,9 @@
       "url": "/zh/translations/lambert-photometria-1760/",
       "tocUrl": "/zh/translations/lambert-photometria-1760/toc/",
       "cover": "/imgs/translation/lambert/cover.svg",
+      "enUrl": "/translations/lambert-photometria-1760/",
+      "enTocUrl": "/translations/lambert-photometria-1760/toc/",
+      "enCover": "/imgs/translation/lambert/cover-en.svg",
       "original": "Photometria sive de mensura et gradibus luminis, colorum et umbrae",
       "originalYear": 1760,
       "zh": {
@@ -424,8 +470,8 @@
       },
       "en": {
         "title": "Photometria: On Measuring Light",
-        "author": "Johann Heinrich Lambert, with Pierre Bouguer · Chinese translation by Yuhang Zang",
-        "summary": "A white wall looks equally bright from every side. Lambert found the law behind that in 1760, and it still figures in 3D rendering. Selections from the Photometria on illumination, the cosine law and albedo, preceded by selections from Bouguer's Essai of 1729, which measured the Sun against a candle.",
+        "author": "Johann Heinrich Lambert, with Pierre Bouguer · Translated by Yuhang Zang",
+        "summary": "A white wall looks equally bright from every side. Lambert found the law behind that in 1760, and gave albedo its name. Selections translated from the Latin, preceded by selections from Bouguer’s Essai of 1729, which used a candle to find how many times brighter the Sun is than the Moon.",
         "tags": [
           "Vision science",
           "Computer graphics",
@@ -435,25 +481,32 @@
       "groups": [
         {
           "title": "布格：论光的渐弱（1729，选译）",
+          "titleEn": "Bouguer: On the Gradation of Light (1729, selections)",
           "chapters": [
             {
               "n": 1,
               "title": "一支蜡烛，一把尺子",
+              "titleEn": "One Candle, One Ruler",
               "en": "Bouguer § I: how to measure light",
+              "locatorEn": "Bouguer, Section I, 1–2",
               "slug": "candle-and-ruler",
               "source": "bouguer-optique-1729"
             },
             {
               "n": 2,
               "title": "玻璃、海水、月亮、太阳",
+              "titleEn": "Glass, Sea Water, the Moon, the Sun",
               "en": "Bouguer § I: four measurements",
+              "locatorEn": "Bouguer, Section I, 3–7",
               "slug": "glass-and-seawater",
               "source": "bouguer-optique-1729"
             },
             {
               "n": 3,
               "title": "每一层，减去同样的一份",
+              "titleEn": "Each Layer Takes the Same Share",
               "en": "Bouguer §§ II–III: the law of extinction",
+              "locatorEn": "Bouguer, Sections II–III",
               "slug": "attenuation",
               "source": "bouguer-optique-1729"
             }
@@ -461,25 +514,32 @@
         },
         {
           "title": "朗伯：眼睛当裁判（1760，选译）",
+          "titleEn": "Lambert: The Eye as Judge (1760, selections)",
           "chapters": [
             {
               "n": 4,
               "title": "最亮的东西，最暗的学问",
+              "titleEn": "The Brightest Thing, the Darkest Science",
               "en": "Lambert §§ 1–16: the state of the art",
+              "locatorEn": "§§ 1–16",
               "slug": "measuring-light",
               "source": "lambert-photometria-1760"
             },
             {
               "n": 5,
               "title": "分清几个字",
+              "titleEn": "Telling a Few Words Apart",
               "en": "Lambert §§ 18–44: definitions",
+              "locatorEn": "§§ 18–44",
               "slug": "definitions",
               "source": "lambert-photometria-1760"
             },
             {
               "n": 6,
               "title": "三条定律，互相作证",
+              "titleEn": "Three Laws That Vouch for One Another",
               "en": "Lambert §§ 46–63: the three laws",
+              "locatorEn": "§§ 46–63",
               "slug": "three-laws",
               "source": "lambert-photometria-1760"
             }
@@ -487,25 +547,32 @@
         },
         {
           "title": "朗伯：光怎样照亮一个面",
+          "titleEn": "Lambert: How Light Falls on a Surface",
           "chapters": [
             {
               "n": 7,
               "title": "太阳为什么像个圆盘",
+              "titleEn": "Why the Sun Looks Like a Disc",
               "en": "Lambert §§ 70–86: the cosine law",
+              "locatorEn": "§§ 70–86",
               "slug": "solar-disc",
               "source": "lambert-photometria-1760"
             },
             {
               "n": 8,
               "title": "只看它有多大",
+              "titleEn": "Only How Large It Looks",
               "en": "Lambert §§ 87–101: solid angle is all",
+              "locatorEn": "§§ 87–101",
               "slug": "apparent-size",
               "source": "lambert-photometria-1760"
             },
             {
               "n": 9,
               "title": "把天空加起来",
+              "titleEn": "Adding Up the Sky",
               "en": "Lambert §§ 107–140: adding up the hemisphere",
+              "locatorEn": "§§ 107–140",
               "slug": "sky-illumination",
               "source": "lambert-photometria-1760"
             }
@@ -513,18 +580,23 @@
         },
         {
           "title": "朗伯：白纸与月亮",
+          "titleEn": "Lambert: White Paper and the Moon",
           "chapters": [
             {
               "n": 10,
               "title": "白有多白",
+              "titleEn": "How White Is White?",
               "en": "Lambert §§ 702–751: albedo",
+              "locatorEn": "§§ 702–751",
               "slug": "albedo",
               "source": "lambert-photometria-1760"
             },
             {
               "n": 11,
               "title": "给月亮算账",
+              "titleEn": "Doing the Moon’s Accounts",
               "en": "Lambert §§ 1035–1078: moonlight",
+              "locatorEn": "§§ 1035–1078",
               "slug": "moonlight",
               "source": "lambert-photometria-1760"
             }
@@ -542,7 +614,9 @@
             "year": 1760,
             "title": "光度学",
             "original": "Photometria sive de mensura et gradibus luminis, colorum et umbrae",
-            "scope": "选译"
+            "scope": "选译",
+            "titleEn": "Photometria",
+            "scopeEn": "selections"
           },
           {
             "id": "bouguer-optique-1729",
@@ -552,14 +626,17 @@
             "year": 1729,
             "title": "论光的渐弱",
             "original": "Essai d'optique, sur la gradation de la lumière",
-            "scope": "选译"
+            "scope": "选译",
+            "titleEn": "Essay on Optics, on the Gradation of Light",
+            "scopeEn": "selections"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Translator’s Note"
           }
         ],
         "primary": "lambert-photometria-1760"
@@ -571,6 +648,9 @@
       "url": "/zh/translations/hering-light-sense-1878/",
       "tocUrl": "/zh/translations/hering-light-sense-1878/toc/",
       "cover": "/imgs/translation/hering-kries/cover.svg",
+      "enUrl": "/translations/hering-light-sense-1878/",
+      "enTocUrl": "/translations/hering-light-sense-1878/toc/",
+      "enCover": "/imgs/translation/hering-kries/cover-en.svg",
       "original": "Zur Lehre vom Lichtsinne",
       "originalYear": 1878,
       "zh": {
@@ -585,7 +665,7 @@
       },
       "en": {
         "title": "On the Theory of the Light Sense",
-        "author": "Ewald Hering, with Johannes von Kries · Chinese translation by Yuhang Zang",
+        "author": "Ewald Hering, with Johannes von Kries · Translated by Yuhang Zang",
         "summary": "Why is there a bluish green but never a reddish green? Why does white paper stay white by lamplight? Hering sorted colours into three opposing pairs and said the eye finds its own balance. Von Kries asked whether three coefficients could describe the change. His idea lives on in photographic white balance.",
         "tags": [
           "Vision science",
@@ -596,39 +676,50 @@
       "groups": [
         {
           "title": "赫林：黑与白（1878，选译）",
+          "titleEn": "Hering: Black and White (1878, selections)",
           "chapters": [
             {
               "n": 1,
               "title": "余像边上的光",
+              "titleEn": "The Light Around the After-Image",
               "en": "§§ 1–5",
+              "locatorEn": "§§ 1–5",
               "slug": "afterimages",
               "source": "hering-light-sense-1878"
             },
             {
               "n": 2,
               "title": "没有光的地方，反而不黑",
+              "titleEn": "Where There Is No Light It Is Not Black",
               "en": "§§ 21, 23",
+              "locatorEn": "§§ 21, 23",
               "slug": "darkness",
               "source": "hering-light-sense-1878"
             },
             {
               "n": 3,
               "title": "给灰色一个分数",
+              "titleEn": "Giving Grey a Fraction",
               "en": "§ 22",
+              "locatorEn": "§ 22",
               "slug": "grey-scale",
               "source": "hering-light-sense-1878"
             },
             {
               "n": 4,
               "title": "看见，就是感到自己在变",
+              "titleEn": "To See Is to Feel Oneself Change",
               "en": "§§ 27–28",
+              "locatorEn": "§§ 27–28",
               "slug": "sensation",
               "source": "hering-light-sense-1878"
             },
             {
               "n": 5,
               "title": "一处受光，四邻变暗",
+              "titleEn": "Light in One Place Darkens the Next",
               "en": "§ 32",
+              "locatorEn": "§ 32",
               "slug": "lateral-inhibition",
               "source": "hering-light-sense-1878"
             }
@@ -636,32 +727,41 @@
         },
         {
           "title": "赫林：四种颜色（1878，选译）",
+          "titleEn": "Hering: Four Colours (1878, selections)",
           "chapters": [
             {
               "n": 6,
               "title": "没有发红的绿",
+              "titleEn": "No Reddish Green",
               "en": "§§ 38–39",
+              "locatorEn": "§§ 38–39",
               "slug": "opponent-colours",
               "source": "hering-light-sense-1878"
             },
             {
               "n": 7,
               "title": "三种物质，六种感觉",
+              "titleEn": "Three Substances, Six Sensations",
               "en": "§§ 42–43",
+              "locatorEn": "§§ 42–43",
               "slug": "visual-substances",
               "source": "hering-light-sense-1878"
             },
             {
               "n": 8,
               "title": "灯下的白纸为什么还是白的",
+              "titleEn": "Why White Paper Is Still White by Lamplight",
               "en": "§§ 24, 46",
+              "locatorEn": "§§ 24, 46",
               "slug": "white-paper",
               "source": "hering-light-sense-1878"
             },
             {
               "n": 9,
               "title": "杨对在哪里，错在哪里",
+              "titleEn": "Where Young Was Right and Where He Was Wrong",
               "en": "§§ 47–48",
+              "locatorEn": "§§ 47–48",
               "slug": "young-theory",
               "source": "hering-light-sense-1878"
             }
@@ -669,32 +769,41 @@
         },
         {
           "title": "冯·克里斯：三个系数（1902、1905）",
+          "titleEn": "Von Kries: Three Coefficients (1902, 1905)",
           "chapters": [
             {
               "n": 10,
               "title": "两条律",
+              "titleEn": "Two Laws",
               "en": "冯·克里斯，1902 年（一）",
+              "locatorEn": "von Kries 1902, part 1",
               "slug": "two-laws",
               "source": "kries-adaptation-1902"
             },
             {
               "n": 11,
               "title": "知道三种光的变化以后",
+              "titleEn": "Once the Change in Three Lights Is Known",
               "en": "冯·克里斯，1902 年（二）",
+              "locatorEn": "von Kries 1902, part 2",
               "slug": "fixed-points",
               "source": "kries-adaptation-1902"
             },
             {
               "n": 12,
               "title": "盯过白光，为什么还得多加色光",
+              "titleEn": "After Staring at White, Why More Colour Is Needed",
               "en": "冯·克里斯，1902 年（三）",
+              "locatorEn": "von Kries 1902, part 3",
               "slug": "white-fatigue",
               "source": "kries-adaptation-1902"
             },
             {
               "n": 13,
               "title": "系数定律",
+              "titleEn": "The Coefficient Law",
               "en": "冯·克里斯，1905 年",
+              "locatorEn": "von Kries 1905",
               "slug": "coefficient-law",
               "source": "kries-vision-1905"
             }
@@ -712,7 +821,9 @@
             "year": 1878,
             "title": "论光觉",
             "original": "Zur Lehre vom Lichtsinne",
-            "scope": "选译"
+            "scope": "选译",
+            "titleEn": "On the Theory of the Light Sense",
+            "scopeEn": "selections"
           },
           {
             "id": "kries-adaptation-1902",
@@ -722,7 +833,9 @@
             "year": 1902,
             "title": "视觉器官改调的理论研究",
             "original": "Theoretische Studien über die Umstimmung des Sehorgans",
-            "scope": "选译"
+            "scope": "选译",
+            "titleEn": "Theoretical Studies on the Retuning of the Visual Organ",
+            "scopeEn": "selections"
           },
           {
             "id": "kries-vision-1905",
@@ -732,14 +845,17 @@
             "year": 1905,
             "title": "视觉",
             "original": "Die Gesichtsempfindungen",
-            "scope": "选译"
+            "scope": "选译",
+            "titleEn": "The Sensations of Sight",
+            "scopeEn": "selections"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Translator’s Note"
           }
         ],
         "primary": "hering-light-sense-1878"
@@ -882,6 +998,9 @@
       "url": "/zh/translations/plateau-optical-illusion-1833/",
       "tocUrl": "/zh/translations/plateau-optical-illusion-1833/toc/",
       "cover": "/imgs/translation/plateau/cover.svg",
+      "enUrl": "/translations/plateau-optical-illusion-1833/",
+      "enTocUrl": "/translations/plateau-optical-illusion-1833/toc/",
+      "enCover": "/imgs/translation/plateau/cover-en.svg",
       "original": "Sur un nouveau genre d'illusions d'optique",
       "originalYear": 1833,
       "zh": {
@@ -895,7 +1014,7 @@
       },
       "en": {
         "title": "A New Kind of Optical Illusion",
-        "author": "Joseph Plateau · Chinese translation by Yuhang Zang",
+        "author": "Joseph Plateau · Translated by Yuhang Zang",
         "summary": "Cut a cardboard disc, open sixteen slits, draw sixteen slightly different dancers, spin it before a mirror, and they dance. Four pages that set out the principle of animation, with a companion note on why the eye sees colours that are not there.",
         "tags": [
           "Optical illusions",
@@ -905,11 +1024,14 @@
       "groups": [
         {
           "title": "让画动起来",
+          "titleEn": "Making Pictures Move",
           "chapters": [
             {
               "n": 1,
               "title": "十六个小舞者",
+              "titleEn": "Sixteen Little Dancers",
               "en": "Sixteen Little Dancers",
+              "locatorEn": "20 January 1833",
               "slug": "dancers",
               "source": "plateau-optical-illusion-1833"
             }
@@ -917,11 +1039,14 @@
         },
         {
           "title": "不存在的颜色",
+          "titleEn": "Colours That Are Not There",
           "chapters": [
             {
               "n": 2,
               "title": "眼睛往回弹",
+              "titleEn": "The Eye Springs Back",
               "en": "The Eye Rebounds",
+              "locatorEn": "8 September 1832",
               "slug": "visual-phenomena",
               "source": "plateau-vision-1832"
             }
@@ -939,7 +1064,9 @@
             "year": 1833,
             "title": "一种新的光学错觉",
             "original": "Sur un nouveau genre d'illusions d'optique",
-            "scope": "全译"
+            "scope": "全译",
+            "titleEn": "On a New Kind of Optical Illusion",
+            "scopeEn": "complete translation"
           },
           {
             "id": "plateau-vision-1832",
@@ -949,14 +1076,17 @@
             "year": 1832,
             "title": "论几种视觉现象",
             "original": "Sur quelques phénomènes de vision",
-            "scope": "全译"
+            "scope": "全译",
+            "titleEn": "On Some Phenomena of Vision",
+            "scopeEn": "complete translation"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Translator’s Note"
           }
         ],
         "primary": "plateau-optical-illusion-1833"
@@ -968,6 +1098,10 @@
       "url": "/zh/translations/marey-movement-1894/",
       "tocUrl": "/zh/translations/marey-movement-1894/toc/",
       "cover": "/imgs/translation/marey/cover.svg",
+      "enUrl": "/translations/marey-movement-1894/",
+      "enTocUrl": "/translations/marey-movement-1894/toc/",
+      "enCover": "/imgs/translation/marey/cover-en.svg",
+      "enEdition": "original",
       "original": "Le Mouvement (selections)",
       "originalYear": 1894,
       "zh": {
@@ -981,8 +1115,8 @@
       },
       "en": {
         "title": "Movement",
-        "author": "Étienne-Jules Marey · Chinese translation by Yuhang Zang",
-        "summary": "How do a horse's hoofs fall, and how fast does a bee beat its wings? A physiologist who distrusted his own eyes made the hoofs write for themselves and built a gun that took twelve pictures a second. A year after the book, cinema arrived.",
+        "author": "Étienne-Jules Marey, translated by Eric Pritchard · Edited and annotated by Yuhang Zang",
+        "summary": "How do a horse’s hoofs fall, and how fast does a bee beat its wings? A physiologist who distrusted his own eyes made the hoofs write for themselves and built a gun that took twelve pictures a second. Six chapters of the 1895 English translation, annotated.",
         "tags": [
           "Chronophotography",
           "Before cinema"
@@ -991,62 +1125,80 @@
       "groups": [
         {
           "title": "让时间写字",
+          "titleEn": "Letting Time Write",
           "chapters": [
             {
               "n": 1,
               "title": "让马蹄自己写字",
+              "titleEn": "The Hoofs Write for Themselves",
               "en": "Writing Time",
+              "locatorEn": "Chapter I, first half",
               "slug": "hoof-traces"
             },
             {
               "n": 2,
               "title": "十根手指和一根指针",
+              "titleEn": "Ten Fingers and One Needle",
               "en": "Fingers and Needles",
+              "locatorEn": "Chapter I, second half",
               "slug": "fingers"
             }
           ]
         },
         {
           "title": "让光线写字",
+          "titleEn": "Letting Light Write",
           "chapters": [
             {
               "n": 3,
               "title": "一张底片，许多个自己",
+              "titleEn": "One Plate, Many Selves",
               "en": "The Fixed Plate",
+              "locatorEn": "Chapter IV",
               "slug": "multiple-exposure"
             },
             {
               "n": 4,
               "title": "一支照相的枪",
+              "titleEn": "A Gun That Takes Pictures",
               "en": "The Photographic Gun",
+              "locatorEn": "Chapter VII",
               "slug": "photographic-gun"
             }
           ]
         },
         {
           "title": "眼睛没见过的",
+          "titleEn": "What the Eye Had Not Seen",
           "chapters": [
             {
               "n": 5,
               "title": "难看，也许只是没见过",
+              "titleEn": "Is the Ugly Only the Unknown?",
               "en": "Art and the Runner",
+              "locatorEn": "Chapter X",
               "slug": "unseen-poses"
             },
             {
               "n": 6,
               "title": "给黄蜂的翅膀贴金",
+              "titleEn": "Gold on a Wasp’s Wing",
               "en": "The Gilded Wing",
+              "locatorEn": "Chapter XIV",
               "slug": "wasp-wings"
             }
           ]
         },
         {
           "title": "再让它动起来",
+          "titleEn": "Moving Again",
           "chapters": [
             {
               "n": 7,
               "title": "再让它活过来",
+              "titleEn": "Bringing It Back to Life",
               "en": "Synthesis",
+              "locatorEn": "Chapter XVIII",
               "slug": "animation"
             }
           ]
@@ -1057,20 +1209,24 @@
         "works": [
           {
             "id": "marey-movement-1894",
+            "enTranslation": { "by": "pritchard", "year": 1895 },
             "authors": [
               "marey"
             ],
             "year": 1894,
             "title": "运动",
             "original": "Le Mouvement",
-            "scope": "选译"
+            "scope": "选译",
+            "titleEn": "Movement",
+            "scopeEn": "selections, 1895 English translation"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Note"
           }
         ]
       }
@@ -1081,6 +1237,10 @@
       "url": "/zh/translations/helmholtz-vision-1868/",
       "tocUrl": "/zh/translations/helmholtz-vision-1868/toc/",
       "cover": "/imgs/translation/helmholtz-vision/cover.svg",
+      "enUrl": "/translations/helmholtz-vision-1868/",
+      "enTocUrl": "/translations/helmholtz-vision-1868/toc/",
+      "enCover": "/imgs/translation/helmholtz-vision/cover-en.svg",
+      "enEdition": "original",
       "original": "Die neueren Fortschritte in der Theorie des Sehens",
       "originalYear": 1868,
       "zh": {
@@ -1093,9 +1253,9 @@
         ]
       },
       "en": {
-        "title": "Recent Progress in the Theory of Vision",
-        "author": "Hermann von Helmholtz · Chinese translation by Yuhang Zang",
-        "summary": "If an optician sold me an instrument this faulty I would send it back. Helmholtz lists the defects of the eye, shows that colours are signs and not pictures, and argues that we learn to see by experiment. Translated in full from the German.",
+        "title": "The Recent Progress of the Theory of Vision",
+        "author": "Hermann von Helmholtz, translated by P. H. Pye-Smith · Edited and annotated by Yuhang Zang",
+        "summary": "If an optician sold him an instrument this faulty he would send it back. Helmholtz lists the defects of the eye, shows that colours are signs and not pictures, and argues that we learn to see by experiment. The complete English translation of 1873, annotated.",
         "tags": [
           "Vision science",
           "Perception"
@@ -1104,63 +1264,82 @@
       "groups": [
         {
           "title": "光学器官",
+          "titleEn": "The Eye as an Optical Instrument",
           "chapters": [
             {
               "n": 1,
               "title": "眼睛是一台照相机",
+              "titleEn": "The Eye as a Camera",
               "en": "The Eye as a Camera",
+              "locatorEn": "Part I, first half",
               "slug": "eye-as-camera"
             },
             {
               "n": 2,
               "title": "我要把这台仪器退回去",
+              "titleEn": "An Instrument I Would Send Back",
               "en": "An Instrument I Would Send Back",
+              "locatorEn": "Part I, second half",
               "slug": "blind-spot"
             }
           ]
         },
         {
           "title": "视觉感觉",
+          "titleEn": "The Sensation of Sight",
           "chapters": [
             {
               "n": 3,
               "title": "电报线和神经",
+              "titleEn": "Nerves and Telegraph Wires",
               "en": "Nerves and Telegraph Wires",
+              "locatorEn": "Part II, first third",
               "slug": "nerves"
             },
             {
               "n": 4,
               "title": "三种颜色就够了",
+              "titleEn": "Three Colours Are Enough",
               "en": "Three Colours Are Enough",
+              "locatorEn": "Part II, second third",
               "slug": "trichromacy"
             },
             {
               "n": 5,
               "title": "颜色是记号，不是图像",
+              "titleEn": "Signs, Not Pictures",
               "en": "Signs, Not Pictures",
+              "locatorEn": "Part II, last third",
               "slug": "colour-signs"
             }
           ]
         },
         {
           "title": "视觉知觉",
+          "titleEn": "The Perception of Sight",
           "chapters": [
             {
               "n": 6,
               "title": "是一粒沙还是两粒",
+              "titleEn": "One Grain or Two",
               "en": "One Grain or Two",
+              "locatorEn": "Part III, first quarter",
               "slug": "spatial-perception"
             },
             {
               "n": 7,
               "title": "两张平面图怎样变成立体",
+              "titleEn": "Two Flat Pictures Make a Solid",
               "en": "Two Flat Pictures Make a Solid",
+              "locatorEn": "Part III, middle",
               "slug": "stereopsis"
             },
             {
               "n": 8,
               "title": "我们是怎样学会看的",
+              "titleEn": "How We Learn to See",
               "en": "How We Learn to See",
+              "locatorEn": "Part III, last third",
               "slug": "learning"
             }
           ]
@@ -1171,20 +1350,24 @@
         "works": [
           {
             "id": "helmholtz-vision-1868",
+            "enTranslation": { "by": "pye-smith", "year": 1873 },
             "authors": [
               "helmholtz"
             ],
             "year": 1868,
             "title": "视觉理论的新进展",
             "original": "Die neueren Fortschritte in der Theorie des Sehens",
-            "scope": "全译"
+            "scope": "全译",
+            "titleEn": "The Recent Progress of the Theory of Vision",
+            "scopeEn": "complete, 1873 English translation"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Note"
           }
         ]
       }
@@ -1827,6 +2010,9 @@
       "url": "/zh/translations/leibniz-binary-1703/",
       "tocUrl": "/zh/translations/leibniz-binary-1703/toc/",
       "cover": "/imgs/translation/leibniz/cover.svg",
+      "enUrl": "/translations/leibniz-binary-1703/",
+      "enTocUrl": "/translations/leibniz-binary-1703/toc/",
+      "enCover": "/imgs/translation/leibniz/cover-en.svg",
       "original": "Explication de l'arithmétique binaire; Brevis descriptio machinae arithmeticae",
       "originalYear": 1703,
       "zh": {
@@ -1840,8 +2026,8 @@
       },
       "en": {
         "title": "Zero and One",
-        "author": "Gottfried Wilhelm Leibniz · Chinese translation by Yuhang Zang",
-        "summary": "Two short pieces by Leibniz, in full: the 1703 paper that writes every number with 0 and 1 and finds the same order in the trigrams of the I Ching, and the 1710 account of his calculating machine, worked by a child, multiplying 1709 by 365.",
+        "author": "Gottfried Wilhelm Leibniz · Translated by Yuhang Zang",
+        "summary": "Two short pieces by Leibniz, in full: the 1703 paper that writes every number with 0 and 1 and finds the same order in the trigrams of the I Ching, and the 1710 account of his calculating machine, so simple to work that he called it child’s play, multiplying 1709 by 365.",
         "tags": [
           "Binary",
           "History of computing"
@@ -1850,10 +2036,12 @@
       "groups": [
         {
           "title": "只用零和一",
+          "titleEn": "Nothing but Nought and One",
           "chapters": [
             {
               "n": 1,
               "title": "到二就进一",
+              "titleEn": "At Two, Begin Again",
               "en": "Counting by twos",
               "slug": "binary",
               "source": "leibniz-binary-arithmetic-1703"
@@ -1861,6 +2049,7 @@
             {
               "n": 2,
               "title": "什么都不用背",
+              "titleEn": "Nothing to Learn by Heart",
               "en": "Arithmetic without tables",
               "slug": "arithmetic",
               "source": "leibniz-binary-arithmetic-1703"
@@ -1868,6 +2057,7 @@
             {
               "n": 3,
               "title": "北京寄来的六十四卦",
+              "titleEn": "Sixty-Four Figures from Peking",
               "en": "The figures of Fohy",
               "slug": "hexagrams",
               "source": "leibniz-binary-arithmetic-1703"
@@ -1876,10 +2066,12 @@
         },
         {
           "title": "转动大轮",
+          "titleEn": "Turning the Great Wheel",
           "chapters": [
             {
               "n": 4,
               "title": "一个孩子就能算",
+              "titleEn": "A Child Could Do the Sum",
               "en": "The arithmetical machine",
               "slug": "calculating-machine",
               "source": "leibniz-machine-1710"
@@ -1898,7 +2090,9 @@
             "year": 1703,
             "title": "二进制算术阐释",
             "original": "Explication de l’arithmétique binaire",
-            "scope": "全译"
+            "scope": "全译",
+            "titleEn": "Explanation of Binary Arithmetic",
+            "scopeEn": "complete translation"
           },
           {
             "id": "leibniz-machine-1710",
@@ -1908,14 +2102,17 @@
             "year": 1710,
             "title": "算术机器简述",
             "original": "Brevis descriptio machinae arithmeticae",
-            "scope": "全译"
+            "scope": "全译",
+            "titleEn": "Brief Description of the Arithmetical Machine",
+            "scopeEn": "complete translation"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Translator’s Note"
           }
         ]
       }
@@ -2419,6 +2616,9 @@
       "url": "/zh/translations/torres-quevedo-automatics-1914/",
       "tocUrl": "/zh/translations/torres-quevedo-automatics-1914/toc/",
       "cover": "/imgs/translation/torres-quevedo/cover.svg",
+      "enUrl": "/translations/torres-quevedo-automatics-1914/",
+      "enTocUrl": "/translations/torres-quevedo-automatics-1914/toc/",
+      "enCover": "/imgs/translation/torres-quevedo/cover-en.svg",
       "original": "Ensayos sobre Automática. Su definición. Extensión teórica de sus aplicaciones",
       "originalYear": 1914,
       "zh": {
@@ -2432,8 +2632,8 @@
       },
       "en": {
         "title": "Essays on Automatics",
-        "author": "Leonardo Torres y Quevedo · Chinese translation by Yuhang Zang",
-        "summary": "From a talking automaton to a drum that evaluates a formula in sixteen beats. Translated from the 1914 Spanish paper with the switching diagrams and the drum schedule.",
+        "author": "Leonardo Torres y Quevedo · Translated by Yuhang Zang",
+        "summary": "From a talking automaton to a drum that evaluates a formula in sixteen beats. Translated complete from the 1914 Spanish paper, with the switching diagrams and the drum schedule.",
         "tags": [
           "Automata",
           "Electromechanical computing"
@@ -2442,57 +2642,74 @@
       "groups": [
         {
           "title": "自动机怎样作选择",
+          "titleEn": "How an Automaton Chooses",
           "chapters": [
             {
               "n": 1,
               "title": "机器怎样看情形行事",
+              "titleEn": "How a Machine Acts on Circumstances",
               "en": "I. Defining Automatics",
+              "locatorEn": "§ I",
               "slug": "decisions"
             },
             {
               "n": 2,
               "title": "一架能答话的机器",
+              "titleEn": "A Machine That Can Answer",
               "en": "II. Switches and an automaton that answers",
+              "locatorEn": "§ II",
               "slug": "dialogue"
             }
           ]
         },
         {
           "title": "一架机电分析机",
+          "titleEn": "An Electromechanical Analytical Machine",
           "chapters": [
             {
               "n": 3,
               "title": "把一个数记在滑尺上",
+              "titleEn": "Writing a Number on a Sliding Rule",
               "en": "III. Registers and elementary operations",
+              "locatorEn": "§ III, first part",
               "slug": "storage"
             },
             {
               "n": 4,
               "title": "先由人按键",
+              "titleEn": "First, a Person at the Keys",
               "en": "III continued. Directing the instruments by hand",
+              "locatorEn": "§ III, continued",
               "slug": "keyboard"
             },
             {
               "n": 5,
               "title": "滚筒转一周",
+              "titleEn": "One Turn of the Drum",
               "en": "IV. One revolution of the drum",
+              "locatorEn": "§ IV",
               "slug": "drum"
             }
           ]
         },
         {
           "title": "适用范围和实用的难处",
+          "titleEn": "Scope and Practical Difficulties",
           "chapters": [
             {
               "n": 6,
               "title": "怎样试探，怎样写大数",
+              "titleEn": "Trial and Error, and Writing Large Numbers",
               "en": "V–VI. Decisions and numerical representation",
+              "locatorEn": "§§ V–VI",
               "slug": "notation"
             },
             {
               "n": 7,
               "title": "为什么我改用电",
+              "titleEn": "Why I Turned to Electricity",
               "en": "VII. Why I chose electromechanics",
+              "locatorEn": "§ VII",
               "slug": "electricity"
             }
           ]
@@ -2509,14 +2726,17 @@
             "year": 1914,
             "title": "自动学论集",
             "original": "Ensayos sobre Automática. Su definición. Extensión teórica de sus aplicaciones",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "Essays on Automatics: Its Definition and the Theoretical Extent of Its Applications",
+            "scopeEn": "complete translation"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Translator’s Note"
           }
         ]
       }
@@ -3630,6 +3850,10 @@
       "url": "/zh/translations/vaucanson-flute-player-1738/",
       "tocUrl": "/zh/translations/vaucanson-flute-player-1738/toc/",
       "cover": "/imgs/translation/vaucanson/cover.svg",
+      "enUrl": "/translations/vaucanson-flute-player-1738/",
+      "enTocUrl": "/translations/vaucanson-flute-player-1738/toc/",
+      "enCover": "/imgs/translation/vaucanson/cover-en.svg",
+      "enEdition": "original",
       "original": "Le Mécanisme du fluteur automate",
       "originalYear": 1738,
       "zh": {
@@ -3643,8 +3867,8 @@
       },
       "en": {
         "title": "The Mechanism of the Automaton Flute-Player",
-        "author": "Jacques de Vaucanson · Chinese translation by Yuhang Zang",
-        "summary": "Vaucanson’s 1738 account of a life-size figure that really played the flute, driven by a barrel set with brass bars, with his letter on the digesting duck and the pipe-and-tabor player. In Chinese, translated from the public-domain French original, with newly drawn figures.",
+        "author": "Jacques de Vaucanson, translated by J. T. Desaguliers · Edited and annotated by Yuhang Zang",
+        "summary": "A life-size wooden figure that really played the flute, with lips, tongue and fingers worked by a barrel set with brass bars. The 1742 English version, checked against the French, with Vaucanson’s letter on the digesting duck and the pipe-and-tabor player.",
         "tags": [
           "Automata",
           "Papers"
@@ -3653,25 +3877,32 @@
       "groups": [
         {
           "title": "第一部分：人怎样吹长笛",
+          "titleEn": "Part One: How a Person Plays the Flute",
           "chapters": [
             {
               "n": 1,
               "title": "长笛的吹口",
+              "titleEn": "The Mouth of the Flute",
               "en": "The mouth-hole of the flute",
+              "locatorEn": "First Part",
               "slug": "embouchure",
               "source": "vaucanson-flute-player-1738"
             },
             {
               "n": 2,
               "title": "声音为什么有高有低",
+              "titleEn": "Why Sounds Are High or Low",
               "en": "Low and high notes",
+              "locatorEn": "First Part",
               "slug": "pitch",
               "source": "vaucanson-flute-player-1738"
             },
             {
               "n": 3,
               "title": "强弱、回声与吐音",
+              "titleEn": "Swelling, Echo and the Stroke of the Tongue",
               "en": "Loudness, echo and tonguing",
+              "locatorEn": "First Part",
               "slug": "articulation",
               "source": "vaucanson-flute-player-1738"
             }
@@ -3679,25 +3910,32 @@
         },
         {
           "title": "第二部分：机器怎样吹长笛",
+          "titleEn": "Part Two: How the Machine Plays It",
           "chapters": [
             {
               "n": 4,
               "title": "九只风箱",
+              "titleEn": "Nine Bellows",
               "en": "The nine bellows",
+              "locatorEn": "Second Part",
               "slug": "bellows",
               "source": "vaucanson-flute-player-1738"
             },
             {
               "n": 5,
               "title": "滚筒与十五根杠杆",
+              "titleEn": "The Barrel and the Fifteen Levers",
               "en": "The barrel and the fifteen levers",
+              "locatorEn": "Second Part",
               "slug": "cylinder",
               "source": "vaucanson-flute-player-1738"
             },
             {
               "n": 6,
               "title": "让它吹出第一个音",
+              "titleEn": "Making It Sound a Note",
               "en": "Producing the notes",
+              "locatorEn": "Second Part",
               "slug": "first-note",
               "source": "vaucanson-flute-player-1738"
             }
@@ -3705,10 +3943,12 @@
         },
         {
           "title": "评语与书信",
+          "titleEn": "Certificates and a Letter",
           "chapters": [
             {
               "n": 7,
               "title": "同时代人的评语",
+              "titleEn": "What Contemporaries Said",
               "en": "Certificate, approbation and Desaguliers’s note",
               "slug": "testimonials",
               "source": "vaucanson-testimonials-1738-1742"
@@ -3716,6 +3956,7 @@
             {
               "n": 8,
               "title": "会消化的鸭子",
+              "titleEn": "The Duck That Digests",
               "en": "The digesting duck",
               "slug": "duck",
               "source": "vaucanson-letter-1738"
@@ -3723,6 +3964,7 @@
             {
               "n": 9,
               "title": "左手吹笛，右手打鼓",
+              "titleEn": "Pipe in One Hand, Drum in the Other",
               "en": "The pipe-and-tabor player",
               "slug": "drummer",
               "source": "vaucanson-letter-1738"
@@ -3735,16 +3977,20 @@
         "works": [
           {
             "id": "vaucanson-flute-player-1738",
+            "enTranslation": { "by": "desaguliers", "year": 1742 },
             "authors": [
               "vaucanson"
             ],
             "year": 1738,
             "title": "自动长笛演奏者的机械装置",
             "original": "Le Mécanisme du fluteur automate",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "An Account of the Mechanism of an Automaton, or Image Playing on the German-Flute",
+            "scopeEn": "1742 English translation"
           },
           {
             "id": "vaucanson-testimonials-1738-1742",
+            "enTranslation": { "by": "desaguliers", "year": 1742 },
             "authors": [
               "fontenelle",
               "pitot",
@@ -3755,23 +4001,29 @@
               1742
             ],
             "title": "同时代人的评语",
-            "scope": "资料合编"
+            "scope": "资料合编",
+            "titleEn": "Certificate, Approbation and the Translator to the Reader",
+            "scopeEn": "documents"
           },
           {
             "id": "vaucanson-letter-1738",
+            "enTranslation": { "by": "desaguliers", "year": 1742 },
             "authors": [
               "vaucanson"
             ],
             "year": 1738,
             "title": "沃康松先生致 D. F. 神父先生的信",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "Mr. Vaucanson’s Letter to the Abbé D. F.",
+            "scopeEn": "1742 English translation"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Note"
           }
         ],
         "primary": "vaucanson-flute-player-1738"
@@ -4330,6 +4582,10 @@
       "url": "/zh/translations/menabrea-lovelace-1843/",
       "tocUrl": "/zh/translations/menabrea-lovelace-1843/toc/",
       "cover": "/imgs/translation/analytical-engine/cover.svg",
+      "enUrl": "/translations/menabrea-lovelace-1843/",
+      "enTocUrl": "/translations/menabrea-lovelace-1843/toc/",
+      "enCover": "/imgs/translation/analytical-engine/cover-en.svg",
+      "enEdition": "original",
       "original": "Sketch of the Analytical Engine",
       "originalYear": 1843,
       "zh": {
@@ -4343,8 +4599,8 @@
       },
       "en": {
         "title": "Sketch of the Analytical Engine",
-        "author": "L. F. Menabrea, with notes by Ada Lovelace · Chinese translation by Yuhang Zang",
-        "summary": "Menabrea's 1842 account of Babbage's Analytical Engine with all seven of Ada Lovelace's Notes, including the program for the numbers of Bernoulli. In Chinese, translated from the public-domain original of 1843, with redrawn figures and an animation that runs the program step by step.",
+        "author": "L. F. Menabrea, translated with notes by Ada Lovelace · Edited and annotated by Yuhang Zang",
+        "summary": "How was the computer that Babbage never built supposed to work? Menabrea wrote an account of it, and Lovelace translated it into English and added seven notes, among them the program for the numbers of Bernoulli that is often called the first computer program. The complete text of 1843, annotated, with redrawn figures and an animation that runs the program step by step.",
         "tags": [
           "History of computing",
           "Papers"
@@ -4353,10 +4609,12 @@
       "groups": [
         {
           "title": "梅纳布雷亚的论文",
+          "titleEn": "Menabrea’s Paper",
           "chapters": [
             {
               "n": 1,
               "title": "编者按：巴贝奇机器的来历",
+              "titleEn": "Editorial Note: the History of the Engines",
               "en": "Editorial note: the engine's history",
               "slug": "editorial-note",
               "source": "taylor-editorial-1843"
@@ -4364,6 +4622,7 @@
             {
               "n": 2,
               "title": "从差分机到分析机",
+              "titleEn": "From the Difference Engine to the Analytical Engine",
               "en": "From the Difference to the Analytical Engine",
               "slug": "origins",
               "source": "menabrea-engine-1843"
@@ -4371,6 +4630,7 @@
             {
               "n": 3,
               "title": "机器怎样工作",
+              "titleEn": "How the Engine Works",
               "en": "How the engine works",
               "slug": "operations",
               "source": "menabrea-engine-1843"
@@ -4378,6 +4638,7 @@
             {
               "n": 4,
               "title": "符号、变量、循环与条件",
+              "titleEn": "Signs, Variables, Loops and Conditions",
               "en": "Signs, variables, loops and conditions",
               "slug": "variables",
               "source": "menabrea-engine-1843"
@@ -4385,6 +4646,7 @@
             {
               "n": 5,
               "title": "两条原理与它的用处",
+              "titleEn": "Two Principles, and the Use of the Engine",
               "en": "Two principles and the engine's uses",
               "slug": "principles",
               "source": "menabrea-engine-1843"
@@ -4393,10 +4655,12 @@
         },
         {
           "title": "洛夫莱斯的注释",
+          "titleEn": "Lovelace’s Notes",
           "chapters": [
             {
               "n": 6,
               "title": "注释 A　分析机不是计算器",
+              "titleEn": "Note A: Not a Calculating Machine",
               "en": "Note A: not a calculating machine",
               "slug": "note-a",
               "source": "lovelace-notes-1843"
@@ -4404,6 +4668,7 @@
             {
               "n": 7,
               "title": "注释 B　变量柱",
+              "titleEn": "Note B: the Variable-Columns",
               "en": "Note B: the Variable-columns",
               "slug": "note-b",
               "source": "lovelace-notes-1843"
@@ -4411,6 +4676,7 @@
             {
               "n": 8,
               "title": "注释 C　让卡片倒退",
+              "titleEn": "Note C: Backing the Cards",
               "en": "Note C: backing the cards",
               "slug": "note-c",
               "source": "lovelace-notes-1843"
@@ -4418,6 +4684,7 @@
             {
               "n": 9,
               "title": "注释 D　变量的三种身份",
+              "titleEn": "Note D: Three Kinds of Variables",
               "en": "Note D: three kinds of Variables",
               "slug": "note-d",
               "source": "lovelace-notes-1843"
@@ -4425,6 +4692,7 @@
             {
               "n": 10,
               "title": "注释 E　循环，以及循环的循环",
+              "titleEn": "Note E: Cycles, and Cycles of Cycles",
               "en": "Note E: cycles, and cycles of cycles",
               "slug": "note-e",
               "source": "lovelace-notes-1843"
@@ -4432,6 +4700,7 @@
             {
               "n": 11,
               "title": "注释 F　三张卡片顶三百三十张",
+              "titleEn": "Note F: Three Cards for 330",
               "en": "Note F: three cards for 330",
               "slug": "note-f",
               "source": "lovelace-notes-1843"
@@ -4439,6 +4708,7 @@
             {
               "n": 12,
               "title": "注释 G（上）　分析机不能做什么",
+              "titleEn": "Note G (1): What the Engine Cannot Do",
               "en": "Note G (1): what the engine cannot do",
               "slug": "note-g-limits",
               "source": "lovelace-notes-1843"
@@ -4446,6 +4716,7 @@
             {
               "n": 13,
               "title": "注释 G（下）　计算伯努利数",
+              "titleEn": "Note G (2): the Numbers of Bernoulli",
               "en": "Note G (2): the numbers of Bernoulli",
               "slug": "note-g-bernoulli",
               "source": "lovelace-notes-1843"
@@ -4458,13 +4729,16 @@
         "works": [
           {
             "id": "menabrea-engine-1843",
+            "enTranslation": { "by": "lovelace", "year": 1843 },
             "authors": [
               "menabrea"
             ],
             "year": 1843,
             "title": "分析机概论",
             "original": "Sketch of the Analytical Engine invented by Charles Babbage, Esq.",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "Sketch of the Analytical Engine",
+            "scopeEn": "1843 English translation"
           },
           {
             "id": "taylor-editorial-1843",
@@ -4473,7 +4747,9 @@
             ],
             "year": 1843,
             "title": "编者按：巴贝奇机器的来历",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "Editorial Note: the History of Babbage’s Engines",
+            "scopeEn": "original text"
           },
           {
             "id": "lovelace-notes-1843",
@@ -4483,14 +4759,17 @@
             "year": 1843,
             "title": "分析机概论注释",
             "original": "Notes by the Translator",
-            "scope": "中译"
+            "scope": "中译",
+            "titleEn": "Notes by the Translator",
+            "scopeEn": "original text"
           }
         ],
         "supplements": [
           {
             "slug": "preface",
             "title": "阅读说明",
-            "kind": "essay"
+            "kind": "essay",
+            "titleEn": "Editor’s Note"
           }
         ],
         "primary": "menabrea-engine-1843"

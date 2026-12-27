@@ -13,6 +13,7 @@ aliases: ["/translation/lambert/"]
 - **原题**　*Photometria sive de mensura et gradibus luminis, colorum et umbrae*
 - **底本**　奥格斯堡，埃伯哈德·克莱特遗孀书店，1760 年。布格一书为巴黎，克洛德·容贝尔书店，1729 年
 - **篇幅**　两书均为选译，取照度、余弦定律、漫反射和反照率的核心部分
+- **英文版**　{{< english-edition >}}
 
 找一面白墙，正着看，斜着看，走近看，走远看。它总是一样亮。
 

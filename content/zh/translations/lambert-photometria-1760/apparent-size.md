@@ -28,7 +28,8 @@ aliases: ["/translation/lambert/ch08/"]
 
 {{< fig num="8" src="/imgs/translation/lambert/pyramid.svg" caption="平的、斜的、弯的，只要同样亮，并且从 P 望去轮廓相同，照在 P 上的光就一样多。最方便的替身是天球上的那一块。（译者重绘）" alt="图八　从点 P 向上张开的一座棱锥，被一个水平面、一个斜面和一块球面截断，三个截面的轮廓在 P 看来重合。" class="ac-figure-detail" />}}
 
-## 一切都换成球面
+{{< section-link "一切都换成球面" >}}
+## 一切都换成球面 {#sphere-patch}
 
 {{< section-link "sec-91" >}}**91.** 所以，可以用一块**球面**来代替这些面，只要它由同一座棱锥的侧棱截出，并且同样亮，照度就一样。
 

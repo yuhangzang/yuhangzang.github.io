@@ -35,11 +35,19 @@ test('Canonical volume, work and chapter addresses agree with every downloadable
             assert.equal(schema.author[0].name, isEn ? author.name : nameZh);
             assert(!schema.translator);
         } else if (page.reprint) {
-            // A text written in English is edited here, not translated.
             assert.equal(schema.editor.sameAs, 'https://orcid.org/' + author.identifiers.orcid);
             assert.deepEqual(page.csl.editor, [{ family: 'Zang', given: 'Yuhang' }]);
-            assert(!schema.translator && !schema.translationOfWork && !page.csl.translator && schema.exampleOfWork.length, page.url);
-            assert(page.text.includes('ed. Yuhang Zang') && !/translat/i.test(page.csl.note), page.url);
+            assert(schema.exampleOfWork.length && !schema.translationOfWork, page.url);
+            assert(page.text.includes('ed. Yuhang Zang'), page.url);
+            if (page.csl.translator) {
+                const [{family, given}] = page.csl.translator;
+                assert.equal(schema.translator.name, `${given} ${family}`);
+                assert.notDeepEqual(page.csl.translator, page.csl.editor);
+                assert(page.csl.note.includes(`English translation by ${schema.translator.name}`), page.url);
+                assert(page.text.includes(`trans. ${schema.translator.name}`), page.url);
+            } else {
+                assert(!schema.translator && !/translat/i.test(page.csl.note), page.url);
+            }
             if (page.kind === 'chapter') {
                 const n = page.csl['chapter-number'];
                 const label = n ? `Chapter ${n}: ${page.title}` : page.title;
@@ -54,6 +62,32 @@ test('Canonical volume, work and chapter addresses agree with every downloadable
     }
     for (const work of works) for (const c of work.chapters) {
         assert.equal(pages[c.url].source.url,work.url);
+    }
+});
+
+test('Historical English translations credit the translator only on the works they translated', () => {
+    for (const [id, family, given, year, last] of [
+        ['marey', 'Pritchard', 'Eric', 1895, 7],
+        ['helmholtz-vision', 'Pye-Smith', 'Philip Henry', 1873, 8],
+        ['vaucanson', 'Desaguliers', 'John Theophilus', 1742, 9],
+        ['analytical-engine', 'Lovelace', 'Ada', 1843, 5]
+    ]) {
+        const book = sources.books.find(b => b.id === id);
+        const chapters = book.groups.flatMap(g => g.chapters);
+        for (const c of [{n:0}, ...chapters]) {
+            const page = pages[book.enUrl + (c.n ? c.slug + '/' : '')];
+            if (c.n > last || (id === 'analytical-engine' && c.n === 1)) {
+                assert.equal(page.csl.translator, undefined, page.url);
+                assert.equal(page.csl.author[0].family, c.n === 1 ? 'Taylor' : 'Lovelace');
+                continue;
+            }
+            assert.deepEqual(page.csl.translator, [{family, given}], page.url);
+            assert.deepEqual(JSON.parse(page.schema).exampleOfWork[0].datePublished, [String(year)]);
+            assert(page.csl.note.includes(`(${year})`));
+            assert(biblatex(page.csl).includes(`translator = {${family}, ${given}}`));
+            assert(ris(page.csl).includes(`A4  - ${family}, ${given}`));
+        }
+        assert.equal(pages[book.enUrl + 'preface/'].csl.translator, undefined);
     }
 });
 

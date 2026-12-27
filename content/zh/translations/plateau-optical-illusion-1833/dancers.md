@@ -1,6 +1,6 @@
 ---
 title: "十六个小舞者"
-description: "一张硬纸板，一根粗针，一面镜子，一支蜡烛。画在纸上的人，第一次动了起来。"
+description: "一张硬纸板，一根粗针，一面镜子，一支蜡烛。透过细缝一看，画在纸上的小舞者就转起圈来。"
 weight: 101
 book_number: "1"
 aliases: ["/translation/plateau/ch01/"]
@@ -66,7 +66,8 @@ aliases: ["/translation/plateau/ch01/"]
 
 {{< phenakistiscope >}}
 
-## 剩下的交给大家
+{{< section-link "剩下的交给大家" >}}
+## 剩下的交给大家 {#imagination}
 
 我不想多说用这个新办法能造出多少种奇妙的错觉。愿意试一试的人，尽可以凭自己的想象，从中得出最有趣的东西。
 

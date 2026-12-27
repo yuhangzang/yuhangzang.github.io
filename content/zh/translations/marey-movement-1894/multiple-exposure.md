@@ -10,7 +10,8 @@ aliases: ["/translation/marey/ch03/"]
 
 连续摄影的目的，是把一个动作的特点准确地定下来。所以它一方面要画出物体经过的各个地方，就是它的**轨迹**，另一方面要指明，在某些确定的时刻，物体在轨迹上的**哪一点**。
 
-## 一串珠子
+{{< section-link "一串珠子" >}}
+## 一串珠子 {#beads}
 
 在一片黑暗的背景前架好一台普通照相机，打开镜头。向背景前抛出一只发亮的、太阳照着的球，球的像一路扫过底片，就留下一条连续的线，把它走过的路准确地画了出来。
 
@@ -52,7 +53,8 @@ aliases: ["/translation/marey/ch03/"]
 
 [^demeny]: {{< t-note "demeny" >}}　[乔治·德梅尼](https://en.wikipedia.org/wiki/Georges_Demenÿ "英文维基百科")是马雷的助手，也是这本书里没有明说的一段伤心事的主角。见[最后一章的末尾](../animation/#projector)。
 
-## 穿黑丝绒的人
+{{< section-link "穿黑丝绒的人" >}}
+## 穿黑丝绒的人 {#black-velvet}
 
 像会重叠，这就给固定底片的用途划了一道界线。不过有几种巧计可以躲开它。
 
@@ -66,7 +68,8 @@ aliases: ["/translation/marey/ch03/"]
 
 [^mocap]: {{< t-note "mocap" >}}　今天拍电影和做游戏用的[动作捕捉](https://zh.wikipedia.org/wiki/动作捕捉)，演员穿的紧身衣上也贴着发亮的小点，丢掉的和留下的同这里一模一样。
 
-## 左一张，右一张
+{{< section-link "左一张右一张" >}}
+## 左一张，右一张 {#alternating-images}
 
 如果物体占地大，或者动得慢，又想要很多个像，还有别的办法。
 
@@ -80,7 +83,8 @@ aliases: ["/translation/marey/ch03/"]
 
 [^stereo]: {{< t-note "stereo" >}}　[布儒斯特的小木匣](../../brewster-stereoscope-1856/lenses/)要两个镜头同时拍，才有立体。马雷让它们轮流拍，得到的是时间。同一架相机，换了一只快门，就从看深浅变成了看先后。
 
-## 会转的镜子
+{{< section-link "会转的镜子" >}}
+## 会转的镜子 {#rotating-mirror}
 
 物体在原地动作，像自然会叠在一起。这时可以把像**错开**。
 

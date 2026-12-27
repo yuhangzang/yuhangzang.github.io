@@ -7,13 +7,15 @@ aliases: ["/translation/hering-kries/preface/"]
 
 本页由译者撰写。
 
-## 两个人
+{{< section-link "两个人" >}}
+## 两个人 {#two-people}
 
 赫林生在萨克森的一个小村子，1870 年起在布拉格教[生理学](https://zh.wikipedia.org/wiki/生理学)。今天的心理学课本里还有以他命名的[赫林错觉](https://en.wikipedia.org/wiki/Hering_illusion "英文维基百科")。1872 到 1874 年，他向维也纳的科学院陆续提交了六篇报告，1878 年合印成一本小书，就是《论光觉》。
 
 冯·克里斯年轻时在[亥姆霍兹](../../helmholtz-vision-1868/)的实验室工作过，后来在[弗赖堡大学](https://zh.wikipedia.org/wiki/弗赖堡大学)教了一辈子书。1902 年大学出纪念文集，他交了一篇十四页的《视觉器官改调的理论研究》。1905 年他又替纳格尔主编的《人体生理学手册》写视觉一章，把其中的假设正式叫作**系数定律**。
 
-## 他们在争什么
+{{< section-link "他们在争什么" >}}
+## 他们在争什么 {#the-argument}
 
 亥姆霍兹继承了[托马斯·杨](https://zh.wikipedia.org/wiki/托马斯·杨)的想法：眼睛里有三种神经，分别管红、绿、紫，三种合起来是白。他讲过的[疲劳和余像](../../helmholtz-vision-1868/trichromacy/#after-image)，都从这里出发。解释不通的地方，他说是判断出了错。
 

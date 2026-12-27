@@ -1,0 +1,20 @@
+---
+title: "Note C: Backing the Cards"
+description: "The cards of the Jacquard-loom only go forward. If the prism can turn back as well, the same set of cards can be used over again any number of times."
+weight: 108
+book_number: "8"
+---
+
+*This note belongs to [Chapter 3](../operations/#jacquard), where the paper describes the Jacquard-loom.*
+
+Those who may desire to study the principles of the [Jacquard-loom](https://en.wikipedia.org/wiki/Jacquard_machine) in the most effectual manner, viz. that of practical observation, have only to step into the Adelaide Gallery or the [Polytechnic Institution](https://en.wikipedia.org/wiki/University_of_Westminster).[^galleries] In each of these valuable repositories of scientific *illustration*, a weaver is constantly working at a Jacquard-loom, and is ready to give any information that may be desired as to the construction and modes of acting of his apparatus. The [volume](https://archive.org/details/b22018360) on the manufacture of silk, in Lardner’s [Cyclopædia](https://en.wikipedia.org/wiki/The_Cabinet_Cyclop%C3%A6dia), contains a chapter on the Jacquard-loom, which may also be consulted with advantage.
+
+The mode of application of the cards, as hitherto used in the art of weaving, was not found, however, to be sufficiently powerful for all the simplifications which it was desirable to attain in such varied and complicated processes as those required in order to fulfil the purposes of an Analytical Engine. A method was devised of what was technically designated *backing* the cards in certain groups according to certain laws. The object of this extension is to secure the possibility of bringing any particular card or set of cards into use *any number of times successively* in the solution of one problem. Whether this power shall be taken advantage of or not, in each particular instance, will depend on the nature of the operations which the problem under consideration may require. The process is alluded to by M. Menabrea in [Chapter 3](../operations/#two-equations), and it is a very important simplification. It has been proposed to use it for the reciprocal benefit of that art, which, while it has itself no apparent connexion with the domains of abstract science, has yet proved so valuable to the latter, in suggesting the principles which, in their new and singular field of application, seem likely to place *algebraical* combinations not less completely within the province of mechanism, than are all those varied intricacies of which *intersecting threads* are susceptible. By the introduction of the system of *backing* into the Jacquard-loom itself, patterns which should possess symmetry, and follow regular laws of any extent, might be woven by means of comparatively few cards.
+
+Those who understand the mechanism of this loom will perceive that the above improvement is easily effected in practice, by causing the prism over which the train of pattern-cards is suspended, to revolve *backwards* instead of *forwards*, at pleasure, under the requisite circumstances; until, by so doing, any particular card, or set of cards, that has done duty once, and passed on in the ordinary regular succession, is brought back to the position it occupied just before it was used the preceding time. The prism then resumes its *forward* rotation, and thus brings the card or set of cards in question into play a second time. This process may obviously be repeated any number of times.
+
+{{< fig num="7" src="/imgs/translation/analytical-engine/en/fig-backing.svg" caption="Backing the cards. The prism goes forward from 1 to 6, turns back to bring 4, 5 and 6 round for a second use, and then goes on. (Added by the editor)" alt="A string of numbered cards hangs over a square prism. It moves forward, goes back three cards, and moves forward again to repeat them." />}}
+
+A. A. L.
+
+[^galleries]: {{< t-note "galleries" >}} The Adelaide Gallery and the Polytechnic Institution were two places in the London of the 1830s where science and inventions were demonstrated to the public. The second was the forerunner of today’s University of Westminster.

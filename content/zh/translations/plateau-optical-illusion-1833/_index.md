@@ -12,6 +12,7 @@ aliases: ["/translation/plateau/"]
 - **原题**　*Sur un nouveau genre d'illusions d'optique*；*Sur quelques phénomènes de vision*
 - **底本**　《数学与物理通讯》（*Correspondance mathématique et physique*）第七卷，布鲁塞尔，1832 年
 - **篇幅**　两篇短文，全译
+- **英文版**　{{< english-edition >}}
 
 1833 年 1 月，三十一岁的物理教师普拉托在布鲁塞尔写了四页纸。
 
@@ -19,7 +20,7 @@ aliases: ["/translation/plateau/"]
 
 十六个小人立刻活了。他们踮着脚尖打转，脚下的地板却纹丝不动。
 
-这是人第一次看见画自己动起来。普拉托没有申请专利，只说，剩下的就交给大家的想象力了。
+普拉托没有申请专利，只说，剩下的就交给大家的想象力了。
 
 十年后，他双目失明。
 
