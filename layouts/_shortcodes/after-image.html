@@ -1,11 +1,12 @@
+{{- $zh := eq .Page.Site.Language.Lang "zh" -}}
 {{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
-> 译者演示　[在网页上看余像]({{ .Page.Permalink }}#after-image-lab)
+> {{ if $zh }}译者演示　[在网页上看余像]{{ else }}Interactive demonstration: [see an after-image on the web page]{{ end }}({{ .Page.Permalink }}#after-image-lab)
 {{- else -}}
 <figure class="ac-lab" id="after-image-lab" hidden>
-  <figcaption><strong>译者演示　盯住它，再看灰纸</strong></figcaption>
+  <figcaption><strong>{{ if $zh }}译者演示　盯住它，再看灰纸{{ else }}Editor’s demonstration: stare at it, then at the grey{{ end }}</strong></figcaption>
   <div class="after-stage" data-stage><i></i><span data-count></span></div>
-  <div class="ac-lab__row"><span class="ac-lab__set" role="group" aria-label="颜色"><button type="button" data-colour="#e0301e" data-name="红" data-ghost="蓝绿">红</button><button type="button" data-colour="#12a05c" data-name="绿" data-ghost="粉紫">绿</button><button type="button" data-colour="#2a56d6" data-name="蓝" data-ghost="黄">蓝</button><button type="button" data-colour="#f3cf1a" data-name="黄" data-ghost="蓝">黄</button></span><button type="button" class="btn btn-sm btn-primary" data-go>开始，盯三十秒</button></div>
-  <output aria-live="polite" data-out>盯住中间的小点，眼睛不要转。三十秒后色块自己消失，继续盯着那个点。</output>
+  <div class="ac-lab__row"><span class="ac-lab__set" role="group" aria-label="{{ if $zh }}颜色{{ else }}Colour{{ end }}"><button type="button" data-colour="#e0301e" data-name="{{ if $zh }}红{{ else }}red{{ end }}" data-ghost="{{ if $zh }}蓝绿{{ else }}blue-green{{ end }}">{{ if $zh }}红{{ else }}red{{ end }}</button><button type="button" data-colour="#12a05c" data-name="{{ if $zh }}绿{{ else }}green{{ end }}" data-ghost="{{ if $zh }}粉紫{{ else }}pinkish purple{{ end }}">{{ if $zh }}绿{{ else }}green{{ end }}</button><button type="button" data-colour="#2a56d6" data-name="{{ if $zh }}蓝{{ else }}blue{{ end }}" data-ghost="{{ if $zh }}黄{{ else }}yellow{{ end }}">{{ if $zh }}蓝{{ else }}blue{{ end }}</button><button type="button" data-colour="#f3cf1a" data-name="{{ if $zh }}黄{{ else }}yellow{{ end }}" data-ghost="{{ if $zh }}蓝{{ else }}blue{{ end }}">{{ if $zh }}黄{{ else }}yellow{{ end }}</button></span><button type="button" class="btn btn-sm btn-primary" data-go>{{ if $zh }}开始，盯三十秒{{ else }}Start: thirty seconds{{ end }}</button></div>
+  <output aria-live="polite" data-out>{{ if $zh }}盯住中间的小点，眼睛不要转。三十秒后色块自己消失，继续盯着那个点。{{ else }}Look steadily at the small point in the middle and do not move your eyes. After thirty seconds the coloured square disappears by itself; go on looking at the point.{{ end }}</output>
 </figure>
 <style>
 .after-stage{position:relative;height:17rem;background:#a9a9a9;border-radius:6px;display:grid;place-items:center;overflow:hidden}
@@ -17,17 +18,18 @@
 <script>
 (() => {
     const root = document.getElementById('after-image-lab');
+    const t = (zh, en) => {{ $zh }} ? zh : en;
     const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
     const stage = $('[data-stage]'); let pick, timer;
-    function choose(b) { clearInterval(timer); pick = b; $$('[data-colour]').forEach(x => x.setAttribute('aria-pressed', x === b)); stage.style.setProperty('--patch', b.dataset.colour); stage.classList.remove('bare'); $('[data-count]').textContent = ''; $('[data-go]').textContent = '开始，盯三十秒'; }
+    function choose(b) { clearInterval(timer); pick = b; $$('[data-colour]').forEach(x => x.setAttribute('aria-pressed', x === b)); stage.style.setProperty('--patch', b.dataset.colour); stage.classList.remove('bare'); $('[data-count]').textContent = ''; $('[data-go]').textContent = t('开始，盯三十秒', 'Start: thirty seconds'); }
     $$('[data-colour]').forEach(b => b.onclick = () => choose(b));
     $('[data-go]').onclick = () => {
-        choose(pick); let left = 30; $('[data-count]').textContent = left; $('[data-go]').textContent = '重来';
-        $('[data-out]').textContent = '盯住小点，别动。';
+        choose(pick); let left = 30; $('[data-count]').textContent = left; $('[data-go]').textContent = t('重来', 'Start again');
+        $('[data-out]').textContent = t('盯住小点，别动。', 'Look at the point and keep still.');
         timer = setInterval(() => {
             if (--left > 0) { $('[data-count]').textContent = left; return; }
             clearInterval(timer); $('[data-count]').textContent = ''; stage.classList.add('bare');
-            $('[data-out]').textContent = `屏幕上现在只有灰色。那块浮着的淡淡的${pick.dataset.ghost}，是你的眼睛对${pick.dataset.name}累了以后自己加上去的。眨一眨眼，它会再清楚一会儿。`;
+            $('[data-out]').textContent = t(`屏幕上现在只有灰色。那块浮着的淡淡的${pick.dataset.ghost}，是你的眼睛对${pick.dataset.name}累了以后自己加上去的。眨一眨眼，它会再清楚一会儿。`, `There is only grey on the screen now. The faint patch of ${pick.dataset.ghost} floating there is added by your own eye, tired of ${pick.dataset.name}. Blink, and it will be clear again for a moment.`);
         }, 1000);
     };
     choose($('[data-colour]'));

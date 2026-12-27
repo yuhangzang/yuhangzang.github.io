@@ -4,7 +4,7 @@
 > {{ if $zh }}译者演示　[在网页上逐步演算]{{ else }}Interactive demonstration: [work through it on the web page]{{ end }}({{ .Page.Permalink }}#worked-example)
 {{- else -}}
 <figure class="worked-example" id="worked-example" hidden>
-  <figcaption><strong>{{ if $zh }}译者演示　{{ if eq $kind "venn" }}多一笔，差一格{{ else if eq $kind "cards" }}跟着卡片算 (ab + c)d{{ else }}跟着滚筒算 ax(y − z)²{{ end }}{{ else }}Editor’s demonstration: {{ if eq $kind "venn" }}one stroke more, one compartment left{{ else }}work out (ab + c)d with the cards{{ end }}{{ end }}</strong></figcaption>
+  <figcaption><strong>{{ if $zh }}译者演示　{{ if eq $kind "venn" }}多一笔，差一格{{ else if eq $kind "cards" }}跟着卡片算 (ab + c)d{{ else }}跟着滚筒算 ax(y − z)²{{ end }}{{ else }}{{ if eq $kind "venn" }}Editor’s demonstration: one stroke more, one compartment left{{ else if eq $kind "cards" }}Editor’s demonstration: work out (ab + c)d with the cards{{ else }}Translator’s demonstration: work out ax(y − z)² with the drum{{ end }}{{ end }}</strong></figcaption>
   {{ if eq $kind "venn" }}
   <div class="example-venn">
     <img width="440" height="391" src="/imgs/translation/venn/test-0.svg" alt="{{ if $zh }}四个词项的十六格图{{ else }}The sixteen compartments of four terms{{ end }}"/>
@@ -142,23 +142,33 @@
     function show(i) {
         const [a,x,y,z]=Object.values(variables).map(el=>+el.value);
         const gap=Math.abs(y-z), same=y===z;
-        const later=i>=7 && same, t=later?7:i;
-        const output=later?0:t>=15?a*x*gap*gap:null;
-        const m=t>=14?a*x*gap*gap:t>=13?a*x+' × …':t>=11?gap*gap:t>=3?a*x:t>=1?x+' × …':null;
-        const statesNow=[t>=10?a*x:t>=4?y:null,t>=12?gap*gap:t>=6?z:null,
-            t>=7?(same?'β　=':y>z?'γ　>':'δ　<'):null,t>=9?gap:t>=8?(y>z?y+' − …':'… − '+y):null,m,output];
-        const steps=['参数和第一组数值已就绪。可以把 y 和 z 调成相等，看看何时印出零。',
-            '读 x，印出并送进乘法器。','板 P 前进一步，准备读 y。','接入 a，乘法器中已有 ax = '+a*x+'。',
+        const later=i>=7 && same, beat=later?7:i;
+        const product=a*x, square=gap*gap, result=product*square;
+        const output=later?0:beat>=15?result:null;
+        const m=beat>=14?result:beat>=13?product+' × …':beat>=11?square:beat>=3?product:beat>=1?x+' × …':null;
+        const statesNow=[beat>=10?product:beat>=4?y:null,beat>=12?square:beat>=6?z:null,
+            beat>=7?(same?'β　=':y>z?'γ　>':'δ　<'):null,beat>=9?gap:beat>=8?(y>z?y+' − …':'… − '+y):null,m,output];
+        const steps=t(['参数和第一组数值已就绪。可以把 y 和 z 调成相等，看看何时印出零。',
+            '读 x，印出并送进乘法器。','板 P 前进一步，准备读 y。','接入 a，乘法器中已有 ax = '+product+'。',
             '印出 y，存入 R₁，也送给比较器。','板 P 再走一步。','印出 z，存入 R₂，也送给比较器。',
             same?'两数相等，立刻印出零。E′ 切断其余电磁铁的回路。':y>z?'y 大，接通 t′，下一拍把 y 写到被减数的位置。':'z 大，接通 t″，下一拍把 y 写到减数的位置。',
             '从 R₁ 读出 y，送到'+(y>z?'第一尺。':'第二尺。'),
             '从 R₂ 读出 z，得 '+Math.max(y,z)+' − '+Math.min(y,z)+' = '+gap+'。',
             '把 ax 存进 R₁，覆盖不再用的 y。','把差同时送到两根尺上，乘法器得到平方。',
             '把平方记在 R₂，覆盖 z。','从 R₁ 取回 ax。','从 R₂ 取回差的平方，再乘一次。',
-            '印出结果 '+output+'。','打一个空格，准备读下一组数据。'];
+            '印出结果 '+output+'。','打一个空格，准备读下一组数据。'],
+        ['The parameters and the first set of values are ready. Try making y and z equal, and see when nought is printed.',
+            'x is read, printed and sent into the multiplier.','Plate P moves on one step, ready for y to be read.','a is brought in, and the multiplier now holds ax = '+product+'.',
+            'y is printed, recorded in R₁, and also sent to the comparator.','Plate P moves on another step.','z is printed, recorded in R₂, and also sent to the comparator.',
+            same?'The two numbers are equal, and nought is printed at once. E′ breaks the circuits of the other electromagnets.':y>z?'y is the greater: t′ is connected, and in the next beat y is written in the place of the minuend.':'z is the greater: t″ is connected, and in the next beat y is written in the place of the subtrahend.',
+            'y is read from R₁ and sent to the '+(y>z?'first':'second')+' rule.',
+            'z is read from R₂, which gives '+Math.max(y,z)+' − '+Math.min(y,z)+' = '+gap+'.',
+            'ax is recorded in R₁ in place of y, which is no longer needed.','The difference is sent to both rules at once, and the multiplier gives its square.',
+            'The square is recorded in R₂ in place of z.','ax is brought back from R₁.','The square of the difference is brought back from R₂ and multiplied in.',
+            'The result '+output+' is printed.','A space is left, and the machine is ready to read the next set of data.']);
         const changed=[[],[4],[],[4],[0],[],[1],[2],[3],[3],[0],[4],[1],[4],[4],[5],[]];
-        states(['R₁','R₂','比较','减法器','乘法器','印出的 α'],statesNow,later?[5]:changed[i]);
-        return later && i>7 && i<16?'滚筒照转，K 仍接通。结果已在第七拍印出，本拍不运算。':steps[i];
+        states(t(['R₁','R₂','比较','减法器','乘法器','印出的 α'], ['R₁','R₂','comparison','subtractor','multiplier','α printed']),statesNow,later?[5]:changed[i]);
+        return later && i>7 && i<16?t('滚筒照转，K 仍接通。结果已在第七拍印出，本拍不运算。', 'The drum goes on turning and K stays connected. The result was printed at the seventh beat, and nothing is calculated in this one.'):steps[i];
     }
     {{ end }}
     {{ end }}

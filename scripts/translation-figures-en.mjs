@@ -35,14 +35,15 @@ export function english(book,name) {
         for(const i of [...s].reverse()) svg=svg.slice(0,i.m.index)+(i===first?line:'')+svg.slice(i.m.index+i.m[0].length);
     }
     svg=svg.replace(/<(text|tspan)\b([^>]*)>([^<]*)/g,(all,el,tag,s)=>{
-        if(!cjk.test(s)) return all;
+        if(!cjk.test(s) && !(s.trim() in dict)) return all;
         const en=look(s), key=s.trim(), f=num(tag,'font-size')??base, x=num(tag,'x')??0, anchor=tag.match(/text-anchor="(\w+)"/)?.[1]??(svg.match(/<svg[^>]*text-anchor="(\w+)"/)?.[1])??'start';
         const room=/transform/.test(tag)?Infinity:Math.max(anchor==='middle'?2*Math.min(x,w-x):anchor==='end'?x:w-x,0)-8;
         const fit=size[id]?.[key]??size[book]?.[key]??(room>20?Math.min(f,Math.floor(f*room/width(en,f)*2)/2):f);
         if(fit!==f) tag=/font-size=/.test(tag)?tag.replace(/font-size="[^"]*"/,`font-size="${fit}"`):`${tag} font-size="${fit}"`;
         const d=shift[id]?.[key]; if(d) tag=tag.replace(/\bx="[^"]*"/,`x="${x+d[0]}"`).replace(/\by="([^"]*)"/,(_,y)=>`y="${+y+d[1]}"`);
         return `<${el}${tag}>${esc(en)}`;
-    }).replace(/aria-label="([^"]*)"/g,(all,s)=>cjk.test(s)?`aria-label="${esc(look(s))}"`:all)
+    }).replace(/<\/tspan>([^<]+)/g,(all,s)=>cjk.test(s)?`</tspan>${esc(look(s))}`:all)
+      .replace(/aria-label="([^"]*)"/g,(all,s)=>cjk.test(s)?`aria-label="${esc(look(s))}"`:all)
       .replace(/<(title|desc)>([^<]*)</g,(all,el,s)=>cjk.test(s)?`<${el}>${esc(look(s))}<`:all);
     if(cjk.test(svg)) throw new Error(`${id}: Chinese left: ${svg.match(/.{20}[\u3000-\u303f\u3400-\u9fff\uff00-\uffef].{20}/)}`);
     return svg;

@@ -13,7 +13,8 @@ const byId = new Map(books.map(book => [book.id, book]));
 const fonts = 'Georgia, Times New Roman, Songti SC, STSong, Noto Serif CJK SC, Source Han Serif SC, serif';
 const editions = {
     vaucanson: { color: '#29453e', lines: ['自动长笛演奏者的','机械装置'],
-        original: ['Le Mécanisme du fluteur automate'], caption: '长笛与镶铜片的滚筒' },
+        original: ['Le Mécanisme du fluteur automate'], caption: '长笛与镶铜片的滚筒',
+        enLines: ['The Mechanism of the','Automaton Flute-Player'], enSource: ['An Account of the Mechanism','of an Automaton, London, 1742'], enCaption: 'The Flute & Its Barrel' },
     willis: { color: '#642e36', original: ['An Attempt to Analyse','the Automaton Chess Player'], caption: '下棋木像与暗柜',
         enLines: ['An Attempt to Analyse','the Automaton','Chess Player'], enSource: ['London: J. Booth, 1821'], enCaption: 'The Player & Its Hidden Chest' },
     'mechanical-notation': { color: '#213d55', lines: ['用符号表示','机器动作的方法'],
@@ -21,7 +22,8 @@ const editions = {
         enLines: ['On a Method of','Expressing by Signs','the Action of Machinery'], enSource: ['Philosophical Transactions','of the Royal Society, vol. 116'], enCaption: 'The Eight-Day Clock in Signs' },
     lardner: { color: '#5d4128', original: ['Babbage’s Calculating Engine'], caption: '差分机的数字盘',
         enLines: ['Babbage’s','Calculating Engine'], enSource: ['Edinburgh Review, vol. 59, no. 120'], enCaption: 'Dials of the Difference Engine' },
-    'analytical-engine': { color: '#433955', original: ['Sketch of the Analytical Engine'], caption: '数柱与穿孔卡' },
+    'analytical-engine': { color: '#433955', original: ['Sketch of the Analytical Engine'], caption: '数柱与穿孔卡',
+        enLines: ['Sketch of the','Analytical Engine'], enSource: ['Scientific Memoirs, vol. 3','London: R. and J. E. Taylor, 1843'], enCaption: 'Figure Columns & Punched Cards' },
     boole: { color: '#174947', original: ['The Mathematical Analysis of Logic'], caption: '论域与选择符号',
         enLines: ['The Mathematical','Analysis of Logic'], enSource: ['Cambridge: Macmillan, Barclay,','& Macmillan, 1847'], enCaption: 'Universe & Elective Symbols' },
     smee: { color: '#5e3431', sub: '附关系机与差异机说明', original: ['The Process of Thought','Adapted to Words and Language'], caption: '关系机的二分排列',
@@ -38,7 +40,8 @@ const editions = {
         original: ['The Analytical Engine','with the Committee’s Report of 1878'], caption: '双凸轮与链节',
         enLines: ['The Analytical Engine'], enSource: ['with the Committee’s Report of 1878'], enCaption: 'Double Cam & Links' },
     'torres-quevedo': { color: '#622f26', sub: '自动学的定义及其应用的理论范围',
-        original: ['Ensayos sobre Automática','Su definición. Extensión teórica','de sus aplicaciones'], caption: '滚筒的十六拍' },
+        original: ['Ensayos sobre Automática','Su definición. Extensión teórica','de sus aplicaciones'], caption: '滚筒的十六拍',
+        enCaption: 'Sixteen Beats of the Drum' },
     wheatstone: { color: '#253974', year: '1838 · 1852', original: ['Contributions to the Physiology','of Vision'], caption: '立体镜与双眼视差',
         enLines: ['Contributions to the','Physiology of Vision'], enSource: ['Philosophical Transactions','of the Royal Society'], enCaption: 'Stereoscope & Disparity' },
     jevons: { color: '#4b3522', lines: ['论逻辑推理的','机械实现'],
@@ -51,7 +54,8 @@ const editions = {
         enLines: ['An Electric','Tabulating System'], enSource: ['The School of Mines Quarterly,','Columbia College, vol. 10'], enCaption: 'Punched Card & Counters' },
     ludgate: { color: '#3f2f4a', lines: ['论一种拟议中的','分析机'], original: ['On a Proposed Analytical Machine'], caption: '梭子与字杆',
         enLines: ['On a Proposed','Analytical Machine'], enSource: ['Scientific Proceedings of the','Royal Dublin Society, vol. 12'], enCaption: 'Shuttle & Type' },
-    leibniz: { color: '#5f2c2a', sub: '附算术机器简述', original: ['Explication de l’arithmétique binaire','Machina arithmetica'], caption: '八卦与二进制' },
+    leibniz: { color: '#5f2c2a', sub: '附算术机器简述', original: ['Explication de l’arithmétique binaire','Machina arithmetica'], caption: '八卦与二进制',
+        enCaption: 'Trigrams & Binary' },
     'mental-labour': { color: '#234541', sub: '附致戴维爵士的信', original: ['On the Division of Mental Labour','A Letter to Sir Humphry Davy'], caption: '普罗尼的三组人',
         enLines: ['The Division of','Mental Labour'], enSource: ['with the Letter to','Sir Humphry Davy, 1822'], enCaption: 'Prony’s Three Sections' },
     bridgewater: { color: '#1f4050', lines: ['第九篇','布里奇沃特论文'], original: ['The Ninth Bridgewater Treatise','A Fragment'], caption: '水面的波纹',
@@ -62,11 +66,16 @@ const editions = {
         enLines: ['What the Tortoise','Said to Achilles'], enSource: ['with Selections from','Symbolic Logic'], enCaption: 'Diagram & Counters' },
     brewster: { color: '#1c4b5c', sub: '历史、理论与构造', original: ['The Stereoscope'], caption: '透镜立体镜与双眼图',
         enLines: ['The Stereoscope'], enSource: ['Its History, Theory, and Construction','London: John Murray, 1856'], enCaption: 'Lenticular Stereoscope' },
-    'helmholtz-vision': { color: '#2b2f66', original: ['Die neueren Fortschritte','in der Theorie des Sehens'], caption: '眼睛与视网膜' },
-    marey: { color: '#1d3a44', original: ['Le Mouvement'], caption: '连续照片与步态谱' },
-    plateau: { color: '#3b2a5e', sub: '附偶生颜色理论', original: ['Sur un nouveau genre','d’illusions d’optique'], caption: '诡盘上的舞者' },
-    kruppa: { color: '#2b3b50', lines: ['从两幅已知内参的','透视图测定三维物体'], original: ['Zur Ermittlung eines Objektes','aus zwei Perspektiven','mit innerer Orientierung'], caption: '两张照片与核线' },
-    lambert: { color: '#5b431c', sub: '附布格论光的渐弱', original: ['Photometria sive de mensura','et gradibus luminis'], caption: '漫反射的余弦' },
+    'helmholtz-vision': { color: '#2b2f66', original: ['Die neueren Fortschritte','in der Theorie des Sehens'], caption: '眼睛与视网膜',
+        enLines: ['The Recent Progress of','the Theory of Vision'], enSource: ['Popular Lectures on Scientific','Subjects, London, 1873'], enCaption: 'Eye & Retina' },
+    marey: { color: '#1d3a44', original: ['Le Mouvement'], caption: '连续照片与步态谱',
+        enSource: ['London: William Heinemann, 1895'], enCaption: 'Serial Photographs & Gaits' },
+    plateau: { color: '#3b2a5e', sub: '附偶生颜色理论', original: ['Sur un nouveau genre','d’illusions d’optique'], caption: '诡盘上的舞者',
+        enLines: ['A New Kind of','Optical Illusion'], enCaption: 'The Dancer on the Disc' },
+    kruppa: { color: '#2b3b50', lines: ['从两幅已知内参的','透视图测定三维物体'], original: ['Zur Ermittlung eines Objektes','aus zwei Perspektiven','mit innerer Orientierung'], caption: '两张照片与核线',
+        enLines: ['Determining an Object','from Two Perspectives with','Known Inner Orientation'], enCaption: 'Two Photographs & Epipolar Lines' },
+    lambert: { color: '#5b431c', sub: '附布格论光的渐弱', original: ['Photometria sive de mensura','et gradibus luminis'], caption: '漫反射的余弦',
+        enLines: ['Photometria:','On Measuring Light'], enCaption: 'The Cosine of Diffuse Reflection' },
     panum: {
         color: '#4a2743',
         original: ['Physiologische Untersuchungen','über das Sehen mit zwei Augen'],
@@ -74,7 +83,8 @@ const editions = {
         enLines: ['Physiological Investigations','on Seeing with Two Eyes'],
         enCaption: 'Fusional Area & Line Pairs'
     },
-    'hering-kries': { color: '#1f4837', sub: '附冯·克里斯色适应论文', original: ['Zur Lehre vom Lichtsinne','Chromatische Adaptation'], caption: '对立的四种颜色' }
+    'hering-kries': { color: '#1f4837', sub: '附冯·克里斯色适应论文', original: ['Zur Lehre vom Lichtsinne','Chromatische Adaptation'], caption: '对立的四种颜色',
+        enLines: ['On the Theory of','the Light Sense'], enCaption: 'Four Opponent Colours' }
 };
 
 function materials({color}, optics) {
@@ -315,9 +325,13 @@ export function renderCoverEn(id) {
     const reprint = book.enEdition === 'original', source = reprint ? edition.enSource : edition.original;
     const y = source.length === 3 ? 404 : source.length === 2 ? 415 : 430;
     const foreign = source.map((s, i) => words(95, y + i * 38, s, s.length >= 34 ? 29 : 31, foil, 'font-style="italic"')).join('');
-    const authorLine = book.en.author.split(' · ')[0];
+    // An earlier translator goes in the small line under the author, and long names are set smaller.
+    const [, authorLine, , earlier] = book.en.author.split(' · ')[0].match(/^(.*?)(, (translated .*))?$/);
+    const credit = earlier ? `${earlier[0].toUpperCase()}${earlier.slice(1)} · Edited by ${profile.en.name}`
+        : `${reprint ? 'Edited and annotated' : 'Translated'} by ${profile.en.name}`;
+    const fit = (s, n) => Math.min(n, Math.floor(1200 / s.length));
     const rule = path('M96 525H168M188 525H260', foil, 1.6) + path('M172 525l6 -6l6 6l-6 6Z', 'none', 0, foil);
-    const typeGroup = top + title + foreign + rule + words(94, 579, authorLine, 30) + words(94, 622, `${reprint ? 'Edited and annotated' : 'Translated'} by ${profile.en.name}`, 26, foil);
+    const typeGroup = top + title + foreign + rule + words(94, 579, authorLine, fit(authorLine, 30)) + words(94, 622, credit, fit(credit, 26), foil);
     const line = optics ? '#587695' : '#96713a';
     const plateRule = optics ? '#799abb' : '#b49964';
     const edge = 'M-223 -260H223L244 -239V239L223 260H-223L-244 239V-239Z';

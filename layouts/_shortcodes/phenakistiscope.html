@@ -1,10 +1,11 @@
+{{- $zh := eq .Page.Site.Language.Lang "zh" -}}
 {{- if eq (partial "content/markup-format.html" .Page) "markdown" -}}
-> 译者演示　[在网页上转圆盘]({{ .Page.Permalink }}#phenakistiscope)
+> {{ if $zh }}译者演示　[在网页上转圆盘]{{ else }}Interactive demonstration: [spin the disc on the web page]{{ end }}({{ .Page.Permalink }}#phenakistiscope)
 {{- else -}}
 <figure class="ac-lab" id="phenakistiscope" hidden>
-  <figcaption><strong>译者演示　站到镜子前</strong></figcaption>
-  <canvas class="phena" width="840" height="840" role="img" aria-label="画着十六个小舞者的圆盘"></canvas>
-  <div class="ac-lab__row"><button type="button" class="btn btn-sm btn-primary" data-run aria-pressed="false">转起来</button><button type="button" data-turn>换个方向</button><label><input type="checkbox" data-slit checked> 从细缝里看</label><label class="ac-lab__grow">快慢 <input type="range" min="1" max="20" value="9" data-speed></label></div>
+  <figcaption><strong>{{ if $zh }}译者演示　站到镜子前{{ else }}Translator’s demonstration: in front of the mirror{{ end }}</strong></figcaption>
+  <canvas class="phena" width="840" height="840" role="img" aria-label="{{ if $zh }}画着十六个小舞者的圆盘{{ else }}A disc with sixteen small dancers{{ end }}"></canvas>
+  <div class="ac-lab__row"><button type="button" class="btn btn-sm btn-primary" data-run aria-pressed="false">{{ if $zh }}转起来{{ else }}Spin{{ end }}</button><button type="button" data-turn>{{ if $zh }}换个方向{{ else }}Other way round{{ end }}</button><label><input type="checkbox" data-slit checked> {{ if $zh }}从细缝里看{{ else }}look through the slits{{ end }}</label><label class="ac-lab__grow">{{ if $zh }}快慢{{ else }}speed{{ end }} <input type="range" min="1" max="20" value="9" data-speed></label></div>
   <output aria-live="polite" data-out></output>
 </figure>
 <style>
@@ -13,6 +14,7 @@
 <script>
 (() => {
     const root = document.getElementById('phenakistiscope');
+    const t = (zh, en) => {{ $zh }} ? zh : en;
     const $ = sel => root.querySelector(sel), $$ = sel => [...root.querySelectorAll(sel)];
     const canvas = $('canvas'), g = canvas.getContext('2d'), disc = new Image(), TAU = 2 * Math.PI;
     // turn counts sectors, sixteen to a revolution.
@@ -29,11 +31,11 @@
     function tick(now) { turn = (turn + dir * speed() * Math.min(.1, (now - last) / 1000) + 1600) % 1600; last = now; draw(Math.min(3, speed() / 8)); raf = requestAnimationFrame(tick); }
     function say() {
         const s = speed();
-        $('[data-out]').textContent = !raf ? '圆盘停着。十六个舞者各差十六分之一圈。'
-            : !$('[data-slit]').checked ? '不隔着缝看，图形一路扫过去，连成一团。'
-            : `每秒经过 ${s} 道缝。圆盘好像停住了，舞者自己在转。` + (s < 6 ? '太慢，看得出是一张张图。' : '');
+        $('[data-out]').textContent = !raf ? t('圆盘停着。十六个舞者各差十六分之一圈。', 'The disc is at rest. Each of the sixteen dancers is a sixteenth of a turn further round than the last.')
+            : !$('[data-slit]').checked ? t('不隔着缝看，图形一路扫过去，连成一团。', 'Without the slits the figures sweep past and run together in a blur.')
+            : t(`每秒经过 ${s} 道缝。圆盘好像停住了，舞者自己在转。`, `${s} ${s === 1 ? 'slit passes' : 'slits pass'} every second. The disc seems to stand still and the dancers turn by themselves.`) + (s < 6 ? t('太慢，看得出是一张张图。', ' Too slow: you can see that they are separate pictures.') : '');
     }
-    $('[data-run]').onclick = e => { if (raf) { cancelAnimationFrame(raf); raf = 0; draw(); } else { last = performance.now(); raf = requestAnimationFrame(tick); } e.target.textContent = raf ? '停下' : '转起来'; e.target.setAttribute('aria-pressed', !!raf); say(); };
+    $('[data-run]').onclick = e => { if (raf) { cancelAnimationFrame(raf); raf = 0; draw(); } else { last = performance.now(); raf = requestAnimationFrame(tick); } e.target.textContent = raf ? t('停下', 'Stop') : t('转起来', 'Spin'); e.target.setAttribute('aria-pressed', !!raf); say(); };
     $('[data-turn]').onclick = () => { dir = -dir; };
     $('[data-slit]').onchange = () => { draw(); say(); }; $('[data-speed]').oninput = say;
     disc.onload = () => draw(); disc.src = '/imgs/translation/plateau/disc.svg'; say();
