@@ -23,6 +23,23 @@
   ],
   "math": [
     {
+      "slug": "kruppa-demazure",
+      "date": "2026-12-27",
+      "work": "克鲁帕《从两幅已知内参的透视图测定三维物体》（1913）",
+      "workUrl": "/zh/translations/kruppa-1913/",
+      "repo": "https://github.com/yuhangzang/classics-lean4",
+      "cover": "/imgs/translation/kruppa-demazure/bridge-overview.svg",
+      "enCover": "/imgs/translation/kruppa-demazure/bridge-overview-en.svg",
+      "zh": {
+        "tags": ["定理形式化", "Lean 4", "多视图几何"],
+        "summary": "在 Lean 4 / Mathlib4 中完成克鲁帕 1913 核点六次式到德马聚尔 1988 本质矩阵三次方程的无分母泛交换环桥梁形式化，附包含特征 2 在内的四类机器验证反例与双十根认证。"
+      },
+      "en": {
+        "tags": ["Formalization", "Lean 4", "Multi-View Geometry"],
+        "summary": "Machine-checked Lean 4 / Mathlib4 formalization of the denominator-free commutative-ring bridge from Kruppa’s 1913 epipolar sextics to Demazure’s 1988 cubics, with four verified counterexamples (including characteristic 2) and exact ten-solution certificates."
+      }
+    },
+    {
       "slug": "kruppa-1913",
       "date": "2026-12-26",
       "work": "克鲁帕《从两幅已知内参的透视图测定三维物体》（1913）",

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 474" width="560" height="474" role="img" aria-label="上下叠排图：上方为克鲁帕 1913 原式经倒数换元与二次映射、伴随 2×2 Gram 矩阵到德马聚尔 1988 本质矩阵三次方程的形式化桥梁；下方为删去四条充分条件时在 Examples.lean 中触发的边界反例" font-family="Georgia,Songti SC,STSong,Noto Serif CJK SC,serif" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <marker id="arr-dk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1.5 1.5 L8.5 5 L1.5 8.5 z" fill="#2d5a6b"/></marker>
+</defs>
+<rect x="0" y="0" width="560" height="474" fill="#fbf8ef"/>
+<text x="280" y="26" font-size="14.8" fill="#302e28" font-weight="700" text-anchor="middle">克鲁帕（1913）↔ 德马聚尔（1988）形式化桥梁与四处条件边界</text>
+<rect x="20" y="44" width="236" height="84" rx="6" fill="#fffdf4" stroke="#8b6f5c" stroke-width="1.6"/>
+<text x="138" y="68" font-size="13.8" fill="#302e28" font-weight="700" text-anchor="middle">① 克鲁帕原式 (1913)</text>
+<text x="138" y="92" font-size="12.6" fill="#302e28" text-anchor="middle">交叉相乘式 (4)(4a)(4b)</text>
+<text x="138" y="114" font-size="12.4" fill="#544b42" text-anchor="middle">原核点齐次坐标 x, x′</text>
+<rect x="304" y="44" width="236" height="84" rx="6" fill="#fffdf4" stroke="#8b6f5c" stroke-width="1.6"/>
+<text x="422" y="68" font-size="13.8" fill="#302e28" font-weight="700" text-anchor="middle">② 倒数换元 Φ 与映射 Σ</text>
+<text x="422" y="92" font-size="12.6" fill="#302e28" text-anchor="middle">x = Φ(u),  u′ = Σ(u)</text>
+<text x="422" y="114" font-size="12.4" fill="#544b42" text-anchor="middle">交比式 (6) 与六次式 A, B</text>
+<rect x="20" y="162" width="236" height="84" rx="6" fill="#f9ece6" stroke="#a63426" stroke-width="2.0"/>
+<text x="138" y="186" font-size="13.8" fill="#a63426" font-weight="700" text-anchor="middle">③ 伴随 2×2 Gram 矩阵</text>
+<text x="138" y="210" font-size="12.6" fill="#302e28" text-anchor="middle">L̂ = adj(H)ᵀ D_u W（无除法）</text>
+<text x="138" y="232" font-size="12.4" fill="#544b42" text-anchor="middle">Ĝ = L̂ᵀL̂ = [[N, C], [C, M]]</text>
+<rect x="304" y="162" width="236" height="84" rx="6" fill="#e6f0ef" stroke="#2d5a6b" stroke-width="1.8"/>
+<text x="422" y="186" font-size="13.8" fill="#2d5a6b" font-weight="700" text-anchor="middle">④ 德马聚尔三次式 (1988)</text>
+<text x="422" y="210" font-size="12.6" fill="#302e28" text-anchor="middle">Ê = L̂′ J L̂ᵀ,  det Ê = 0</text>
+<text x="422" y="232" font-size="12.4" fill="#544b42" text-anchor="middle">2ÊÊᵀÊ − tr(ÊÊᵀ)Ê = 0</text>
+<line x1="260" y1="86" x2="300" y2="86" stroke="#2d5a6b" stroke-width="1.9" marker-start="url(#arr-dk)" marker-end="url(#arr-dk)"/>
+<path d="M 422 132 L 422 145 L 138 145 L 138 158" fill="none" stroke="#2d5a6b" stroke-width="1.8" marker-start="url(#arr-dk)" marker-end="url(#arr-dk)"/>
+<line x1="260" y1="204" x2="300" y2="204" stroke="#2d5a6b" stroke-width="1.9" marker-start="url(#arr-dk)" marker-end="url(#arr-dk)"/>
+<line x1="20" y1="262" x2="540" y2="262" stroke="#d8ceb8" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="280" y="281" font-size="13" fill="#a63426" font-weight="700" text-anchor="middle">各步推导的充分条件与直接删去条件时的反例（Examples.lean）</text>
+<rect x="20" y="294" width="248" height="76" rx="5" fill="#fffdf4" stroke="#c99b8e" stroke-width="1.4"/>
+<rect x="20" y="294" width="248" height="24" rx="5" fill="#f9ece6" stroke="none"/>
+<line x1="20" y1="318" x2="268" y2="318" stroke="#e2c6bc" stroke-width="1.0"/>
+<text x="144" y="311" font-size="12.5" fill="#a63426" font-weight="700" text-anchor="middle">条件 1：坐标非零 u₁u₂u₃ ≠ 0</text>
+<text x="144" y="338" font-size="12.2" fill="#302e28" text-anchor="middle">删去：u = (0,1,1) 时公因子归零</text>
+<text x="144" y="358" font-size="12.2" fill="#544b42" font-weight="600" text-anchor="middle">原式 (4) = 0，但化简式 (6) = −1</text>
+<rect x="292" y="294" width="248" height="76" rx="5" fill="#fffdf4" stroke="#c99b8e" stroke-width="1.4"/>
+<rect x="292" y="294" width="248" height="24" rx="5" fill="#f9ece6" stroke="none"/>
+<line x1="292" y1="318" x2="540" y2="318" stroke="#e2c6bc" stroke-width="1.0"/>
+<text x="416" y="311" font-size="12.5" fill="#a63426" font-weight="700" text-anchor="middle">条件 2：非基点 Σ(u) ≠ 0</text>
+<text x="416" y="338" font-size="12.2" fill="#302e28" text-anchor="middle">删去：基点 u = Φ(d) 处 Σ(u) = 0</text>
+<text x="416" y="358" font-size="12.2" fill="#544b42" font-weight="600" text-anchor="middle">式 (6) 降秩，(1,1,1) 与 (4,1,0) 同解</text>
+<rect x="20" y="380" width="248" height="76" rx="5" fill="#fffdf4" stroke="#c99b8e" stroke-width="1.4"/>
+<rect x="20" y="380" width="248" height="24" rx="5" fill="#f9ece6" stroke="none"/>
+<line x1="20" y1="404" x2="268" y2="404" stroke="#e2c6bc" stroke-width="1.0"/>
+<text x="144" y="397" font-size="12.5" fill="#a63426" font-weight="700" text-anchor="middle">条件 3：C ≠ 0 ∨ C′ ≠ 0（或补 T = 0）</text>
+<text x="144" y="424" font-size="12.2" fill="#302e28" text-anchor="middle">删去：ℚ 上 C = C′ = 0 使 A = B = 0</text>
+<text x="144" y="444" font-size="12.2" fill="#544b42" font-weight="600" text-anchor="middle">但 T = −12 ≠ 0，三次矩阵非零</text>
+<rect x="292" y="380" width="248" height="76" rx="5" fill="#fffdf4" stroke="#c99b8e" stroke-width="1.4"/>
+<rect x="292" y="380" width="248" height="24" rx="5" fill="#f9ece6" stroke="none"/>
+<line x1="292" y1="404" x2="540" y2="404" stroke="#e2c6bc" stroke-width="1.0"/>
+<text x="416" y="397" font-size="12.5" fill="#a63426" font-weight="700" text-anchor="middle">条件 4：域特征 char K ≠ 2</text>
+<text x="416" y="424" font-size="12.2" fill="#302e28" text-anchor="middle">删去：𝔽₂ 上系数 2 = 0 抹去 2A, 2B</text>
+<text x="416" y="444" font-size="12.2" fill="#544b42" font-weight="600" text-anchor="middle">三次式 = 0，但六次式 A = B = 1</text>
+</svg>

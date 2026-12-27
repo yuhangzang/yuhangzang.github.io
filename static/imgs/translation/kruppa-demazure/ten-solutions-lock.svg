@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 486" width="560" height="486" role="img" aria-label="上下叠排双联图：上方由无重根十次消元式与伴随 Gram 桥梁构造 10 个两两不成比例的合法本质矩阵（下界 n ≥ 10）；下方由四维零空间三次降次证明至多 10 个解并导出存在唯一代表覆盖（∃! i）" font-family="Georgia,Songti SC,STSong,Noto Serif CJK SC,serif" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <marker id="arr-dn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1.5 1.5 L8.5 5 L1.5 8.5 z" fill="#8b6f5c"/></marker>
+</defs>
+<rect x="0" y="0" width="560" height="486" fill="#fbf8ef"/>
+<text x="280" y="26" font-size="14.6" fill="#2d5a6b" font-weight="700" text-anchor="middle">(a) 下界 n ≥ 10：克鲁帕六次式整系数回代构造</text>
+<rect x="20" y="38" width="520" height="192" rx="6" fill="#fffdf4" stroke="#2d5a6b" stroke-width="1.6"/>
+<text x="38" y="65" font-size="13.2" fill="#302e28" font-weight="600">1. 十次整系数消元式  h(x) = (13x + 4)·h₉(x)（4 实根 + 3 对共轭复根）</text>
+<text x="38" y="87" font-size="12.5" fill="#544b42">   整系数 Bézout 恒等式  u·h + v·h′ = N ≠ 0  ⇒  ℂ 上 10 个互异单根</text>
+<text x="38" y="114" font-size="13.2" fill="#302e28" font-weight="600">2. 整系数多项式回代齐次坐标  u(x) = (D_z, D_z x, z_num(x))</text>
+<text x="38" y="136" font-size="12.5" fill="#544b42">   整除商式  A = q_A·h,  B = q_B·h  与非零证书  C(u) ≠ 0,  tr(ÊÊᵀ) ≠ 0</text>
+<text x="38" y="163" font-size="13.2" fill="#302e28" font-weight="600">3. 代入伴随 Gram 桥梁  Ê_i = L̂′(u′_i) J L̂(u_i)ᵀ   (i = 0, …, 9)</text>
+<rect x="38" y="179" width="484" height="37" rx="4" fill="#e6f0ef" stroke="#2d5a6b" stroke-width="1.3"/>
+<text x="280" y="203" font-size="13" fill="#2d5a6b" font-weight="700" text-anchor="middle">构造出 10 个两两不成比例且满足 tr(ÊÊᵀ) ≠ 0 的合法解</text>
+<line x1="280" y1="232" x2="280" y2="246" stroke="#8b6f5c" stroke-width="1.7" marker-end="url(#arr-dn)"/>
+<text x="280" y="265" font-size="14.6" fill="#a63426" font-weight="700" text-anchor="middle">(b) 上界 n ≤ 10 与存在唯一代表覆盖（∃! i）</text>
+<rect x="20" y="277" width="520" height="192" rx="6" fill="#fffdf4" stroke="#a63426" stroke-width="1.6"/>
+<text x="38" y="304" font-size="13.2" fill="#302e28" font-weight="600">1. 五对线性匹配 ⇒ 四维矩阵子空间  E(x, y, z, d)   (d = E₂₂)</text>
+<text x="38" y="331" font-size="13.2" fill="#302e28" font-weight="600">2. 限制 det E = 0 与 9 个德马聚尔三次式：纯三次阵 C₃ 可逆</text>
+<text x="38" y="353" font-size="12.5" fill="#544b42">   置 d = 0 得 x³ = y³ = z³ = 0 ⇒ E = 0，排除 d = 0 处的射影解</text>
+<text x="38" y="380" font-size="13.2" fill="#302e28" font-weight="600">3. 置 d = 1：C₃⁻¹ 把全部三次项降入 10 个 ≤2 次单项式张成空间</text>
+<text x="38" y="402" font-size="12.5" fill="#544b42">   坐标分离插值把函数空间 Fin n → ℂ 单射嵌入该 10 维空间</text>
+<rect x="38" y="418" width="484" height="37" rx="4" fill="#f9ece6" stroke="#a63426" stroke-width="1.3"/>
+<text x="280" y="442" font-size="13" fill="#a63426" font-weight="700" text-anchor="middle">任意不等价解族 n ≤ 10  ⇒  每个合法解唯一等价于某 Ê_i（∃! i）</text>
+</svg>

@@ -220,7 +220,7 @@ $$-6,\ -1,\ 0,\ \frac{1}{10},\ \frac{1}{2},\ 1,\ \frac{6}{5},\ 2,\ 4,\ 6,\ 11,$$
 
 ## 附录 {#appendix}
 
-本文全部可复现代码、逐式对照与配图脚本开源在 [GitHub Repo](https://github.com/yuhangzang/classics-sim/tree/main/classics_sim/kruppa1913)。
+本文全部可复现代码、逐式对照与配图脚本开源在 [GitHub Repo](https://github.com/yuhangzang/classics-sim/tree/main/classics_sim/kruppa1913)；对应的 Lean 4 泛交换环形式化证明与前提反例见姊妹篇[《克鲁帕—德马聚尔桥梁的形式化》](/zh/blog/math/kruppa-demazure/)。
 
 ### 附录 A　一般位置下恰有十个解的证明 {#proof}
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 486" width="560" height="486" role="img" aria-label="Stacked two-panel diagram on witnessScene: top panel (a) proves lower bound n ≥ 10 via separable degree-10 eliminant and Gram bridge; bottom panel (b) proves upper bound n ≤ 10 via 10×10 cubic reduction and deduces unique coverage exists! i" font-family="Georgia,Songti SC,STSong,Noto Serif CJK SC,serif" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <marker id="arr-dn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1.5 1.5 L8.5 5 L1.5 8.5 z" fill="#8b6f5c"/></marker>
+</defs>
+<rect x="0" y="0" width="560" height="486" fill="#fbf8ef"/>
+<text x="280" y="26" font-size="14.6" fill="#2d5a6b" font-weight="700" text-anchor="middle">(a) Lower Bound n ≥ 10: Kruppa Sextic Lift</text>
+<rect x="20" y="38" width="520" height="192" rx="6" fill="#fffdf4" stroke="#2d5a6b" stroke-width="1.6"/>
+<text x="38" y="65" font-size="13.2" fill="#302e28" font-weight="600">1. Integer eliminant  h(x) = (13x + 4)·h₉(x)  (4 real + 6 non-real roots)</text>
+<text x="38" y="87" font-size="12.5" fill="#544b42">   Integer Bézout  u·h + v·h′ = N ≠ 0  ⇒  10 distinct simple roots in ℂ</text>
+<text x="38" y="114" font-size="13.2" fill="#302e28" font-weight="600">2. Integer-polynomial homogeneous lift  u(x) = (D_z, D_z x, z_num(x))</text>
+<text x="38" y="136" font-size="12.5" fill="#544b42">   Exact quotients  A = q_A·h,  B = q_B·h  and  C(u) ≠ 0,  tr(ÊÊᵀ) ≠ 0</text>
+<text x="38" y="163" font-size="13.2" fill="#302e28" font-weight="600">3. Adjugate Gram bridge  Ê_i = L̂′(u′_i) J L̂(u_i)ᵀ   (i = 0, …, 9)</text>
+<rect x="38" y="179" width="484" height="37" rx="4" fill="#e6f0ef" stroke="#2d5a6b" stroke-width="1.3"/>
+<text x="280" y="203" font-size="13" fill="#2d5a6b" font-weight="700" text-anchor="middle">Constructs 10 pairwise non-proportional valid essential matrices</text>
+<line x1="280" y1="232" x2="280" y2="246" stroke="#8b6f5c" stroke-width="1.7" marker-end="url(#arr-dn)"/>
+<text x="280" y="265" font-size="14.6" fill="#a63426" font-weight="700" text-anchor="middle">(b) Upper Bound n ≤ 10 &amp; Unique Coverage (∃! i)</text>
+<rect x="20" y="277" width="520" height="192" rx="6" fill="#fffdf4" stroke="#a63426" stroke-width="1.6"/>
+<text x="38" y="304" font-size="13.2" fill="#302e28" font-weight="600">1. Five linear matches ⇒ 4D matrix subspace  E(x, y, z, d)  (d = E₂₂)</text>
+<text x="38" y="331" font-size="13.2" fill="#302e28" font-weight="600">2. Restricting det E = 0 &amp; 9 Demazure cubics: pure-cubic C₃ invertible</text>
+<text x="38" y="353" font-size="12.5" fill="#544b42">   At d = 0:  x³ = y³ = z³ = 0 ⇒ E = 0  (rules out solutions at d = 0)</text>
+<text x="38" y="380" font-size="13.2" fill="#302e28" font-weight="600">3. At d = 1:  C₃⁻¹ reduces all cubics into the 10D span of deg ≤ 2</text>
+<text x="38" y="402" font-size="12.5" fill="#544b42">   Coordinate interpolation embeds Fin n → ℂ injectively into ℂ¹⁰</text>
+<rect x="38" y="418" width="484" height="37" rx="4" fill="#f9ece6" stroke="#a63426" stroke-width="1.3"/>
+<text x="280" y="442" font-size="13" fill="#a63426" font-weight="700" text-anchor="middle">Every non-proportional family has n ≤ 10  ⇒  ∃! i,  E ∼ Ê_i</text>
+</svg>

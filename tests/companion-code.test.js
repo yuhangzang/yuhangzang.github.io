@@ -4,7 +4,7 @@ import test from 'node:test';
 import { extract, usedNames } from '../scripts/sync-companion-code.mjs';
 
 const data = JSON.parse(readFileSync('data/companion_code.json', 'utf8'));
-const pages = { 'kempe-1877': 'blog/math', 'kruppa-1913': 'blog/math' };
+const pages = { 'kempe-1877': 'blog/math', 'kruppa-1913': 'blog/math', 'kruppa-demazure': 'blog/math' };
 
 test('both languages show the same declarations, and the synced data holds exactly those', () => {
     assert.deepEqual(Object.keys(data).sort(), Object.keys(pages).sort());

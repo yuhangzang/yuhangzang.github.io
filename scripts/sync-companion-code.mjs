@@ -2,7 +2,9 @@
 // {{< source-code >}} from the companion repositories into data/companion_code.json.
 // Run `npm run sync:code` after a companion repository changes.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 
 const pages = {
     'kempe-1877': {
@@ -13,6 +15,11 @@ const pages = {
         path: 'blog/math', repo: 'yuhangzang/classics-sim', language: 'python', dir: '',
         files: ['equations.py', 'sextics.py', 'essential.py'].map(f => 'classics_sim/kruppa1913/' + f)
             .concat('tests/test_kruppa1913.py', 'tests/test_kruppa1913_equations.py')
+    },
+    'kruppa-demazure': {
+        path: 'blog/math', repo: 'yuhangzang/classics-lean4', language: 'lean4', dir: 'ClassicsLean4/KruppaDemazure/',
+        files: ['Statements.lean', 'Main.lean', 'Equations.lean', 'Tangency.lean', 'GramBridge.lean',
+            'Examples.lean', 'Decic1990.lean', 'LowerBound.lean', 'UpperBound.lean']
     }
 };
 
@@ -50,9 +57,17 @@ if (import.meta.main) {
         for (const lang of ['zh', 'en']) {
             usedNames(await readFile(`content/${lang}/${dirPath}/${slug}.md`, 'utf8')).forEach(n => names.add(n));
         }
-        const { sha } = await (await get(`https://api.github.com/repos/${repo}/commits/main`)).json();
+        const localRoot = repo === 'yuhangzang/classics-lean4' ? process.env.LOCAL_CLASSICS_LEAN4 : '';
+        if (localRoot && execFileSync('git', ['-C', localRoot, 'status', '--porcelain'], { encoding: 'utf8' }).trim()) {
+            console.warn(`warning: ${localRoot} has uncommitted changes; commit/push classics-lean4 and re-run without LOCAL_CLASSICS_LEAN4 before publishing`);
+        }
+        const sha = localRoot
+            ? execFileSync('git', ['-C', localRoot, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
+            : (await (await get(`https://api.github.com/repos/${repo}/commits/main`)).json()).sha;
         const sources = await Promise.all(files.map(async file =>
-            [dir + file, await (await get(`https://raw.githubusercontent.com/${repo}/${sha}/${dir}${file}`)).text()]));
+            [dir + file, localRoot
+                ? await readFile(join(localRoot, dir + file), 'utf8')
+                : await (await get(`https://raw.githubusercontent.com/${repo}/${sha}/${dir}${file}`)).text()]));
         const items = {};
         for (const name of names) {
             const hits = sources.flatMap(([path, text]) => { const hit = extract(text, name); return hit ? [{ path, ...hit }] : []; });

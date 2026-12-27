@@ -1,7 +1,7 @@
 {
   "kempe-1877": {
     "repo": "yuhangzang/classics-lean4",
-    "commit": "b0a8615e12f300df4a5fc9d974bc9d7005b5e2ee",
+    "commit": "080147e4af9f61bf5328e35dc522ea53aeb26174",
     "language": "lean4",
     "items": {
       "Plane": {
@@ -176,7 +176,7 @@
   },
   "kruppa-1913": {
     "repo": "yuhangzang/classics-sim",
-    "commit": "c7293dbeb61a963f37256e138d7b5d34987961e3",
+    "commit": "c37de914e8b0807ced12d3d41d08e0aa71bb44bb",
     "language": "python",
     "items": {
       "minors": {
@@ -280,6 +280,541 @@
         "start": 142,
         "end": 234,
         "code": "def verify_resultant_decomposition_mod_p(\n    sys: KruppaSystem, p: int = 1000003\n) -> dict[str, int]:\n    \"\"\"The “genuine” tally counts residual degrees after removing known extraneous factors.\"\"\"\n    u1, u2, u3 = sys.u\n    S = Matrix([[1, 2, 3], [1, 5, 7], [2, 3, 11]])\n    S_inv = S.inv()\n    v1, v2, v3 = symbols(\"v1 v2 v3\")\n    u_vec = S * Matrix([v1, v2, v3])\n    subs_map = {u1: u_vec[0], u2: u_vec[1], u3: u_vec[2]}\n\n    def to_gf(expr: sp.Expr) -> Poly:\n        poly_zz = Poly(expand(expr), u1, u2, u3, domain=\"QQ\").clear_denoms()[1]\n        return Poly(expand(poly_zz.as_expr().subs(subs_map)), v1, v2, v3, domain=sp.GF(p))\n\n    As = Poly(expand(sys.A.as_expr().subs(subs_map)), v1, v2, v3, domain=sp.GF(p))\n    Bs = Poly(expand(sys.B.as_expr().subs(subs_map)), v1, v2, v3, domain=sp.GF(p))\n    Cs, Cps = to_gf(sys.C), to_gf(sys.Cp)\n    U1s, U2s, U3s = to_gf(sys.U1p), to_gf(sys.U2p), to_gf(sys.U3p)\n\n    def res_v1(P1: Poly, P2: Poly) -> Poly:\n        return Poly(\n            resultant(\n                Poly(P1.as_expr().subs(v2, 1), v3, v1, domain=sp.GF(p)),\n                Poly(P2.as_expr().subs(v2, 1), v3, v1, domain=sp.GF(p)),\n                v3,\n            ),\n            v1,\n            domain=sp.GF(p),\n        )\n\n    res_AB = res_v1(As, Bs)\n    res_CCp = res_v1(Cs, Cps)\n    gcd_U = sp.gcd(res_v1(U1s, U2s), res_v1(U1s, U3s))\n\n    def proj_mod(pt: list[Rational]) -> int:\n        vv = S_inv * Matrix(pt)\n        r = Rational(vv[0]) / Rational(vv[1])\n        return (int(r.p) * pow(int(r.q), -1, p)) % p\n\n    known = {\n        \"a\": proj_mod([Rational(1), Rational(0), Rational(0)]),\n        \"b\": proj_mod([Rational(0), Rational(1), Rational(0)]),\n        \"c\": proj_mod([Rational(0), Rational(0), Rational(1)]),\n        \"d_bar\": proj_mod([1 / sys.d[0], 1 / sys.d[1], 1 / sys.d[2]]),\n        \"e_bar\": proj_mod([1 / sys.e[0], 1 / sys.e[1], 1 / sys.e[2]]),\n        \"u_true\": proj_mod([sys.u_true[0], sys.u_true[1], sys.u_true[2]]),\n    }\n\n    tally = {\n        \"bezout_total\": res_AB.degree(),\n        \"a\": 0,\n        \"b\": 0,\n        \"c\": 0,\n        \"d_bar\": 0,\n        \"e_bar\": 0,\n        \"p_bar\": 0,\n        \"conic_C_other\": 0,\n        \"genuine\": 0,\n        \"u_true_found\": 0,\n    }\n\n    _, facs = res_AB.factor_list()\n    for f, mult in facs:\n        contrib = f.degree() * mult\n        matched_named = None\n        if f.degree() == 1:\n            r = (-int(f.nth(0)) * pow(int(f.nth(1)), -1, p)) % p\n            for name, pr in known.items():\n                if pr == r:\n                    matched_named = name\n                    break\n        if matched_named in (\"a\", \"b\", \"c\", \"d_bar\", \"e_bar\"):\n            tally[matched_named] += contrib\n        elif sp.rem(gcd_U, f).is_zero:\n            tally[\"p_bar\"] += contrib\n        elif sp.rem(res_CCp, f).is_zero:\n            tally[\"conic_C_other\"] += contrib\n        else:\n            tally[\"genuine\"] += contrib\n            if matched_named == \"u_true\":\n                tally[\"u_true_found\"] += contrib\n\n    tally[\"extraneous_total\"] = (\n        tally[\"a\"]\n        + tally[\"b\"]\n        + tally[\"c\"]\n        + tally[\"d_bar\"]\n        + tally[\"e_bar\"]\n        + tally[\"p_bar\"]\n        + tally[\"conic_C_other\"]\n    )\n    return tally"
+      }
+    }
+  },
+  "kruppa-demazure": {
+    "repo": "yuhangzang/classics-lean4",
+    "commit": "080147e4af9f61bf5328e35dc522ea53aeb26174",
+    "language": "lean4",
+    "items": {
+      "Vec3": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 25,
+        "end": 25,
+        "code": "abbrev Vec3 (R : Type*) := Fin 3 → R"
+      },
+      "ConicMinors": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 30,
+        "end": 36,
+        "code": "structure ConicMinors (R : Type*) where\n  d12 : R\n  d13 : R\n  d23 : R\n  d1 : R\n  d2 : R\n  d3 : R"
+      },
+      "minorsOfSymmetric": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 39,
+        "end": 45,
+        "code": "def minorsOfSymmetric {R : Type*} [CommRing R] (S : Matrix (Fin 3) (Fin 3) R) : ConicMinors R where\n  d12 := S 0 0 * S 1 1 - S 0 1 ^ 2\n  d13 := S 0 0 * S 2 2 - S 0 2 ^ 2\n  d23 := S 1 1 * S 2 2 - S 1 2 ^ 2\n  d1 := S 0 0 * S 2 1 - S 2 0 * S 0 1\n  d2 := S 1 1 * S 0 2 - S 0 1 * S 1 2\n  d3 := S 2 2 * S 1 0 - S 1 2 * S 2 0"
+      },
+      "phi": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 71,
+        "end": 72,
+        "code": "def phi {R : Type*} [CommRing R] (u : Vec3 R) : Vec3 R :=\n  ![u 1 * u 2, u 2 * u 0, u 0 * u 1]"
+      },
+      "conicM": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 75,
+        "end": 76,
+        "code": "def conicM {R : Type*} [CommRing R] (k : ConicMinors R) (u : Vec3 R) : R :=\n  k.d12 * u 2 ^ 2 + k.d13 * u 1 ^ 2 + 2 * k.d1 * u 1 * u 2"
+      },
+      "conicN": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 78,
+        "end": 79,
+        "code": "def conicN {R : Type*} [CommRing R] (k : ConicMinors R) (u : Vec3 R) : R :=\n  k.d12 * u 2 ^ 2 + k.d23 * u 0 ^ 2 + 2 * k.d2 * u 0 * u 2"
+      },
+      "conicC": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 81,
+        "end": 82,
+        "code": "def conicC {R : Type*} [CommRing R] (k : ConicMinors R) (u : Vec3 R) : R :=\n  k.d12 * u 2 ^ 2 + k.d1 * u 1 * u 2 + k.d2 * u 0 * u 2 - k.d3 * u 0 * u 1"
+      },
+      "cornerQ": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 84,
+        "end": 85,
+        "code": "def cornerQ {R : Type*} [CommRing R] (k : ConicMinors R) (u : Vec3 R) : R :=\n  k.d23 * u 0 ^ 2 + 2 * k.d3 * u 0 * u 1 + k.d13 * u 1 ^ 2"
+      },
+      "eq4": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 58,
+        "end": 60,
+        "code": "def eq4 {R : Type*} [CommRing R] (d dp x xp : Vec3 R) : R :=\n  (d 2 * x 0 - d 0 * x 2) * x 1 * (dp 2 * xp 1 - dp 1 * xp 2) * xp 0 -\n    (dp 2 * xp 0 - dp 0 * xp 2) * xp 1 * (d 2 * x 1 - d 1 * x 2) * x 0"
+      },
+      "eq4a": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 62,
+        "end": 64,
+        "code": "def eq4a {R : Type*} [CommRing R] (k kp : ConicMinors R) (x xp : Vec3 R) : R :=\n  tangentA11 k x * x 0 * tangentA12 kp xp * xp 1 -\n    tangentA11 kp xp * xp 0 * tangentA12 k x * x 1"
+      },
+      "eq4b": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 66,
+        "end": 68,
+        "code": "def eq4b {R : Type*} [CommRing R] (k kp : ConicMinors R) (x xp : Vec3 R) : R :=\n  tangentA22 k x * x 1 * tangentA12 kp xp * xp 0 -\n    tangentA22 kp xp * xp 1 * tangentA12 k x * x 0"
+      },
+      "eq6": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 88,
+        "end": 90,
+        "code": "def eq6 {R : Type*} [CommRing R] (d dp u up : Vec3 R) : R :=\n  (d 0 * u 0 - d 2 * u 2) * (dp 1 * up 1 - dp 2 * up 2) -\n    (dp 0 * up 0 - dp 2 * up 2) * (d 1 * u 1 - d 2 * u 2)"
+      },
+      "sexticA": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 92,
+        "end": 93,
+        "code": "def sexticA {R : Type*} [CommRing R] (k kp : ConicMinors R) (u up : Vec3 R) : R :=\n  conicM k u * conicC kp up - conicM kp up * conicC k u"
+      },
+      "sexticB": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 95,
+        "end": 96,
+        "code": "def sexticB {R : Type*} [CommRing R] (k kp : ConicMinors R) (u up : Vec3 R) : R :=\n  conicN k u * conicC kp up - conicN kp up * conicC k u"
+      },
+      "minorT": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 98,
+        "end": 99,
+        "code": "def minorT {R : Type*} [CommRing R] (k kp : ConicMinors R) (u up : Vec3 R) : R :=\n  conicM k u * conicN kp up - conicN k u * conicM kp up"
+      },
+      "ReciprocalReductionEquiv": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 244,
+        "end": 257,
+        "code": "def ReciprocalReductionEquiv : Prop :=\n  (∀ {R : Type} [CommRing R] (k kp : ConicMinors R) (d dp u up : Vec3 R),\n    phi (phi u) = (u 0 * u 1 * u 2) • u ∧\n    eq4 d dp (phi u) (phi up) = (u 0 * u 1 * u 2) * (up 0 * up 1 * up 2) * eq6 d dp u up ∧\n    eq4a k kp (phi u) (phi up) =\n      -(u 0 ^ 2 * u 1 * u 2 * up 0 ^ 2 * up 1 * up 2) * sexticA k kp u up ∧\n    eq4b k kp (phi u) (phi up) =\n      -(u 0 * u 1 ^ 2 * u 2 * up 0 * up 1 ^ 2 * up 2) * sexticB k kp u up) ∧\n  (∀ {K : Type} [CommRing K] [IsDomain K] (k kp : ConicMinors K) (d dp u up : Vec3 K),\n    u 0 * u 1 * u 2 ≠ 0 → up 0 * up 1 * up 2 ≠ 0 →\n    ((eq4 d dp (phi u) (phi up) = 0 ∧\n      eq4a k kp (phi u) (phi up) = 0 ∧\n      eq4b k kp (phi u) (phi up) = 0) ↔\n     (eq6 d dp u up = 0 ∧ sexticA k kp u up = 0 ∧ sexticB k kp u up = 0)))"
+      },
+      "reciprocal_reduction_equiv": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 18,
+        "end": 21,
+        "code": "theorem reciprocal_reduction_equiv : ReciprocalReductionEquiv := by\n  refine ⟨fun k kp d dp u up =>\n    ⟨phi_involutive u, eq4_phi d dp u up, eq4a_phi k kp u up, eq4b_phi k kp u up⟩, ?_⟩\n  exact prove_reciprocal_reduction_equiv.2"
+      },
+      "cross3": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 104,
+        "end": 105,
+        "code": "def cross3 {R : Type*} [CommRing R] (a b : Vec3 R) : Vec3 R :=\n  ![a 1 * b 2 - a 2 * b 1, a 2 * b 0 - a 0 * b 2, a 0 * b 1 - a 1 * b 0]"
+      },
+      "bracket": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 108,
+        "end": 109,
+        "code": "def bracket {R : Type*} [CommRing R] (d u : Vec3 R) : Vec3 R :=\n  ![d 1 * u 1 - d 2 * u 2, d 2 * u 2 - d 0 * u 0, d 0 * u 0 - d 1 * u 1]"
+      },
+      "sigma": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 112,
+        "end": 117,
+        "code": "def sigma {R : Type*} [CommRing R] (d e dp ep u : Vec3 R) : Vec3 R :=\n  let du := bracket d u\n  let eu := bracket e u\n  ![dp 1 * ep 2 * du 1 * eu 2 - dp 2 * ep 1 * du 2 * eu 1,\n    dp 2 * ep 0 * du 2 * eu 0 - dp 0 * ep 2 * du 0 * eu 2,\n    dp 0 * ep 1 * du 0 * eu 1 - dp 1 * ep 0 * du 1 * eu 0]"
+      },
+      "sigmaFactor": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 120,
+        "end": 123,
+        "code": "def sigmaFactor {R : Type*} [CommRing R] (d dp : Vec3 R) : Matrix (Fin 3) (Fin 3) R :=\n  !![0, dp 0 * d 1, -dp 0 * d 2;\n    -dp 1 * d 0, 0, dp 1 * d 2;\n    dp 2 * d 0, -dp 2 * d 1, 0]"
+      },
+      "pencilCoeffG": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 126,
+        "end": 130,
+        "code": "def pencilCoeffG {R : Type*} [CommRing R] (d e dp ep : Vec3 R) : R :=\n  let X := sigmaFactor d dp\n  let Y := sigmaFactor e ep\n  (Matrix.of ![Y 0, X 1, X 2]).det + (Matrix.of ![X 0, Y 1, X 2]).det +\n    (Matrix.of ![X 0, X 1, Y 2]).det"
+      },
+      "pencilCoeffH": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 132,
+        "end": 136,
+        "code": "def pencilCoeffH {R : Type*} [CommRing R] (d e dp ep : Vec3 R) : R :=\n  let X := sigmaFactor d dp\n  let Y := sigmaFactor e ep\n  (Matrix.of ![X 0, Y 1, Y 2]).det + (Matrix.of ![Y 0, X 1, Y 2]).det +\n    (Matrix.of ![Y 0, Y 1, X 2]).det"
+      },
+      "singularPencilMember": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 138,
+        "end": 139,
+        "code": "def singularPencilMember {R : Type*} [CommRing R] (d e dp ep : Vec3 R) : Matrix (Fin 3) (Fin 3) R :=\n  pencilCoeffH d e dp ep • sigmaFactor d dp - pencilCoeffG d e dp ep • sigmaFactor e ep"
+      },
+      "thirdBasePoint": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 141,
+        "end": 143,
+        "code": "def thirdBasePoint {R : Type*} [CommRing R] (d e dp ep : Vec3 R) : Vec3 R :=\n  let M := singularPencilMember d e dp ep\n  cross3 (M 0) (M 1)"
+      },
+      "QuadraticMapCharacterization": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 261,
+        "end": 273,
+        "code": "def QuadraticMapCharacterization : Prop :=\n  (∀ {R : Type} [CommRing R] (d e dp ep u : Vec3 R) (s t : R),\n    sigma d e dp ep u = cross3 ((sigmaFactor d dp).mulVec u) ((sigmaFactor e ep).mulVec u) ∧\n    eq6 d dp u (sigma d e dp ep u) = 0 ∧\n    eq6 e ep u (sigma d e dp ep u) = 0 ∧\n    (s • sigmaFactor d dp + t • sigmaFactor e ep).det =\n      s * t * (pencilCoeffG d e dp ep * s + pencilCoeffH d e dp ep * t) ∧\n    sigma d e dp ep (phi d) = 0 ∧\n    sigma d e dp ep (phi e) = 0 ∧\n    sigma d e dp ep (thirdBasePoint d e dp ep) = 0) ∧\n  (∀ {K : Type} [Field K] (d e dp ep u up : Vec3 K),\n    sigma d e dp ep u ≠ 0 → eq6 d dp u up = 0 → eq6 e ep u up = 0 →\n    ∃ c : K, up = c • sigma d e dp ep u)"
+      },
+      "quadratic_map_characterization": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 23,
+        "end": 29,
+        "code": "theorem quadratic_map_characterization : QuadraticMapCharacterization := by\n  refine ⟨fun d e dp ep u s t =>\n    ⟨sigma_eq_cross3 d e dp ep u, eq6_sigma_left d e dp ep u, eq6_sigma_right d e dp ep u,\n      pencil_det_eq d e dp ep s t, sigma_phi_left d e dp ep, sigma_phi_right d e dp ep,\n      sigma_thirdBasePoint d e dp ep⟩, ?_⟩\n  intro K _ d e dp ep u up hsig hd he\n  exact sigma_unique_of_ne_zero d e dp ep u up hsig hd he"
+      },
+      "sigma_thirdBasePoint": {
+        "path": "ClassicsLean4/KruppaDemazure/Equations.lean",
+        "start": 244,
+        "end": 268,
+        "code": "lemma sigma_thirdBasePoint {R : Type*} [CommRing R] (d e dp ep : Vec3 R) :\n    sigma d e dp ep (thirdBasePoint d e dp ep) = 0 := by\n  let P := MvPolynomial (Fin 4 × Fin 3) ℤ\n  let D : Vec3 P := fun i => MvPolynomial.X (0, i)\n  let E : Vec3 P := fun i => MvPolynomial.X (1, i)\n  let DP : Vec3 P := fun i => MvPolynomial.X (2, i)\n  let EP : Vec3 P := fun i => MvPolynomial.X (3, i)\n  let vals : Fin 4 × Fin 3 → R := fun p =>\n    match p.1 with\n    | 0 => d p.2\n    | 1 => e p.2\n    | 2 => dp p.2\n    | 3 => ep p.2\n  let φ : P →+* R := MvPolynomial.eval₂Hom (Int.castRingHom R) vals\n  have hD : φ ∘ D = d := funext fun i => MvPolynomial.eval₂Hom_X' (Int.castRingHom R) vals (0, i)\n  have hE : φ ∘ E = e := funext fun i => MvPolynomial.eval₂Hom_X' (Int.castRingHom R) vals (1, i)\n  have hDP : φ ∘ DP = dp := funext fun i => MvPolynomial.eval₂Hom_X' (Int.castRingHom R) vals (2, i)\n  have hEP : φ ∘ EP = ep := funext fun i => MvPolynomial.eval₂Hom_X' (Int.castRingHom R) vals (3, i)\n  have huniv : sigma D E DP EP (thirdBasePoint D E DP EP) = 0 :=\n    sigma_thirdBasePoint_domain D E DP EP\n  have hmap := map_sigma φ D E DP EP (thirdBasePoint D E DP EP)\n  rw [map_thirdBasePoint, hD, hE, hDP, hEP] at hmap\n  rw [← hmap, huniv]\n  ext i\n  simp"
+      },
+      "CornerCSumIdentity": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 276,
+        "end": 280,
+        "code": "def CornerCSumIdentity : Prop :=\n  ∀ {R : Type} [CommRing R] (k kp : ConicMinors R) (u up : Vec3 R),\n    conicM k u + conicN k u - 2 * conicC k u = cornerQ k u ∧\n    sexticA k kp u up + sexticB k kp u up =\n      cornerQ k u * conicC kp up - cornerQ kp up * conicC k u"
+      },
+      "corner_c_sum_identity": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 31,
+        "end": 33,
+        "code": "theorem corner_c_sum_identity : CornerCSumIdentity := by\n  intro R _ k kp u up\n  exact ⟨conic_sum_sub_two_c k u, sextic_add_eq_cornerQ k kp u up⟩"
+      },
+      "UniversalTangencyAtC": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 284,
+        "end": 293,
+        "code": "def UniversalTangencyAtC : Prop :=\n  ∀ {R : Type} [CommRing R] (k kp : ConicMinors R) (d e dp ep : Vec3 R) (vx vy : R),\n    sigma d e dp ep ![0, 0, 1] 0 = 0 ∧\n    sigma d e dp ep ![0, 0, 1] 1 = 0 ∧\n    sexticA k kp ![0, 0, 1] (sigma d e dp ep ![0, 0, 1]) = 0 ∧\n    sexticB k kp ![0, 0, 1] (sigma d e dp ep ![0, 0, 1]) = 0 ∧\n    ∃ rem : R → R, ∀ t : R,\n      sexticA k kp ![t * vx, t * vy, 1] (sigma d e dp ep ![t * vx, t * vy, 1]) +\n        sexticB k kp ![t * vx, t * vy, 1] (sigma d e dp ep ![t * vx, t * vy, 1]) =\n      t ^ 2 * rem t"
+      },
+      "universal_tangency_at_c": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 35,
+        "end": 37,
+        "code": "theorem universal_tangency_at_c : UniversalTangencyAtC := by\n  intro R _ k kp d e dp ep vx vy\n  exact prove_universal_tangency_at_c k kp d e dp ep vx vy"
+      },
+      "tangencyWitnessH1": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 211,
+        "end": 211,
+        "code": "def tangencyWitnessH1 (R : Type*) [CommRing R] : Matrix (Fin 3) (Fin 3) R := 1"
+      },
+      "tangencyWitnessH2": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 213,
+        "end": 214,
+        "code": "def tangencyWitnessH2 (R : Type*) [CommRing R] : Matrix (Fin 3) (Fin 3) R :=\n  !![1, 0, -1; -1, 1, 1; 0, 0, 1]"
+      },
+      "tangencyWitnessD": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 216,
+        "end": 216,
+        "code": "def tangencyWitnessD (R : Type*) [CommRing R] : Vec3 R := ![1, 1, 1]"
+      },
+      "tangencyWitnessE": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 218,
+        "end": 218,
+        "code": "def tangencyWitnessE (R : Type*) [CommRing R] : Vec3 R := ![1, 2, 3]"
+      },
+      "SimpleTangencyWitnessAtC": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 298,
+        "end": 313,
+        "code": "def SimpleTangencyWitnessAtC : Prop :=\n  let H1 := tangencyWitnessH1 ℤ\n  let H2 := tangencyWitnessH2 ℤ\n  let d := tangencyWitnessD ℤ\n  let e := tangencyWitnessE ℤ\n  let k := minorsOfSymmetric (H1ᵀ * H1)\n  let kp := minorsOfSymmetric (H2ᵀ * H2)\n  sigma d e d e ![0, 0, 1] = ![0, 0, -3] ∧\n  (∀ x : ℤ,\n    sexticA k kp ![x, 0, 1] (sigma d e d e ![x, 0, 1]) = -9 * x - 6 * x ^ 2 - x ^ 3 ∧\n    sexticB k kp ![x, 0, 1] (sigma d e d e ![x, 0, 1]) =\n      9 * x - 3 * x ^ 2 - 14 * x ^ 3 - 7 * x ^ 4 - x ^ 5) ∧\n  (∀ t : ℤ,\n    sexticB k kp ![0, t, 1] (sigma d e d e ![0, t, 1]) = 0 ∧\n    sexticA k kp ![0, t, 1] (sigma d e d e ![0, t, 1]) = -9 * t ^ 2 + 24 * t ^ 3 - 16 * t ^ 4 ∧\n    sexticA k kp ![0, t, 1] ![0, t, 1] = -t ^ 2)"
+      },
+      "simple_tangency_witness_at_c": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 39,
+        "end": 40,
+        "code": "theorem simple_tangency_witness_at_c : SimpleTangencyWitnessAtC := by\n  exact prove_simple_tangency_witness_at_c"
+      },
+      "epipolarW": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 148,
+        "end": 149,
+        "code": "def epipolarW (R : Type*) [CommRing R] : Matrix (Fin 3) (Fin 2) R :=\n  !![1, 0; 0, 1; -1, -1]"
+      },
+      "symplecticJ": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 152,
+        "end": 153,
+        "code": "def symplecticJ (R : Type*) [CommRing R] : Matrix (Fin 2) (Fin 2) R :=\n  !![0, -1; 1, 0]"
+      },
+      "adjugateLineMatrix": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 156,
+        "end": 158,
+        "code": "def adjugateLineMatrix {R : Type*} [CommRing R] (H : Matrix (Fin 3) (Fin 3) R) (u : Vec3 R) :\n    Matrix (Fin 3) (Fin 2) R :=\n  H.adjugateᵀ * Matrix.diagonal u * epipolarW R"
+      },
+      "adjugateEssential": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 161,
+        "end": 163,
+        "code": "def adjugateEssential {R : Type*} [CommRing R] (H H' : Matrix (Fin 3) (Fin 3) R) (u u' : Vec3 R) :\n    Matrix (Fin 3) (Fin 3) R :=\n  adjugateLineMatrix H' u' * symplecticJ R * (adjugateLineMatrix H u)ᵀ"
+      },
+      "demazureCubic": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 166,
+        "end": 168,
+        "code": "def demazureCubic {R : Type*} [CommRing R] (E : Matrix (Fin 3) (Fin 3) R) :\n    Matrix (Fin 3) (Fin 3) R :=\n  (2 : R) • (E * Eᵀ * E) - (E * Eᵀ).trace • E"
+      },
+      "kruppaDefect": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 171,
+        "end": 174,
+        "code": "def kruppaDefect {R : Type*} [CommRing R] (k kp : ConicMinors R) (u u' : Vec3 R) :\n    Matrix (Fin 2) (Fin 2) R :=\n  !![minorT k kp u u', 2 * sexticA k kp u u';\n    2 * sexticB k kp u u', -minorT k kp u u']"
+      },
+      "ProjectivelyEquivalent": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 207,
+        "end": 208,
+        "code": "def ProjectivelyEquivalent (K : Type*) [Field K] {α : Type*} [SMul K α] (a b : α) : Prop :=\n  ∃ c : K, c ≠ 0 ∧ a = c • b"
+      },
+      "AdjugateConicsGram": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 317,
+        "end": 322,
+        "code": "def AdjugateConicsGram : Prop :=\n  ∀ {R : Type} [CommRing R] (H : Matrix (Fin 3) (Fin 3) R) (u : Vec3 R),\n    let k := minorsOfSymmetric (Hᵀ * H)\n    let L := adjugateLineMatrix H u\n    Lᵀ * L = !![conicN k u, conicC k u; conicC k u, conicM k u] ∧\n    (fun i => L i 0 - L i 1) ⬝ᵥ (fun i => L i 0 - L i 1) = cornerQ k u"
+      },
+      "adjugate_conics_gram": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 42,
+        "end": 44,
+        "code": "theorem adjugate_conics_gram : AdjugateConicsGram := by\n  intro R _ H u\n  exact ⟨adjugateLineMatrix_gram H u, adjugateLineMatrix_diff_sq H u⟩"
+      },
+      "EpipolarMatchingBridge": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 326,
+        "end": 333,
+        "code": "def EpipolarMatchingBridge : Prop :=\n  ∀ {R : Type} [CommRing R] (H H' : Matrix (Fin 3) (Fin 3) R) (u u' : Vec3 R),\n    let E := adjugateEssential H H' u u'\n    (∀ i : Fin 3, (H'.mulVec (Pi.single i 1)) ⬝ᵥ E.mulVec (H.mulVec (Pi.single i 1)) = 0) ∧\n    (∀ d d' : Vec3 R, (H'.mulVec d') ⬝ᵥ E.mulVec (H.mulVec d) = H.det * H'.det * eq6 d d' u u') ∧\n    E.mulVec (H.mulVec (phi u)) = 0 ∧\n    (Eᵀ).mulVec (H'.mulVec (phi u')) = 0 ∧\n    E.det = 0"
+      },
+      "epipolar_matching_bridge": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 46,
+        "end": 48,
+        "code": "theorem epipolar_matching_bridge : EpipolarMatchingBridge := by\n  intro R _ H H' u u'\n  exact prove_epipolar_matching_bridge H H' u u'"
+      },
+      "DemazureCubicBridge": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 338,
+        "end": 354,
+        "code": "def DemazureCubicBridge : Prop :=\n  (∀ {R : Type} [CommRing R] (H H' : Matrix (Fin 3) (Fin 3) R) (u u' : Vec3 R),\n    let k := minorsOfSymmetric (Hᵀ * H)\n    let kp := minorsOfSymmetric (H'ᵀ * H')\n    demazureCubic (adjugateEssential H H' u u') =\n      adjugateLineMatrix H' u' * kruppaDefect k kp u u' * symplecticJ R *\n        (adjugateLineMatrix H u)ᵀ) ∧\n  (∀ {K : Type} [Field K] (H H' : Matrix (Fin 3) (Fin 3) K) (u u' : Vec3 K),\n    (2 : K) ≠ 0 → H.det ≠ 0 → H'.det ≠ 0 →\n    u 0 * u 1 * u 2 ≠ 0 → u' 0 * u' 1 * u' 2 ≠ 0 →\n    let k := minorsOfSymmetric (Hᵀ * H)\n    let kp := minorsOfSymmetric (H'ᵀ * H')\n    let E := adjugateEssential H H' u u'\n    (demazureCubic E = 0 ↔\n      sexticA k kp u u' = 0 ∧ sexticB k kp u u' = 0 ∧ minorT k kp u u' = 0) ∧\n    ((conicC k u ≠ 0 ∨ conicC kp u' ≠ 0) →\n      (demazureCubic E = 0 ↔ sexticA k kp u u' = 0 ∧ sexticB k kp u u' = 0)))"
+      },
+      "demazure_cubic_bridge": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 50,
+        "end": 53,
+        "code": "theorem demazure_cubic_bridge : DemazureCubicBridge := by\n  refine ⟨fun H H' u u' => demazureCubic_adjugateEssential H H' u u', ?_⟩\n  intro K _ H H' u u' h2 hH hH' hu hu'\n  exact prove_demazure_cubic_bridge.2 H H' u u' h2 hH hH' hu hu'"
+      },
+      "demazureCubic_adjugateEssential": {
+        "path": "ClassicsLean4/KruppaDemazure/GramBridge.lean",
+        "start": 163,
+        "end": 220,
+        "code": "lemma demazureCubic_adjugateEssential {R : Type*} [CommRing R]\n    (H H' : Matrix (Fin 3) (Fin 3) R) (u u' : Vec3 R) :\n    let k := minorsOfSymmetric (Hᵀ * H)\n    let kp := minorsOfSymmetric (H'ᵀ * H')\n    demazureCubic (adjugateEssential H H' u u') =\n      adjugateLineMatrix H' u' * kruppaDefect k kp u u' * symplecticJ R *\n        (adjugateLineMatrix H u)ᵀ := by\n  dsimp\n  set k := minorsOfSymmetric (Hᵀ * H)\n  set kp := minorsOfSymmetric (H'ᵀ * H')\n  set L := adjugateLineMatrix H u\n  set L' := adjugateLineMatrix H' u'\n  set J := symplecticJ R\n  set G : Matrix (Fin 2) (Fin 2) R := !![conicN k u, conicC k u; conicC k u, conicM k u]\n  set G' : Matrix (Fin 2) (Fin 2) R := !![conicN kp u', conicC kp u'; conicC kp u', conicM kp u']\n  have hG : Lᵀ * L = G := adjugateLineMatrix_gram H u\n  have hG' : L'ᵀ * L' = G' := adjugateLineMatrix_gram H' u'\n  have hEEt : adjugateEssential H H' u u' * (adjugateEssential H H' u u')ᵀ =\n      L' * (J * G * Jᵀ) * L'ᵀ := by\n    dsimp [adjugateEssential]\n    calc\n      (L' * J * Lᵀ) * (L' * J * Lᵀ)ᵀ\n          = L' * (J * (Lᵀ * L) * Jᵀ) * L'ᵀ := by simp [Matrix.mul_assoc]\n      _ = L' * (J * G * Jᵀ) * L'ᵀ := by rw [hG]\n  have htr : (adjugateEssential H H' u u' * (adjugateEssential H H' u u')ᵀ).trace =\n      (G' * (J * G * Jᵀ)).trace := by\n    rw [hEEt, Matrix.trace_mul_comm, ← Matrix.mul_assoc, hG']\n  have hEEE : adjugateEssential H H' u u' * (adjugateEssential H H' u u')ᵀ *\n      adjugateEssential H H' u u' = L' * (J * G * Jᵀ * G') * J * Lᵀ := by\n    rw [hEEt]\n    dsimp [adjugateEssential]\n    calc\n      (L' * (J * G * Jᵀ) * L'ᵀ) * (L' * J * Lᵀ)\n          = L' * (J * G * Jᵀ * (L'ᵀ * L')) * J * Lᵀ := by simp [Matrix.mul_assoc]\n      _ = L' * (J * G * Jᵀ * G') * J * Lᵀ := by rw [hG']\n  have hJt : Jᵀ = -J := by\n    ext i j\n    fin_cases i <;> fin_cases j <;> simp [J, symplecticJ]\n  have h2x2 : (2 : R) • (J * G * Jᵀ * G') -\n      (G' * (J * G * Jᵀ)).trace • (1 : Matrix (Fin 2) (Fin 2) R) = kruppaDefect k kp u u' := by\n    rw [hJt]\n    ext i j\n    fin_cases i <;> fin_cases j <;>\n      simp [J, symplecticJ, G, G', kruppaDefect, sexticA, sexticB, minorT, Matrix.trace,\n        Fin.sum_univ_two] <;>\n      ring\n  dsimp [demazureCubic]\n  rw [hEEE, htr]\n  calc\n    (2 : R) • (L' * (J * G * Jᵀ * G') * J * Lᵀ) -\n        (G' * (J * G * Jᵀ)).trace • adjugateEssential H H' u u'\n        = L' * ((2 : R) • (J * G * Jᵀ * G') -\n            (G' * (J * G * Jᵀ)).trace • (1 : Matrix (Fin 2) (Fin 2) R)) * J * Lᵀ := by\n          change (2 : R) • (L' * (J * G * Jᵀ * G') * J * Lᵀ) -\n              (G' * (J * G * Jᵀ)).trace • (L' * J * Lᵀ) = _\n          ext i j\n          simp [Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_assoc]\n    _ = L' * kruppaDefect k kp u u' * J * Lᵀ := by rw [h2x2]"
+      },
+      "EssentialMatrixConverse": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 359,
+        "end": 375,
+        "code": "def EssentialMatrixConverse : Prop :=\n  ∀ {K : Type} [Field K] (H H' : Matrix (Fin 3) (Fin 3) K) (d e d' e' u u' : Vec3 K)\n    (E0 : Matrix (Fin 3) (Fin 3) K),\n    (2 : K) ≠ 0 → H.det ≠ 0 → H'.det ≠ 0 →\n    u 0 * u 1 * u 2 ≠ 0 → u' 0 * u' 1 * u' 2 ≠ 0 →\n    E0 ≠ 0 →\n    (∀ i : Fin 3, (H'.mulVec (Pi.single i 1)) ⬝ᵥ E0.mulVec (H.mulVec (Pi.single i 1)) = 0) →\n    (H'.mulVec d') ⬝ᵥ E0.mulVec (H.mulVec d) = 0 →\n    (H'.mulVec e') ⬝ᵥ E0.mulVec (H.mulVec e) = 0 →\n    E0.mulVec (H.mulVec (phi u)) = 0 →\n    (E0ᵀ).mulVec (H'.mulVec (phi u')) = 0 →\n    demazureCubic E0 = 0 →\n    let k := minorsOfSymmetric (Hᵀ * H)\n    let kp := minorsOfSymmetric (H'ᵀ * H')\n    ProjectivelyEquivalent K E0 (adjugateEssential H H' u u') ∧\n    eq6 d d' u u' = 0 ∧ eq6 e e' u u' = 0 ∧\n    sexticA k kp u u' = 0 ∧ sexticB k kp u u' = 0 ∧ minorT k kp u u' = 0"
+      },
+      "essential_matrix_converse": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 55,
+        "end": 58,
+        "code": "theorem essential_matrix_converse : EssentialMatrixConverse := by\n  intro K _ H H' d e d' e' u u' E0 h2 hH hH' hu hu' hE0 hbasis hd he hkerR hkerL hcub\n  exact prove_essential_matrix_converse H H' d e d' e' u u' E0\n    h2 hH hH' hu hu' hE0 hbasis hd he hkerR hkerL hcub"
+      },
+      "zero_coord_counterexample": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 37,
+        "end": 43,
+        "code": "theorem zero_coord_counterexample :\n    let d : Vec3 ℚ := ![1, 1, 1]\n    let u : Vec3 ℚ := ![0, 1, 1]\n    let up : Vec3 ℚ := ![1, 2, 1]\n    eq4 d d (phi u) (phi up) = 0 ∧ eq6 d d u up = -1 := by\n  dsimp [eq4, eq6, phi]\n  norm_num"
+      },
+      "base_point_non_uniqueness": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 47,
+        "end": 69,
+        "code": "theorem base_point_non_uniqueness :\n    let d : Vec3 ℚ := ![1, 1, 1]\n    let e : Vec3 ℚ := ![1, 2, 3]\n    let u : Vec3 ℚ := ![1, 1, 1]\n    let up1 : Vec3 ℚ := ![1, 1, 1]\n    let up2 : Vec3 ℚ := ![4, 1, 0]\n    sigma d e d e u = 0 ∧\n    up1 ≠ 0 ∧ up2 ≠ 0 ∧ ¬ ProjectivelyEquivalent ℚ up1 up2 ∧\n    eq6 d d u up1 = 0 ∧ eq6 e e u up1 = 0 ∧\n    eq6 d d u up2 = 0 ∧ eq6 e e u up2 = 0 := by\n  dsimp\n  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩\n  · ext i; fin_cases i <;> simp [sigma, bracket]\n  · intro h; have := congrFun h 0; norm_num at this\n  · intro h; have := congrFun h 0; norm_num at this\n  · rintro ⟨c, _, h⟩\n    have h1 := congrFun h 1\n    have h2 := congrFun h 2\n    simp_all\n  · simp [eq6]\n  · simp [eq6]\n  · simp [eq6]\n  · simp [eq6]; norm_num"
+      },
+      "denomSpuriousH1": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 72,
+        "end": 73,
+        "code": "def denomSpuriousH1 : Matrix (Fin 3) (Fin 3) ℚ :=\n  !![1, 0, -1; 0, 1, -1; 0, 0, 1]"
+      },
+      "denomSpuriousH2": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 75,
+        "end": 76,
+        "code": "def denomSpuriousH2 : Matrix (Fin 3) (Fin 3) ℚ :=\n  !![2, 0, -2; 0, 1, -1; 0, 0, 2]"
+      },
+      "denominator_conic_spurious": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 80,
+        "end": 110,
+        "code": "theorem denominator_conic_spurious :\n    let u : Vec3 ℚ := ![1, 1, 1]\n    let k := minorsOfSymmetric (denomSpuriousH1ᵀ * denomSpuriousH1)\n    let kp := minorsOfSymmetric (denomSpuriousH2ᵀ * denomSpuriousH2)\n    denomSpuriousH1.det ≠ 0 ∧ denomSpuriousH2.det ≠ 0 ∧\n    u 0 * u 1 * u 2 ≠ 0 ∧\n    conicC k u = 0 ∧ conicC kp u = 0 ∧\n    sexticA k kp u u = 0 ∧ sexticB k kp u u = 0 ∧ minorT k kp u u = -12 ∧\n    demazureCubic (adjugateEssential denomSpuriousH1 denomSpuriousH2 u u) ≠ 0 := by\n  dsimp\n  have hd1 : denomSpuriousH1.det ≠ 0 := by simp [Matrix.det_fin_three, denomSpuriousH1]\n  have hd2 : denomSpuriousH2.det ≠ 0 := by simp [Matrix.det_fin_three, denomSpuriousH2]\n  have hu : (![1, 1, 1] : Vec3 ℚ) 0 * (![1, 1, 1] : Vec3 ℚ) 1 * (![1, 1, 1] : Vec3 ℚ) 2 ≠ 0 := by\n    norm_num\n  have hT : minorT (minorsOfSymmetric (denomSpuriousH1ᵀ * denomSpuriousH1))\n      (minorsOfSymmetric (denomSpuriousH2ᵀ * denomSpuriousH2)) ![1, 1, 1] ![1, 1, 1] = -12 := by\n    simp [minorT, conicM, conicN, minorsOfSymmetric, denomSpuriousH1, denomSpuriousH2,\n      Matrix.mul_apply, Fin.sum_univ_three]\n    norm_num\n  refine ⟨hd1, hd2, hu, ?_, ?_, ?_, ?_, hT, ?_⟩\n  · simp [conicC, minorsOfSymmetric, denomSpuriousH1, Matrix.mul_apply, Fin.sum_univ_three]\n  · simp [conicC, minorsOfSymmetric, denomSpuriousH2, Matrix.mul_apply, Fin.sum_univ_three]\n  · simp [sexticA, conicM, conicC, minorsOfSymmetric, denomSpuriousH1, denomSpuriousH2,\n      Matrix.mul_apply, Fin.sum_univ_three]\n  · simp [sexticB, conicN, conicC, minorsOfSymmetric, denomSpuriousH1, denomSpuriousH2,\n      Matrix.mul_apply, Fin.sum_univ_three]\n  · intro hzero\n    have hT0 := ((prove_demazure_cubic_bridge.2 denomSpuriousH1 denomSpuriousH2 ![1, 1, 1]\n      ![1, 1, 1] (by norm_num) hd1 hd2 hu hu).1.mp hzero).2.2\n    rw [hT] at hT0\n    norm_num at hT0"
+      },
+      "charTwoFrame1": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 113,
+        "end": 114,
+        "code": "def charTwoFrame1 : Matrix (Fin 3) (Fin 3) (ZMod 2) :=\n  !![1, 0, 1; 0, 1, 1; 0, 0, 1]"
+      },
+      "charTwoFrame2": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 116,
+        "end": 116,
+        "code": "def charTwoFrame2 : Matrix (Fin 3) (Fin 3) (ZMod 2) := 1"
+      },
+      "charTwoLeftInv": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 118,
+        "end": 119,
+        "code": "def charTwoLeftInv : Matrix (Fin 2) (Fin 3) (ZMod 2) :=\n  !![1, 0, 0; 0, 1, 0]"
+      },
+      "char_two_counterexample": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 123,
+        "end": 141,
+        "code": "theorem char_two_counterexample :\n    let u : Vec3 (ZMod 2) := ![1, 1, 1]\n    let k := minorsOfSymmetric (charTwoFrame1ᵀ * charTwoFrame1)\n    let kp := minorsOfSymmetric (charTwoFrame2ᵀ * charTwoFrame2)\n    charTwoFrame1.det ≠ 0 ∧ charTwoFrame2.det ≠ 0 ∧ u 0 * u 1 * u 2 ≠ 0 ∧\n    charTwoLeftInv * adjugateLineMatrix charTwoFrame1 u = 1 ∧\n    charTwoLeftInv * adjugateLineMatrix charTwoFrame2 u = 1 ∧\n    demazureCubic (adjugateEssential charTwoFrame1 charTwoFrame2 u u) = 0 ∧\n    sexticA k kp u u ≠ 0 ∧ sexticB k kp u u ≠ 0 := by\n  dsimp\n  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩\n  · decide\n  · decide\n  · decide\n  · ext i j; fin_cases i <;> fin_cases j <;> decide\n  · ext i j; fin_cases i <;> fin_cases j <;> decide\n  · ext i j; fin_cases i <;> fin_cases j <;> decide\n  · decide\n  · decide"
+      },
+      "fm1990Frame1": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 145,
+        "end": 148,
+        "code": "def fm1990Frame1 : Matrix (Fin 3) (Fin 3) ℤ :=\n  !![1000, 1414, -1732;\n     2000, -1414, 0;\n     1000, 1414, 1732]"
+      },
+      "fm1990_orthogonal_conic_degenerate": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 150,
+        "end": 158,
+        "code": "theorem fm1990_orthogonal_conic_degenerate (u : Vec3 ℤ) :\n    let k := minorsOfSymmetric (fm1990Frame1ᵀ * fm1990Frame1)\n    k.d1 = 0 ∧ k.d2 = 0 ∧ k.d3 = 0 ∧ conicC k u = k.d12 * u 2 ^ 2 := by\n  dsimp\n  refine ⟨?_, ?_, ?_, ?_⟩\n  · decide\n  · decide\n  · decide\n  · simp [conicC, minorsOfSymmetric, fm1990Frame1, Matrix.mul_apply, Fin.sum_univ_three]"
+      },
+      "BridgeCounterexamples": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 380,
+        "end": 400,
+        "code": "def BridgeCounterexamples : Prop :=\n  (∃ d u up : Vec3 ℚ, eq4 d d (phi u) (phi up) = 0 ∧ eq6 d d u up ≠ 0) ∧\n  (∃ d e dp ep u up1 up2 : Vec3 ℚ,\n    sigma d e dp ep u = 0 ∧ up1 ≠ 0 ∧ up2 ≠ 0 ∧ ¬ ProjectivelyEquivalent ℚ up1 up2 ∧\n    eq6 d dp u up1 = 0 ∧ eq6 e ep u up1 = 0 ∧\n    eq6 d dp u up2 = 0 ∧ eq6 e ep u up2 = 0) ∧\n  (∃ (H H' : Matrix (Fin 3) (Fin 3) ℚ) (u u' : Vec3 ℚ),\n    H.det ≠ 0 ∧ H'.det ≠ 0 ∧ u 0 * u 1 * u 2 ≠ 0 ∧ u' 0 * u' 1 * u' 2 ≠ 0 ∧\n    let k := minorsOfSymmetric (Hᵀ * H)\n    let kp := minorsOfSymmetric (H'ᵀ * H')\n    conicC k u = 0 ∧ conicC kp u' = 0 ∧\n    sexticA k kp u u' = 0 ∧ sexticB k kp u u' = 0 ∧ minorT k kp u u' ≠ 0 ∧\n    demazureCubic (adjugateEssential H H' u u') ≠ 0) ∧\n  (∃ (H H' : Matrix (Fin 3) (Fin 3) (ZMod 2)) (u u' : Vec3 (ZMod 2)),\n    H.det ≠ 0 ∧ H'.det ≠ 0 ∧ u 0 * u 1 * u 2 ≠ 0 ∧ u' 0 * u' 1 * u' 2 ≠ 0 ∧\n    (∃ P : Matrix (Fin 2) (Fin 3) (ZMod 2),\n      P * adjugateLineMatrix H u = 1 ∧ P * adjugateLineMatrix H' u' = 1) ∧\n    let k := minorsOfSymmetric (Hᵀ * H)\n    let kp := minorsOfSymmetric (H'ᵀ * H')\n    demazureCubic (adjugateEssential H H' u u') = 0 ∧\n    sexticA k kp u u' ≠ 0 ∧ sexticB k kp u u' ≠ 0)"
+      },
+      "bridge_counterexamples": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 60,
+        "end": 61,
+        "code": "theorem bridge_counterexamples : BridgeCounterexamples := by\n  exact prove_bridge_counterexamples"
+      },
+      "fm1990Decic": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 226,
+        "end": 237,
+        "code": "def fm1990Decic : ℝ[X] :=\n  C 14498440799382031552996164385823829445312901164585110982089724065259581626379 +\n  C (-184691377803329029347748808309849217411128727619802792461137606190158844207633) * X +\n  C (-1684333277242284457324151473311925152563541433777632963271483194648714284047009) * X ^ 2 +\n  C 24427098149339043141459891722203904911600557159986882512793434428682338733253738 * X ^ 3 +\n  C (-63397105152646554594325265942738311478943744974390668059471392570469189409708382) * X ^ 4 +\n  C 66151900614213127592772967699668516337828354201756170648550776930882551225154496 * X ^ 5 +\n  C (-29828529069911862072961630690477591478744475395915921663681143920847921768444928) * X ^ 6 +\n  C 3904560778519106865353130510371494328962126741245973466076501192834224843200512 * X ^ 7 +\n  C 808621896460637264694457561633024483115106410882501572723905296052700194564096 * X ^ 8 +\n  C (-229346556720403191339947215738208465290131961576188304798361255541787487305728) * X ^ 9 +\n  C 13141657256468899620669682070871427278101139616988962559826955187185776721920 * X ^ 10"
+      },
+      "fm1990Sample": {
+        "path": "ClassicsLean4/KruppaDemazure/Decic1990.lean",
+        "start": 23,
+        "end": 24,
+        "code": "def fm1990Sample : Fin 11 → ℝ :=\n  ![-6, -1, 0, 1 / 10, 1 / 2, 1, 6 / 5, 2, 4, 6, 11]"
+      },
+      "FM1990TenRealRoots": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 404,
+        "end": 405,
+        "code": "def FM1990TenRealRoots : Prop :=\n  fm1990Decic.natDegree = 10 ∧ fm1990Decic.roots.toFinset.card = 10"
+      },
+      "fm1990_ten_real_roots": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 63,
+        "end": 64,
+        "code": "theorem fm1990_ten_real_roots : FM1990TenRealRoots := by\n  exact ⟨fm1990Decic_natDegree, prove_fm1990_ten_real_roots.2⟩"
+      },
+      "StereoScene": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 179,
+        "end": 181,
+        "code": "structure StereoScene (R : Type*) where\n  rays1 : Fin 5 → Vec3 R\n  rays2 : Fin 5 → Vec3 R"
+      },
+      "sceneFrame1": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 184,
+        "end": 185,
+        "code": "def sceneFrame1 {R : Type*} [CommRing R] (s : StereoScene R) : Matrix (Fin 3) (Fin 3) R :=\n  Matrix.of (fun i j => s.rays1 (Fin.castAdd 2 j) i)"
+      },
+      "sceneFrame2": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 188,
+        "end": 189,
+        "code": "def sceneFrame2 {R : Type*} [CommRing R] (s : StereoScene R) : Matrix (Fin 3) (Fin 3) R :=\n  Matrix.of (fun i j => s.rays2 (Fin.castAdd 2 j) i)"
+      },
+      "sceneCoord1": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 192,
+        "end": 193,
+        "code": "def sceneCoord1 {R : Type*} [CommRing R] (s : StereoScene R) (m : Fin 5) : Vec3 R :=\n  (sceneFrame1 s).adjugate.mulVec (s.rays1 m)"
+      },
+      "sceneCoord2": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 195,
+        "end": 196,
+        "code": "def sceneCoord2 {R : Type*} [CommRing R] (s : StereoScene R) (m : Fin 5) : Vec3 R :=\n  (sceneFrame2 s).adjugate.mulVec (s.rays2 m)"
+      },
+      "IsEssentialSolution": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 199,
+        "end": 204,
+        "code": "def IsEssentialSolution {R : Type*} [CommRing R] (s : StereoScene R)\n    (E : Matrix (Fin 3) (Fin 3) R) : Prop :=\n  E ≠ 0 ∧\n  (∀ m : Fin 5, (s.rays2 m) ⬝ᵥ E.mulVec (s.rays1 m) = 0) ∧\n  E.det = 0 ∧\n  demazureCubic E = 0"
+      },
+      "witnessScene": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 221,
+        "end": 223,
+        "code": "def witnessScene (R : Type*) [CommRing R] : StereoScene R where\n  rays1 := ![![1, 0, 2], ![0, 1, 3], ![-1, 1, 4], ![1, -1, 5], ![2, 1, 3]]\n  rays2 := ![![2, -3, 2], ![1, -4, 3], ![0, -5, 3], ![2, -6, 1], ![3, -4, 3]]"
+      },
+      "witnessRotation": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 20,
+        "end": 21,
+        "code": "def witnessRotation : Matrix (Fin 3) (Fin 3) ℤ :=\n  !![1, 0, 0; 0, 0, -1; 0, 1, 0]"
+      },
+      "witnessTranslation": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 23,
+        "end": 23,
+        "code": "def witnessTranslation : Vec3 ℤ := ![1, -1, 2]"
+      },
+      "witnessScene_is_calibrated": {
+        "path": "ClassicsLean4/KruppaDemazure/Examples.lean",
+        "start": 25,
+        "end": 33,
+        "code": "theorem witnessScene_is_calibrated :\n    witnessRotationᵀ * witnessRotation = 1 ∧\n    witnessRotation.det = 1 ∧\n    (∀ m : Fin 5, (witnessScene ℤ).rays2 m =\n      witnessRotation.mulVec ((witnessScene ℤ).rays1 m) + witnessTranslation) := by\n  refine ⟨?_, ?_, ?_⟩\n  · ext i j; fin_cases i <;> fin_cases j <;> decide\n  · simp [Matrix.det_fin_three, witnessRotation]\n  · intro m; fin_cases m <;> (ext i; fin_cases i <;> decide)"
+      },
+      "witnessNullParam": {
+        "path": "ClassicsLean4/KruppaDemazure/UpperBound.lean",
+        "start": 28,
+        "end": 31,
+        "code": "def witnessNullParam (x y z d : ℂ) : Matrix (Fin 3) (Fin 3) ℂ :=\n  !![(4 / 3 : ℂ) * x + (-1 / 5 : ℂ) * y + (1 / 5 : ℂ) * z + (-1 / 5 : ℂ) * d, (53 / 8 : ℂ) * x + (13 / 16 : ℂ) * y + (-23 / 16 : ℂ) * z + (29 / 16 : ℂ) * d, (155 / 24 : ℂ) * x + (37 / 80 : ℂ) * y + (-47 / 80 : ℂ) * z + (-123 / 80 : ℂ) * d;\n     (15 / 2 : ℂ) * x + (23 / 20 : ℂ) * y + (-13 / 20 : ℂ) * z + (-17 / 20 : ℂ) * d, (7 / 2 : ℂ) * x + (11 / 20 : ℂ) * y + (-1 / 20 : ℂ) * z + (31 / 20 : ℂ) * d, x;\n     y, z, d]"
+      },
+      "RationalSceneAtLeastTenSolutions": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 410,
+        "end": 433,
+        "code": "def RationalSceneAtLeastTenSolutions : Prop :=\n  let s := witnessScene ℂ\n  let H1 := sceneFrame1 s\n  let H2 := sceneFrame2 s\n  let d1 := sceneCoord1 s 3\n  let e1 := sceneCoord1 s 4\n  let d2 := sceneCoord2 s 3\n  let e2 := sceneCoord2 s 4\n  let k := minorsOfSymmetric (H1ᵀ * H1)\n  let kp := minorsOfSymmetric (H2ᵀ * H2)\n  ∃ u u' : Fin 10 → Vec3 ℂ,\n    (∀ m : Fin 10,\n      u m 0 * u m 1 * u m 2 ≠ 0 ∧ u' m 0 * u' m 1 * u' m 2 ≠ 0 ∧\n      eq6 d1 d2 (u m) (u' m) = 0 ∧ eq6 e1 e2 (u m) (u' m) = 0 ∧\n      sexticA k kp (u m) (u' m) = 0 ∧ sexticB k kp (u m) (u' m) = 0 ∧\n      eq4 d1 d2 (phi (u m)) (phi (u' m)) = 0 ∧ eq4 e1 e2 (phi (u m)) (phi (u' m)) = 0 ∧\n      eq4a k kp (phi (u m)) (phi (u' m)) = 0 ∧ eq4b k kp (phi (u m)) (phi (u' m)) = 0 ∧\n      IsEssentialSolution s (adjugateEssential H1 H2 (u m) (u' m)) ∧\n      ((adjugateEssential H1 H2 (u m) (u' m)) *\n        (adjugateEssential H1 H2 (u m) (u' m))ᵀ).trace ≠ 0) ∧\n    (∀ i j : Fin 10, i ≠ j →\n      ¬ ProjectivelyEquivalent ℂ (u i) (u j) ∧\n      ¬ ProjectivelyEquivalent ℂ (adjugateEssential H1 H2 (u i) (u' i))\n          (adjugateEssential H1 H2 (u j) (u' j)))"
+      },
+      "rational_scene_at_least_ten_solutions": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 66,
+        "end": 67,
+        "code": "theorem rational_scene_at_least_ten_solutions : RationalSceneAtLeastTenSolutions := by\n  exact prove_rational_scene_at_least_ten_solutions"
+      },
+      "RationalSceneAtMostTenSolutions": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 438,
+        "end": 442,
+        "code": "def RationalSceneAtMostTenSolutions : Prop :=\n  ∀ (n : ℕ) (sols : Fin n → Matrix (Fin 3) (Fin 3) ℂ),\n    (∀ i : Fin n, IsEssentialSolution (witnessScene ℂ) (sols i)) →\n    (∀ i j : Fin n, i ≠ j → ¬ ProjectivelyEquivalent ℂ (sols i) (sols j)) →\n    n ≤ 10"
+      },
+      "rational_scene_at_most_ten_solutions": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 69,
+        "end": 71,
+        "code": "theorem rational_scene_at_most_ten_solutions : RationalSceneAtMostTenSolutions := by\n  intro n sols hsol hneq\n  exact prove_rational_scene_at_most_ten_solutions n sols hsol hneq"
+      },
+      "RationalSceneExactTenSolutions": {
+        "path": "ClassicsLean4/KruppaDemazure/Statements.lean",
+        "start": 448,
+        "end": 453,
+        "code": "def RationalSceneExactTenSolutions : Prop :=\n  ∃ rep : Fin 10 → Matrix (Fin 3) (Fin 3) ℂ,\n    (∀ i : Fin 10, IsEssentialSolution (witnessScene ℂ) (rep i)) ∧\n    (∀ i j : Fin 10, i ≠ j → ¬ ProjectivelyEquivalent ℂ (rep i) (rep j)) ∧\n    ∀ E : Matrix (Fin 3) (Fin 3) ℂ, IsEssentialSolution (witnessScene ℂ) E →\n      ∃! i : Fin 10, ProjectivelyEquivalent ℂ E (rep i)"
+      },
+      "rational_scene_exact_ten_solutions": {
+        "path": "ClassicsLean4/KruppaDemazure/Main.lean",
+        "start": 73,
+        "end": 116,
+        "code": "theorem rational_scene_exact_ten_solutions : RationalSceneExactTenSolutions := by\n  have rev : ∀ {A B : Matrix (Fin 3) (Fin 3) ℂ},\n      ProjectivelyEquivalent ℂ A B → ProjectivelyEquivalent ℂ B A := by\n    rintro A B ⟨c, hc, e⟩\n    exact ⟨c⁻¹, inv_ne_zero hc, by rw [e, inv_smul_smul₀ hc]⟩\n  obtain ⟨u, v, h, sep⟩ := rational_scene_at_least_ten_solutions\n  let S := witnessScene ℂ\n  let rep : Fin 10 → Matrix (Fin 3) (Fin 3) ℂ :=\n    fun i => adjugateEssential (sceneFrame1 S) (sceneFrame2 S) (u i) (v i)\n  have valid (i : Fin 10) : IsEssentialSolution S (rep i) := by\n    obtain ⟨_, _, _, _, _, _, _, _, _, _, hv, _⟩ := h i\n    exact hv\n  have apart (i j : Fin 10) (ne : i ≠ j) : ¬ ProjectivelyEquivalent ℂ (rep i) (rep j) :=\n    (sep i j ne).2\n  refine ⟨rep, valid, apart, ?_⟩\n  intro E hE\n  have cover : ∃ i : Fin 10, ProjectivelyEquivalent ℂ E (rep i) := by\n    by_contra no\n    have miss (i : Fin 10) : ¬ ProjectivelyEquivalent ℂ E (rep i) := fun he => no ⟨i, he⟩\n    let f : Fin 11 → Matrix (Fin 3) (Fin 3) ℂ := Fin.cons E rep\n    have vf : ∀ i : Fin 11, IsEssentialSolution S (f i) := by\n      intro i\n      cases i using Fin.cases with\n      | zero => exact hE\n      | succ j => exact valid j\n    have pf : ∀ i j : Fin 11, i ≠ j → ¬ ProjectivelyEquivalent ℂ (f i) (f j) := by\n      intro i j\n      cases i using Fin.cases with\n      | zero =>\n        cases j using Fin.cases with\n        | zero => exact fun ne => (ne rfl).elim\n        | succ b => exact fun _ => miss b\n      | succ a =>\n        cases j using Fin.cases with\n        | zero => exact fun _ he => miss a (rev he)\n        | succ b => exact fun ne => apart a b (fun e => ne (congrArg Fin.succ e))\n    exact (by decide : ¬ (11 : ℕ) ≤ 10) (rational_scene_at_most_ten_solutions 11 f vf pf)\n  obtain ⟨i, hi⟩ := cover\n  refine ⟨i, hi, ?_⟩\n  intro j hj\n  by_contra ne\n  obtain ⟨c, hc, e1⟩ := rev hj\n  obtain ⟨d, hd, e2⟩ := hi\n  exact apart j i ne ⟨c * d, mul_ne_zero hc hd, by rw [e1, e2, mul_smul]⟩"
       }
     }
   }

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 266" width="740" height="266" role="img" aria-label="泛交换环无分母分解图：伴随极线矩阵使 Gram 矩阵与德马聚尔三次分解在任意交换环 CommRing R 上无除法成立，并同时实例化到实数、复数、整数及有限域" font-family="Georgia,Songti SC,STSong,Noto Serif CJK SC,serif" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <marker id="arr-tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1.5 1.5 L8.5 5 L1.5 8.5 z" fill="#2d5a6b"/></marker>
+</defs>
+<rect x="0" y="0" width="740" height="266" fill="#fbf8ef"/>
+<text x="370" y="25" font-size="14" fill="#302e28" font-weight="700" text-anchor="middle">伴随矩阵换元消去逆矩阵与 Δ：一条 CommRing R 定理覆盖四类代数结构</text>
+<rect x="38" y="42" width="664" height="72" rx="6" fill="#f9ece6" stroke="#a63426" stroke-width="1.9"/>
+<text x="370" y="68" font-size="13" fill="#302e28" font-weight="600" text-anchor="middle">L̂ = adj(H)ᵀ D_u W,   Ê = L̂′ J L̂ᵀ   ⇒   L̂ᵀL̂ = [[N, C], [C, M]]</text>
+<text x="370" y="96" font-size="13.5" fill="#a63426" font-weight="700" text-anchor="middle">2ÊÊᵀÊ − tr(ÊÊᵀ)Ê  =  L̂′ [[T, 2A], [2B, −T]] J L̂ᵀ   （任意 CommRing R，零除法）</text>
+<path d="M 220 114 L 130 146" fill="none" stroke="#2d5a6b" stroke-width="1.7" marker-end="url(#arr-tl)"/>
+<line x1="370" y1="114" x2="370" y2="146" stroke="#2d5a6b" stroke-width="1.7" marker-end="url(#arr-tl)"/>
+<path d="M 520 114 L 610 146" fill="none" stroke="#2d5a6b" stroke-width="1.7" marker-end="url(#arr-tl)"/>
+<rect x="22" y="150" width="216" height="98" rx="5" fill="#fffdf4" stroke="#2d5a6b" stroke-width="1.4"/>
+<text x="130" y="173" font-size="12.5" fill="#2d5a6b" font-weight="700" text-anchor="middle">实数标定相机 (R = ℝ)</text>
+<text x="130" y="196" font-size="11.5" fill="#302e28" text-anchor="middle">det H ≠ 0 时 L̂ = (det H) L</text>
+<text x="130" y="216" font-size="11.5" fill="#544b42" text-anchor="middle">直接恢复欧氏极线几何</text>
+<text x="130" y="235" font-size="11.5" fill="#544b42" text-anchor="middle">与 FM 1990 十实根算例</text>
+<rect x="262" y="150" width="216" height="98" rx="5" fill="#fffdf4" stroke="#2d5a6b" stroke-width="1.4"/>
+<text x="370" y="173" font-size="12.5" fill="#2d5a6b" font-weight="700" text-anchor="middle">复射影解空间 (R = ℂ)</text>
+<text x="370" y="196" font-size="11.5" fill="#302e28" text-anchor="middle">普通转置双线性型（不取共轭）</text>
+<text x="370" y="216" font-size="11.5" fill="#544b42" text-anchor="middle">同一证明覆盖全部复根</text>
+<text x="370" y="235" font-size="11.5" fill="#544b42" text-anchor="middle">构造 10 个复本质矩阵</text>
+<rect x="502" y="150" width="216" height="98" rx="5" fill="#fffdf4" stroke="#2d5a6b" stroke-width="1.4"/>
+<text x="610" y="173" font-size="12.5" fill="#2d5a6b" font-weight="700" text-anchor="middle">奇异标架与商环 (ℤ, ℚ[x]/(h))</text>
+<text x="610" y="196" font-size="11.5" fill="#302e28" text-anchor="middle">即使 det H = 0 或环含零因子</text>
+<text x="610" y="216" font-size="11.5" fill="#544b42" text-anchor="middle">无需清分母 ΔΔ′，恒等式</text>
+<text x="610" y="235" font-size="11.5" fill="#544b42" text-anchor="middle">在多项式商环中仍逐项成立</text>
+</svg>

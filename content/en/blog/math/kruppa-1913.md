@@ -220,7 +220,7 @@ Working in Kruppa’s 1913 reciprocal coordinates, we used the same \(2\times2\)
 
 ## Appendix {#appendix}
 
-All reproducible code, equation-by-equation cross-references, and figure scripts for this article are open-sourced in the [GitHub Repo](https://github.com/yuhangzang/classics-sim/tree/main/classics_sim/kruppa1913).
+All reproducible code, equation-by-equation cross-references, and figure scripts for this article are open-sourced in the [GitHub Repo](https://github.com/yuhangzang/classics-sim/tree/main/classics_sim/kruppa1913); for the machine-checked Lean 4 commutative-ring formalization and sharp counterexamples, see the companion entry [*Formalizing the Kruppa–Demazure Bridge*](/blog/math/kruppa-demazure/).
 
 ### Appendix A. Proof of Exactly Ten Solutions in General Position {#proof}
 

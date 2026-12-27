@@ -911,6 +911,7 @@ test('Old translation addresses keep their query and section when they redirect'
 });
 
 test('Math & Proofs pages have working links and fit narrow viewports', async ({ page }) => {
+    test.setTimeout(60000); // Opens several pages in turn.
     for (const [prefix, labels] of [
         ['/zh/blog/math/', ['定义', '命题', '证明']],
         ['/blog/math/', ['Definition', 'Statement', 'Proof']],
@@ -933,13 +934,36 @@ test('Math & Proofs pages have working links and fit narrow viewports', async ({
     await fold.locator('pre a[href="#code-Plane"]').first().click();
     await expect(page.locator('#code-Plane .td-code')).toBeVisible();
 
+    for (const [prefix, labels] of [
+        ['/zh/blog/math/', ['定义', '命题', '证明']],
+        ['/blog/math/', ['Definition', 'Statement', 'Proof']],
+    ]) {
+        await page.goto(prefix + 'kruppa-demazure/');
+        expect(await page.locator('.ac-source .td-code').count()).toBe(88);
+        const broken = await page.locator('.td-content a[href^="#"]').evaluateAll(links =>
+            links.map(a => a.hash.slice(1)).filter(id => id && !document.getElementById(decodeURIComponent(id))));
+        expect(broken).toEqual([]);
+        await expect(page.locator('#code-ConicMinors > summary')).toContainText(labels[0]);
+        await expect(page.locator('#code-DemazureCubicBridge > summary')).toContainText(labels[1]);
+        await expect(page.locator('#code-demazure_cubic_bridge > summary')).toContainText(labels[2]);
+        const figs = page.locator('.td-content figure img');
+        expect(await figs.count()).toBe(4);
+        for (let i = 0; i < 4; i++) {
+            await figs.nth(i).scrollIntoViewIfNeeded();
+            await expectImageLoaded(figs.nth(i));
+        }
+        await page.setViewportSize({ width: 375, height: 800 });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        await page.setViewportSize({ width: 1280, height: 800 });
+    }
+
     for (const prefix of ['/zh/blog/math/', '/blog/math/']) {
         await page.goto(prefix + 'kruppa-1913/');
         const broken = await page.locator('.td-content a[href^="#"]').evaluateAll(links =>
             links.map(a => a.hash.slice(1)).filter(id => id && !document.getElementById(decodeURIComponent(id))));
         expect(broken).toEqual([]);
+        await page.setViewportSize({ width: 375, height: 800 });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        await page.setViewportSize({ width: 1280, height: 800 });
     }
-
-    await page.setViewportSize({ width: 375, height: 800 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
