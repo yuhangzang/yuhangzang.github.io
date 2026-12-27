@@ -9,7 +9,8 @@ book_number: "6"
 
 **Chapter 3 · The Specific Binocular Sensation of Depth: Its Conditions and Cause**
 
-## 1 · Establishing the conditions
+{{< section-link "1--establishing-the-conditions" >}}
+## 1 · Establishing the conditions {#conditions}
 
 When each eye views two vertical or parallel oblique lines whose spacings differ slightly, fusing them in the common visual field yields a unmistakable impression of depth. When the spacings are identical, no depth appears and the lines lie flat in one plane.
 

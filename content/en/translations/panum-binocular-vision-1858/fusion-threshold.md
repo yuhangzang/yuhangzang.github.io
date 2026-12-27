@@ -9,7 +9,8 @@ book_number: "3"
 
 **Chapter 2 · Why Contours Falling on Non-Corresponding Points Can Still Be Seen as Single**
 
-## 1 · Two pairs of lines
+{{< section-link "1--two-pairs-of-lines" >}}
+## 1 · Two pairs of lines {#two-pairs}
 
 Direct the eyes to fuse A and B in the upper row of the figure below, and then repeat the same with A and B in the lower row. The two resulting images differ dramatically.
 
@@ -21,7 +22,8 @@ The lower row also produces a clear impression of depth, with the right line (3)
 
 Fixate on the nearer line, and the ghost attaches itself to the nearer line. Fixate on the farther line, and it attaches itself to the farther line. While the eyes swing from one line to the other, two ghost lines appear—usually only fleetingly, though with practice one can fixate on the space between the two main lines and hold both ghosts steady.
 
-## The ghost moves slowly
+{{< section-link "the-ghost-moves-slowly" >}}
+## The ghost moves slowly {#moving-ghost}
 
 Two features of this ghost line deserve special note.
 
@@ -55,7 +57,8 @@ Through this tube apparatus, pairs differing by 2 mm fused easily without any gh
 
 {{< fusion-lab >}}
 
-## Fifteen to twenty cones
+{{< section-link "fifteen-to-twenty-cones" >}}
+## Fifteen to twenty cones {#cones}
 
 Taking the distance from the nodal point to the retina as 12 mm yields:[^calc]
 

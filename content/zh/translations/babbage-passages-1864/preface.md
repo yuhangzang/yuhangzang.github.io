@@ -5,7 +5,8 @@ weight: 20
 aliases: ["/translation/babbage/preface/"]
 ---
 
-## 扉页
+{{< section-link "扉页" >}}
+## 扉页 {#title-page}
 
 > “我是哲学家。见鬼去吧，他们全体：\
 > 飞禽、走兽和男人；不过，不，女人除外。”
@@ -26,7 +27,8 @@ aliases: ["/translation/babbage/preface/"]
 > - 1853 年 6 月，印制此图
 > - 1862 年，这一部分在博览会上展出
 
-## 献词
+{{< section-link "献词" >}}
+## 献词 {#dedication}
 
 **献给意大利国王**[**维托里奥·埃马努埃莱二世**](https://zh.wikipedia.org/wiki/维托里奥·埃马努埃莱二世)
 
@@ -46,7 +48,8 @@ aliases: ["/translation/babbage/preface/"]
 
 [查尔斯·巴贝奇](https://zh.wikipedia.org/wiki/查尔斯·巴贝奇)
 
-## 序言
+{{< section-link "序言" >}}
+## 序言 {#author-preface}
 
 有些人写自己的一生，是为了给自己解闷，却不在乎给读者添了多少烦闷。
 

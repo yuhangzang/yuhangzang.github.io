@@ -17,7 +17,8 @@ Needless to say, the fusion of these straight lines is fundamentally the same ph
 - Make it more complex: counting inward from outside, let the first and third circles match in size on both sides, while the second is smaller on the right and the fourth is smaller on the left. Combined, one sees **four single circles** without a trace of doubling.
 - Draw four vertical lines on each side so that a wide pair on one side faces a narrow pair on the other. Combined, one sees **four clean, sharp lines**.
 
-## 4 · Putting marks on the lines
+{{< section-link "4--putting-marks-on-the-lines" >}}
+## 4 · Putting marks on the lines {#markers}
 
 In the [previous chapter](../attraction/#contour) we saw that a contour brings its neighbouring ground into the common visual field and can sometimes suppress a contour in the opposite eye. One might readily suspect the same mechanism here: perhaps one line from each eye truly falls on identical points while the second line is wiped out by the neighbouring ground of the other eye.
 

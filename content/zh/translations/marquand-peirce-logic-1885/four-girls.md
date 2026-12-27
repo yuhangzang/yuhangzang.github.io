@@ -6,7 +6,8 @@ book_number: "2"
 aliases: ["/translation/marquand-peirce/ch02/"]
 ---
 
-## 把话改成否定的说法
+{{< section-link "把话改成否定的说法" >}}
+## 把话改成否定的说法 {#denials}
 
 用这架仪器解逻辑题，先把所有指针抬到水平。这表示前提还没有引进时，一个四词项的逻辑世界是什么样子。肯定一种组合，就意味着否定另一种，所以可以用否定的形式来表示前提。
 
@@ -25,7 +26,8 @@ aliases: ["/translation/marquand-peirce/ch02/"]
 | 7 | A(B + C) ⤙ D | AB*d* ⤙ 0，AC*d* ⤙ 0 |
 | 8 | A ⤙ B(C + D) | A*b* ⤙ 0，A*cd* ⤙ 0 |
 
-## 从盘面上读结论
+{{< section-link "从盘面上读结论" >}}
+## 从盘面上读结论 {#reading}
 
 前提都按进了机器，效果由指针记录下来，剩下的只是把结论读出来。全部的结论由落下的指针表示，可以写成它们合起来的总和。也可以把结论看作仍旧水平的指针所代表的那些组合的逻辑和。
 
@@ -74,7 +76,8 @@ aliases: ["/translation/marquand-peirce/ch02/"]
 
 {{< marquand-grid >}}
 
-## 题二
+{{< section-link "题二" >}}
+## 题二 {#problem-2}
 
 若 A = B，B = C，关于 D 能说什么？
 

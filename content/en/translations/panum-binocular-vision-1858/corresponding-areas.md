@@ -11,13 +11,14 @@ book_number: "5"
 
 Contours falling on non-identical points—that is, outside the horopter—do not always appear double. Three explanations have been offered for this fact.
 
-## Three explanations refuted in turn
+{{< section-link "three-explanations-refuted-in-turn" >}}
+## Three explanations refuted in turn {#three-explanations}
 
 **First, eye movements.** Some assume that the angle of convergence changes continuously, sweeping rapidly across successive horopters so that sequential images blend together like a stroboscopic disc. Yet we saw, first, that the ghost line glides slowly enough to follow easily and can be held completely still at will—and if no rapid oscillation occurs at larger disparities, why should it suddenly appear at smaller ones? Second, under an electric spark lasting roughly 0.000001 second, the upper pair still appears as two clean lines and the lower pair always shows a ghost. In so brief an instant, the difference cannot come from eye movement.
 
 **Second, ocular accommodation.** Others assume that internal refraction shifts to magnify or shrink one eye’s retinal image until a larger and smaller circle become equal. Yet accommodation can only scale the whole image at once. In the top row of Figure 4, the equal outer circles fuse cleanly at the same time as the unequal inner circles. The middle and bottom rows are even more decisive: the second circle would require magnifying the right eye while the fourth requires magnifying the left. An eye can hold only one state of accommodation at a time, yet all four circles fuse cleanly.
 
-**Third, lack of mental attention.** [Wheatstone](/zh/translations/wheatstone-vision-1838/) leaned toward this view without committing fully; Brücke invoked it in certain cases; Volkmann, Meissner, Funke, and others pushed it far wider. Yet we saw that even under an electric spark, straining attention to the utmost reveals no trace of doubling at small disparities while showing it clearly at larger ones.
+**Third, lack of mental attention.** [Wheatstone](/translations/wheatstone-vision-1838/) leaned toward this view without committing fully; Brücke invoked it in certain cases; Volkmann, Meissner, Funke, and others pushed it far wider. Yet we saw that even under an electric spark, straining attention to the utmost reveals no trace of doubling at small disparities while showing it clearly at larger ones.
 
 Inattention is impossible here. Happily, during observation we remain masters of our attention and can attend even to the faintest impressions. Moreover, at slightly larger disparities we *do* see the ghost line and focus our entire attention directly upon it—yet it remains blurry, far dimmer than the unattended main lines beside it. Still further, when we fixate on the space between the two main lines, the ghost falls directly on the sharpest part of the retina while the two crisp lines sit off to the sides, and yet the ghost is faintest of all.
 
@@ -45,7 +46,8 @@ If we wish to keep the traditional phrase “corresponding points,” we must un
 
 {{< fig num="6" src="/imgs/translation/panum/en/circle.svg" caption="A single point in the left eye corresponds to a circle in the right eye. Points A and B fall inside the circle and fuse into one; point C falls outside and is seen double. Small cells represent cones; the circle spans roughly 15 to 20 cones. (Drawn by the translator)" alt="Figure 6: A grid of cones on the left with one marked point, and a grid on the right with a circle enclosing points A and B while point C lies outside." class="ac-figure-detail" />}}
 
-## The horopter acquires depth
+{{< section-link "the-horopter-acquires-depth" >}}
+## The horopter acquires depth {#horopter}
 
 The theory of the horopter is simply an extension of the doctrine of corresponding points and must be modified accordingly.
 
@@ -53,7 +55,8 @@ If the horopter is defined as the region of space within which, for a fixed eye 
 
 There is no objection, however, to keeping “horopter surface” for the ideal surface where the projection lines of the **centres** of these circles intersect.
 
-## Why real double images rarely bother us
+{{< section-link "why-real-double-images-rarely-bother-us" >}}
+## Why real double images rarely bother us {#double-images}
 
 We have drawn a sharp line between two cases: when double images are genuinely absent, and when they genuinely exist. Only in the second case do the traditional reasons explain why double images escape notice:
 

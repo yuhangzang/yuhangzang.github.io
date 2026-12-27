@@ -7,13 +7,15 @@ aliases: ["/translation/hollerith/preface/"]
 
 本页由译者撰写。
 
-## 从指令到数据
+{{< section-link "从指令到数据" >}}
+## 从指令到数据 {#instructions-to-data}
 
 穿孔卡片原是织机上的东西。[雅卡尔](https://zh.wikipedia.org/wiki/雅卡尔织布机)用它决定哪几根经线该提起。[巴贝奇](../../henry-babbage-analytical-engine-1888/carry/)借来指挥分析机，卡片上是运算的次序和数在仓库里的位置。这两种卡片上写的都是命令。
 
 霍勒里斯的卡片上写的是事实。一张卡片一个人，孔打在哪里，就表示这人是男是女、多大年纪、在哪里出生。机器本身的动作始终不变，变的是一张张送进来的卡片。
 
-## 几个部件
+{{< section-link "几个部件" >}}
+## 几个部件 {#parts}
 
 | 原词 | 译名 | 作用 |
 |:--|:--|:--|
@@ -25,6 +27,7 @@ aliases: ["/translation/hollerith/preface/"]
 
 两只继电器的触点接成一串，便是“并且”。[托雷斯·克维多](../../torres-quevedo-automatics-1914/dialogue/)在 1914 年用同样的零件，做出了会比较大小、选择去路的机器。
 
-## 时代的用语
+{{< section-link "时代的用语" >}}
+## 时代的用语 {#period-terms}
 
 文中的人种分类、对残障者的称呼，都是当时美国普查表上的官方用语，今天看来有些带有歧视。它们又是这架机器统计的对象，改掉就失去了原意，因此译文照录。

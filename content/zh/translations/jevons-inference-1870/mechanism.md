@@ -47,7 +47,8 @@ aliases: ["/translation/jevons/ch06/"]
 
 {{< fig num="4" src="/imgs/translation/jevons/positions.svg" caption="一根正面木杆的四个位置，以及“A 是 B”四次按键怎样移动四种组合。（译者重绘）" alt="图四　木杆的四个位置与“A 是 B”按键过程中 AB、Ab、aB、ab 的去向。" class="ac-figure-detail" />}}
 
-## 把“A 是 B”按进去
+{{< section-link "把a-是-b按进去" >}}
+## 把“A 是 B”按进去 {#a-is-b}
 
 **40**　现在来跟着看，把一个简单的命题
 

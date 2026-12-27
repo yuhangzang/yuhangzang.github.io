@@ -12,7 +12,7 @@ aliases: ["/translation/panum/"]
 - **原题**　*Physiologische Untersuchungen über das Sehen mit zwei Augen*
 - **底本**　基尔，施韦尔斯书店，1858 年
 - **篇幅**　选译，融合与深度两章为主，另取引言、双眼轮廓的几节和全书结论
-- **英文版**　[Physiological Investigations on Seeing with Two Eyes](/translations/panum-binocular-vision-1858/)
+- **英文版**　{{< english-edition >}}
 
 伸出一根手指，盯着它看，再留心远处的窗框。窗框变成了两个。
 

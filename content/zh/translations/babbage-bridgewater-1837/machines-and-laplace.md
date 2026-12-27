@@ -6,7 +6,8 @@ book_number: "5"
 aliases: ["/translation/bridgewater/ch05/"]
 ---
 
-## 附录 B　关于计算机器
+{{< section-link "附录-b关于计算机器" >}}
+## 附录 B　关于计算机器 {#engine}
 
 本书所提论证的性质，使我不得不比自己所愿意的更多地提到计算机器，所以有必要向读者简短说明它的进展和目前状态。
 

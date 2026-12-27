@@ -17,7 +17,8 @@ Champions of psychological explanations may object that all seeing is guided by 
 
 Yet they overlook that experience depends just as much on sensation as on mental activity. *Nihil est in intellectu quod non fuerit in sensu*—nothing is in the intellect that was not first in the senses. A blind person cannot gain experience of colour, lacking that specific sensory capacity; likewise, a one-eyed person cannot gain experience of binocular depth, lacking that specific sensory faculty.
 
-## A matchstick
+{{< section-link "a-matchstick" >}}
+## A matchstick {#matchstick}
 
 Anyone who still doubts that a distinct sensory faculty is at work can try a simple, well-known, yet oft-forgotten test. Have someone hold up a matchstick in front of you; close one eye and try to touch it from the **side** with a needle.
 
@@ -33,7 +34,8 @@ Complex drawings behave the same way. Each view alone may obey strict perspectiv
 
 In this plate, for instance, a house is drawn behind the tower to the right. Fused with both eyes, however, it hangs in mid-air **in front** of the tower, as though suspended from the telegraph wires. The trick is simply that the distance from house to tower is larger in the left drawing than in the right, while the distance from telegraph pole to the tower’s front corner is larger in the right drawing than in the left. Binocular parallax clashes head-on with monocular painterly perspective—and absurd as the outcome is, binocular parallax wins.
 
-## The newly hatched chick
+{{< section-link "the-newly-hatched-chick" >}}
+## The newly hatched chick {#chick}
 
 If depth is fixed by the intersections of projection lines, then consistently enough the link between every retinal point and its projection line must be regarded as an **innate** mode of sensation, not a learned habit.
 

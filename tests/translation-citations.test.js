@@ -71,6 +71,8 @@ test('Collected translations attribute individual texts to their original author
     }
     assert.deepEqual(pages[chapter('lambert',1).bookURL].csl.author.map(a=>a.family),['Lambert']);
     assert.equal(pages[chapter('babbage',1).bookURL+'preface/'].csl.author[0].family,'Babbage');
+    const report = pages['/translations/henry-babbage-analytical-engine-1888/report-principles/'];
+    assert.equal(JSON.parse(report.schema).exampleOfWork[0].name, 'Report of the Committee on the Analytical Engine');
 });
 
 test('Every exported citation has a known type and the language of its page', () => {
@@ -131,6 +133,38 @@ test('Legacy book and chapter aliases also serve the original Markdown and RSS e
         ['public/imgs/translation/simulations/cover-en.svg', 'public/imgs/translation/math/cover-en.svg'],
     ]) {
         assert.equal(readFileSync(oldFile, 'utf8'), readFileSync(newFile, 'utf8'), oldFile);
+    }
+});
+
+test('English editions follow the Chinese pages section by section and label their notes', () => {
+    const headings = file => [...readFileSync(file, 'utf8').matchAll(/^(##+) .*?(?:\{#([\w-]+)\})?$/gm)].map(m => [m[1], m[2]]);
+    for (const book of sources.books.filter(b => b.enUrl)) {
+        const files = readdirSync('content' + book.url).filter(f => f.endsWith('.md'));
+        assert.deepEqual(readdirSync('content/en' + book.enUrl).filter(f => f.endsWith('.md')), files, book.id);
+        // Each front page links to the other language, checked in the built page because the theme rewrites local links.
+        const links = url => [...readFileSync(`public${url}index.html`, 'utf8').matchAll(/<strong>(?:英文版|Chinese edition)<\/strong>[^<]*<a href="?([^" >]+)/g)].map(m => m[1]);
+        assert.deepEqual([links(book.url), links(book.enUrl)], [[book.enUrl], [book.url]], book.id);
+        for (const file of files.filter(f => f !== '_index.md')) {
+            const zh = headings('content' + book.url + file), en = headings('content/en' + book.enUrl + file);
+            // The side-by-side view pairs sections by their ids. The copyright pages may differ.
+            assert([...zh, ...en].every(h => h[1]), `${book.id}/${file}: a heading has no id`);
+            if (file !== 'copyright.md') assert.deepEqual(en, zh, `${book.id}/${file}`);
+        }
+        for (const file of files.filter(f => /t-note/.test(readFileSync('content/en' + book.enUrl + f, 'utf8')))) {
+            const html = readFileSync(`public${book.enUrl}${file.slice(0, -3)}/index.html`, 'utf8');
+            const labels = new Set([...html.matchAll(/class="?tr-note"?[^>]*>([^<]*)</g)].map(m => m[1]));
+            assert.deepEqual([...labels], [book.enEdition === 'original' ? 'Editor’s note:' : 'Translator’s note:'], book.id + '/' + file);
+        }
+    }
+});
+
+test('Boole’s display equations all reach the math renderer', () => {
+    const book = sources.books.find(b => b.id === 'boole');
+    for (const {slug} of book.groups.flatMap(g => g.chapters)) {
+        const source = readFileSync(`content/en${book.enUrl}${slug}.md`, 'utf8');
+        const html = readFileSync(`public${book.enUrl}${slug}/index.html`, 'utf8');
+        assert.equal((html.match(/class="?katex-display\b/g) || []).length, (source.match(/\$\$/g) || []).length / 2, slug);
+        assert.doesNotMatch(html, /katex-error|\$\$/, slug);
     }
 });
 

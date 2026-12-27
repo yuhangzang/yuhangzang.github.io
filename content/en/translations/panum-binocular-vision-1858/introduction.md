@@ -17,7 +17,7 @@ The starting point of this investigation was an experimental test of competing e
 
 For the present, therefore, I refrain from chasing ultimate causes and instead determine empirically the **conditions** under which the various perceptions in the common visual field arise. I hope thereby to have established not a few solid facts, and to have shown that many perceptions hitherto ascribed to mental activity belong instead to pure sensation and specific nervous capacities. To establish these new facts—and to reclaim for [physiology](https://en.wikipedia.org/wiki/Physiology) a territory commonly ceded to [psychology](https://en.wikipedia.org/wiki/Psychology)—is the merit this book seeks.
 
-## Apparatus
+## Apparatus {#apparatus}
 
 Most of the observations and experiments reported here can be carried out very conveniently with an ordinary commercial lenticular stereoscope.[^lens] Thanks to the abundance of handsome stereoscopic photographs, this instrument has spread well beyond scientific circles and is in many hands. I have therefore printed the figures directly in the text so that readers may set their own stereoscopes over the page and verify my statements.
 
@@ -43,5 +43,5 @@ These doubts about psychological explanations are neither a refutation of them n
 
 Landscapes and portraits are far too intricate to reveal elementary conditions. To uncover those conditions, we must begin with the simplest cases.
 
-[^lens]: {{< t-note "lens" >}} The lenticular stereoscope redesigned by [David Brewster](/zh/translations/brewster-stereoscope-1856/), which became enormously popular after the Great Exhibition in London in 1851, selling hundreds of thousands of units within a few years.
-[^wh]: {{< t-note "wh" >}} See Wheatstone’s *Contributions to the Physiology of Vision* (1838), [Chapter 7 in this series](/zh/translations/wheatstone-vision-1838/single-vision/).
+[^lens]: {{< t-note "lens" >}} The lenticular stereoscope redesigned by [David Brewster](/translations/brewster-stereoscope-1856/), which became enormously popular after the Great Exhibition in London in 1851, selling hundreds of thousands of units within a few years.
+[^wh]: {{< t-note "wh" >}} See Wheatstone’s *Contributions to the Physiology of Vision* (1838), [Chapter 7 in this series](/translations/wheatstone-vision-1838/single-vision/).

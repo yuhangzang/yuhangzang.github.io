@@ -696,6 +696,25 @@ test('Book chapters offer corrections in the page action menu', async ({ page })
     expect(issue.searchParams.get('title')).toBe(chapter.title);
 });
 
+test('Bilingual demonstration controls render their labels without escaped HTML', async ({ page }) => {
+    for (const prefix of ['/translations/', '/zh/translations/']) {
+        const zh = prefix.startsWith('/zh/');
+        await page.goto(prefix + 'carroll-achilles-1895/syllogisms/');
+        await expect(page.locator('#carroll-board [data-set]')).toHaveText(
+            zh ? ['儿子', '猫', '囚犯'] : ['sons', 'cats', 'prisoners']);
+        await page.goto(prefix + 'jevons-inference-1870/logic-piano/');
+        await expect(page.locator('#logic-piano [data-play]')).toHaveText(zh
+            ? ['A 是 B', 'B 是 C', 'AB 是 CD', 'A 或 B 是 C']
+            : ['A is B', 'B is C', 'AB is CD', 'A or B is C']);
+        await page.goto(prefix + 'boole-logic-1847/syllogisms/');
+        const options = page.locator('#boole-syllogism option');
+        await expect(options).toHaveCount(10);
+        for (const label of await options.allTextContents()) expect(label).not.toContain('</option>');
+        await page.goto(prefix + 'lardner-calculating-engine-1834/carry/');
+        await expect(page.locator('#lardner-engine thead th').first()).toHaveText(zh ? '行' : 'Row');
+    }
+});
+
 test('Interactive widgets for Lardner, Boole and Smee work without errors', async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -763,6 +782,15 @@ test('Demonstrations in the 1703–1909 machine volumes give the results printed
     await log.locator('[data-a]').selectOption('0');
     await log.locator('[data-b]').selectOption('5');
     await expect(log.locator('output')).toContainText('50 + 23 = 73，表三只排到 66');
+
+    // The English edition runs the same demonstration in English.
+    await page.goto('/translations/ludgate-analytical-machine-1909/index-numbers/');
+    const enLog = page.locator('#irish-log');
+    await expect(enLog.locator('output')).toContainText('17 in Table 3 reads 72.');
+    await enLog.locator('[data-a]').selectOption('0');
+    await enLog.locator('[data-b]').selectOption('5');
+    await expect(enLog.locator('output')).toContainText('50 + 23 = 73. Table 3 stops at 66');
+    await expect(enLog).not.toContainText(/[\u4e00-\u9fff]/);
 
     const lines = await open('leibniz-binary-1703/hexagrams', 'fuxi-binary');
     await lines.locator('[data-lines] button').first().click();
@@ -903,6 +931,18 @@ test('Translations keep the reading surface and page actions clean while preserv
     expect(errors).toEqual([]);
 });
 
+test('Published heading links still land at the corresponding bilingual sections', async ({ page }) => {
+    for (const [path, old, current] of [
+        ['/zh/translations/babbage-mental-labour-1822/clocks/', '恰好那么多', 'exactly'],
+        ['/zh/translations/ludgate-analytical-machine-1909/preface/', '都柏林的审计员', 'author'],
+        ['/translations/panum-binocular-vision-1858/attraction/', '1--the-most-comfortable-eye-position', 'resting-position']
+    ]) {
+        await page.goto(path + '#' + encodeURIComponent(old));
+        await expect(page.locator(`[id="${old}"]`)).toHaveCount(1);
+        await expect(page.locator(`:target + h2#${current}`)).toBeInViewport();
+    }
+});
+
 test('Old translation addresses keep their query and section when they redirect', async ({ page }) => {
     await page.goto('/zh/translation/willis/ch04/#print-kit');
     await expect(page).toHaveURL('/zh/translations/willis-chess-player-1821/cabinet/#print-kit');
@@ -966,4 +1006,35 @@ test('Math & Proofs pages have working links and fit narrow viewports', async ({
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await page.setViewportSize({ width: 1280, height: 800 });
     }
+});
+
+test('English editions open side by side with the Chinese', async ({ page }) => {
+    test.setTimeout(60000 * books.filter(b => b.enUrl).length); // Opens every English chapter.
+    const errors = trackErrors(page);
+    for (const book of books.filter(b => b.enUrl)) {
+        await page.goto(book.enUrl);
+        await expect(page).toHaveTitle(book.enEdition === 'original' ? /, ed\. Yuhang Zang$/ : /, trans\. Yuhang Zang$/);
+        await page.goto(book.enTocUrl);
+        const links = await page.locator('.ac-book-chapters > li > a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+        expect(links).toEqual(book.groups.flatMap(g => g.chapters).map(c => `${book.enUrl}${c.slug}/`));
+        for (const href of links) {
+            await page.goto(href);
+            const content = page.locator('.td-content');
+            await expect(content).not.toContainText(/\]\(https?:\/\/|\*[a-zA-Z]\*/);
+            if (href.endsWith('/smee-thought-1851/deduction/')) {
+                await expect(content.locator('#note-tree-slip')).toHaveText('Editor’s note:');
+            }
+            for (const image of await page.locator('.td-content img').all()) {
+                await image.scrollIntoViewIfNeeded();
+                await expectImageLoaded(image);
+            }
+        }
+        await page.locator('[data-td-compare-open]').click();
+        const panes = page.locator('dialog[data-td-compare] iframe');
+        await expect(panes).toHaveCount(2);
+        const last = book.groups.flatMap(g => g.chapters).at(-1);
+        await expect(panes.nth(0).contentFrame().locator('h1')).toContainText(last.titleEn);
+        await expect(panes.nth(1).contentFrame().locator('h1')).toContainText(last.title);
+    }
+    expect(errors).toEqual([]);
 });

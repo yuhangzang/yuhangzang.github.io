@@ -9,7 +9,8 @@ book_number: "2"
 
 **Part II, Chapter 1 · How Differing Contours in the Two Eyes Combine in the Common Visual Field**
 
-## 1 · The most comfortable eye position
+{{< section-link "1--the-most-comfortable-eye-position" >}}
+## 1 · The most comfortable eye position {#resting-position}
 
 Look at the figure below. Panel A is presented to the left eye and contains a single vertical line; Panel B is presented to the right eye and contains a horizontal scale marked in centimetres from the left vertical line. Placed in an ordinary lenticular stereoscope, the vertical line appears to cross the horizontal scale at some mark—say, around 6.
 
@@ -23,7 +24,8 @@ In this position the eyes feel no strain, whereas shifting either higher or lowe
 
 This experiment also shows that the common visual field is assembled as though the two eyes’ images were laid one over the other. One can play an amusing game with it: present a horse to the left eye and a rider to the right eye, and the rider mounts the horse. If the required eye position is uncomfortable, the rider may at first sit on the horse’s tail or neck, wobbling back and forth for a moment before settling into the saddle. Here imagination and will clearly guide the orientation of the eyes.
 
-## 2 · Vertical lines capture the eyes
+{{< section-link "2--vertical-lines-capture-the-eyes" >}}
+## 2 · Vertical lines capture the eyes {#vertical-lines}
 
 Leave the left eye’s drawing unchanged, and slide a movable vertical line—parallel to and identical with the left eye’s line—into the right eye’s view.
 

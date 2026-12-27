@@ -172,4 +172,4 @@ aliases: ["/translation/babbage/ch28/"]
 [^circulation]: {{< t-note "circulation" >}}：指威廉·哈维。哈维实际上就读于帕多瓦大学，并非博洛尼亚。参见维基百科[“威廉·哈维”](https://zh.wikipedia.org/wiki/威廉·哈维)。
 [^larger]: 原注：要打孔的玻璃越大，这种方法越肯定成功。
 [^adelsberg]: {{< t-note "adelsberg" >}}：即今斯洛文尼亚的波斯托伊纳溶洞。原文说它在施蒂里亚，实则在当时的卡尔尼奥拉。参见维基百科[“波斯托伊纳溶洞”](https://zh.wikipedia.org/wiki/波斯托伊納洞)。
-[^eleventh]: {{< t-note "eleventh" >}}：诙谐的说法，指“不可被人识破”。参见英文维基百科[“第十一诫”](https://en.wikipedia.org/wiki/Eleventh_Commandment)。
+[^eleventh]: {{< t-note "eleventh" >}}：诙谐的说法，指“不可被人识破”。参见英文维基百科[“第十一诫”](https://en.wiktionary.org/wiki/eleventh_commandment)。

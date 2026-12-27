@@ -16,7 +16,8 @@ aliases: ["/translation/marquand-peirce/ch01/"]
 
 它同杰文斯教授的机器、[维恩](../../venn-diagrams-1880/machines/)教授的机器一样，只为解四个词项的题而造。可是要扩大到更多词项，它比那两架都容易。
 
-## 盘面
+{{< section-link "盘面" >}}
+## 盘面 {#face}
 
 {{< fig num="1" src="/imgs/translation/marquand-peirce/face.svg" caption="机器的正面。四行四列十六根指针，下方十个键。倒下的指针表示已被排除的组合，图中是第二章题一的结果。（译者重绘）" alt="图一　机器正面，十六根指针排成方阵，下方是 1、0 两个运算键和八个字母键。" class="ac-figure-detail" />}}
 
@@ -28,7 +29,8 @@ aliases: ["/translation/marquand-peirce/ch01/"]
 
 字母键的职务，是把代表相应否定组合的指针托在水平位置上。譬如按下 A 键，*a* 的指针就给托住。按下 *b* 键，B 的指针就给托住。其余字母键依此类推。
 
-## 盘面背后
+{{< section-link "盘面背后" >}}
+## 盘面背后 {#inside}
 
 现在看图二，便容易明白这是怎样办到的。
 

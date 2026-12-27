@@ -6,13 +6,15 @@ weight: 20
 
 Written by the translator.
 
-## The author and the book
+{{< section-link "the-author-and-the-book" >}}
+## The author and the book {#author}
 
 Peter Ludvig Panum was born in Denmark in 1820. At twenty-six he was sent to the Faroe Islands to investigate a measles outbreak; his report established the disease’s incubation period and lifelong immunity and remains a classic of [epidemiology](https://en.wikipedia.org/wiki/Epidemiology). In 1853 he became professor of physiology at the University of Kiel and spent five years building a laboratory from scratch. This 1858 monograph was among its earliest fruits—though he remarked in the preface that he had originally intended to publish other work first.
 
 The original volume runs to 94 pages with 57 woodcut figures in two parts. Part I surveys earlier observations and explanations. Part II reports Panum’s own experiments across three chapters asking in turn: how disparate contours combine into a common visual field, why non-corresponding points can still be seen as single, and where binocular depth perception comes from.
 
-## Who Panum was arguing with
+{{< section-link "who-panum-was-arguing-with" >}}
+## Who Panum was arguing with {#debate}
 
 In 1838 Wheatstone had suggested that “a law will someday be discovered” defining the limits within which non-corresponding retinal points still yield single vision. Panum set out to find that law.
 

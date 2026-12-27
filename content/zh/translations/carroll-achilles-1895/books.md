@@ -8,7 +8,8 @@ aliases: ["/translation/carroll/ch03/"]
 
 〔选自第三卷《两字图》第一、二、三章。〕
 
-## 把桌子分成四块
+{{< section-link "把桌子分成四块" >}}
+## 把桌子分成四块 {#quarters}
 
 {{< fig num="1" src="/imgs/translation/carroll/table.svg" caption="上半是旧书，下半是新书，左半是英国书，右半是外国书。（译者重绘）" alt="一个方格分成四格，左上旧英国书 xy，右上旧外国书 xy′，左下新英国书 x′y，右下新外国书 x′y′。" />}}
 
@@ -48,7 +49,8 @@ aliases: ["/translation/carroll/ch03/"]
 
 练习一会儿以后，他就会发现，不用空白图也行了。回答那位和气朋友的问题时，能**在心里**看见它（“用我心灵的眼睛，霍拉旭！”[^hamlet]）。到了**这个**地步，就可以放心地读下一章了。
 
-## 红子和灰子
+{{< section-link "红子和灰子" >}}
+## 红子和灰子 {#counters}
 
 让我们约定，格子里放一枚**红**子，意思是“这一格**有东西**”（即“里面至少有**一**件东西”）。
 
@@ -62,7 +64,8 @@ aliases: ["/translation/carroll/ch03/"]
 
 〔以下各图，用 I 代替红子，用 O 代替灰子。〕
 
-## 四种说法怎样摆
+{{< section-link "四种说法怎样摆" >}}
+## 四种说法怎样摆 {#propositions}
 
 {{< fig num="2" src="/imgs/translation/carroll/props.svg" caption="四种基本说法的摆法。（译者重绘）" alt="四幅两字图。有的 x 是 y，左上格 I。没有 x 是 y，左上格 O。凡 x 都是 y，左上 I 右上 O。有 x 存在，上半边隔墙上 I。" class="ac-figure-detail" />}}
 
