@@ -73,7 +73,8 @@ function validateBlogs(blogs) {
         ids.add(post.id);
         assert(/^\d{4}-\d{2}-\d{2}$/.test(post.date), `Invalid blog date: ${post.id}`);
         assert(post.platform && post.url, `Missing platform or URL: ${post.id}`);
-        assert(['http:', 'https:'].includes(new URL(post.url).protocol), `Invalid blog URL: ${post.id}`);
+        // Full text is either hosted on this site (a path such as /blog/<slug>/) or on an external platform.
+        assert(/^\/[^/]/.test(post.url) || ['http:', 'https:'].includes(new URL(post.url).protocol), `Invalid blog URL: ${post.id}`);
         for (const lang of ['en', 'zh']) {
             assert(post[lang]?.title && post[lang]?.summary, `Missing ${lang} title/summary: ${post.id}`);
             if (post[lang]?.url) {

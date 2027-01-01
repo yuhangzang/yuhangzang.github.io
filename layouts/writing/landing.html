@@ -104,6 +104,8 @@
           {{- $cover := $loc.cover | default .cover -}}
           {{- $tags := $loc.tags | default .tags -}}
           {{- $author := $loc.author | default (index $profile $lang).name -}}
+          {{- $onSite := hasPrefix $url "/" -}}
+          {{- $fullTextOnSite := hasPrefix .url "/" -}}
           <article class="ac-blog-card" id="{{ .id }}">
             {{- with $cover }}
             <div class="ac-blog-card__media">
@@ -113,7 +115,11 @@
 
             <div class="ac-blog-card__body">
               <h3 class="ac-blog-card-title">
+                {{- if $onSite }}
+                <a class="ac-blog-card__link" href="{{ $url }}">{{ $loc.title }}</a>
+                {{- else }}
                 <a class="ac-blog-card__link" href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $loc.title }}&#8288;<i class="fa-solid fa-arrow-up-right-from-square ac-blog-card__ext" aria-hidden="true"></i></a>
+                {{- end }}
               </h3>
 
               <p class="ac-blog-card__meta">
@@ -124,7 +130,7 @@
                 <span class="ac-blog-card__sep" aria-hidden="true">·</span>
                 <span>{{ if $isZh }}{{ . }} 分钟{{ else }}{{ . }} min{{ end }}</span>
                 {{- end }}
-                {{- with $platform }}
+                {{- with and (not $onSite) $platform }}
                 <span class="ac-blog-card__sep" aria-hidden="true">·</span>
                 <span>{{ replace . "Hugging Face Blog" "HF Blog" }}</span>
                 {{- end }}
@@ -147,10 +153,17 @@
 
               {{- if and $loc.url (ne $loc.url .url) }}
               <div class="ac-blog-card__actions">
+                {{- if $fullTextOnSite }}
+                <a class="ac-blog-card__alt-link" href="{{ .url }}">
+                  <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
+                  <span>{{ if $isZh }}英文全文{{ else }}Full text{{ end }}</span>
+                </a>
+                {{- else }}
                 <a class="ac-blog-card__alt-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
                   <img src="/imgs/huggingface.svg" alt="" class="ac-pill-logo" width="15" height="15" aria-hidden="true">
                   <span>{{ if $isZh }}HF Blog 英文原文{{ else }}HF Blog{{ end }}</span>
                 </a>
+                {{- end }}
                 {{- with $profile.xiaohongshu }}
                 <span class="ac-blog-card__sep" aria-hidden="true">·</span>
                 <a class="ac-blog-card__alt-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
@@ -158,6 +171,13 @@
                   <span>{{ if $isZh }}小红书主页{{ else }}RedNote Profile{{ end }}</span>
                 </a>
                 {{- end }}
+              </div>
+              {{- else if and $onSite .zh.url (not $isZh) }}
+              <div class="ac-blog-card__actions">
+                <a class="ac-blog-card__alt-link" href="{{ .zh.url }}" target="_blank" rel="noopener noreferrer">
+                  <img src="/imgs/xiaohongshu.svg" alt="" class="ac-pill-logo" width="14" height="14" aria-hidden="true">
+                  <span>Chinese version (RedNote)</span>
+                </a>
               </div>
               {{- end }}
             </div>

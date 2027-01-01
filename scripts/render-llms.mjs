@@ -46,13 +46,13 @@ ${profileLines(author)}
 
 ${years.map(year => `## Publications ${year}\n\n${data.papers.filter(paper => paper.publication.year === year).map(paperLine).join('\n')}`).join('\n\n')}
 
-${blogData?.posts?.length ? `## Blog & Technical Writing\n\n${blogData.posts.map(post => `- [${oneLine(post.en.title)}](${post.url}) (${post.platform}, ${post.date}): ${oneLine(post.en.summary)}`).join('\n')}\n\n` : ''}## Pages
+${blogData?.posts?.length ? `## Blog & Technical Writing\n\n${blogData.posts.map(post => `- [${oneLine(post.en.title)}](${post.url.startsWith('/') ? siteURL + post.url : post.url}) (${post.platform}, ${post.date}): ${oneLine(post.en.summary)}`).join('\n')}\n\n` : ''}## Pages
 
 - [Home (English)](${siteURL}/): biography, news and academic services
 - [Home (简体中文)](${siteURL}/zh/): 中文个人主页
 - [All publications](${siteURL}/publications/): selected first/last-author list and complete archive with filters
 - [Open Source](${siteURL}/open-source/): codebases, benchmarks, model weights and datasets
-- [Blog index](${siteURL}/blog/): curated external technical essays and empirical studies
+- [Blog index](${siteURL}/blog/): technical essays and empirical studies, with full text on this site or on external platforms
 `;
 }
 

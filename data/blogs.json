@@ -2,6 +2,46 @@
   "schemaVersion": 1,
   "posts": [
     {
+      "id": "reasoning-effort-prefix-cache",
+      "date": "2027-01-01",
+      "platform": "Personal Blog",
+      "url": "/blog/reasoning-effort-prefix-cache/",
+      "cover": "/imgs/blog/reasoning-effort-prefix-cache.webp",
+      "wordCount": 1280,
+      "readingMinutes": 6,
+      "featured": true,
+      "tags": [
+        "KV Cache",
+        "Reasoning Effort",
+        "Chat Templates",
+        "AI Agents"
+      ],
+      "en": {
+        "title": "Why Changing Reasoning Effort Mid-Conversation Breaks Prefix KV Cache in Open-Source Models",
+        "author": "Yuhang Zang",
+        "summary": "A two-turn ~100K-token audit of the official Qwen4, DeepSeek-V4.1, GLM-5.4, and Kimi-K3.1 encoders: switching reasoning_effort from low to high shrinks the shared token prefix from 100,000+ to 8–62 tokens. Covers the append-only effort updates adopted by Anthropic and OpenAI, and two open-source templates whose tail hints still break the cache on multi-turn replay.",
+        "tags": [
+          "KV Cache",
+          "Reasoning Effort",
+          "Chat Templates",
+          "AI Agents"
+        ]
+      },
+      "zh": {
+        "title": "改一次思考强度，10万字缓存为何失效？",
+        "author": "臧宇航",
+        "platform": "小红书",
+        "url": "https://www.xiaohongshu.com/explore/6b3795d4000000000602633e?xsec_token=AB0XTsqWR9bYUJmYIQbByoCGXpk2HGHQaHFux2sn2Gkeg=&xsec_source=pc_user",
+        "summary": "用 Qwen4、DeepSeek-V4.1、GLM-5.4 与 Kimi-K3.1 的官方编码器实测 10 万 token 两轮对话：中途把思考强度从 low 调到 high，两轮共享前缀从 10 万+ 骤降到 8–62 个 token。拆解 Anthropic 与 OpenAI 的末尾追加新标准，以及两个开源模板在多轮重放下仍会打断前缀缓存的反例。",
+        "tags": [
+          "KV Cache",
+          "思考强度",
+          "Chat Template",
+          "智能体"
+        ]
+      }
+    },
+    {
       "id": "tool-image-order",
       "date": "2026-12-25",
       "platform": "Hugging Face Blog",
